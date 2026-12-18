@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Start here",
+    "items": ["introduction", "getting-started", "choosing-a-frame"]
+  },
+  {
+    "label": "Concepts",
+    "items": [
+      "concepts/anatomy",
+      "concepts/the-shell-line",
+      "concepts/the-stinger-engine",
+      "concepts/the-tiger-line",
+      "concepts/parametric-design",
+      "concepts/arm-engineering",
+      "concepts/checks-and-analysis"
+    ]
+  },
+  {
+    "label": "Build guides",
+    "items": ["guides/carbon-cutting", "guides/3d-printing", "guides/assembly", "guides/electronics-fit"]
+  },
+  {
+    "label": "Hacking",
+    "items": [
+      "hacking/cli-reference",
+      "hacking/make-your-own-variant",
+      "hacking/adding-a-frame",
+      "hacking/rendering-and-exports"
+    ]
+  },
+  {
+    "label": "Project",
+    "items": [
+      "project/ci-cd",
+      "project/faq",
+      "project/glossary",
+      "project/safety",
+      "project/licensing-and-credits",
+      "project/roadmap"
+    ]
+  }
+]

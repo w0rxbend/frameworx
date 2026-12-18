@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="t d">
+  <title id="t">The frameworx pipeline</title>
+  <desc id="d">Five stages from left to right: parameters in params.py, geometry built with build123d, checks of the frame, the printed parts and the skin, exports to DXF, STEP, STL, 3MF, FreeCAD and a manifest, and renders with VTK. A failed check loops back to the parameters. Below, continuous integration runs the same commands per frame and a tagged release packs each frame's exports into a zip.</desc>
+  <style>
+    .bg { fill: #0a0a0b; }
+    .box { fill: #141416; stroke: #2c2c30; stroke-width: 1.5; }
+    .boxA { fill: #141416; stroke: #ff6a13; stroke-width: 2; }
+    .band { fill: #111c1b; stroke: #14b8a6; stroke-width: 1.5; }
+    .h1 { font: 700 30px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; letter-spacing: -0.5px; }
+    .sub { font: 400 15px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #86868b; }
+    .k { font: 600 12px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ff6a13; letter-spacing: 1px; }
+    .kT { font: 600 12px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #14b8a6; letter-spacing: 1px; }
+    .t { font: 650 19px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; }
+    .b { font: 400 13.5px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9c9cf; }
+    .m { font: 500 12.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #86868b; }
+    .cmd { font: 600 13px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0a0a0b; }
+    .pill { fill: #f5f5f7; }
+    .arrow { stroke: #86868b; stroke-width: 2; fill: none; marker-end: url(#ah); }
+    .loop { stroke: #ff6a13; stroke-width: 2; fill: none; stroke-dasharray: 7 6; marker-end: url(#ahA); }
+    .drop { stroke: #14b8a6; stroke-width: 2; fill: none; marker-end: url(#ahT); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker>
+    <marker id="ahA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff6a13"/></marker>
+    <marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14b8a6"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="600" rx="28"/>
+  <text class="h1" x="48" y="66">Code in. Carbon out.</text>
+  <text class="sub" x="48" y="94">One Python package per frame. Every stage is a function you can run, and every file in exports/ is rebuilt from the stage before it.</text>
+
+  <!-- boxes: width 196, gap 32, start 48 -->
+  <rect class="box" x="48" y="140" width="196" height="232" rx="18"/>
+  <text class="k" x="68" y="172">01 INPUT</text>
+  <text class="t" x="68" y="202">Parameters</text>
+  <text class="m" x="68" y="230">params.py</text>
+  <text class="m" x="68" y="250">sizing.py</text>
+  <text class="b" x="68" y="282">every millimetre,</text>
+  <text class="b" x="68" y="302">one named constant,</text>
+  <text class="b" x="68" y="322">datum at the centre</text>
+  <text class="b" x="68" y="342">of the stack</text>
+
+  <rect class="box" x="276" y="140" width="196" height="232" rx="18"/>
+  <text class="k" x="296" y="172">02 MODEL</text>
+  <text class="t" x="296" y="202">Geometry</text>
+  <text class="m" x="296" y="230">build123d / OCCT</text>
+  <text class="b" x="296" y="262">flat carbon faces,</text>
+  <text class="b" x="296" y="282">extruded plates,</text>
+  <text class="b" x="296" y="302">lofted shells,</text>
+  <text class="b" x="296" y="322">printed parts and</text>
+  <text class="b" x="296" y="342">gear envelopes</text>
+
+  <rect class="boxA" x="504" y="140" width="196" height="232" rx="18"/>
+  <text class="k" x="524" y="172">03 PROVE</text>
+  <text class="t" x="524" y="202">Checks</text>
+  <text class="m" x="524" y="230">checks.py, printcheck</text>
+  <text class="b" x="524" y="262">bolts pass every layer</text>
+  <text class="b" x="524" y="282">props clear the body</text>
+  <text class="b" x="524" y="302">gear fits, webs hold</text>
+  <text class="b" x="524" y="322">parts print unsupported</text>
+  <text class="b" x="524" y="342">beam model and FEA</text>
+
+  <rect class="box" x="732" y="140" width="196" height="232" rx="18"/>
+  <text class="k" x="752" y="172">04 SHIP</text>
+  <text class="t" x="752" y="202">Exports</text>
+  <text class="m" x="752" y="230">exports/</text>
+  <text class="b" x="752" y="262">cnc/  DXF STEP STL</text>
+  <text class="b" x="752" y="282">print/  STL 3MF STEP</text>
+  <text class="b" x="752" y="302">assembly/  STEP STL</text>
+  <text class="b" x="752" y="322">FreeCAD .FCStd</text>
+  <text class="b" x="752" y="342">manifest.json</text>
+
+  <rect class="box" x="960" y="140" width="196" height="232" rx="18"/>
+  <text class="k" x="980" y="172">05 SHOW</text>
+  <text class="t" x="980" y="202">Renders</text>
+  <text class="m" x="980" y="230">VTK, off screen</text>
+  <text class="b" x="980" y="262">hero and views,</text>
+  <text class="b" x="980" y="282">exploded, x-ray,</text>
+  <text class="b" x="980" y="302">every part alone</text>
+  <text class="b" x="980" y="322">and in place,</text>
+  <text class="b" x="980" y="342">GALLERY.md</text>
+
+  <path class="arrow" d="M246 256 H272"/>
+  <path class="arrow" d="M474 256 H500"/>
+  <path class="arrow" d="M702 256 H728"/>
+  <path class="arrow" d="M930 256 H956"/>
+  <path class="loop" d="M602 138 C602 106 146 106 146 136"/>
+  <text class="m" x="618" y="128" style="fill:#ff6a13">one FAIL: change a number, run again</text>
+
+  <!-- CLI pills -->
+  <rect class="pill" x="544" y="392" width="116" height="30" rx="15"/><text class="cmd" x="602" y="412" text-anchor="middle">check</text>
+  <rect class="pill" x="544" y="430" width="116" height="30" rx="15"/><text class="cmd" x="602" y="450" text-anchor="middle">analyse</text>
+  <rect class="pill" x="772" y="392" width="116" height="30" rx="15"/><text class="cmd" x="830" y="412" text-anchor="middle">export</text>
+  <rect class="pill" x="1000" y="392" width="116" height="30" rx="15"/><text class="cmd" x="1058" y="412" text-anchor="middle">render</text>
+  <text class="m" x="68" y="412">CLI subcommands</text>
+  <text class="m" x="68" y="432">(all runs the chain)</text>
+
+  <!-- CI band -->
+  <rect class="band" x="48" y="488" width="1108" height="80" rx="18"/>
+  <text class="kT" x="72" y="520">06 AUTOMATE</text>
+  <text class="t" x="72" y="548">CI and releases</text>
+  <text class="b" x="330" y="522">per-frame jobs run the checks and tests; an English-only guard scans every file;</text>
+  <text class="b" x="330" y="546">a version tag packs each frame into &lt;slug&gt;-exports.zip; the microsite deploys to Pages</text>
+  <path class="drop" d="M830 462 V484"/>
+</svg>

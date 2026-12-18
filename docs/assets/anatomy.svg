@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-labelledby="t d">
+  <title id="t">Anatomy of a frameworx frame</title>
+  <desc id="d">Two side sections. Left: the open carbon sandwich of the Stinger line, with bottom plate, arms, mid plate, standoffs and top plate, heights from the Stinger 5 inch. Right: the clad skeleton of the Shell line, a 5 mm carbon plate whose mid-plane is the parting line, a 2 mm deck, printed top shell, belly and legs, heights from the Swift 7 inch.</desc>
+  <style>
+    .bg { fill: #0a0a0b; }
+    .panel { fill: #141416; stroke: #2c2c30; stroke-width: 1.5; }
+    .h1 { font: 700 30px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; letter-spacing: -0.5px; }
+    .h2 { font: 650 20px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; }
+    .sub { font: 400 15px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #86868b; }
+    .lab { font: 500 13.5px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; }
+    .mono { font: 500 12.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #86868b; }
+    .monoA { font: 600 12.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ff6a13; }
+    .carbon { fill: #3b3c42; stroke: #6b6c74; stroke-width: 1.2; }
+    .alu { fill: #c7cad1; stroke: #8d9099; stroke-width: 1; }
+    .shell { fill: #14b8a6; fill-opacity: 0.16; stroke: #14b8a6; stroke-width: 2; }
+    .tpu { fill: #ff6a13; fill-opacity: 0.25; stroke: #ff6a13; stroke-width: 2; }
+    .panelclip { fill: none; stroke: #ff6a13; stroke-width: 1.6; stroke-dasharray: 6 5; }
+    .gear { fill: #1f3b33; stroke: #3f9a82; stroke-width: 1.2; }
+    .batt { fill: #262a33; stroke: #4b5263; stroke-width: 1.2; }
+    .lens { fill: #0a0a0b; stroke: #3f9a82; stroke-width: 1.5; }
+    .lead { stroke: #86868b; stroke-width: 1; fill: none; }
+    .part { stroke: #ff6a13; stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+    .axis { stroke: #3a3a40; stroke-width: 1; }
+    .ground { stroke: #86868b; stroke-width: 1.5; stroke-dasharray: 2 5; }
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="700" rx="28"/>
+  <text class="h1" x="48" y="66">Anatomy of a frame</text>
+  <text class="sub" x="48" y="94">Side sections, nose to the right, schematic widths. Heights in mm come from the code (Z = 0 is the underside of the lowest carbon).</text>
+
+  <!-- ===================== left panel: open sandwich (6 px per mm, Z 0 at y 560) ===================== -->
+  <rect class="panel" x="40" y="120" width="545" height="545" rx="20"/>
+  <text class="h2" x="68" y="160">Open sandwich</text>
+  <text class="sub" x="68" y="184">Stinger line, numbers from Stinger 5"</text>
+
+  <line class="axis" x1="98" y1="560" x2="98" y2="310"/>
+  <text class="mono" x="80" y="564">0</text>
+  <text class="mono" x="60" y="520">7.5</text>
+  <text class="mono" x="60" y="506">9.5</text>
+  <text class="mono" x="52" y="338">37.5</text>
+  <text class="mono" x="52" y="324">39.5</text>
+
+  <rect class="panelclip" x="124" y="344" width="286" height="156" rx="10"/>
+  <rect class="batt" x="160" y="246" width="216" height="70" rx="8"/>
+  <text class="lab" x="241" y="286">battery</text>
+  <rect class="tpu" x="170" y="316" width="196" height="7" rx="2"/>
+  <rect class="carbon" x="116" y="323" width="304" height="12" rx="2"/>
+  <rect class="alu" x="130" y="335" width="10" height="210"/>
+  <rect class="alu" x="392" y="335" width="10" height="210"/>
+  <rect class="alu" x="200" y="335" width="10" height="168"/>
+  <rect class="alu" x="326" y="335" width="10" height="168"/>
+  <rect class="gear" x="226" y="446" width="84" height="16" rx="3"/>
+  <rect class="gear" x="222" y="470" width="92" height="16" rx="3"/>
+  <rect class="gear" x="146" y="486" width="44" height="22" rx="3"/>
+  <rect class="tpu" x="404" y="396" width="12" height="74" rx="3"/>
+  <rect class="gear" x="414" y="412" width="32" height="34" rx="5"/>
+  <circle class="lens" cx="452" cy="429" r="9"/>
+  <rect class="carbon" x="186" y="503" width="164" height="12" rx="2"/>
+  <rect class="carbon" x="176" y="515" width="184" height="30" rx="2"/>
+  <rect class="carbon" x="116" y="545" width="304" height="15" rx="2"/>
+
+  <text class="lab" x="146" y="364">side panels (TPU)</text>
+  <text class="lab" x="216" y="392">standoffs</text>
+  <text class="lab" x="230" y="438">FC + ESC</text>
+  <text class="lab" x="146" y="480">VTX</text>
+  <text class="lab" x="406" y="390">camera</text>
+  <path class="lead" d="M420 329 H466"/><text class="lab" x="470" y="334">top plate 2</text>
+  <path class="lead" d="M350 509 H466"/><text class="lab" x="470" y="514">mid plate 2</text>
+  <path class="lead" d="M360 530 H466"/><text class="lab" x="470" y="535">arms 5</text>
+  <path class="lead" d="M420 553 H466"/><text class="lab" x="470" y="558">bottom plate 2.5</text>
+  <text class="mono" x="68" y="612">arm roots clamped between bottom and mid</text>
+  <text class="mono" x="68" y="632">plate; printed parts clip onto standoffs</text>
+
+  <!-- ===================== right panel: clad skeleton (6 px per mm, Z 0 at y 470) ===================== -->
+  <rect class="panel" x="615" y="120" width="545" height="545" rx="20"/>
+  <text class="h2" x="643" y="160">Clad skeleton</text>
+  <text class="sub" x="643" y="184">Shell line, numbers from Swift 7"</text>
+
+  <line class="axis" x1="672" y1="575" x2="672" y2="255"/>
+  <text class="mono" x="654" y="474">0</text>
+  <text class="monoA" x="640" y="459">2.5</text>
+  <text class="mono" x="654" y="444">5</text>
+  <text class="mono" x="647" y="282">32</text>
+  <text class="mono" x="647" y="268">34</text>
+  <text class="mono" x="633" y="500">-4.4</text>
+  <text class="mono" x="625" y="572">-16.4</text>
+
+  <rect class="batt" x="760" y="192" width="200" height="66" rx="8"/>
+  <text class="lab" x="834" y="230">battery</text>
+  <rect class="tpu" x="766" y="258" width="188" height="8" rx="2"/>
+  <path class="shell" d="M690 455 V440 L704 300 Q710 268 738 266 H990 Q1018 268 1026 300 L1040 440 V455 Z"/>
+  <rect class="carbon" x="750" y="266" width="220" height="12" rx="2"/>
+  <rect class="alu" x="815" y="278" width="10" height="162"/>
+  <rect class="alu" x="905" y="278" width="10" height="162"/>
+  <rect class="gear" x="824" y="386" width="82" height="16" rx="3"/>
+  <rect class="gear" x="820" y="410" width="90" height="16" rx="3"/>
+  <rect class="gear" x="712" y="402" width="78" height="30" rx="4"/>
+  <rect class="gear" x="958" y="350" width="36" height="36" rx="5"/>
+  <circle class="lens" cx="1004" cy="368" r="9"/>
+  <rect x="1022" y="400" width="9" height="20" rx="2" fill="#f5f5f7" fill-opacity="0.55" stroke="#f5f5f7" stroke-width="1.2"/>
+  <rect class="carbon" x="684" y="440" width="362" height="30" rx="3"/>
+  <path class="shell" d="M690 455 V470 L702 496 H1028 L1040 470 V455"/>
+  <rect class="tpu" x="780" y="484" width="160" height="12" rx="3"/>
+  <path class="tpu" d="M962 496 L968 568 H996 L1002 496 Z"/>
+  <line class="part" x1="676" y1="455" x2="1054" y2="455"/>
+  <line class="ground" x1="684" y1="568" x2="1046" y2="568"/>
+
+  <text class="lab" x="726" y="320">top shell</text>
+  <text class="lab" x="834" y="378">stack</text>
+  <text class="lab" x="714" y="394">VTX tray</text>
+  <text class="lab" x="760" y="518">belly pad (TPU)</text>
+  <path class="lead" d="M970 272 H1058"/><text class="lab" x="1062" y="277">deck 2</text>
+  <path class="lead" d="M1030 318 H1058"/><text class="lab" x="1062" y="323">shell</text>
+  <path class="lead" d="M1013 368 H1058"/><text class="lab" x="1062" y="373">camera</text>
+  <path class="lead" d="M1031 410 H1058"/><text class="lab" x="1062" y="415">light bar</text>
+  <path class="lead" d="M1046 444 H1058"/><text class="lab" x="1062" y="446">plate 5</text>
+  <text class="monoA" x="1062" y="466">parting</text>
+  <path class="lead" d="M1036 488 H1058"/><text class="lab" x="1062" y="493">belly</text>
+  <path class="lead" d="M999 540 H1058"/><text class="lab" x="1062" y="545">leg (TPU)</text>
+  <text class="mono" x="690" y="590">ground, Z -16.4</text>
+  <text class="mono" x="643" y="626">every shell sits on the plate's mid-plane</text>
+  <text class="mono" x="643" y="646">and prints standing on that rim, no supports</text>
+</svg>
