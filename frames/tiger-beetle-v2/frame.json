@@ -1,0 +1,149 @@
+{
+  "slug": "tiger-beetle-v2",
+  "name": "Tiger Beetle V2",
+  "size_label": "6\" HD",
+  "display_name": "Tiger Beetle V2 6\" HD",
+  "size_in": 6,
+  "props_in": 6,
+  "wheelbase_mm": 265,
+  "collection": "tiger",
+  "engine": "stinger",
+  "package": "tigerbeetle_v2",
+  "cli": "tigerbeetle-v2",
+  "role": "6-inch for digital HD video, Tiger Beetle style",
+  "summary": "A new six-inch for digital HD video in the Tiger Beetle style: a tall rear bay for the air unit, a 20 mm HD camera mount, two antennas splayed at the tail and a wide X that keeps the props out of the picture. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A tall bay, a wide X, two antennas: built for HD.",
+  "highlights": [
+    "Rear bay 30 mm tall for a digital air unit up to 36 × 36 × 15 mm, on 30.5 or 20 mm holes",
+    "Wide X at 265 mm, to keep the props out of a 150° HD view",
+    "20 mm HD camera mount, with 19 and 22 mm mounts as variants",
+    "Twin antenna mount: two tubes 70° apart seen from behind, each leaning 35° back",
+    "6 mm arms: 1091 N vertical to 600 MPa, 317 Hz first mode (FEA)"
+  ],
+  "specs": {
+    "Wheelbase": "265 mm",
+    "Props": "6\"",
+    "Layout": "wide X",
+    "Arms": "6 mm, 20 → 12 mm wide",
+    "Floor": "2 + 1.5 mm sandwich",
+    "Standoffs": "8 × M3×30",
+    "Motors": "2507 class",
+    "VTX bay": "36 × 36 × 15 mm, 30.5 / 20",
+    "HD camera": "20 mm (19 / 22 mm variants)",
+    "Carbon": "173.4 g",
+    "Arm FEA": "1091 N vertical, 317 Hz",
+    "Printed kit": "18 parts, ≈ 64 g installed"
+  },
+  "accent": "#1ACCD9",
+  "materials": [
+    "Carbon fibre 2 mm and 1.5 mm skins",
+    "Carbon fibre 6 mm arms and core rims",
+    "TPU 95A printed kit",
+    "Aluminium M3 standoffs, Ø5",
+    "Carbon or polycarbonate 1.5 mm panel inserts"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Complete, front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "Complete, rear"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the forked deck and its chevrons"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: two ears and a bump, Tiger Beetle style"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "The sandwich, exploded: skins, arms, core rims, deck"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Every carbon part as cut"
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA: stress in the arm under a vertical tip load"
+    },
+    {
+      "file": "exports/renders/installed/twin_antenna.png",
+      "caption": "The twin antenna mount at the tail"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The whole printed kit"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/arm_6mm_x4.dxf",
+      "exports/cnc/core_nose_6mm.dxf",
+      "exports/cnc/core_tail_6mm.dxf",
+      "exports/cnc/panel_insert_carbon_1.5mm.dxf",
+      "exports/cnc/panel_insert_clear_1.5mm.dxf",
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf"
+    ],
+    "print": [
+      "exports/print/3mf/arm_guard.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_mount_19.3mf",
+      "exports/print/3mf/camera_mount_22.3mf",
+      "exports/print/3mf/camera_mount_hd20.3mf",
+      "exports/print/3mf/foot.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/panel_armor.3mf",
+      "exports/print/3mf/panel_frame.3mf",
+      "exports/print/3mf/panel_honeycomb.3mf",
+      "exports/print/3mf/panel_insert_carbon.3mf",
+      "exports/print/3mf/panel_insert_clear.3mf",
+      "exports/print/3mf/skirt_left.3mf",
+      "exports/print/3mf/skirt_right.3mf",
+      "exports/print/3mf/twin_antenna.3mf",
+      "exports/print/3mf/wire_clip.3mf",
+      "exports/print/3mf/xt60_mount.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/tigerbeetle_v2_complete.step",
+      "exports/assembly/tigerbeetle_v2_frame.step",
+      "exports/assembly/TigerBeetle-V2-6inch-HD.FCStd"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "tiger-beetle",
+      "relation": "styled after the reconstruction of"
+    },
+    {
+      "slug": "stinger",
+      "relation": "built on the engine of"
+    },
+    {
+      "slug": "dart",
+      "relation": "sandwich floor sized in"
+    }
+  ],
+  "verified": {
+    "checks": "59/59 frame checks, 18/18 printed parts",
+    "tests": 26,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "hd",
+    "digital-video",
+    "6-inch",
+    "wide-x",
+    "sandwich-floor",
+    "fea-sized-arms",
+    "twin-antenna"
+  ]
+}

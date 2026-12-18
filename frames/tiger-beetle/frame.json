@@ -1,0 +1,145 @@
+{
+  "slug": "tiger-beetle",
+  "name": "Tiger Beetle",
+  "size_label": "7\"",
+  "display_name": "Tiger Beetle 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 304.2,
+  "collection": "tiger",
+  "engine": "stinger",
+  "package": "tigerbeetle",
+  "cli": "tigerbeetle",
+  "role": "7-inch, reconstructed from traced parts",
+  "summary": "A measured reconstruction of a commercial 7-inch wide-X frame, traced from the owner's own parts on A4, vectorised from the ink and laid back onto the scans, with a 16-part printed kit and five side-panel variants. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Traced in red pen. Measured, not imagined.",
+  "highlights": [
+    "Outlines vectorised straight from the owner's red-pen tracings at 300 dpi, mirror-averaged",
+    "Model drawn back onto the scans: 0.05 to 0.14 mm mean deviation per part",
+    "48 frame checks, including 41 bolt axes, 8 standoffs and the fit of stack, VTX, camera and battery",
+    "16-part TPU kit with five swappable side panels, carbon composite and LED among them",
+    "Not affiliated with or endorsed by the maker of the Tiger Beetle frame."
+  ],
+  "specs": {
+    "Wheelbase": "304.2 mm",
+    "Props": "7\"",
+    "Arm angles": "33.4° front, 40.2° rear",
+    "Arms": "5 mm × 4",
+    "Plates": "3 × 2 mm",
+    "Stack": "30.5 × 30.5",
+    "Front bay": "30.5 / 20 VTX, 19 mm camera",
+    "Motors": "2806.5 / 2807 class, M3 on Ø19 mm",
+    "Standoffs": "6 × 25 mm + 2 × 32 mm",
+    "Carbon": "165.1 g",
+    "Printed kit": "16 parts, ≈ 54 g installed",
+    "Trace fidelity": "0.05–0.14 mm mean deviation"
+  },
+  "accent": "#FA8C0D",
+  "materials": [
+    "Carbon fibre 2 mm plates",
+    "Carbon fibre 5 mm arms",
+    "TPU 95A printed kit",
+    "Aluminium M3 standoffs, Ø5",
+    "Carbon or polycarbonate 1.5 mm side-panel inserts"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Complete, front: the reconstruction with its printed kit"
+    },
+    {
+      "file": "exports/renders/overlay_scan_1.png",
+      "caption": "The model drawn back onto sheet 1: camera plate and both arm tracings"
+    },
+    {
+      "file": "exports/renders/overlay_scan_2.png",
+      "caption": "The model drawn back onto sheet 2: bottom plate and top deck"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: front arms at 33.4°, rear arms at 40.2°"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "The carbon stack, exploded: bottom plate, arms, camera plate, top deck"
+    },
+    {
+      "file": "exports/renders/side_composite.png",
+      "caption": "Composite side panels: TPU frame, 1.5 mm carbon insert"
+    },
+    {
+      "file": "exports/renders/side_led.png",
+      "caption": "LED side panels: clear polycarbonate over a 5 mm LED strip"
+    },
+    {
+      "file": "exports/renders/side_armor.png",
+      "caption": "Armor side panels with raised tiger stripes"
+    },
+    {
+      "file": "exports/renders/underside.png",
+      "caption": "Underside: the quad stands on TPU feet, not bolt heads"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Every carbon part as cut, splines and all"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The whole printed kit"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/arm_5mm_x4.dxf",
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_camera_2mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/side_insert_carbon_1.5mm.dxf",
+      "exports/cnc/side_insert_clear_1.5mm.dxf"
+    ],
+    "print": [
+      "exports/print/3mf/arm_guard.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_mount.3mf",
+      "exports/print/3mf/crown.3mf",
+      "exports/print/3mf/foot.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/nose_bumper.3mf",
+      "exports/print/3mf/side_armor.3mf",
+      "exports/print/3mf/side_frame.3mf",
+      "exports/print/3mf/side_honeycomb.3mf",
+      "exports/print/3mf/side_insert_carbon.3mf",
+      "exports/print/3mf/side_insert_clear.3mf",
+      "exports/print/3mf/side_panel_left.3mf",
+      "exports/print/3mf/side_panel_right.3mf",
+      "exports/print/3mf/wire_clip.3mf",
+      "exports/print/3mf/xt60_holder.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/tigerbeetle_complete.step",
+      "exports/assembly/tigerbeetle_frame.step",
+      "exports/assembly/TigerBeetle-7inch.FCStd"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "stinger",
+      "relation": "renders, exports and print rules shared with"
+    }
+  ],
+  "verified": {
+    "checks": "48/48 frame checks, 16/16 printed parts",
+    "tests": 24,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "reconstruction",
+    "7-inch",
+    "wide-x",
+    "analog",
+    "traced-from-scans",
+    "printed-kit",
+    "side-panels"
+  ]
+}

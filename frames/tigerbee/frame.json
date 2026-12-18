@@ -1,0 +1,145 @@
+{
+  "slug": "tigerbee",
+  "name": "Tigerbee",
+  "size_label": "5\"",
+  "display_name": "Tigerbee 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 225,
+  "collection": "tiger",
+  "engine": "stinger",
+  "package": "tigerbee",
+  "cli": "tigerbee",
+  "role": "5-inch freestyle, Tiger Beetle style",
+  "summary": "A new freestyle five-inch in the Tiger Beetle style: it keeps the reconstruction's face and fixes its bones with a wide X, a full-length sandwich floor and 6 mm arms sized by calculation. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "The Tiger Beetle's face, none of its bad habits.",
+  "highlights": [
+    "Wide X at 225 mm with one arm angle front and rear, to keep the props out of the camera's view",
+    "6 mm arms shaped by the bending moment: 1195 N vertical to 600 MPa, 457 Hz first mode (FEA)",
+    "Full-length sandwich floor and eight identical M3×28 standoffs on one deck",
+    "19-part TPU kit with six side-panel variants, carbon composite and LED among them"
+  ],
+  "specs": {
+    "Wheelbase": "225 mm",
+    "Props": "5.1\"",
+    "Layout": "wide X",
+    "Arms": "6 mm, 18 → 11 mm wide",
+    "Floor": "2 + 1.5 mm sandwich",
+    "Standoffs": "8 × M3×28",
+    "Stack": "30.5 × 30.5",
+    "Motors": "2207 class",
+    "Camera": "19 mm (22 mm variant)",
+    "Carbon": "145.4 g",
+    "Arm FEA": "1195 N vertical, 457 Hz",
+    "Printed kit": "19 parts, ≈ 62 g installed"
+  },
+  "accent": "#FA8C0D",
+  "materials": [
+    "Carbon fibre 2 mm and 1.5 mm skins",
+    "Carbon fibre 6 mm arms and core rims",
+    "TPU 95A printed kit",
+    "Aluminium M3 standoffs, Ø5",
+    "Carbon or polycarbonate 1.5 mm panel inserts"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Complete, front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "Complete, rear"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the forked deck and its chevrons"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: two ears and a bump, Tiger Beetle style"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "The sandwich, exploded: skins, arms, core rims, deck"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Every carbon part as cut"
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA: stress in the arm under a vertical tip load"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The whole printed kit"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/arm_6mm_x4.dxf",
+      "exports/cnc/core_nose_6mm.dxf",
+      "exports/cnc/core_tail_6mm.dxf",
+      "exports/cnc/panel_insert_carbon_1.5mm.dxf",
+      "exports/cnc/panel_insert_clear_1.5mm.dxf",
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf"
+    ],
+    "print": [
+      "exports/print/3mf/antenna_clip.3mf",
+      "exports/print/3mf/arm_guard.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_mount_19.3mf",
+      "exports/print/3mf/camera_mount_22.3mf",
+      "exports/print/3mf/foot.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/gps_mount.3mf",
+      "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/panel_armor.3mf",
+      "exports/print/3mf/panel_frame.3mf",
+      "exports/print/3mf/panel_honeycomb.3mf",
+      "exports/print/3mf/panel_insert_carbon.3mf",
+      "exports/print/3mf/panel_insert_clear.3mf",
+      "exports/print/3mf/skirt_left.3mf",
+      "exports/print/3mf/skirt_right.3mf",
+      "exports/print/3mf/tail_mount.3mf",
+      "exports/print/3mf/wire_clip.3mf",
+      "exports/print/3mf/xt60_mount.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/tigerbee_complete.step",
+      "exports/assembly/tigerbee_frame.step",
+      "exports/assembly/Tigerbee-5inch.FCStd"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "tiger-beetle",
+      "relation": "styled after the reconstruction of"
+    },
+    {
+      "slug": "stinger",
+      "relation": "built on the engine of"
+    },
+    {
+      "slug": "dart",
+      "relation": "sandwich floor sized in"
+    }
+  ],
+  "verified": {
+    "checks": "59/59 frame checks, 19/19 printed parts",
+    "tests": 26,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "freestyle",
+    "5-inch",
+    "wide-x",
+    "analog",
+    "sandwich-floor",
+    "fea-sized-arms",
+    "printed-kit"
+  ]
+}

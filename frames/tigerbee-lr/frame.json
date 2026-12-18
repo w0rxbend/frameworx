@@ -1,0 +1,149 @@
+{
+  "slug": "tigerbee-lr",
+  "name": "Tigerbee",
+  "size_label": "7\" LR",
+  "display_name": "Tigerbee 7\" LR",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 315,
+  "collection": "tiger",
+  "engine": "stinger",
+  "package": "tigerbee_lr",
+  "cli": "tigerbee-lr",
+  "role": "7-inch long range, Tiger Beetle style",
+  "summary": "A new seven-inch long-range frame in the Tiger Beetle style: a true X, 8 mm arms held 70 mm out by a sandwich floor, and the GPS on a mast well away from the VTX. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Twenty minutes out, GPS on a mast, arms that stay quiet.",
+  "highlights": [
+    "True X at 315 mm: flies the same in every direction",
+    "8 mm arms in a sandwich floor: 1676 N vertical to 600 MPa, 365 Hz first mode (FEA)",
+    "GPS on a printed mast 40 mm above the deck, behind the battery",
+    "Battery bay up to 46 × 110 × 46 mm: 6S LiPo or 6S1P 21700 Li-ion",
+    "Receiver T antenna on a rear arm, VTX antenna at the tail"
+  ],
+  "specs": {
+    "Wheelbase": "315 mm",
+    "Props": "7\"",
+    "Layout": "true X",
+    "Arms": "8 mm, 20 → 12 mm wide",
+    "Floor": "2 + 1.5 mm sandwich",
+    "Standoffs": "8 × M3×30",
+    "Motors": "2806.5 class",
+    "Battery bay": "46 × 110 × 46 mm",
+    "GPS": "mast, 40 mm above the deck",
+    "Carbon": "244.2 g",
+    "Arm FEA": "1676 N vertical, 365 Hz",
+    "Printed kit": "18 parts, ≈ 84 g installed"
+  },
+  "accent": "#FAC71A",
+  "materials": [
+    "Carbon fibre 2 mm and 1.5 mm skins",
+    "Carbon fibre 8 mm arms and core rims",
+    "TPU 95A printed kit",
+    "Aluminium M3 standoffs, Ø5",
+    "Carbon or polycarbonate 1.5 mm panel inserts"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Complete, front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "Complete, rear"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the forked deck and its chevrons"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: two ears and a bump, Tiger Beetle style"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "The sandwich, exploded: skins, arms, core rims, deck"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Every carbon part as cut"
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA: stress in the arm under a vertical tip load"
+    },
+    {
+      "file": "exports/renders/installed/gps_mast.png",
+      "caption": "The GPS mast: 40 mm of open sky above the deck"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The whole printed kit"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/arm_8mm_x4.dxf",
+      "exports/cnc/core_nose_8mm.dxf",
+      "exports/cnc/core_tail_8mm.dxf",
+      "exports/cnc/panel_insert_carbon_1.5mm.dxf",
+      "exports/cnc/panel_insert_clear_1.5mm.dxf",
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf"
+    ],
+    "print": [
+      "exports/print/3mf/antenna_clip.3mf",
+      "exports/print/3mf/arm_guard.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_mount_19.3mf",
+      "exports/print/3mf/camera_mount_22.3mf",
+      "exports/print/3mf/foot.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/gps_mast.3mf",
+      "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/panel_armor.3mf",
+      "exports/print/3mf/panel_frame.3mf",
+      "exports/print/3mf/panel_honeycomb.3mf",
+      "exports/print/3mf/panel_insert_carbon.3mf",
+      "exports/print/3mf/panel_insert_clear.3mf",
+      "exports/print/3mf/skirt_left.3mf",
+      "exports/print/3mf/skirt_right.3mf",
+      "exports/print/3mf/tail_mount.3mf",
+      "exports/print/3mf/wire_clip.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/tigerbee_lr_complete.step",
+      "exports/assembly/tigerbee_lr_frame.step",
+      "exports/assembly/Tigerbee-7inch-LR.FCStd"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "tiger-beetle",
+      "relation": "styled after the reconstruction of"
+    },
+    {
+      "slug": "stinger",
+      "relation": "built on the engine of"
+    },
+    {
+      "slug": "dart",
+      "relation": "sandwich floor sized in"
+    }
+  ],
+  "verified": {
+    "checks": "59/59 frame checks, 18/18 printed parts",
+    "tests": 26,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "long-range",
+    "7-inch",
+    "true-x",
+    "analog",
+    "gps",
+    "sandwich-floor",
+    "fea-sized-arms"
+  ]
+}
