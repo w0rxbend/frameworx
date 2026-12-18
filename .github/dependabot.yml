@@ -28,6 +28,11 @@ updates:
     groups:
       node:
         patterns: ["*"]
+    ignore:
+      # @astrojs/check 0.9 accepts TypeScript 5 or 6 only (peer dependency), so a TypeScript major
+      # bump cannot install. Drop this once @astrojs/check supports the next major.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: site
     labels: [dependencies, site]
@@ -43,6 +48,10 @@ updates:
     groups:
       frames:
         patterns: ["*"]
+    ignore:
+      # "swift" in frames/swift/uv.lock is the frame's own editable project (source = "."), not the
+      # unrelated PyPI package of the same name; there is nothing on PyPI to update it to.
+      - dependency-name: swift
     commit-message:
       prefix: frames
     labels: [dependencies, frames]
