@@ -1,0 +1,584 @@
+{
+ "slug": "apex",
+ "name": "Apex 5\"",
+ "file": "apex.glb",
+ "units": "mm",
+ "up": "+Y",
+ "front": "+Z",
+ "bbox": {
+  "min": [
+   -140.41,
+   -36.5,
+   -140.41
+  ],
+  "max": [
+   140.41,
+   36.5,
+   140.41
+  ]
+ },
+ "bbox_exploded": {
+  "min": [
+   -163.11,
+   -85.46,
+   -163.07
+  ],
+  "max": [
+   163.11,
+   132.8,
+   163.07
+  ]
+ },
+ "triangles": 38926,
+ "bytes": 259732,
+ "compression": "meshopt",
+ "parts": [
+  {
+   "name": "plate_bottom",
+   "material": "carbon",
+   "explode": [
+    0,
+    -51.36,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "arm_front_right",
+   "material": "carbon",
+   "explode": [
+    -22.7,
+    -25.68,
+    22.7
+   ],
+   "role": "arm",
+   "group": "frame"
+  },
+  {
+   "name": "arm_front_left",
+   "material": "carbon",
+   "explode": [
+    22.7,
+    -25.68,
+    22.7
+   ],
+   "role": "arm",
+   "group": "frame"
+  },
+  {
+   "name": "arm_rear_right",
+   "material": "carbon",
+   "explode": [
+    -22.7,
+    -25.68,
+    -22.7
+   ],
+   "role": "arm",
+   "group": "frame"
+  },
+  {
+   "name": "arm_rear_left",
+   "material": "carbon",
+   "explode": [
+    22.7,
+    -25.68,
+    -22.7
+   ],
+   "role": "arm",
+   "group": "frame"
+  },
+  {
+   "name": "plate_press",
+   "material": "carbon",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "plate_top",
+   "material": "carbon",
+   "explode": [
+    0,
+    51.36,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "standoff_0",
+   "material": "aluminium",
+   "explode": [
+    0,
+    25.68,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "standoff_1",
+   "material": "aluminium",
+   "explode": [
+    0,
+    25.68,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "standoff_2",
+   "material": "aluminium",
+   "explode": [
+    0,
+    25.68,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "standoff_3",
+   "material": "aluminium",
+   "explode": [
+    0,
+    25.68,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "body_shell",
+   "material": "shell",
+   "explode": [
+    0,
+    25.68,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "engine_cover",
+   "material": "shell",
+   "explode": [
+    0,
+    4.49,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "tail_light",
+   "material": "light",
+   "explode": [
+    0,
+    -12.84,
+    -32.1
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "rear_wing",
+   "material": "accent",
+   "explode": [
+    0,
+    -12.84,
+    -32.1
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "front_splitter",
+   "material": "accent",
+   "explode": [
+    0,
+    -26.96,
+    19.19
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "arm_cover_1",
+   "material": "shell",
+   "explode": [
+    -22.7,
+    -38.52,
+    22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "arm_cover_2",
+   "material": "shell",
+   "explode": [
+    22.7,
+    -38.52,
+    22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "arm_cover_3",
+   "material": "shell",
+   "explode": [
+    -22.7,
+    -38.52,
+    -22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "arm_cover_4",
+   "material": "shell",
+   "explode": [
+    22.7,
+    -38.52,
+    -22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "motor_skid_1",
+   "material": "accent",
+   "explode": [
+    -22.7,
+    32.1,
+    22.7
+   ],
+   "role": "motor",
+   "group": "accessory"
+  },
+  {
+   "name": "motor_skid_2",
+   "material": "accent",
+   "explode": [
+    22.7,
+    32.1,
+    22.7
+   ],
+   "role": "motor",
+   "group": "accessory"
+  },
+  {
+   "name": "motor_skid_3",
+   "material": "accent",
+   "explode": [
+    -22.7,
+    32.1,
+    -22.7
+   ],
+   "role": "motor",
+   "group": "accessory"
+  },
+  {
+   "name": "motor_skid_4",
+   "material": "accent",
+   "explode": [
+    22.7,
+    32.1,
+    -22.7
+   ],
+   "role": "motor",
+   "group": "accessory"
+  },
+  {
+   "name": "battery_pad",
+   "material": "dark",
+   "explode": [
+    0,
+    66.34,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "gopro_mount",
+   "material": "dark",
+   "explode": [
+    0,
+    66.34,
+    10.15
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "esc",
+   "material": "pcb",
+   "explode": [
+    0,
+    12.84,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "fc",
+   "material": "pcb",
+   "explode": [
+    0,
+    32.1,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "rx",
+   "material": "pcb",
+   "explode": [
+    0,
+    9.63,
+    -11.07
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "vtx",
+   "material": "pcb",
+   "explode": [
+    0,
+    0,
+    -23.14
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "camera",
+   "material": "camera",
+   "explode": [
+    0,
+    31.17,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "battery",
+   "material": "battery",
+   "explode": [
+    0,
+    96.3,
+    -5.9
+   ],
+   "role": "battery",
+   "group": "gear"
+  },
+  {
+   "name": "motor_front_right",
+   "material": "motor",
+   "explode": [
+    -22.7,
+    32.1,
+    22.7
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_front_right",
+   "material": "prop",
+   "explode": [
+    -22.7,
+    68.48,
+    22.7
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_front_left",
+   "material": "motor",
+   "explode": [
+    22.7,
+    32.1,
+    22.7
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_front_left",
+   "material": "prop",
+   "explode": [
+    22.7,
+    68.48,
+    22.7
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_rear_right",
+   "material": "motor",
+   "explode": [
+    -22.7,
+    32.1,
+    -22.7
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_rear_right",
+   "material": "prop",
+   "explode": [
+    -22.7,
+    68.48,
+    -22.7
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_rear_left",
+   "material": "motor",
+   "explode": [
+    22.7,
+    32.1,
+    -22.7
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_rear_left",
+   "material": "prop",
+   "explode": [
+    22.7,
+    68.48,
+    -22.7
+   ],
+   "role": "prop",
+   "group": "gear"
+  }
+ ],
+ "materials": {
+  "carbon": {
+   "kind": "carbon",
+   "color": "#292b30",
+   "metallic": 0,
+   "roughness": 0.62,
+   "opacity": 1
+  },
+  "aluminium": {
+   "kind": "metal",
+   "color": "#b8c7d6",
+   "metallic": 1,
+   "roughness": 0.32,
+   "opacity": 1
+  },
+  "shell": {
+   "kind": "tpu",
+   "color": "#f2f2f5",
+   "metallic": 0,
+   "roughness": 0.86,
+   "opacity": 1
+  },
+  "light": {
+   "kind": "clear",
+   "color": "#ff2e26",
+   "metallic": 0,
+   "roughness": 0.08,
+   "opacity": 0.5
+  },
+  "accent": {
+   "kind": "tpu",
+   "color": "#db0f1a",
+   "metallic": 0,
+   "roughness": 0.86,
+   "opacity": 1
+  },
+  "dark": {
+   "kind": "tpu",
+   "color": "#1a1a1c",
+   "metallic": 0,
+   "roughness": 0.86,
+   "opacity": 1
+  },
+  "pcb": {
+   "kind": "pcb",
+   "color": "#21664c",
+   "metallic": 0.05,
+   "roughness": 0.55,
+   "opacity": 1
+  },
+  "camera": {
+   "kind": "camera",
+   "color": "#33333b",
+   "metallic": 0.15,
+   "roughness": 0.35,
+   "opacity": 1
+  },
+  "battery": {
+   "kind": "battery",
+   "color": "#4c5261",
+   "metallic": 0,
+   "roughness": 0.6,
+   "opacity": 1
+  },
+  "motor": {
+   "kind": "metal",
+   "color": "#6b707a",
+   "metallic": 0.85,
+   "roughness": 0.36,
+   "opacity": 1
+  },
+  "prop": {
+   "kind": "prop",
+   "color": "#99ccfa",
+   "metallic": 0,
+   "roughness": 0.3,
+   "opacity": 0.2
+  }
+ },
+ "camera": {
+  "position": [
+   -375.1,
+   281.3,
+   468.9
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 30,
+  "near": 13.26,
+  "far": 5304.5
+ },
+ "explode": {
+  "units": "mm",
+  "axes": "glTF (Y up, front +Z)",
+  "how": "node.position += explode * t, t from 0 (assembled) to 1 (exploded)",
+  "wheelbase_est_mm": 214,
+  "lift_scale": 1.834,
+  "datum_z": 6.51
+ },
+ "quantization": {
+  "position_bits": 14,
+  "normal_bits": 8,
+  "extension": "KHR_mesh_quantization"
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "generator": "frameworx tools/web3d",
+ "units": "mm",
+ "up": "+Y",
+ "front": "+Z",
+ "slugs": [
+  "apex",
+  "dart",
+  "droplet",
+  "hornet",
+  "longbow",
+  "orb",
+  "pearl",
+  "pebble",
+  "raptor",
+  "stinger",
+  "stingray",
+  "swan",
+  "swift",
+  "tiger-beetle",
+  "tiger-beetle-v2",
+  "tigerbee",
+  "tigerbee-lr"
+ ],
+ "total_bytes": 7057404,
+ "models": [
+  {
+   "slug": "apex",
+   "name": "Apex 5\"",
+   "file": "apex.glb",
+   "meta": "apex.json",
+   "bytes": 259732,
+   "triangles": 38926,
+   "parts": 40,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "dart",
+   "name": "Dart 5\"",
+   "file": "dart.glb",
+   "meta": "dart.json",
+   "bytes": 304188,
+   "triangles": 48764,
+   "parts": 51,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "droplet",
+   "name": "Droplet 7\"",
+   "file": "droplet.glb",
+   "meta": "droplet.json",
+   "bytes": 546196,
+   "triangles": 95392,
+   "parts": 47,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "hornet",
+   "name": "Hornet 5\"",
+   "file": "hornet.glb",
+   "meta": "hornet.json",
+   "bytes": 341696,
+   "triangles": 54722,
+   "parts": 48,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "longbow",
+   "name": "Longbow 7.5\"",
+   "file": "longbow.glb",
+   "meta": "longbow.json",
+   "bytes": 369320,
+   "triangles": 59510,
+   "parts": 57,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "orb",
+   "name": "Orb 7\"",
+   "file": "orb.glb",
+   "meta": "orb.json",
+   "bytes": 449128,
+   "triangles": 75014,
+   "parts": 71,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "pearl",
+   "name": "Pearl 5\"",
+   "file": "pearl.glb",
+   "meta": "pearl.json",
+   "bytes": 518984,
+   "triangles": 90018,
+   "parts": 46,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "pebble",
+   "name": "Pebble 5\"",
+   "file": "pebble.glb",
+   "meta": "pebble.json",
+   "bytes": 439136,
+   "triangles": 78960,
+   "parts": 41,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "raptor",
+   "name": "Raptor 7\"",
+   "file": "raptor.glb",
+   "meta": "raptor.json",
+   "bytes": 452012,
+   "triangles": 75520,
+   "parts": 69,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "stinger",
+   "name": "Stinger 5\"",
+   "file": "stinger.glb",
+   "meta": "stinger.json",
+   "bytes": 357736,
+   "triangles": 57968,
+   "parts": 49,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "stingray",
+   "name": "Stingray 7\"",
+   "file": "stingray.glb",
+   "meta": "stingray.json",
+   "bytes": 575480,
+   "triangles": 95400,
+   "parts": 51,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "swan",
+   "name": "Swan 3.5\"",
+   "file": "swan.glb",
+   "meta": "swan.json",
+   "bytes": 210680,
+   "triangles": 35744,
+   "parts": 22,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "swift",
+   "name": "Swift 7\"",
+   "file": "swift.glb",
+   "meta": "swift.json",
+   "bytes": 607948,
+   "triangles": 110355,
+   "parts": 53,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "tiger-beetle",
+   "name": "Tiger Beetle 7\"",
+   "file": "tiger-beetle.glb",
+   "meta": "tiger-beetle.json",
+   "bytes": 662952,
+   "triangles": 134768,
+   "parts": 49,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "tiger-beetle-v2",
+   "name": "Tiger Beetle V2 6\" HD",
+   "file": "tiger-beetle-v2.glb",
+   "meta": "tiger-beetle-v2.json",
+   "bytes": 312816,
+   "triangles": 52780,
+   "parts": 49,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "tigerbee",
+   "name": "Tigerbee 5\"",
+   "file": "tigerbee.glb",
+   "meta": "tigerbee.json",
+   "bytes": 309604,
+   "triangles": 50508,
+   "parts": 51,
+   "compression": "meshopt"
+  },
+  {
+   "slug": "tigerbee-lr",
+   "name": "Tigerbee LR 7\" LR",
+   "file": "tigerbee-lr.glb",
+   "meta": "tigerbee-lr.json",
+   "bytes": 339796,
+   "triangles": 55580,
+   "parts": 51,
+   "compression": "meshopt"
+  }
+ ]
+}

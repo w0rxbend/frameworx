@@ -1,0 +1,20 @@
+{
+  "name": "frameworx-web3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Optimises the frames' glTF models for the microsite: weld, simplify, meshopt, quantize.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "optimize": "node optimize.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.0.0"
+  }
+}
