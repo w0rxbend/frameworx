@@ -1,0 +1,56 @@
+name: Frame idea
+description: A new frame, a variant of an existing one, or a part you wish one had.
+title: "[idea] "
+labels: [frame-idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every frameworx frame is a Python program with its own checks and tests, so the best ideas come
+        with numbers: prop size, motors, stack, battery, camera, what it should be good at.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea?
+      options:
+        - A brand-new frame
+        - A variant of an existing frame
+        - A new printed accessory or mount
+        - A new check or analysis
+    validations:
+      required: true
+  - type: input
+    id: base
+    attributes:
+      label: Based on
+      description: Existing frame slug this builds on, if any (e.g. stinger, droplet, longbow).
+  - type: textarea
+    id: pitch
+    attributes:
+      label: The pitch
+      description: What it is for and why it should exist. Sell it.
+      placeholder: "A 3-inch cinewhoop on the Stinger engine with printed ducts, because the Swan wants a sibling."
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and numbers
+      description: Props, motors, stack size, battery, camera, target mass, anything that pins the geometry down.
+      placeholder: |
+        Props: 3" (76 mm)
+        Motors: 1404, 4 x M2 on 9 mm
+        Stack: 20 x 20
+        Battery: 4S 650 mAh
+        Camera: 19 mm micro
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Sketches, links to public specs. Please do not attach third-party product photos or logos.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Want to help build it?
+      options:
+        - label: I would like to write some of the code or test-fly a print.

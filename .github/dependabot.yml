@@ -1,0 +1,48 @@
+# Dependabot: one grouped PR per ecosystem per month, after a cool-down so brand-new releases have a
+# few days to be yanked before they reach this repo. CI rebuilds every frame a PR touches.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+    labels: [dependencies, ci]
+
+  # The microsite, and the glTF optimiser the web-model exporter runs.
+  - package-ecosystem: npm
+    directories:
+      - /site
+      - /tools/web3d
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      node:
+        patterns: ["*"]
+    commit-message:
+      prefix: site
+    labels: [dependencies, site]
+
+  # Every frame is its own uv project with its own uv.lock (frames/<slug>/).
+  - package-ecosystem: uv
+    directories:
+      - /frames/*
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      frames:
+        patterns: ["*"]
+    commit-message:
+      prefix: frames
+    labels: [dependencies, frames]

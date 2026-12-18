@@ -1,0 +1,144 @@
+# Release: push a tag vX.Y.Z (on a commit that is on main) and this publishes a GitHub Release with
+#   <slug>-exports.zip for every frame (exports/ + README.md + frame.json + both licences),
+#   SHA256SUMS, a build provenance attestation per zip, and notes = the CHANGELOG.md section for the
+#   version (when there is one) + a download table + GitHub's generated list of changes.
+# The packaging is tools/release/package.sh, the same script as `just release-zip <slug>`.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (full history without old blobs, to prove the tag is on main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Tag is a version and its commit is on main
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::tag $TAG is not vMAJOR.MINOR.PATCH[-PRERELEASE]"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$TAG points at a commit that is not on main"
+            exit 1
+          fi
+
+      - name: English guard
+        run: python3 tools/guard/check_english.py
+
+      - name: Catalog contract
+        run: python3 tools/catalog/validate.py
+
+  package:
+    name: package
+    needs: guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Package every frame (reproducible zips + SHA256SUMS)
+        run: tools/release/package.sh --all --out "$RUNNER_TEMP/release/assets"
+
+      - name: Release notes (CHANGELOG section + downloads)
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 tools/release/notes.py "$TAG" > "$RUNNER_TEMP/release/notes.md"
+          cat "$RUNNER_TEMP/release/notes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the release bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          compression-level: 0 # the zips are already compressed
+          retention-days: 7
+
+  attest:
+    name: attest
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write # Sigstore signing certificate via OIDC
+      attestations: write # store the attestation on the repo
+    steps:
+      - name: Download the release bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+
+      - name: Verify checksums
+        working-directory: release/assets
+        run: sha256sum --check --strict SHA256SUMS
+
+      - name: Build provenance for every zip
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: release/assets/SHA256SUMS
+
+  publish:
+    name: publish
+    needs: [package, attest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # create the release and upload its assets
+    environment:
+      name: release
+      url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}
+    steps:
+      - name: Download the release bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+
+      - name: Verify checksums
+        working-directory: release/assets
+        run: sha256sum --check --strict SHA256SUMS
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=()
+          [[ "$TAG" == *-* ]] && flags+=(--prerelease)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists (a re-run): uploading the assets again"
+            gh release upload "$TAG" release/assets/*-exports.zip release/assets/SHA256SUMS --clobber
+          else
+            gh release create "$TAG" release/assets/*-exports.zip release/assets/SHA256SUMS \
+              --verify-tag --title "frameworx $TAG" \
+              --notes-file release/notes.md --generate-notes "${flags[@]}"
+          fi

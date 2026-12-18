@@ -1,0 +1,8 @@
+# CodeQL scope: the code people run. Generated CAD exports, built sites and vendored modules are data.
+name: frameworx
+paths-ignore:
+  - "frames/*/exports/**"
+  - "site/dist/**"
+  - "site/.astro/**"
+  - "**/node_modules/**"
+  - "**/.venv/**"

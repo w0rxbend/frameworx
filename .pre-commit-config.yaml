@@ -1,0 +1,71 @@
+# pre-commit: the cheap half of CI on your machine before every commit.
+#   uvx pre-commit install          # once
+#   uvx pre-commit run --all-files  # whenever you like
+# Revisions are pinned to commit SHAs (`pre-commit autoupdate --freeze` keeps them that way).
+# The fixers never rewrite generated exports: frames/*/exports/ is machine output.
+
+default_install_hook_types: [pre-commit]
+default_stages: [pre-commit, manual]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: &generated ^(frames/[^/]+/exports/|site/public/models/)
+      - id: end-of-file-fixer
+        exclude: *generated
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: *generated
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+        exclude: ^(frames/[^/]+/exports/|site/public/models/)|(tsconfig.*\.json|\.jsonc)$
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: check-added-large-files
+        args: [--maxkb=2000] # exports are big by design; anything else this big is a mistake
+        exclude: *generated
+
+  # Ruff picks up the nearest config for every file: each frame's own [tool.ruff], tools/ruff.toml for tools/.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # frozen: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+
+  - repo: local
+    hooks:
+      # Runs on every staged file, generated exports and binaries included.
+      - id: english-guard
+        name: english guard (no Cyrillic, no retired names)
+        entry: python3 tools/guard/check_english.py --max-print 5
+        language: system
+        types: [file]
+        require_serial: true
+      - id: catalog
+        name: catalog contract (frame.json)
+        entry: python3 tools/catalog/validate.py --quiet
+        language: system
+        files: ^frames/[^/]+/(frame\.json|pyproject\.toml|README\.md)$
+        pass_filenames: false

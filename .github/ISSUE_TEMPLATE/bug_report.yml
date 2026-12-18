@@ -1,0 +1,87 @@
+name: Bug report
+description: "Something is broken: a check that lies, an export that will not open, a test that fails, a site page that 404s."
+title: "[bug] "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A good bug report is half the fix.
+        Security problem, or a design flaw that makes a frame unsafe to fly? Please use
+        [private vulnerability reporting](https://github.com/w0rxbend/frameworx/security/advisories/new) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is it?
+      options:
+        - A frame (geometry, checks, tests)
+        - Exported files (DXF / STEP / STL / 3MF / FCStd)
+        - Renders or web 3D model
+        - Microsite or docs
+        - CI, releases or the repo tooling
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: frame
+    attributes:
+      label: Which frame?
+      description: Pick every frame that shows the problem.
+      multiple: true
+      options:
+        - Not frame-specific
+        - Pebble 5" (pebble)
+        - Pearl 5" (pearl)
+        - Droplet 7" (droplet)
+        - Stingray 7" (stingray)
+        - Swift 7" (swift)
+        - Stinger 5" (stinger)
+        - Hornet 5" (hornet)
+        - Dart 5" (dart)
+        - Orb 7" (orb)
+        - Raptor 7" (raptor)
+        - Tiger Beetle 7" reconstruction (tiger-beetle)
+        - Tigerbee 5" (tigerbee)
+        - Tigerbee 7" LR (tigerbee-lr)
+        - Tiger Beetle V2 6" HD (tiger-beetle-v2)
+        - Swan 3.5" (swan)
+        - Apex 5" (apex)
+        - Longbow 7.5" (longbow)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "`just check swift` says the camera clears the shell by 1.2 mm, but the printed shell rubs the lens."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, files, release tag or commit. Paste output as text, not screenshots.
+      render: shell
+      placeholder: |
+        git rev-parse --short HEAD
+        just check swift
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag (e.g. v0.1.0) or commit SHA.
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, `uv --version`, Python, slicer or CAD tool and version if it is about exported files.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you hit submit
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: The report is in English, and contains no secrets or personal data.
+          required: true

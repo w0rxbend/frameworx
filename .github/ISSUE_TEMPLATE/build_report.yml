@@ -1,0 +1,79 @@
+name: I built one!
+description: You cut it, printed it, built it, maybe even flew it. Tell us everything.
+title: "[build] "
+labels: [build-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the best kind of issue. Photos of *your* build are very welcome (please, no product photos
+        or logos of other brands). Every report makes the next build easier for someone else.
+  - type: dropdown
+    id: frame
+    attributes:
+      label: Which frame?
+      options:
+        - Pebble 5" (pebble)
+        - Pearl 5" (pearl)
+        - Droplet 7" (droplet)
+        - Stingray 7" (stingray)
+        - Swift 7" (swift)
+        - Stinger 5" (stinger)
+        - Hornet 5" (hornet)
+        - Dart 5" (dart)
+        - Orb 7" (orb)
+        - Raptor 7" (raptor)
+        - Tiger Beetle 7" reconstruction (tiger-beetle)
+        - Tigerbee 5" (tigerbee)
+        - Tigerbee 7" LR (tigerbee-lr)
+        - Tiger Beetle V2 6" HD (tiger-beetle-v2)
+        - Swan 3.5" (swan)
+        - Apex 5" (apex)
+        - Longbow 7.5" (longbow)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit
+      description: Which files did you build from? (e.g. v0.1.0, or a commit SHA)
+    validations:
+      required: true
+  - type: textarea
+    id: carbon
+    attributes:
+      label: Carbon
+      description: Who cut it (or did you), plate thicknesses, anything you changed in the DXF.
+  - type: textarea
+    id: prints
+    attributes:
+      label: Prints
+      description: Printer, material (PETG-CF, TPU, ...), slicer settings that worked or did not.
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: Motors, stack, ESC, camera, VTX, receiver, props, battery, all-up weight.
+  - type: textarea
+    id: fit
+    attributes:
+      label: How did it fit?
+      description: Anything tight, loose, colliding or brilliant. Measurements beat adjectives.
+    validations:
+      required: true
+  - type: textarea
+    id: flight
+    attributes:
+      label: How does it fly?
+      description: First impressions, tune, crashes survived, flight time.
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag and drop pictures of your build here.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Sharing
+      options:
+        - label: My photos and notes may be featured in the docs or on the microsite, with credit.

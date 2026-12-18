@@ -1,0 +1,13 @@
+# Lint settings for the repo tooling under tools/. Every frame keeps its own [tool.ruff] in its
+# pyproject.toml; tools/web3d and tools/readme belong to their own streams and bring their own rules.
+line-length = 120
+target-version = "py311"
+extend-exclude = ["web3d", "readme"]
+src = ["guard", "catalog", "ci", "release"] # each script imports its siblings by bare name
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "S603", # subprocess with an argument list is exactly what we want
+    "S607", # git and friends are found on PATH on purpose
+]

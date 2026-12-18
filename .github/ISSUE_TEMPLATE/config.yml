@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the docs first
+    url: https://w0rxbend.github.io/frameworx/
+    about: Getting started, build guides, the Stinger engine, how each frame is checked and exported.
+  - name: Browse the frames
+    url: https://github.com/w0rxbend/frameworx/tree/main/frames
+    about: Every frame's README, renders and exported files.
+  - name: Report a security problem privately
+    url: https://github.com/w0rxbend/frameworx/security/advisories/new
+    about: Vulnerabilities, or a design flaw that makes a frame unsafe to fly. Please do not open a public issue.
