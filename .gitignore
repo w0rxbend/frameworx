@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / site
+node_modules/
+site/dist/
+site/.astro/
+site/src/content/generated/
+.cache/
+
+# FreeCAD
+*.FCBak
+*.FCStd1
+*.FCStd.lock
+*.FCStd~
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Release packaging (tools/release/package.sh)
+dist/
+
+# CI scratch (lychee-action report)
+/lychee/
