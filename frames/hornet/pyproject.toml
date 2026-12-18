@@ -10,7 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["stinger"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10"]
+dev = ["pytest>=8", "ruff>=0.17.7", "vtk>=9.3", "pillow>=10"]
 
 [project.scripts]
 hornet = "hornet.__main__:main"
