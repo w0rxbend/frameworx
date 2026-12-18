@@ -1,0 +1,237 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (d1) The Shell Line, as an evolution: one carbon skeleton idea, dressed five ways.
+// The picture stays put while the steps scroll past; each step cross-fades to its frame.
+import { Picture } from 'astro:assets';
+import { accentVars, collectionById, framesIn } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const coll = collectionById('shell');
+const line = framesIn('shell');
+---
+
+{
+  coll && line.length > 0 && (
+    <section class="shell section section--light" aria-labelledby="shell-title" data-shell>
+      <div class="wrap-wide">
+        <header class="intro">
+          <p class="eyebrow">{coll.name}</p>
+          <h2 id="shell-title" class="h2">
+            {coll.kicker.split('.')[0]}.<br />
+            <span class="muted">{coll.kicker.split('.').slice(1).join('.').trim()}</span>
+          </h2>
+          <p class="lead">
+            {coll.blurb} <strong>Same recipe, {line.length} frames:</strong> each one learns from the one before.
+          </p>
+        </header>
+        <div class="story">
+          <div class="media" aria-hidden="true">
+            <div class="frame-stack">
+              {line.map((f, i) => {
+                const img = media(f.cutout) ?? media(f.hero);
+                return (
+                  <div class:list={['slide', { 'is-on': i === 0 }]} data-shell-slide={i} style={accentVars(f.accent)}>
+                    <span class="halo" />
+                    {img && (
+                      <Picture
+                        src={img}
+                        alt=""
+                        formats={['avif', 'webp']}
+                        widths={[480, 800, 1100]}
+                        sizes="(max-width: 860px) 92vw, 52vw"
+                        loading="lazy"
+                        layout="none"
+                fallbackFormat="webp"
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <ol class="dots" role="list">
+              {line.map((f, i) => (
+                <li class:list={{ 'is-on': i === 0 }} data-shell-dot={i}>
+                  <span>{f.baseName}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <ol class="steps" role="list">
+            {line.map((f, i) => (
+              <li class="step" data-shell-step={i} style={accentVars(f.accent)}>
+                <p class="gen mono">
+                  {String(i + 1).padStart(2, '0')} / {String(line.length).padStart(2, '0')}
+                </p>
+                <h3 class="h3">
+                  <a href={frameUrl(f.slug)}>{f.displayName}</a>
+                </h3>
+                <p class="role">{f.role}</p>
+                <p class="sum">{f.tagline || f.summary}</p>
+                {f.tagline && f.summary && <p class="sum muted">{f.summary}</p>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .shell {
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
+  }
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(2rem, 6vw, 5rem);
+  }
+  .media {
+    position: sticky;
+    top: calc(var(--nav-h) + 4vh);
+    align-self: start;
+    height: calc(100vh - var(--nav-h) - 8vh);
+    height: calc(100svh - var(--nav-h) - 8vh);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+  }
+  .frame-stack {
+    position: relative;
+    border-radius: var(--radius);
+    background: radial-gradient(120% 90% at 50% 40%, #ffffff 0%, #ececef 70%);
+    box-shadow: inset 0 0 0 1px var(--line-light);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 6%;
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 1s var(--ease-out);
+  }
+  .slide.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  .halo {
+    position: absolute;
+    inset: 15% 10% 20%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  }
+  .slide :global(img) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .dots {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .dots li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mute-light);
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+  .dots li.is-on {
+    background: var(--graphite);
+    color: var(--white);
+  }
+  .steps {
+    margin: 0;
+    padding-block: 18vh 30vh;
+  }
+  .step {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    opacity: 0.28;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .step.is-on {
+    opacity: 1;
+  }
+  .gen {
+    font-size: 0.8125rem;
+    color: var(--accent-on-light);
+  }
+  .step h3 a {
+    text-decoration: none;
+  }
+  .step h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+    text-decoration-thickness: 2px;
+  }
+  .role {
+    font-weight: 600;
+    color: var(--accent-on-light);
+  }
+  .sum {
+    font-size: var(--fs-lead);
+    font-weight: 550;
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    max-width: 30ch;
+  }
+  .sum.muted {
+    font-size: 1.0625rem;
+    font-weight: 450;
+    max-width: 44ch;
+  }
+  @media (max-width: 860px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .media {
+      top: var(--nav-h);
+      height: 46vh;
+      height: 46svh;
+      z-index: 1;
+      /* opaque, so the steps scroll cleanly underneath the picture instead of showing through */
+      margin-inline: calc(-1 * var(--gutter));
+      padding: 0.75rem var(--gutter);
+      background: linear-gradient(var(--paper) 88%, transparent);
+    }
+    .dots {
+      display: none;
+    }
+    .steps {
+      padding-block: 4vh 10vh;
+    }
+    .step {
+      min-height: 56vh;
+      justify-content: flex-start;
+      padding-top: 6vh;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step {
+      opacity: 1;
+    }
+  }
+</style>

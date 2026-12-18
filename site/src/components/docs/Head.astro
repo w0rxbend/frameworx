@@ -1,0 +1,10 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Starlight override: the default head, plus the (lazy) Mermaid loader for diagrams in the docs.
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default />
+<script>
+  import '../../scripts/mermaid';
+</script>

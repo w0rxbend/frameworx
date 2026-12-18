@@ -1,0 +1,35 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Starlight override: links back into the product site, next to the usual social icons.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { url } from '../../lib/url';
+---
+
+<nav class="fx-links" aria-label="frameworx">
+  <a href={url('frames/')}>Frames</a>
+  <a href={url('compare/')}>Compare</a>
+</nav>
+<Default />
+
+<style>
+  .fx-links {
+    display: none;
+    gap: 1.25rem;
+    margin-inline-end: 0.75rem;
+  }
+  .fx-links a {
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .fx-links a:hover {
+    color: var(--sl-color-white);
+  }
+  @media (min-width: 50rem) {
+    .fx-links {
+      display: flex;
+      align-items: center;
+    }
+  }
+</style>

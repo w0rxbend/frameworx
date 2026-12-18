@@ -1,0 +1,96 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The shell of every marketing page: head and meta, header, footer, smooth scrolling, reveals.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description: string;
+  image?: ImageMetadata | undefined;
+  imageAlt?: string;
+  style?: string;
+  bodyClass?: string;
+  noindex?: boolean;
+  current?: 'home' | 'frames' | 'compare' | 'docs' | '';
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt = 'A frameworx FPV frame, rendered from its Python model',
+  style,
+  bodyClass = '',
+  noindex = false,
+  current = '',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · frameworx` : 'frameworx · Code in. Carbon out.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+let ogImage = new URL(url('og/frameworx.jpg'), Astro.site).href;
+if (image) {
+  const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+  ogImage = new URL(og.src, Astro.site).href;
+}
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical.href} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="frameworx" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <slot name="head" />
+    <script is:inline>
+      // decided before first paint: reveals only hide content when motion is welcome
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-motion');
+        // if the scripts never arrive, never leave content hidden
+        setTimeout(function () {
+          if (!window.__fxMotion) document.documentElement.classList.remove('js-motion');
+        }, 4000);
+      }
+    </script>
+  </head>
+  <body class={bodyClass} style={style}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import { boot } from '../scripts/motion';
+      boot();
+    </script>
+  </body>
+</html>

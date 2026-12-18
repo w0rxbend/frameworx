@@ -1,0 +1,306 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (e) From code to carbon: a real params.py excerpt stays on screen while the pipeline lights up.
+import { Code } from 'astro:components';
+import { fmt, site, stats } from '../../lib/data';
+
+const snippet = site.snippet;
+const steps = [
+  {
+    id: 'params',
+    name: 'Parameters',
+    title: 'Every number has a name.',
+    body: 'Wheelbase, prop size, plate thickness, the taper of an arm: each one is a named constant with a comment that says why. Change one and everything downstream follows.',
+    out: ['params.py'],
+  },
+  {
+    id: 'geometry',
+    name: 'Geometry',
+    title: 'build123d turns names into solids.',
+    body: 'A carbon part is one flat face plus a thickness. The same face goes to the DXF for the CNC shop and gets extruded for the 3D model, so the two can never drift apart.',
+    out: ['build123d', 'OpenCascade'],
+  },
+  {
+    id: 'checks',
+    name: 'Checks',
+    title: 'Nothing ships until it passes.',
+    body: 'Bolts pass every layer, props stay clear of the body, the electronics fit, carbon webs are wide enough to cut, printed parts lie flat and print without supports.',
+    out: [`${fmt(stats.tests)} tests`, 'geometry checks'],
+  },
+  {
+    id: 'exports',
+    name: 'Exports',
+    title: 'Files a shop can cut and a printer can print.',
+    body: 'Cut files for the carbon, print-ready parts already lying in print orientation, whole assemblies and a FreeCAD document per frame. Delete the folder and one command brings it back.',
+    out: [`${fmt(stats.cncFiles)} DXF`, `${fmt(stats.stepFiles)} STEP`, `${fmt(stats.printParts)} STL + 3MF`, 'FCStd'],
+  },
+  {
+    id: 'renders',
+    name: 'Renders',
+    title: 'Pictures, straight from the model.',
+    body: 'Every frame renders its own gallery off-screen with VTK: the assembled quad, every part alone and every part in place.',
+    out: [`${fmt(stats.renders)} renders`, 'VTK'],
+  },
+];
+---
+
+<section class="pipeline section section--light" aria-labelledby="pipe-title" data-pipeline>
+  <div class="wrap-wide">
+    <header class="intro">
+      <p class="eyebrow">From code to carbon</p>
+      <h2 id="pipe-title" class="h2">The code<br /><span class="muted">is the drawing.</span></h2>
+    </header>
+    <div class="layout">
+      <div class="sticky">
+        <ol class="rail" role="list" aria-label="Pipeline">
+          {
+            steps.map((s, i) => (
+              <li class:list={['stage', { 'is-on': i === 0 }]} data-pipe-stage={i}>
+                <span class="bullet" aria-hidden="true">{i + 1}</span>
+                <span class="stage-name">{s.name}</span>
+              </li>
+            ))
+          }
+        </ol>
+        {
+          snippet && (
+            <figure class="code" aria-label={`An excerpt of ${snippet.file}`}>
+              <div class="chrome" aria-hidden="true">
+                <span class="lights">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span class="file mono">{snippet.file}</span>
+              </div>
+              <div class="scroll" data-lenis-prevent tabindex="0" role="region" aria-label="params.py excerpt">
+                <Code code={snippet.code} lang="python" theme="github-dark-default" wrap />
+              </div>
+              <figcaption>
+                <a class="link-arrow" href={snippet.url} rel="noopener">
+                  Read the whole file on GitHub
+                </a>
+              </figcaption>
+            </figure>
+          )
+        }
+      </div>
+      <ol class="steps" role="list">
+        {
+          steps.map((s, i) => (
+            <li class="step" data-pipe-step={i}>
+              <p class="num mono">0{i + 1}</p>
+              <h3 class="h3">{s.title}</h3>
+              <p class="body">{s.body}</p>
+              <ul class="outs" role="list">
+                {s.out.map((o) => (
+                  <li class="chip mono">{o}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    max-width: 52rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  .sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + 3vh);
+    align-self: start;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    counter-reset: s;
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mute-light);
+    transition: color 0.4s;
+  }
+  .stage::after {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: calc(50% + 1.25rem);
+    right: calc(-50% + 1.25rem);
+    height: 2px;
+    background: var(--line-light);
+  }
+  .stage:last-child::after {
+    display: none;
+  }
+  .stage.is-done::after {
+    background: var(--signal);
+  }
+  .bullet {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: inset 0 0 0 1.5px var(--line-light);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    transition:
+      background-color 0.4s,
+      color 0.4s,
+      box-shadow 0.4s;
+  }
+  .stage.is-on,
+  .stage.is-done {
+    color: var(--graphite);
+  }
+  .stage.is-on .bullet {
+    background: var(--signal);
+    color: #0a0a0b;
+    box-shadow: 0 0 0 6px rgb(255 106 19 / 0.18);
+  }
+  .stage.is-done .bullet {
+    background: var(--graphite);
+    color: var(--white);
+  }
+  .code {
+    border-radius: 1.25rem;
+    background: #0d1117;
+    color: #e6edf3;
+    overflow: hidden;
+    box-shadow:
+      0 40px 80px -40px rgb(0 0 0 / 0.45),
+      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+  .lights {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .lights i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #3a3a3f;
+  }
+  .lights i:first-child {
+    background: #ff5f57;
+  }
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+  .file {
+    font-size: 0.78rem;
+    color: rgb(255 255 255 / 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .scroll {
+    max-height: min(56vh, 34rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .scroll :global(pre) {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    background: transparent !important;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 0.9vw, 0.82rem);
+    line-height: 1.65;
+  }
+  figcaption {
+    padding: 0.8rem 1.25rem 1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    font-size: 0.875rem;
+  }
+  figcaption .link-arrow {
+    color: #ffa36b;
+  }
+  .steps {
+    margin: 0;
+    padding-block: 6vh 20vh;
+  }
+  .step {
+    min-height: 58vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+    opacity: 0.3;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .step.is-on {
+    opacity: 1;
+  }
+  .num {
+    font-size: 0.875rem;
+    color: var(--signal-ink);
+  }
+  .body {
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--mute-light);
+    max-width: 38ch;
+  }
+  .outs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.25rem 0 0;
+  }
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .sticky {
+      position: relative;
+      top: 0;
+    }
+    .steps {
+      padding-block: 1rem 0;
+    }
+    .step {
+      min-height: 0;
+      padding-block: 1.75rem;
+      opacity: 1;
+      border-top: 1px solid var(--line-light);
+    }
+    .stage-name {
+      font-size: 0.7rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step {
+      opacity: 1;
+    }
+  }
+</style>

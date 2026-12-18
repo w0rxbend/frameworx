@@ -1,0 +1,37 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The landing page: a cinematic scroll story from one exploding frame to a whole repository.
+import CodeToCarbon from '../components/landing/CodeToCarbon.astro';
+import GetStarted from '../components/landing/GetStarted.astro';
+import Hero from '../components/landing/Hero.astro';
+import Lineup from '../components/landing/Lineup.astro';
+import NumberBand from '../components/landing/NumberBand.astro';
+import ShellLine from '../components/landing/ShellLine.astro';
+import Specials from '../components/landing/Specials.astro';
+import StingerEngine from '../components/landing/StingerEngine.astro';
+import Tested from '../components/landing/Tested.astro';
+import TigerLine from '../components/landing/TigerLine.astro';
+import Page from '../layouts/Page.astro';
+import { frameBySlug, frames, stats } from '../lib/data';
+import { media } from '../lib/media';
+
+const flagship = frameBySlug('swift') ?? frames[0];
+const description = `${stats.frames} parametric FPV drone frames, ${stats.sizeMin}" to ${stats.sizeMax}", written in Python with build123d, checked by ${stats.tests} tests and exported to DXF, STEP, STL, 3MF and FreeCAD. Code in. Carbon out.`;
+---
+
+<Page description={description} image={media(flagship?.hero)} current="home" bodyClass="landing">
+  <Hero />
+  <NumberBand />
+  <Lineup />
+  <ShellLine />
+  <StingerEngine />
+  <TigerLine />
+  <Specials />
+  <CodeToCarbon />
+  <Tested />
+  <GetStarted />
+</Page>
+
+<script>
+  import '../scripts/landing';
+</script>

@@ -1,0 +1,156 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Lost signal. GitHub Pages serves this for every missing path under /frameworx/.
+import Logo from '../components/Logo.astro';
+import Page from '../layouts/Page.astro';
+import { frames } from '../lib/data';
+import { frameUrl, url } from '../lib/url';
+
+const picks = frames.filter((f) => ['swift', 'stinger', 'swan', 'longbow'].includes(f.slug));
+---
+
+<Page title="Signal lost" description="This page flew out of range. The frames did not." noindex>
+  <section class="lost" aria-labelledby="lost-title">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="osd mono" aria-hidden="true">
+      <span>RSSI <b>0</b></span>
+      <span>LQ <b>0%</b></span>
+      <span class="rec">FAILSAFE</span>
+      <span>404</span>
+    </div>
+    <div class="center">
+      <div class="drone" aria-hidden="true"><Logo size={120} /></div>
+      <p class="code mono">Error 404</p>
+      <h1 id="lost-title" class="display">Signal lost.</h1>
+      <p class="lead">
+        This page flew out of range and the failsafe kicked in. <strong>Nothing was hurt, no props were harmed,</strong> and
+        the frames are exactly where you left them.
+      </p>
+      <div class="actions">
+        <a class="btn" href={url()}>Return to home</a>
+        <a class="btn btn--ghost" href={url('frames/')}>Browse all frames</a>
+        <a class="btn btn--ghost" href={url('docs/')}>Read the docs</a>
+      </div>
+      {
+        picks.length > 0 && (
+          <p class="try">
+            Or land on one of these:{' '}
+            {picks.map((f, i) => (
+              <>
+                <a href={frameUrl(f.slug)}>{f.displayName}</a>
+                {i < picks.length - 1 ? ', ' : '.'}
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Page>
+
+<style>
+  .lost {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--nav-h) + 3rem) var(--gutter) 4rem;
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+  }
+  .noise {
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+    opacity: 0.07;
+    background-image: repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.5) 0 1px, transparent 1px 4px);
+    animation: static 0.6s steps(4) infinite;
+  }
+  @keyframes static {
+    0% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(-3%, 2%);
+    }
+    50% {
+      transform: translate(2%, -3%);
+    }
+    75% {
+      transform: translate(-2%, -1%);
+    }
+  }
+  .osd {
+    position: absolute;
+    inset: calc(var(--nav-h) + 1rem) var(--gutter) auto;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.7);
+    letter-spacing: 0.06em;
+  }
+  .osd b {
+    color: #ff5f57;
+  }
+  .rec {
+    color: #ff5f57;
+    animation: blink 1s steps(2) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .center {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+  .drone {
+    color: var(--white);
+    margin-bottom: 1rem;
+    animation: drift 6s var(--ease-in-out) infinite;
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(-4deg);
+    }
+    25% {
+      transform: translate(18px, -14px) rotate(6deg);
+    }
+    50% {
+      transform: translate(-10px, -26px) rotate(-8deg);
+    }
+    75% {
+      transform: translate(-22px, -6px) rotate(3deg);
+    }
+  }
+  .code {
+    font-size: 0.875rem;
+    color: var(--signal);
+  }
+  .lead {
+    max-width: 38ch;
+    margin-inline: auto;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .try {
+    margin-top: 1.5rem;
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+  .try a {
+    color: var(--white);
+  }
+</style>

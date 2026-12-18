@@ -1,0 +1,273 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (f) Tested like it matters: every frame's tests and checks, plus the real test names scrolling by.
+import { fmt, frames, stats } from '../../lib/data';
+import { frameUrl } from '../../lib/url';
+
+const max = Math.max(1, ...frames.map((f) => f.counts.tests));
+// a pytest-style log of real test names, interleaved across frames so every frame shows up
+const queues = frames.map((f) => f.tests.map((t) => ({ ...t, slug: f.slug, ok: Boolean(f.verified) })));
+const log: { file: string; name: string; slug: string; ok: boolean }[] = [];
+for (let i = 0; log.length < 48 && queues.some((q) => q.length > i); i++) {
+  for (const q of queues) if (q[i]) log.push(q[i]);
+}
+const short = (file: string) => file.replace(/^frames\//, '');
+const allVerified = frames.length > 0 && frames.every((f) => f.verified);
+---
+
+<section class="tested section" aria-labelledby="tested-title" data-tested>
+  <div class="wrap-wide">
+    <header class="intro">
+      <p class="eyebrow">Tested like it matters</p>
+      <h2 id="tested-title" class="h2">
+        {fmt(stats.tests)} tests.
+        <br />
+        <span class="muted">{allVerified ? 'Every one of them green.' : 'Run on every change.'}</span>
+      </h2>
+      <p class="lead">
+        A frame is not done when it looks right. It is done when <strong>the code that measures it agrees</strong>: props clear of
+        the body, bolts through every layer, every printed part flat on the bed with no supports.
+        {stats.checks > 0 && <strong> {fmt(stats.checks)} recorded check passes</strong>}
+        {stats.checks > 0 && ' back that up, frame by frame.'}
+      </p>
+    </header>
+
+    <div class="board">
+      <ol class="bars" role="list" aria-label="Tests per frame">
+        {
+          frames.map((f, i) => (
+            <li class="bar" style={`--w:${(f.counts.tests / max).toFixed(3)};--i:${i}`}>
+              <a href={frameUrl(f.slug)} class="bar-name">
+                {f.displayName}
+              </a>
+              <span class="track" aria-hidden="true">
+                <span class="fill" data-bar />
+              </span>
+              <span class="bar-num mono">
+                {f.counts.tests}
+                <span class="visually-hidden"> tests</span>
+              </span>
+              {f.verified?.checkItems?.length ? (
+                <span class="checks mono">
+                  {f.verified.checkItems.map((c) => (
+                    <span class:list={['check', { 'is-ok': c.pass === c.total }]} title={`${c.pass}/${c.total} ${c.label}`}>
+                      {c.pass}/{c.total}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span class="checks mono">
+                  <span class="check is-pending" title="Not re-run and recorded in frame.json yet">
+                    pending
+                  </span>
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="terminal" aria-label="Test names from the frames' test suites" role="img">
+        <div class="chrome" aria-hidden="true">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="mono">pytest</span>
+        </div>
+        <div class="screen" aria-hidden="true">
+          <div class="roll">
+            {
+              [0, 1].map((copy) => (
+                <ul role="list" class="lines" aria-hidden={copy === 1 ? 'true' : undefined}>
+                  {log.map((t) => (
+                    <li>
+                      <span class="path">{short(t.file)}::</span>
+                      <span class="test">{t.name}</span> <span class:list={['st', { ok: t.ok }]}>{t.ok ? 'PASSED' : 'COLLECTED'}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 56rem;
+  }
+  .lead {
+    max-width: 52ch;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .bars {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr) 2.5rem auto;
+    gap: 0.55rem 0.9rem;
+    margin: 0;
+  }
+  .bar {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.875rem;
+  }
+  .bar-name {
+    color: rgb(255 255 255 / 0.85);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-name:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.07);
+    overflow: hidden;
+  }
+  .fill {
+    display: block;
+    height: 100%;
+    width: calc(var(--w) * 100%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0d9488, #34d399);
+    transform-origin: 0 50%;
+  }
+  .bar-num {
+    text-align: right;
+    font-weight: 600;
+  }
+  .checks {
+    display: flex;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .check {
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.4rem;
+    font-size: 0.72rem;
+    background: rgb(255 255 255 / 0.08);
+    color: rgb(255 255 255 / 0.75);
+  }
+  .check.is-pending {
+    color: rgb(255 255 255 / 0.55);
+    font-style: italic;
+  }
+  .check.is-ok {
+    background: rgb(52 211 153 / 0.14);
+    color: #6ee7b7;
+  }
+  .terminal {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    border-radius: 1.25rem;
+    background: #0d1117;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    overflow: hidden;
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font-size: 0.78rem;
+    color: rgb(255 255 255 / 0.55);
+  }
+  .lights {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .lights i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .lights i:nth-child(2) {
+    background: #febc2e;
+  }
+  .lights i:nth-child(3) {
+    background: #28c840;
+  }
+  .screen {
+    height: clamp(18rem, 48vh, 28rem);
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .roll {
+    animation: roll 60s linear infinite;
+  }
+  .terminal:hover .roll {
+    animation-play-state: paused;
+  }
+  .lines {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.95;
+  }
+  .lines li {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .path {
+    color: rgb(255 255 255 / 0.4);
+  }
+  .test {
+    color: rgb(255 255 255 / 0.88);
+  }
+  .st {
+    color: #febc2e;
+    font-weight: 700;
+  }
+  .st.ok {
+    color: #34d399;
+  }
+  @keyframes roll {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @media (max-width: 960px) {
+    .board {
+      grid-template-columns: 1fr;
+    }
+    .terminal {
+      position: relative;
+      top: 0;
+    }
+    .bars {
+      grid-template-columns: 8.5rem minmax(0, 1fr) 2rem;
+    }
+    .checks {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roll {
+      animation: none;
+    }
+    .screen {
+      overflow: auto;
+    }
+  }
+</style>

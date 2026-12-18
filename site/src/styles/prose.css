@@ -1,0 +1,215 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Long-form reading: each frame's README, rendered as an article on a light page.
+ */
+.prose {
+  --prose-fg: #1d1d1f;
+  --prose-mute: #515154;
+  --prose-line: rgb(0 0 0 / 0.1);
+  color: var(--prose-fg);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  letter-spacing: -0.003em;
+  max-width: 44rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.prose > * + * {
+  margin-top: 1.15em;
+}
+.prose h2 {
+  margin-top: 2.6em;
+  padding-top: 0.2em;
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+}
+.prose h3 {
+  margin-top: 2em;
+  font-size: 1.375rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+}
+.prose h4 {
+  margin-top: 1.6em;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+.prose p,
+.prose li {
+  text-wrap: pretty;
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose a {
+  color: var(--accent-on-light);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose li::marker {
+  color: var(--accent-on-light);
+}
+.prose hr {
+  margin-block: 3em;
+  border: 0;
+  border-top: 1px solid var(--prose-line);
+}
+.prose blockquote {
+  padding-left: 1.1em;
+  border-left: 3px solid var(--accent-on-light);
+  color: var(--prose-mute);
+}
+/* inline code only: fenced blocks are drawn by Expressive Code (light theme, see data-theme on .prose) */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.38em;
+  border-radius: 0.35em;
+  background: rgb(0 0 0 / 0.06);
+}
+.prose .expressive-code {
+  margin-block: 1.5rem;
+}
+/* any plain <pre> that did not go through Expressive Code */
+.prose pre:not(.expressive-code pre, .mermaid) {
+  padding: 1.1rem 1.3rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--prose-line);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--prose-line);
+}
+.prose p:has(> img:only-child) {
+  margin-block: 2em;
+}
+@media (min-width: 1100px) {
+  .prose p:has(> img:only-child) {
+    margin-inline: -4rem;
+  }
+}
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.prose th,
+.prose td {
+  padding: 0.55em 0.9em;
+  border-bottom: 1px solid var(--prose-line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  font-weight: 650;
+  font-size: 0.8125rem;
+  color: var(--prose-mute);
+  white-space: nowrap;
+}
+/* phones: a table with four or more columns scrolls sideways rather than squeezing every cell into a
+   tall, one-word-wide column */
+@media (max-width: 640px) {
+  .prose table:has(th:nth-child(4)) :is(td, th) {
+    min-width: 6.5rem;
+  }
+}
+.prose tbody tr:hover {
+  background: rgb(0 0 0 / 0.025);
+}
+.prose details {
+  padding: 0.8em 1em;
+  border-radius: 0.8rem;
+  background: rgb(0 0 0 / 0.04);
+}
+.prose summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.prose .callout {
+  padding: 1em 1.2em;
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.04);
+  border-left: 4px solid var(--callout, #0a84ff);
+}
+.prose .callout > :first-child {
+  margin-top: 0;
+}
+.prose .callout > * + * {
+  margin-top: 0.6em;
+}
+.prose .callout-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--callout, #0a84ff);
+}
+.prose .callout-note {
+  --callout: #0a6ed1;
+}
+.prose .callout-tip {
+  --callout: #0f7b4f;
+}
+.prose .callout-important {
+  --callout: #7a3fd1;
+}
+.prose .callout-warning {
+  --callout: #9a5b00;
+}
+.prose .callout-caution {
+  --callout: #c4231a;
+}
+.prose pre.mermaid {
+  display: grid;
+  place-items: center;
+  overflow-x: auto;
+  margin-inline: 0;
+  padding: 1.5rem;
+  background: #fff !important;
+  color: transparent;
+  box-shadow: 0 0 0 1px var(--prose-line);
+  min-height: 6rem;
+}
+.prose pre.mermaid[data-processed] {
+  color: inherit;
+}
+.prose pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+.prose pre.mermaid.is-wide {
+  place-items: start;
+}

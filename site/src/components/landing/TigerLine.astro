@@ -1,0 +1,189 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (d3) The Tiger Line, told honestly: one measured reconstruction, three new designs in its style.
+import { Picture } from 'astro:assets';
+import { accentVars, collectionById, framesIn, inches } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const coll = collectionById('tiger');
+const line = framesIn('tiger');
+const recon = line.find((f) => f.slug === 'tiger-beetle');
+const originals = line.filter((f) => f.slug !== 'tiger-beetle');
+---
+
+{
+  coll && line.length > 0 && (
+    <section class="tiger section section--light" aria-labelledby="tiger-title">
+      <div class="wrap-wide">
+        <header class="intro">
+          <p class="eyebrow">{coll.name}</p>
+          <h2 id="tiger-title" class="h2">
+            Measured, not guessed.
+            <br />
+            <span class="muted">Then made new.</span>
+          </h2>
+        </header>
+        <div class="bento">
+          {recon && (
+            <a class="tile tile--recon" href={frameUrl(recon.slug)} style={accentVars(recon.accent)} data-reveal>
+              <div class="copy">
+                <p class="badge">Reconstruction</p>
+                <h3 class="h3">{recon.displayName}</h3>
+                <p class="text">
+                  A <strong>measured reconstruction</strong> of a commercial 7-inch true-X frame, traced from the owner’s own
+                  parts on A4 and overlaid on the scans. Not an original design, and it does not pretend to be.
+                </p>
+                <p class="fine">Not affiliated with or endorsed by the maker of the Tiger Beetle frame.</p>
+              </div>
+              {media(recon.cutout ?? recon.hero) && (
+                <Picture
+                  src={media(recon.cutout ?? recon.hero)!}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[480, 800, 1100]}
+                  sizes="(max-width: 860px) 92vw, 50vw"
+                  loading="lazy"
+                  layout="none"
+                fallbackFormat="webp"
+                />
+              )}
+            </a>
+          )}
+          {originals.map((f, i) => (
+            <a class="tile" href={frameUrl(f.slug)} style={`${accentVars(f.accent)};--reveal-delay:${0.08 * (i + 1)}s`} data-reveal>
+              <div class="copy">
+                <p class="badge badge--new">New design</p>
+                <h3 class="h3">
+                  {f.baseName} <span class="muted">{f.sizeLabel || inches(f.sizeIn)}</span>
+                </h3>
+                <p class="text">{f.tagline || f.summary}</p>
+              </div>
+              {media(f.cutout ?? f.hero) && (
+                <Picture
+                  src={media(f.cutout ?? f.hero)!}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  widths={[360, 560, 800]}
+                  sizes="(max-width: 860px) 92vw, 30vw"
+                  loading="lazy"
+                  layout="none"
+                fallbackFormat="webp"
+                />
+              )}
+            </a>
+          ))}
+        </div>
+        <p class="note muted">
+          The three new frames borrow its look, not its drawings: each is a fresh design on the Stinger engine, held to the
+          same checks as every other frame built on it.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .intro {
+    max-width: 52rem;
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  .tile {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 1rem;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--graphite);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
+  }
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: auto -20% -30% -20%;
+    height: 70%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent);
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.25);
+  }
+  .tile--recon {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    background: var(--graphite);
+    color: var(--white);
+  }
+  .tile :global(img) {
+    width: 100%;
+    height: auto;
+    align-self: end;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .tile:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .badge {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgb(255 255 255 / 0.12);
+    color: var(--white);
+  }
+  .badge--new {
+    background: color-mix(in srgb, var(--accent-on-light) 12%, transparent);
+    color: var(--accent-on-light);
+  }
+  .text {
+    margin-top: 0.6rem;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--mute-light);
+    max-width: 44ch;
+  }
+  .tile--recon .text {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    color: var(--mute);
+  }
+  .tile--recon .text strong {
+    color: var(--white);
+  }
+  .fine {
+    margin-top: 1.25rem;
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.7);
+  }
+  .note {
+    margin-top: 1.75rem;
+    max-width: 70ch;
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 860px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .tile--recon {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

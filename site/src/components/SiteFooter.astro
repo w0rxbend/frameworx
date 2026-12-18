@@ -1,0 +1,154 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { REPO, frames } from '../lib/data';
+import { frameUrl, url } from '../lib/url';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <div class="top">
+      <div class="brand">
+        <a href={url()} class="mark" aria-label="frameworx home"><Logo size={40} /></a>
+        <p class="tag">Code in. <span>Carbon out.</span></p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <h2>Explore</h2>
+          <ul role="list">
+            <li><a href={url('frames/')}>All frames</a></li>
+            <li><a href={url('compare/')}>Compare</a></li>
+            <li><a href={url('docs/')}>Documentation</a></li>
+            <li><a href={url('docs/getting-started/')}>Getting started</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Frames</h2>
+          <ul role="list" class="frames" style={`--rows:${Math.ceil(frames.length / 2)}`}>
+            {frames.map((f) => <li><a href={frameUrl(f.slug)}>{f.displayName}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul role="list">
+            <li><a href={REPO} rel="noopener">GitHub</a></li>
+            <li><a href={`${REPO}/releases/latest`} rel="noopener">Latest release</a></li>
+            <li><a href={`${REPO}/blob/main/CONTRIBUTING.md`} rel="noopener">Contributing</a></li>
+            <li><a href={`${REPO}/issues`} rel="noopener">Issues</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="fine">
+      <p>
+        Software (Python, tools, this site) is licensed under <a href={`${REPO}/blob/main/LICENSE`} rel="noopener"
+          >GPL-3.0-or-later</a
+        >. Hardware designs, exports and renders are licensed under <a
+          href={`${REPO}/blob/main/LICENSE-HARDWARE`}
+          rel="noopener">CERN-OHL-S-2.0</a
+        >.
+      </p>
+      <p>
+        frameworx is an independent project. It is not affiliated with or endorsed by the maker of the Tiger Beetle frame,
+        or by any maker of the hardware named on this site; those names describe compatibility only.
+      </p>
+      <p>
+        FPV is fun and it is dangerous. Props off on the bench, treat LiPos with respect, and fly within your local law.
+      </p>
+      <p class="copy">© {year} w0rxbend. Every millimetre on this site came out of a Python file.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--mute);
+    border-top: 1px solid var(--line-dark);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) 2.5rem;
+    font-size: 0.875rem;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 3rem;
+  }
+  .brand .mark {
+    display: inline-block;
+    color: var(--white);
+  }
+  .tag {
+    margin-top: 1.25rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .tag span {
+    color: var(--mute);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 2rem;
+  }
+  h2 {
+    margin-bottom: 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  ul {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  /* down the first column, then the second: the lineup order reads top to bottom */
+  .frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 9), auto);
+    grid-auto-flow: column;
+    column-gap: 1.5rem;
+  }
+  a {
+    color: var(--mute);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .fine {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    font-size: 0.78rem;
+    line-height: 1.55;
+    max-width: 80ch;
+  }
+  .fine a {
+    color: rgb(255 255 255 / 0.78);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  .copy {
+    margin-top: 0.4rem;
+  }
+  @media (max-width: 860px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .cols > div:nth-child(2) {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+</style>

@@ -1,0 +1,135 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (d4) Specials: the frames that refused to fit a family.
+import { Picture } from 'astro:assets';
+import { accentVars, collectionById, framesIn, inches } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const coll = collectionById('specials');
+const line = framesIn('specials');
+---
+
+{
+  coll && line.length > 0 && (
+    <section class="specials section" aria-labelledby="specials-title">
+      <div class="wrap-wide">
+        <header class="intro">
+          <p class="eyebrow">{coll.name}</p>
+          <h2 id="specials-title" class="h2">
+            The ones that
+            <br />
+            <span class="muted">refused to fit in.</span>
+          </h2>
+          <p class="lead">{coll.blurb}</p>
+        </header>
+        <ul class="grid" role="list">
+          {line.map((f, i) => {
+            const img = media(f.cutout) ?? media(f.hero);
+            return (
+              <li style={`${accentVars(f.accent)};--reveal-delay:${i * 0.1}s`} data-reveal>
+                <a class="card" href={frameUrl(f.slug)}>
+                  <span class="glow" aria-hidden="true" />
+                  <span class="top">
+                    <span class="size mono">{f.sizeLabel || inches(f.sizeIn)}</span>
+                    <span class="name">{f.baseName}</span>
+                    <span class="role">{f.role}</span>
+                  </span>
+                  {img && (
+                    <Picture
+                      src={img}
+                      alt=""
+                      formats={['avif', 'webp']}
+                      widths={[360, 560, 800]}
+                      sizes="(max-width: 860px) 92vw, 30vw"
+                      loading="lazy"
+                      layout="none"
+                fallbackFormat="webp"
+                    />
+                  )}
+                  <span class="sum">{f.tagline || f.summary}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    margin: clamp(2rem, 5vw, 4rem) 0 0;
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, #17171a, #0e0e10);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  .glow {
+    position: absolute;
+    inset: 20% -30% 10%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
+  }
+  .top {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .size {
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    color: var(--accent-on-dark);
+  }
+  .name {
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .role {
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+  .card :global(img) {
+    width: 100%;
+    margin-block: auto;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .card:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .sum {
+    color: rgb(255 255 255 / 0.75);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

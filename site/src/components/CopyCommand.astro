@@ -1,0 +1,77 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// A shell command with a copy button (the click handler lives in scripts/motion.ts).
+interface Props {
+  command: string;
+  prompt?: string;
+}
+const { command, prompt = '$' } = Astro.props;
+---
+
+<div class="cmd">
+  <code class="mono"><span class="prompt" aria-hidden="true">{prompt}</span> {command}</code>
+  <button type="button" class="copy" data-copy={command} aria-label={`Copy: ${command}`}>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
+      ><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path
+        d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"></path></svg
+    >
+    <span data-copy-label>Copy</span>
+  </button>
+</div>
+
+<style>
+  .cmd {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.35rem 0.35rem 0.35rem 0.9rem;
+    border-radius: 0.8rem;
+    background: #0d1117;
+    color: #e6edf3;
+  }
+  code {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    scrollbar-width: thin;
+    padding-block: 0.4rem;
+  }
+  .prompt {
+    color: #ff8a4c;
+    user-select: none;
+  }
+  .copy {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.7rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: rgb(255 255 255 / 0.08);
+    color: #e6edf3;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .copy:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+  .copy:global(.is-copied) {
+    background: rgb(52 211 153 / 0.2);
+    color: #6ee7b7;
+  }
+  .copy:focus-visible {
+    outline: 2px solid #ff8a4c;
+    outline-offset: 2px;
+  }
+</style>

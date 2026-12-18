@@ -1,0 +1,118 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (g) Get started: download the files, or build them yourself.
+import { REPO, frameBySlug, frames } from '../../lib/data';
+import { url } from '../../lib/url';
+import CopyCommand from '../CopyCommand.astro';
+
+const pick = frameBySlug('stinger') ?? frames[0];
+const slug = pick?.slug ?? 'stinger';
+const cli = pick?.cli ?? slug;
+---
+
+<section class="start section section--light" aria-labelledby="start-title">
+  <div class="wrap-wide">
+    <header class="intro">
+      <p class="eyebrow">Get started</p>
+      <h2 id="start-title" class="h2">Pick a frame.<br /><span class="muted">Cut it. Print it. Fly it.</span></h2>
+    </header>
+    <div class="cards">
+      <article class="card" data-reveal>
+        <p class="step mono">01</p>
+        <h3 class="h3">Just want the files?</h3>
+        <p class="text">
+          Every release ships one zip per frame: cut files, print files, assemblies, renders and both licences. No Python
+          required.
+        </p>
+        <CopyCommand command={`curl -LO ${REPO}/releases/latest/download/${slug}-exports.zip`} />
+        <a class="link-arrow" href={`${REPO}/releases/latest`} rel="noopener">All downloads on the latest release</a>
+      </article>
+      <article class="card" data-reveal style="--reveal-delay:0.08s">
+        <p class="step mono">02</p>
+        <h3 class="h3">Build it from code.</h3>
+        <p class="text">Each frame is its own small uv project. Clone, sync, and let it check itself.</p>
+        <CopyCommand command={`git clone ${REPO}.git`} />
+        <CopyCommand command={`cd frameworx/frames/${slug}`} />
+        <CopyCommand command={`uv sync --frozen`} />
+        <CopyCommand command={`uv run --frozen ${cli} check`} />
+      </article>
+      <article class="card card--dark" data-reveal style="--reveal-delay:0.16s">
+        <p class="step mono">03</p>
+        <h3 class="h3">Then make it yours.</h3>
+        <p class="text">
+          Change a number in the frame’s parameters, run the checks again, export. The docs walk through the whole loop,
+          from choosing a frame to sending DXFs to a CNC shop.
+        </p>
+        <div class="actions">
+          <a class="btn btn--accent" href={url('docs/getting-started/')}>Read the guide</a>
+          <a class="btn btn--ghost" href={url('docs/')}>All docs</a>
+        </div>
+        <p class="safety">
+          Props off on the bench. Respect your LiPos. Fly within your local law.
+        </p>
+      </article>
+    </div>
+  </div>
+  <p id="copy-status" class="visually-hidden" aria-live="polite"></p>
+</section>
+
+<style>
+  .intro {
+    max-width: 52rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
+    border-radius: var(--radius);
+    background: var(--white);
+    min-width: 0;
+  }
+  .card--dark {
+    background: var(--graphite);
+    color: var(--white);
+  }
+  .step {
+    font-size: 0.875rem;
+    color: var(--signal-ink);
+  }
+  .card--dark .step {
+    color: var(--signal);
+  }
+  .text {
+    color: var(--mute-light);
+    line-height: 1.5;
+  }
+  .card--dark .text {
+    color: var(--mute);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+  }
+  .card--dark .btn--accent {
+    --btn-fg: #0a0a0b;
+  }
+  .safety {
+    font-size: 0.8125rem;
+    color: var(--mute);
+  }
+  .link-arrow {
+    margin-top: auto;
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 960px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

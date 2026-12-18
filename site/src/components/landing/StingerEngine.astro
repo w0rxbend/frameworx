@@ -1,0 +1,306 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (d2) One engine, nine frames: an SVG graph that draws itself as it scrolls in.
+import { getImage } from 'astro:assets';
+import { collectionById, fmt, frames, stats } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const coll = collectionById('stinger');
+const onEngine = frames.filter((f) => f.engine === 'stinger' || f.engine === 'engine');
+const host = onEngine.find((f) => f.engine === 'engine');
+const ordered = host ? [host, ...onEngine.filter((f) => f !== host)] : onEngine;
+
+const thumbs = await Promise.all(
+  ordered.map(async (f) => {
+    const src = media(f.cutout) ?? media(f.hero);
+    return src ? (await getImage({ src, width: 260, format: 'webp', quality: 80 })).src : null;
+  }),
+);
+const nodes = ordered.map((f, i) => ({ f, thumb: thumbs[i], tone: f.collection === 'tiger' ? 'tiger' : 'stinger' }));
+const n = nodes.length;
+
+// wide layout: the engine in the middle, the frames on an ellipse, its home frame at the top
+const W = { w: 1200, h: 760, cx: 600, cy: 392, rx: 480, ry: 285, r: 54 };
+const wide = nodes.map((node, i) => {
+  const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+  const x = W.cx + Math.cos(a) * W.rx;
+  const y = W.cy + Math.sin(a) * W.ry;
+  const mx = (W.cx + x) / 2 + Math.cos(a + Math.PI / 2) * 40;
+  const my = (W.cy + y) / 2 + Math.sin(a + Math.PI / 2) * 40;
+  return { ...node, x, y, d: `M${W.cx} ${W.cy} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}` };
+});
+// tall layout for phones: the engine on top, the frames in a grid below
+const T = { w: 720, h: 1290, cx: 360, cy: 150, r: 66 };
+const cols = 3;
+const tall = nodes.map((node, i) => {
+  const x = 130 + (i % cols) * 230;
+  const y = 470 + Math.floor(i / cols) * 300;
+  return { ...node, x, y, d: `M${T.cx} ${T.cy + 90} C${T.cx} ${(T.cy + y) / 2} ${x} ${(T.cy + y) / 2 + 40} ${x} ${y - T.r - 6}` };
+});
+const label = (s: string) => s.replace(/"/g, '″');
+---
+
+{
+  coll && n > 0 && (
+    <section class="engine section" aria-labelledby="engine-title" data-engine>
+      <div class="wrap-wide">
+        <header class="intro">
+          <p class="eyebrow">The Stinger engine</p>
+          <h2 id="engine-title" class="h2">
+            One engine.
+            <br />
+            <span class="muted">{n === 9 ? 'Nine' : fmt(n)} frames.</span>
+          </h2>
+          <p class="lead">
+            Stinger came first, and its code turned out to be a machine. <strong>Give it hard points, sheet thicknesses and
+            outlines;</strong> it hands back plates, arms, standoffs, a printed kit, checks, cut files, a FreeCAD document
+            and a gallery. <strong>Fix the engine once and every design on it gets the fix.</strong>
+          </p>
+        </header>
+
+        <figure class="graph">
+          {[
+            { id: 'wide', L: W, items: wide, cls: 'svg-wide' },
+            { id: 'tall', L: T, items: tall, cls: 'svg-tall' },
+          ].map(({ id, L, items, cls }) => (
+            <svg class={cls} viewBox={`0 0 ${L.w} ${L.h}`} role="group" aria-label={`The Stinger engine and the ${n} frames built on it`}>
+              <defs>
+                <radialGradient id={`core-${id}`} cx="50%" cy="40%" r="65%">
+                  <stop offset="0%" stop-color="#ffb37d" />
+                  <stop offset="55%" stop-color="#ff6a13" />
+                  <stop offset="100%" stop-color="#b83f00" />
+                </radialGradient>
+                {items.map((it, i) => (
+                  <clipPath id={`clip-${id}-${i}`}>
+                    <circle cx={it.x} cy={it.y} r={L.r - 3} />
+                  </clipPath>
+                ))}
+              </defs>
+              <g class="lines">
+                {items.map((it) => (
+                  <g class={`line tone-${it.tone}`}>
+                    <path d={it.d} pathLength="1" class="base" data-engine-line />
+                    <path d={it.d} pathLength="1" class="pulse" />
+                  </g>
+                ))}
+              </g>
+              <g class="core" data-engine-core>
+                <circle cx={L.cx} cy={L.cy} r={id === 'wide' ? 104 : 92} class="core-halo" />
+                <circle cx={L.cx} cy={L.cy} r={id === 'wide' ? 84 : 76} fill={`url(#core-${id})`} />
+                <text x={L.cx} y={L.cy - 4} class="core-title" text-anchor="middle">
+                  Stinger
+                </text>
+                <text x={L.cx} y={L.cy + 26} class="core-sub" text-anchor="middle">
+                  engine
+                </text>
+              </g>
+              <g class="nodes">
+                {items.map((it, i) => (
+                  <a href={frameUrl(it.f.slug)} class={`node tone-${it.tone}`} data-engine-node aria-label={`${it.f.displayName}${it.f.engine === 'engine' ? ', home of the engine' : ''}`}>
+                    <circle cx={it.x} cy={it.y} r={L.r + 7} class="ring" />
+                    <circle cx={it.x} cy={it.y} r={L.r} class="disc" />
+                    {it.thumb && (
+                      <image
+                        href={it.thumb}
+                        x={it.x - L.r * 1.25}
+                        y={it.y - L.r * 0.95}
+                        width={L.r * 2.5}
+                        height={L.r * 1.9}
+                        preserveAspectRatio="xMidYMid meet"
+                        clip-path={`url(#clip-${id}-${i})`}
+                      />
+                    )}
+                    {id === 'wide' ? (
+                      <text x={it.x} y={it.y + L.r + 34} text-anchor="middle" class="name">
+                        {label(it.f.displayName)}
+                      </text>
+                    ) : (
+                      <text x={it.x} y={it.y + L.r + 42} text-anchor="middle" class="name">
+                        <tspan x={it.x}>{it.f.baseName}</tspan>
+                        <tspan x={it.x} dy="1.2em" class="size">
+                          {label(it.f.sizeLabel || it.f.displayName.slice(it.f.baseName.length).trim())}
+                        </tspan>
+                      </text>
+                    )}
+                    {it.f.engine === 'engine' && (
+                      <text x={it.x} y={it.y + L.r + (id === 'wide' ? 58 : 108)} text-anchor="middle" class="home">
+                        home of the engine
+                      </text>
+                    )}
+                  </a>
+                ))}
+              </g>
+            </svg>
+          ))}
+          <figcaption class="legend">
+            <span class="key tone-stinger">Stinger Line</span>
+            <span class="key tone-tiger">Tiger Line</span>
+            <span class="muted">{stats.engineFrames} frames build with <code class="mono">frames/stinger/src/stinger</code>.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .engine {
+    overflow: hidden;
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 54rem;
+  }
+  .graph {
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .svg-tall {
+    display: none;
+  }
+  .line path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .line .base {
+    stroke-width: 2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .tone-stinger {
+    --tone: #f5b301;
+  }
+  .tone-tiger {
+    --tone: #14b8a6;
+  }
+  .line .base {
+    stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+  .line .pulse {
+    stroke: var(--tone);
+    stroke-width: 3;
+    stroke-dasharray: 0.06 0.94;
+    stroke-dashoffset: 1;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 6px var(--tone));
+    animation: flow 3.2s linear infinite;
+  }
+  .line:nth-child(2n) .pulse {
+    animation-delay: -1.1s;
+  }
+  .line:nth-child(3n) .pulse {
+    animation-delay: -2.2s;
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .core-halo {
+    fill: rgb(255 106 19 / 0.12);
+    stroke: rgb(255 106 19 / 0.35);
+    stroke-width: 1;
+  }
+  .core-title {
+    fill: #0a0a0b;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .core-sub {
+    fill: rgb(10 10 11 / 0.75);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .node {
+    cursor: pointer;
+  }
+  .node .disc {
+    fill: #f5f5f7;
+  }
+  .node .ring {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 2;
+    opacity: 0.55;
+    transition:
+      opacity 0.3s,
+      stroke-width 0.3s;
+  }
+  .node:hover .ring,
+  .node:focus-visible .ring {
+    opacity: 1;
+    stroke-width: 4;
+  }
+  .node:focus-visible {
+    outline: none;
+  }
+  .node .name {
+    fill: #fff;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .node .home {
+    fill: var(--tone);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .key::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--tone);
+  }
+  code {
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+  @media (max-width: 760px) {
+    .svg-wide {
+      display: none;
+    }
+    .svg-tall {
+      display: block;
+    }
+    .svg-tall .name {
+      font-size: 27px;
+    }
+    .svg-tall .name .size {
+      fill: rgb(255 255 255 / 0.6);
+      font-weight: 600;
+    }
+    .svg-tall .home {
+      font-size: 22px;
+    }
+    .svg-tall .core-title {
+      font-size: 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line .pulse {
+      display: none;
+    }
+  }
+</style>

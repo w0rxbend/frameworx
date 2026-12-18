@@ -1,0 +1,132 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (b) The receipts, counted at build time from every frame.json and exports/ folder.
+import { fmt, stats } from '../../lib/data';
+
+const items = [
+  { value: stats.frames, label: 'frames', note: 'four families, one repository' },
+  {
+    value: stats.tests,
+    label: stats.testsAllVerified ? 'tests, all green' : 'tests',
+    note: stats.testsAllVerified ? 'as recorded in every frame.json' : 'pytest tests across all frames',
+  },
+  { value: stats.printParts, label: 'printable parts', note: 'STL and 3MF, already in print orientation' },
+  { value: stats.cncFiles, label: 'CNC cut files', note: 'DXF in millimetres, plus STEP' },
+];
+---
+
+<section class="band section--light" aria-labelledby="band-title">
+  <div class="wrap-wide">
+    <h2 id="band-title" class="visually-hidden">frameworx in numbers</h2>
+    <ul class="grid" role="list">
+      {
+        items.map((it, i) => (
+          <li class="cell" data-reveal style={`--reveal-delay:${i * 0.08}s`}>
+            <span class="num mono" data-count={it.value}>
+              {fmt(it.value)}
+            </span>
+            <span class="label">{it.label}</span>
+            <span class="note">{it.note}</span>
+          </li>
+        ))
+      }
+      {
+        stats.sizeMin !== null && stats.sizeMax !== null && (
+          <li class="cell" data-reveal style="--reveal-delay:0.32s">
+            <span class="num num--range">
+              <span data-count={stats.sizeMin} data-decimals={Number.isInteger(stats.sizeMin) ? 0 : 1}>
+                {stats.sizeMin}
+              </span>
+              <span class="dash">–</span>
+              <span data-count={stats.sizeMax} data-decimals={Number.isInteger(stats.sizeMax) ? 0 : 1}>
+                {stats.sizeMax}
+              </span>
+              <span class="unit">"</span>
+            </span>
+            <span class="label">size range</span>
+            <span class="note">from all-printed tiny to long-range big</span>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .band {
+    background: var(--paper);
+    color: var(--graphite);
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+  }
+  .cell {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.5rem clamp(1rem, 2vw, 2rem);
+    border-left: 1px solid var(--line-light);
+  }
+  .cell:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .num {
+    font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--graphite);
+  }
+  .num--range {
+    font-size: clamp(2.25rem, 3.9vw, 4.25rem);
+    letter-spacing: -0.04em;
+    font-variant-numeric: proportional-nums;
+  }
+  .dash {
+    color: var(--mute-light);
+    margin-inline: 0.04em;
+  }
+  .unit {
+    color: var(--signal-ink);
+  }
+  .label {
+    margin-top: 0.4rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .note {
+    font-size: 0.875rem;
+    color: var(--mute-light);
+    line-height: 1.4;
+  }
+  @media (max-width: 1080px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 2.5rem;
+    }
+    .cell:nth-child(4) {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cell {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .cell:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

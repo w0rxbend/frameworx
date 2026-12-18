@@ -1,0 +1,289 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Compare two or three frames side by side. The choice lives in the query string (?frames=a,b,c);
+// the page is pre-rendered with a sensible default so it reads fine without JavaScript.
+import { getImage } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { accentVars, fmt, frameBySlug, frames, inches, type Frame } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const defaults = ['droplet', 'stingray', 'swift'].filter((s) => frameBySlug(s));
+const initial = (defaults.length >= 2 ? defaults : frames.slice(0, 3).map((f) => f.slug)).slice(0, 3);
+
+// one row per fact; spec labels are the union of every frame's own spec sheet
+const baseRows: { key: string; label: string; get: (f: Frame) => string }[] = [
+  { key: 'size', label: 'Size class', get: (f) => f.sizeLabel || inches(f.sizeIn) },
+  { key: 'wheelbase', label: 'Wheelbase', get: (f) => (f.wheelbaseMm !== null ? `${fmt(f.wheelbaseMm)} mm` : '—') },
+  { key: 'props', label: 'Props', get: (f) => inches(f.propsIn) || '—' },
+  { key: 'family', label: 'Family', get: (f) => f.collectionName },
+  { key: 'engine', label: 'Built by', get: (f) => f.engineLabel },
+  { key: 'role', label: 'Role', get: (f) => f.role || '—' },
+  { key: 'tests', label: 'Tests', get: (f) => String(f.counts.tests) },
+  { key: 'print', label: 'Printed parts', get: (f) => String(f.counts.printParts) },
+  { key: 'cnc', label: 'Carbon cut files', get: (f) => String(f.counts.cncFiles) },
+];
+const specLabels: string[] = [];
+for (const f of frames) for (const s of f.specs) if (!specLabels.includes(s.label)) specLabels.push(s.label);
+const baseLabels = new Set(baseRows.map((r) => r.label.toLowerCase()));
+const specRows = specLabels
+  .filter((l) => !baseLabels.has(l.toLowerCase()))
+  .map((label) => ({ key: `spec:${label}`, label, get: (f: Frame) => f.specs.find((s) => s.label === label)?.value ?? '—' }));
+const rows = [...baseRows, ...specRows];
+
+const thumbs = Object.fromEntries(
+  await Promise.all(
+    frames.map(async (f) => {
+      const src = media(f.hero);
+      const img = src ? await getImage({ src, width: 640, format: 'webp', quality: 78 }) : null;
+      return [f.slug, img?.src ?? ''];
+    }),
+  ),
+);
+
+// everything the client needs to redraw the table
+const table = frames.map((f) => ({
+  slug: f.slug,
+  name: f.displayName,
+  url: frameUrl(f.slug),
+  img: thumbs[f.slug],
+  accent: accentVars(f.accent),
+  tagline: f.tagline || f.role,
+  values: Object.fromEntries(rows.map((r) => [r.key, r.get(f)])),
+}));
+const rowMeta = rows.map(({ key, label }) => ({ key, label }));
+const picked = initial.map((s) => table.find((t) => t.slug === s)!);
+---
+
+<Page
+  title="Compare frames"
+  description="Put two or three frameworx FPV frames side by side: wheelbase, props, parts, tests and every spec from their code."
+  current="compare"
+>
+  <section class="cmp-head section" aria-labelledby="cmp-title">
+    <div class="wrap-wide">
+      <p class="eyebrow">Compare</p>
+      <h1 id="cmp-title" class="display">Side by side.</h1>
+      <p class="lead">Choose up to three frames. <strong>Every number comes from their code and exports.</strong></p>
+      <form class="pickers" data-pickers aria-label="Frames to compare">
+        {
+          [0, 1, 2].map((i) => (
+            <label class="picker">
+              <span class="visually-hidden">Frame {i + 1}</span>
+              <select data-pick={i}>
+                {i === 2 && <option value="">None</option>}
+                {frames.map((f) => (
+                  <option value={f.slug} selected={initial[i] === f.slug}>
+                    {f.displayName}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))
+        }
+        <button type="button" class="btn btn--ghost swap" data-share>Copy link</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="table-sec section section--light" aria-label="Comparison">
+    <div class="wrap-wide">
+      <div class="scroller" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+        <table class="cmp" data-table>
+          <caption class="visually-hidden">Specifications of the selected frames</caption>
+          <thead>
+            <tr data-head>
+              <td></td>
+              {
+                picked.map((p) => (
+                  <th scope="col" style={p.accent}>
+                    <a href={p.url} class="th-card">
+                      {p.img && <img src={p.img} alt="" width="640" height="480" loading="lazy" decoding="async" />}
+                      <span class="th-name">{p.name}</span>
+                      <span class="th-tag">{p.tagline}</span>
+                    </a>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody data-body>
+            {
+              rowMeta.map((r) => {
+                const vals = picked.map((p) => p.values[r.key]);
+                // a spec none of the picked frames has is noise: leave the row out
+                if (vals.every((v) => !v || v === '—')) return null;
+                const differs = new Set(vals).size > 1;
+                return (
+                  <tr class:list={{ differs }}>
+                    <th scope="row">{r.label}</th>
+                    {vals.map((v) => (
+                      <td class="mono">{v}</td>
+                    ))}
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="legend muted"><span class="mark"></span> Rows where the frames differ are highlighted.</p>
+    </div>
+  </section>
+</Page>
+
+<script is:inline type="application/json" id="compare-data" set:html={JSON.stringify({ table, rows: rowMeta }).replace(/</g, '\\u003c')} />
+
+<script>
+  import '../../scripts/compare';
+</script>
+
+<style is:global>
+  /* global (but uniquely named): the table is redrawn by scripts/compare.ts */
+  .cmp-head {
+    padding-block: calc(var(--nav-h) + clamp(3rem, 8vw, 6rem)) clamp(2rem, 4vw, 3rem);
+  }
+  .cmp-head .lead {
+    margin-top: 1.25rem;
+  }
+  .pickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .picker select {
+    min-width: 14rem;
+    min-height: 2.9rem;
+    padding: 0.5rem 2.4rem 0.5rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E")
+      no-repeat right 1rem center / 0.7rem;
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    appearance: none;
+    cursor: pointer;
+  }
+  .picker select option {
+    color: #000;
+  }
+  .pickers .swap {
+    min-height: 2.9rem;
+    font-size: 0.9375rem;
+  }
+  .table-sec {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 8vw, 6rem);
+  }
+  .scroller {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .scroller:focus-visible {
+    outline: 2px solid var(--signal-ink);
+  }
+  .cmp {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .cmp thead td {
+    width: 12rem;
+  }
+  .cmp thead th {
+    padding: 1.5rem 1rem 1rem;
+    vertical-align: top;
+    text-align: left;
+  }
+  .th-card {
+    display: grid;
+    gap: 0.35rem;
+    text-decoration: none;
+    color: var(--graphite);
+  }
+  .th-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 1rem;
+    background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--accent) 14%, #fff), #fff 70%);
+    mix-blend-mode: multiply;
+  }
+  .th-name {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .th-card:hover .th-name {
+    color: var(--accent-on-light);
+  }
+  .th-tag {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--mute-light);
+    line-height: 1.35;
+  }
+  .cmp tbody th {
+    padding: 0.95rem 1rem 0.95rem 1.5rem;
+    text-align: left;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mute-light);
+    vertical-align: top;
+  }
+  .cmp tbody td {
+    padding: 0.95rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--graphite);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .cmp tbody tr {
+    border-top: 1px solid var(--line-light);
+  }
+  .cmp tbody tr.differs {
+    background: rgb(255 106 19 / 0.05);
+  }
+  .table-sec .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+  }
+  .table-sec .mark {
+    width: 1rem;
+    height: 0.75rem;
+    border-radius: 0.2rem;
+    background: rgb(255 106 19 / 0.15);
+  }
+  /* phones: the table scrolls sideways, so the row labels stay pinned and take less room */
+  @media (max-width: 640px) {
+    .cmp {
+      min-width: 38rem;
+    }
+    .cmp thead td {
+      width: 7.25rem;
+    }
+    .cmp thead td,
+    .cmp tbody th {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--white);
+      box-shadow: 1px 0 0 var(--line-light);
+    }
+    .cmp tbody th {
+      padding-left: 1rem;
+    }
+    .cmp tbody tr.differs th {
+      background: #fff8f3; /* the row tint, made opaque so values slide under it cleanly */
+    }
+  }
+</style>

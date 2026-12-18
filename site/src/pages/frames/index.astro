@@ -1,0 +1,323 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The catalogue: every frame as a card, with filter chips (collection, size) and sorting.
+import { Picture } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import { accentVars, collections, fmt, frames, inches, stats } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl, url } from '../../lib/url';
+
+const sizes = [...new Set(frames.map((f) => f.sizeIn).filter((s): s is number => s !== null))].sort((a, b) => a - b);
+const description = `All ${stats.frames} frameworx FPV frames, from ${stats.sizeMin}" to ${stats.sizeMax}": filter by family and size, compare, download the cut and print files.`;
+---
+
+<Page title="All frames" description={description} current="frames">
+  <section class="head section" aria-labelledby="cat-title">
+    <div class="wrap-wide">
+      <p class="eyebrow">The lineup</p>
+      <h1 id="cat-title" class="display">All {stats.frames} frames.</h1>
+      <p class="lead">
+        Four families, one rule: <strong>if the code cannot prove it fits, it does not ship.</strong> Pick by family or by
+        prop size, or put two side by side.
+      </p>
+      <div class="controls" role="group" aria-label="Filter and sort the frames" data-controls>
+        <div class="chips" role="group" aria-label="Family">
+          <button type="button" class="fchip" data-filter="collection" data-value="all" aria-pressed="true">All</button>
+          {
+            collections
+              .filter((c) => c.slugs.length)
+              .map((c) => (
+                <button type="button" class="fchip" data-filter="collection" data-value={c.id} aria-pressed="false">
+                  {c.name} <span class="n mono">{c.slugs.length}</span>
+                </button>
+              ))
+          }
+        </div>
+        <div class="chips" role="group" aria-label="Size">
+          <button type="button" class="fchip" data-filter="size" data-value="all" aria-pressed="true">Any size</button>
+          {
+            sizes.map((s) => (
+              <button type="button" class="fchip" data-filter="size" data-value={String(s)} aria-pressed="false">
+                {inches(s)}
+              </button>
+            ))
+          }
+        </div>
+        <label class="sort">
+          <span>Sort</span>
+          <select data-sort>
+            <option value="lineup">Lineup order</option>
+            <option value="name">Name</option>
+            <option value="size-asc">Size, small to big</option>
+            <option value="size-desc">Size, big to small</option>
+            <option value="wheelbase">Wheelbase</option>
+            <option value="tests">Most tests</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" aria-live="polite" data-count>Showing all {frames.length} frames</p>
+    </div>
+  </section>
+
+  <section class="grid-sec section section--light" aria-label="Frames">
+    <div class="wrap-wide">
+      <ul class="grid" role="list" data-grid>
+        {
+          frames.map((f, i) => {
+            const img = media(f.hero);
+            return (
+              <li
+                class="card"
+                data-card
+                data-collection={f.collection}
+                data-size={f.sizeIn ?? ''}
+                data-name={f.displayName}
+                data-wheelbase={f.wheelbaseMm ?? 0}
+                data-tests={f.counts.tests}
+                data-order={i}
+                style={accentVars(f.accent)}
+              >
+                <a href={frameUrl(f.slug)} class="link">
+                  <span class="media">
+                    {img && (
+                      <Picture
+                        src={img}
+                        alt={`${f.displayName}, assembled`}
+                        formats={['avif', 'webp']}
+                        widths={[400, 640, 900]}
+                        sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 30vw"
+                        loading={i < 6 ? 'eager' : 'lazy'}
+                        layout="none"
+                fallbackFormat="webp"
+                        style={`view-transition-name: frame-${f.slug}`}
+                      />
+                    )}
+                  </span>
+                  <span class="body">
+                    <span class="coll">{f.collectionName}</span>
+                    <span class="name">
+                      {f.baseName} <span class="size">{f.sizeLabel || inches(f.sizeIn)}</span>
+                    </span>
+                    <span class="tag">{f.tagline || f.role}</span>
+                    <span class="facts mono">
+                      {f.wheelbaseMm !== null && <span>{fmt(f.wheelbaseMm)} mm</span>}
+                      <span>{f.counts.printParts} printed</span>
+                      <span>{f.counts.tests} tests</span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="empty" hidden data-empty>
+        No frame matches both filters. <button type="button" class="reset" data-reset>Show all frames</button>
+      </p>
+      <div class="cta">
+        <a class="btn btn--dark" href={url('compare/')}>Compare frames side by side</a>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import '../../scripts/catalogue';
+</script>
+
+<style>
+  .head {
+    padding-block: calc(var(--nav-h) + clamp(3rem, 8vw, 6rem)) clamp(2.5rem, 5vw, 4rem);
+  }
+  .head .lead {
+    margin-top: 1.25rem;
+    max-width: 46ch;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .fchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08);
+    color: rgb(255 255 255 / 0.85);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .fchip:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+  .fchip[aria-pressed='true'] {
+    background: var(--white);
+    color: var(--ink);
+  }
+  .n {
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+  .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .sort select {
+    min-height: 2.5rem;
+    padding: 0.4rem 2rem 0.4rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.08)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E")
+      no-repeat right 0.85rem center / 0.65rem;
+    color: var(--white);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    appearance: none;
+    cursor: pointer;
+  }
+  .sort select option {
+    color: #000;
+  }
+  .count {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .grid-sec {
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 9vw, 7rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 1.6vw, 1.25rem);
+    margin: 0;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .link {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--graphite);
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
+  }
+  .link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -32px color-mix(in srgb, var(--accent) 55%, rgb(0 0 0 / 0.4));
+  }
+  .link:focus-visible {
+    outline: 2px solid var(--accent-on-light);
+    outline-offset: 3px;
+  }
+  .media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: radial-gradient(70% 60% at 50% 60%, color-mix(in srgb, var(--accent) 12%, #fff), #fff 70%);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .link:hover .media :global(img) {
+    transform: scale(1.04);
+  }
+  .body {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.4rem 1.5rem 1.5rem;
+  }
+  .coll {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-on-light);
+  }
+  .name {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .size {
+    color: var(--mute-light);
+  }
+  .tag {
+    color: var(--mute-light);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--mute-light);
+  }
+  .empty {
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--mute-light);
+  }
+  .reset {
+    border: 0;
+    background: none;
+    color: var(--signal-ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .sort {
+      margin-left: 0;
+    }
+  }
+</style>

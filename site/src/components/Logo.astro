@@ -1,0 +1,33 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The X-frame mark: tapered arms (wide at the body, narrow at the motor, like the frames' own
+// fully stressed arms), four motor pads, faint prop discs, a signal-orange stack.
+interface Props {
+  size?: number;
+  props?: boolean;
+  class?: string;
+}
+const { size = 24, props = true, class: cls } = Astro.props;
+---
+
+<svg class:list={['logo', cls]} viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
+  {
+    props && (
+      <g fill="none" stroke="var(--logo-prop, #ff6a13)" stroke-width="2.2" opacity="0.6">
+        <circle cx="12" cy="12" r="10.5" />
+        <circle cx="52" cy="12" r="10.5" />
+        <circle cx="12" cy="52" r="10.5" />
+        <circle cx="52" cy="52" r="10.5" />
+      </g>
+    )
+  }
+  <g fill="currentColor">
+    <path d="M14.12 9.88 35.89 28.11 54.12 49.88 49.88 54.12 28.11 35.89 9.88 14.12Z"></path>
+    <path d="M49.88 9.88 54.12 14.12 35.89 35.89 14.12 54.12 9.88 49.88 28.11 28.11Z"></path>
+    <circle cx="12" cy="12" r="5.5"></circle>
+    <circle cx="52" cy="12" r="5.5"></circle>
+    <circle cx="12" cy="52" r="5.5"></circle>
+    <circle cx="52" cy="52" r="5.5"></circle>
+  </g>
+  <rect x="25" y="25" width="14" height="14" rx="3.5" fill="var(--logo-core, #ff6a13)"></rect>
+</svg>
