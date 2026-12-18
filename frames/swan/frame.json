@@ -1,0 +1,139 @@
+{
+  "slug": "swan",
+  "name": "Swan",
+  "size_label": "3.5\"",
+  "display_name": "Swan 3.5\"",
+  "size_in": 3.5,
+  "props_in": 3.5,
+  "wheelbase_mm": 161.8,
+  "collection": "specials",
+  "engine": "standalone",
+  "package": "swan",
+  "cli": "swan",
+  "role": "3.5-inch, fully printed, wide X",
+  "summary": "A PA-CF unibody: curved equal-strength truss arms, a cocoon canopy that prints without supports, battery slung underneath.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Fully printed. Zero carbon. Zero supports.",
+  "highlights": [
+    "All printed: a PA-CF unibody and canopy plus three TPU parts, nothing cut from sheet",
+    "Wide-X layout keeps a +-15 mm nose channel clear of every prop disc",
+    "Fully stressed truss arms: 6.2 g each, sized for a 220 N hit",
+    "The canopy prints standing on its rim with no supports: terraced ceilings are bridges",
+    "Battery slung under the floor, so not one screw shows from above"
+  ],
+  "specs": {
+    "Wheelbase": "161.8 mm, wide X",
+    "Props": "3.5\"",
+    "Prop tip gap": "15.1 mm",
+    "Motors": "1804-2004, 12 x 12 M2",
+    "Stack": "20 x 20 M2",
+    "Camera": "19 mm, 20-40 deg",
+    "Battery": "4S 650-850 mAh, under the floor",
+    "Frame mass": "<= 71.5 g printed solid",
+    "Arms": "truss, 13 -> 7 mm tall",
+    "Print bed": "180 x 180 mm, no supports",
+    "Material": "PA-CF (PETG-CF works) + TPU 95A"
+  },
+  "accent": "#ED6B1A",
+  "materials": [
+    "PA-CF unibody and canopy (PETG-CF works, about 30 % softer)",
+    "TPU 95A motor bumpers, battery pad and antenna fin"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled: graphite unibody, pale cocoon canopy, orange TPU"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the antenna fin rising from the tail"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "Tail: the TPU fin carries the VTX and RX antennas"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "Nose: the camera window in the cocoon"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: a wide X with wing-swept arms"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "Underneath: the battery slung below the floor"
+    },
+    {
+      "file": "exports/renders/unibody.png",
+      "caption": "The unibody: fully stressed truss arms and motor collars"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "Bare frame: unibody and canopy, the only structural parts"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: unibody, canopy and the TPU parts"
+    },
+    {
+      "file": "exports/renders/print_plate.png",
+      "caption": "On the bed: the unibody on its floor, the canopy on its rim"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The TPU parts"
+    }
+  ],
+  "downloads": {
+    "print": [
+      "exports/print/3mf/antenna_boot.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/motor_bumper.3mf",
+      "exports/print/3mf/unibody.3mf",
+      "exports/print/step/antenna_boot.step",
+      "exports/print/step/battery_pad.step",
+      "exports/print/step/canopy.step",
+      "exports/print/step/motor_bumper.step",
+      "exports/print/step/unibody.step",
+      "exports/print/stl/antenna_boot.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/canopy.stl",
+      "exports/print/stl/motor_bumper.stl",
+      "exports/print/stl/unibody.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Swan-3.5inch.FCStd",
+      "exports/assembly/swan_complete.step",
+      "exports/assembly/swan_complete.stl",
+      "exports/assembly/swan_frame.step",
+      "exports/assembly/swan_frame.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "longbow",
+      "relation": "renderer, print checker and exporter borrowed from"
+    },
+    {
+      "slug": "apex",
+      "relation": "tooling and the prop tip-gap rule (scaled to 3.5\") borrowed from"
+    }
+  ],
+  "verified": {
+    "checks": "29/29 frame checks, 3/3 printed parts, no clashes",
+    "tests": 13,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "3.5-inch",
+    "all-printed",
+    "pa-cf",
+    "unibody",
+    "wide-x",
+    "no-supports",
+    "analog",
+    "cinematic"
+  ]
+}

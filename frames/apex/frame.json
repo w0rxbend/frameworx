@@ -1,0 +1,170 @@
+{
+  "slug": "apex",
+  "name": "Apex",
+  "size_label": "5\"",
+  "display_name": "Apex 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 214,
+  "collection": "specials",
+  "engine": "standalone",
+  "package": "apex",
+  "cli": "apex",
+  "role": "5-inch freestyle, supercar style",
+  "summary": "Tapered equal-strength arms, a white body with no visible screws, an antenna mast shaped like a rear wing.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Supercar looks, fully stressed arms, zero visible screws",
+  "highlights": [
+    "214 mm wheelbase: the smallest that keeps 20 mm between 5.1\" prop tips",
+    "Tapered 20 -> 12 mm arms: 43 % more vertical strength than a 14 mm arm of the same mass",
+    "Arm roots bear on each other across a 1 mm gap, so neighbours share a hit",
+    "The rear wing is the antenna mast: two VTX antennas 90 deg apart, RX in the middle",
+    "No visible screws: the white body slides down the standoffs, the top plate holds it"
+  ],
+  "specs": {
+    "Wheelbase": "214 mm, true X",
+    "Props": "5.1\"",
+    "Prop tip gap": "21.8 mm",
+    "Motors": "2207 / 2306, 16 x 16 M3",
+    "Arms": "4 x 6 mm carbon, 20 -> 12 mm taper",
+    "Plates": "2 mm bottom, press and top",
+    "Carbon mass": "135 g + 3.5 g standoffs",
+    "Stack": "30.5 x 30.5 and 20 x 20, 22 mm bay",
+    "Camera": "19 mm, 20-50 deg",
+    "VTX": "30 x 30 digital, in the tail",
+    "Battery": "6S 1100-1300 mAh, on the roof"
+  },
+  "accent": "#DB0F1A",
+  "materials": [
+    "Woven carbon fibre: 6 mm arms, 2 mm plates",
+    "Aluminium standoffs",
+    "TPU 95A body shell and printed parts",
+    "Clear PETG or clear TPU tail light"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled: white body, red rear wing and splitter"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: engine cover, tail light and the rear wing"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The rear wing doubles as the antenna mast"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "Nose: the camera between the body's cheeks, the splitter below"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: a true X on a 214 mm wheelbase"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side profile: racing gills on the white body, the wing at the tail"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "Underneath: arm covers hide the motor wires, skids take the landings"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "Bare carbon: four tapered arms, the tail plate, standoffs and top plate"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: bottom plate, four arms, press plate, standoffs, top plate"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Cut sheet: every carbon part, flat"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part of the supercar bodywork"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/arm_front_6mm_x2.dxf",
+      "exports/cnc/arm_front_6mm_x2.step",
+      "exports/cnc/arm_front_6mm_x2.stl",
+      "exports/cnc/arm_rear_6mm_x2.dxf",
+      "exports/cnc/arm_rear_6mm_x2.step",
+      "exports/cnc/arm_rear_6mm_x2.stl",
+      "exports/cnc/plate_bottom_2mm_x1.dxf",
+      "exports/cnc/plate_bottom_2mm_x1.step",
+      "exports/cnc/plate_bottom_2mm_x1.stl",
+      "exports/cnc/plate_press_2mm_x1.dxf",
+      "exports/cnc/plate_press_2mm_x1.step",
+      "exports/cnc/plate_press_2mm_x1.stl",
+      "exports/cnc/plate_top_2mm_x1.dxf",
+      "exports/cnc/plate_top_2mm_x1.step",
+      "exports/cnc/plate_top_2mm_x1.stl"
+    ],
+    "print": [
+      "exports/print/3mf/arm_cover.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/body_shell.3mf",
+      "exports/print/3mf/engine_cover.3mf",
+      "exports/print/3mf/front_splitter.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/motor_skid.3mf",
+      "exports/print/3mf/rear_wing.3mf",
+      "exports/print/3mf/tail_light.3mf",
+      "exports/print/step/arm_cover.step",
+      "exports/print/step/battery_pad.step",
+      "exports/print/step/body_shell.step",
+      "exports/print/step/engine_cover.step",
+      "exports/print/step/front_splitter.step",
+      "exports/print/step/gopro_mount.step",
+      "exports/print/step/motor_skid.step",
+      "exports/print/step/rear_wing.step",
+      "exports/print/step/tail_light.step",
+      "exports/print/stl/arm_cover.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/body_shell.stl",
+      "exports/print/stl/engine_cover.stl",
+      "exports/print/stl/front_splitter.stl",
+      "exports/print/stl/gopro_mount.stl",
+      "exports/print/stl/motor_skid.stl",
+      "exports/print/stl/rear_wing.stl",
+      "exports/print/stl/tail_light.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Apex-5inch.FCStd",
+      "exports/assembly/apex_complete.step",
+      "exports/assembly/apex_complete.stl",
+      "exports/assembly/apex_frame.step",
+      "exports/assembly/apex_frame.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "longbow",
+      "relation": "render, print-check and export tooling borrowed from"
+    }
+  ],
+  "verified": {
+    "checks": "35/35 frame checks, 9/9 printed parts, no clashes",
+    "tests": 50,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "freestyle",
+    "supercar",
+    "digital-video",
+    "6s",
+    "carbon",
+    "printed-body",
+    "true-x"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "slug": "longbow",
+  "name": "Longbow",
+  "size_label": "7.5\"",
+  "display_name": "Longbow 7.5\"",
+  "size_in": 7.5,
+  "props_in": 7.5,
+  "wheelbase_mm": 320,
+  "collection": "specials",
+  "engine": "standalone",
+  "package": "longbow",
+  "cli": "longbow",
+  "role": "7.5-inch long range",
+  "summary": "Arms built as box beams from two carbon skins and side walls; a tail mast for the VTX and two receiver antennas.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Box-beam arms: 3.2x stiffer, 31 % lighter than solid",
+  "highlights": [
+    "Every arm is a true box beam: two 2 mm skins 14 mm apart, joined by glued carbon webs",
+    "361 N/mm arm stiffness and a 368 Hz first mode, far above a 7-inch filter band",
+    "The 4-in-1 ESC and every motor wire live inside the box, away from the props",
+    "Tail trident: SMA video antenna and two RX antennas 90 deg apart, all above the props",
+    "Takes 6S LiPo or 6S 21700 Li-ion packs up to 46 x 110 x 46 mm"
+  ],
+  "specs": {
+    "Wheelbase": "320 mm, true X",
+    "Props": "7.5\"",
+    "Prop tip gap": "35.8 mm",
+    "Motors": "2806.5-2808, 16 x 16 and 19 x 19 M3",
+    "Arms": "box beam: 2 x 2 mm skins, 14 mm cavity, 2 mm webs",
+    "Arm stiffness": "361 N/mm, first mode 368 Hz",
+    "Carbon mass": "192 g + 11.5 g aluminium",
+    "Stack": "30.5 x 30.5 FC, 4-in-1 ESC inside the cavity",
+    "Camera": "19 mm, 10-40 deg",
+    "Video": "Analog VTX, SMA antenna on the tail",
+    "Battery": "6S, up to 46 x 110 x 46 mm, on the roof"
+  },
+  "accent": "#00C7F2",
+  "materials": [
+    "Woven carbon fibre, 2 mm: skins, webs, battery plate",
+    "Aluminium spacers and standoffs",
+    "Epoxy for the web tabs",
+    "TPU 95A printed parts"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled: carbon box-beam arms, cyan motor guards, the tail trident"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the tail trident and the XT60 cradle"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "Tail: the video antenna SMA and two RX antennas 90 deg apart"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "Nose: the 19 mm camera in its pod, a guard bar under the lens"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: a true X on a 320 mm wheelbase"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side profile: keel, deck, a 26 mm bay and the battery plate"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "Underneath: the keel with its motor rings and feet"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "Bare carbon: two skins, the webs between them, the battery plate"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: lower skin, webs, upper skin, standoffs, battery plate"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Cut sheet: every carbon part, flat"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed TPU part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_top_2mm_x1.dxf",
+      "exports/cnc/plate_top_2mm_x1.step",
+      "exports/cnc/plate_top_2mm_x1.stl",
+      "exports/cnc/skin_lower_2mm_x1.dxf",
+      "exports/cnc/skin_lower_2mm_x1.step",
+      "exports/cnc/skin_lower_2mm_x1.stl",
+      "exports/cnc/skin_upper_2mm_x1.dxf",
+      "exports/cnc/skin_upper_2mm_x1.step",
+      "exports/cnc/skin_upper_2mm_x1.stl",
+      "exports/cnc/web_2mm_x8.dxf",
+      "exports/cnc/web_2mm_x8.step",
+      "exports/cnc/web_2mm_x8.stl"
+    ],
+    "print": [
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_pod.3mf",
+      "exports/print/3mf/foot.3mf",
+      "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/gps_mount.3mf",
+      "exports/print/3mf/motor_guard.3mf",
+      "exports/print/3mf/side_fairing_left.3mf",
+      "exports/print/3mf/side_fairing_right.3mf",
+      "exports/print/3mf/tail_trident.3mf",
+      "exports/print/3mf/wire_grommet.3mf",
+      "exports/print/step/battery_pad.step",
+      "exports/print/step/camera_pod.step",
+      "exports/print/step/foot.step",
+      "exports/print/step/gopro_mount.step",
+      "exports/print/step/gps_mount.step",
+      "exports/print/step/motor_guard.step",
+      "exports/print/step/side_fairing_left.step",
+      "exports/print/step/side_fairing_right.step",
+      "exports/print/step/tail_trident.step",
+      "exports/print/step/wire_grommet.step",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/camera_pod.stl",
+      "exports/print/stl/foot.stl",
+      "exports/print/stl/gopro_mount.stl",
+      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/motor_guard.stl",
+      "exports/print/stl/side_fairing_left.stl",
+      "exports/print/stl/side_fairing_right.stl",
+      "exports/print/stl/tail_trident.stl",
+      "exports/print/stl/wire_grommet.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Longbow-7.5inch.FCStd",
+      "exports/assembly/longbow_complete.step",
+      "exports/assembly/longbow_complete.stl",
+      "exports/assembly/longbow_frame.step",
+      "exports/assembly/longbow_frame.stl"
+    ]
+  },
+  "lineage": [],
+  "verified": {
+    "checks": "46/46 frame checks, 10/10 printed parts, no clashes",
+    "tests": 62,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "7.5-inch",
+    "long-range",
+    "box-beam",
+    "analog",
+    "6s",
+    "li-ion",
+    "gps",
+    "carbon",
+    "true-x"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+ "name": "Swan 3.5-inch",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the unibody",
+ "layout": "wide X",
+ "motors": {
+  "front_right": [
+   61.95,
+   52.0
+  ],
+  "front_left": [
+   -61.95,
+   52.0
+  ],
+  "rear_right": [
+   61.95,
+   -52.0
+  ],
+  "rear_left": [
+   -61.95,
+   -52.0
+  ]
+ },
+ "diagonal": 161.8,
+ "prop": {
+  "diameter": 88.9,
+  "margin": 2.5,
+  "tip_gap": 15.1
+ },
+ "heights_z": {
+  "floor": 2.0,
+  "motor_face": 3.5,
+  "rim": 9.0,
+  "arm_root": 13.0
+ },
+ "arm": {
+  "name": "truss, fully stressed chords (Swan)",
+  "mass": 6.2,
+  "k_vertical": 65.4,
+  "k_side": 384.2,
+  "f_vertical": 220.0,
+  "f_side": 766.7,
+  "freq": 219.2
+ },
+ "frame": [
+  {
+   "part": "unibody",
+   "material": "PA-CF (PETG-CF works; see README)",
+   "volume_cm3": 45.13,
+   "mass_g_solid": 54.2,
+   "size_mm": [
+    153.9,
+    134.0,
+    19.0
+   ],
+   "orientation": "as exported: Z up, standing on its bottom face"
+  },
+  {
+   "part": "canopy",
+   "material": "PA-CF (PETG-CF works; see README)",
+   "volume_cm3": 14.39,
+   "mass_g_solid": 17.3,
+   "size_mm": [
+    39.2,
+    101.0,
+    25.0
+   ],
+   "orientation": "as exported: Z up, standing on its bottom face"
+  }
+ ],
+ "frame_mass_g": 71.5,
+ "printed": [
+  {
+   "part": "motor_bumper",
+   "title": "Motor bumper",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 1.09,
+   "size_mm": [
+    34.0,
+    34.0,
+    7.0
+   ],
+   "hardware": "",
+   "notes": "TPU 95A, 4 off; stretch over the motor collar, a drop of CA if needed",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery grip mat",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 2.57,
+   "size_mm": [
+    27.4,
+    66.0,
+    1.6
+   ],
+   "hardware": "",
+   "notes": "TPU 95A; glue under the floor, grooves facing the battery",
+   "in_assembly": true
+  },
+  {
+   "part": "antenna_boot",
+   "title": "Tail fin with the antennas",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 1.04,
+   "size_mm": [
+    34.4,
+    24.0,
+    3.2
+   ],
+   "hardware": "",
+   "notes": "TPU 95A; push into the canopy's tail slot; zip-tie the VTX antenna along the leading edge, RX leads through the top hole",
+   "in_assembly": true
+  }
+ ],
+ "accessory_clashes": [],
+ "freecad": {
+  "objects": 25,
+  "gui": 1
+ }
+}
