@@ -1,0 +1,285 @@
+{
+ "name": "Droplet 7-inch",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the carbon plate",
+ "wheelbase": 290.0,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "tip_gap": 27.3
+ },
+ "motors": {
+  "front_right": [
+   102.53,
+   102.53
+  ],
+  "front_left": [
+   -102.53,
+   102.53
+  ],
+  "rear_right": [
+   102.53,
+   -102.53
+  ],
+  "rear_left": [
+   -102.53,
+   -102.53
+  ]
+ },
+ "heights_z": {
+  "plate": [
+   0,
+   5.0
+  ],
+  "parting_line": 2.5,
+  "deck": [
+   32.0,
+   34.0
+  ],
+  "feet": -4.4
+ },
+ "arm": {
+  "name": "taper 24 -> 14 mm (Droplet)",
+  "mass": 13.1,
+  "k_vertical": 29.2,
+  "k_side": 342.2,
+  "f_vertical": 571.4,
+  "f_side": 1601.7,
+  "freq": 108.3
+ },
+ "carbon": [
+  {
+   "part": "plate",
+   "file": "plate_5mm_x1",
+   "thickness": 5.0,
+   "qty": 1,
+   "area_mm2": 15383.2,
+   "mass_g": 119.2
+  },
+  {
+   "part": "deck",
+   "file": "deck_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 2849.3,
+   "mass_g": 8.8
+  }
+ ],
+ "carbon_mass_g": 128.0,
+ "printed": [
+  {
+   "part": "shell_top",
+   "title": "Top shell",
+   "qty": 1,
+   "material": "PETG",
+   "volume_cm3": 13.71,
+   "mass_g_solid": 17.4,
+   "size_mm": [
+    57.7,
+    147.6,
+    31.7
+   ],
+   "hardware": "",
+   "notes": "prints standing on its rim; bridges are the flat ceiling terraces; camera window, vent holes",
+   "in_assembly": true
+  },
+  {
+   "part": "shell_belly",
+   "title": "Belly shell",
+   "qty": 1,
+   "material": "PETG",
+   "volume_cm3": 4.52,
+   "mass_g_solid": 5.7,
+   "size_mm": [
+    57.7,
+    148.1,
+    6.9
+   ],
+   "hardware": "",
+   "notes": "prints sole down: a flat sole, a 45 degree chamfer, a straight skirt",
+   "in_assembly": true
+  },
+  {
+   "part": "sleeve_top",
+   "title": "Arm sleeve, top",
+   "qty": 4,
+   "material": "PETG",
+   "volume_cm3": 5.82,
+   "mass_g_solid": 7.4,
+   "size_mm": [
+    73.2,
+    85.0,
+    8.9
+   ],
+   "hardware": "",
+   "notes": "a channel for the motor wires runs inside; its ceiling is a 14.6-24.6 mm bridge",
+   "in_assembly": true
+  },
+  {
+   "part": "sleeve_bottom",
+   "title": "Arm sleeve, bottom",
+   "qty": 4,
+   "material": "PETG",
+   "volume_cm3": 4.26,
+   "mass_g_solid": 5.4,
+   "size_mm": [
+    80.1,
+    85.0,
+    5.1
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "pod_top",
+   "title": "Motor cup",
+   "qty": 4,
+   "material": "PETG",
+   "volume_cm3": 1.88,
+   "mass_g_solid": 2.4,
+   "size_mm": [
+    41.2,
+    41.2,
+    8.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "pod_foot",
+   "title": "Motor foot",
+   "qty": 4,
+   "material": "PETG",
+   "volume_cm3": 2.88,
+   "mass_g_solid": 3.7,
+   "size_mm": [
+    41.2,
+    41.2,
+    6.9
+   ],
+   "hardware": "",
+   "notes": "prints foot down: a 45 degree chamfer",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.16,
+   "mass_g_solid": 0.2,
+   "size_mm": [
+    16.4,
+    7.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "only for a 19 mm camera: one between each cheek and the camera",
+   "in_assembly": false
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG",
+   "volume_cm3": 1.06,
+   "mass_g_solid": 1.3,
+   "size_mm": [
+    26.7,
+    12.0,
+    19.4
+   ],
+   "hardware": "2x M2x8 from below through the plate; 2x M2x5 camera side screws, fitted before the shell",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "belly_pad",
+   "title": "Belly pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 15.9,
+   "mass_g_solid": 19.2,
+   "size_mm": [
+    38.0,
+    128.4,
+    4.4
+   ],
+   "hardware": "",
+   "notes": "glue it into the belly window; pockets take the screw heads",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery mat",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 7.83,
+   "mass_g_solid": 9.5,
+   "size_mm": [
+    42.1,
+    76.0,
+    2.8
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "rx_tube",
+   "title": "Receiver antenna tube",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.42,
+   "mass_g_solid": 0.5,
+   "size_mm": [
+    7.0,
+    7.0,
+    38.0
+   ],
+   "hardware": "",
+   "notes": "prints tip down; push it into its tail hole up to the collar; the antenna wire runs up the bore",
+   "in_assembly": true
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG",
+   "volume_cm3": 2.81,
+   "mass_g_solid": 3.6,
+   "size_mm": [
+    29.6,
+    45.6,
+    7.5
+   ],
+   "hardware": "4x M2x8 from below through the plate; a 10 mm strap through the slots",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG",
+   "volume_cm3": 0.97,
+   "mass_g_solid": 1.2,
+   "size_mm": [
+    16.0,
+    17.0,
+    8.0
+   ],
+   "hardware": "4x M2x6 from below through the plate; a 2.5 mm zip tie",
+   "notes": "",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 134.9,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 50,
+  "gui": 1
+ }
+}

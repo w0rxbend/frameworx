@@ -1,0 +1,151 @@
+{
+  "slug": "swift",
+  "name": "Swift",
+  "size_label": "7\"",
+  "display_name": "Swift 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 290,
+  "collection": "shell",
+  "engine": "standalone",
+  "package": "swift",
+  "cli": "swift",
+  "role": "7-inch shell, camera-drone style",
+  "summary": "Low faceted graphite body, orange arm sleeves, a light bar across the nose, short legs; analog VTX, one lollipop antenna, 19-22 mm camera.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Long-range bones in a faceted camera-drone suit",
+  "highlights": [
+    "290 mm wheelbase: the smallest round size whose props clear the body",
+    "Faceted graphite skin, flat top flush with the 2 mm carbon deck, no carbon edge on show",
+    "Clear PETG light bar across the nose with a short LED strip behind it",
+    "Stands on four TPU landing legs; the belly rides 12 mm off the ground",
+    "Analog VTX inside, one SMA pigtail, one lollipop, 19-22 mm camera in the nose"
+  ],
+  "specs": {
+    "Wheelbase": "290 mm",
+    "Props": "7\"",
+    "Motors": "2806.5 / 2807",
+    "Stack": "30.5 x 30.5",
+    "Plate": "5 mm carbon",
+    "Deck": "2 mm carbon",
+    "Carbon mass": "128.6 g + 4.3 g standoffs",
+    "Printed skin": "15 parts, 32 pieces, <= 157.1 g solid",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "VTX": "Analog, Rush Tank Max Solo class",
+    "Battery": "6S2P 21700 or 6S 2200-3000 mAh",
+    "Belly clearance": "12 mm"
+  },
+  "accent": "#F26B14",
+  "materials": [
+    "Carbon fibre 5 mm plate",
+    "Carbon fibre 2 mm deck",
+    "Aluminium standoffs",
+    "PETG/ASA graphite shells",
+    "PETG/ASA orange top sleeves",
+    "Clear PETG light pipe",
+    "TPU 95A legs, pads and antenna tubes"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window"
+    },
+    {
+      "file": "exports/renders/light_bar.png",
+      "caption": "The light bar under the camera window"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the carbon deck flush with the shell"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the belly and the four landing legs"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the whole skin"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the skin: the carbon skeleton inside"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the video antenna's SMA, the receiver's two antenna tubes, the VTX fan's grille"
+    },
+    {
+      "file": "exports/renders/pod.png",
+      "caption": "A motor's cup, foot and landing leg"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the skin lifted up and down from the parting line"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_5mm_x1.dxf",
+      "exports/cnc/deck_2mm_x1.dxf",
+      "exports/cnc/plate_5mm_x1.step",
+      "exports/cnc/deck_2mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_pad.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/leg.3mf",
+      "exports/print/3mf/light_pipe.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/pod_top.3mf",
+      "exports/print/3mf/rx_tube.3mf",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/sleeve_bottom.3mf",
+      "exports/print/3mf/sleeve_top.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Swift-7inch.FCStd",
+      "exports/assembly/swift_complete.step",
+      "exports/assembly/swift_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "droplet",
+      "relation": "carbon skeleton and shell engine derived from"
+    },
+    {
+      "slug": "stingray",
+      "relation": "true-offset inner wall and RX-tube collar fix borrowed from"
+    }
+  ],
+  "verified": {
+    "checks": "29/29 frame checks, 15/15 printed parts (7/7 each), 3/3 skin checks, no clashes",
+    "tests": 10,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "long-range",
+    "analog",
+    "printed-shell",
+    "camera-drone-style",
+    "light-bar",
+    "landing-legs"
+  ]
+}

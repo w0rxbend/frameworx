@@ -1,0 +1,144 @@
+{
+  "slug": "pearl",
+  "name": "Pearl",
+  "size_label": "5\"",
+  "display_name": "Pearl 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 235,
+  "collection": "shell",
+  "engine": "standalone",
+  "package": "pearl",
+  "cli": "pearl",
+  "role": "5-inch, fully clad, built around specific hardware",
+  "summary": "Pebble's successor, sized for a SpeedyBee 30.5 stack, Rush Tank Max Solo, Foxeer Cat 3 and a big capacitor; SMA and receiver tubes in the tail, no visible screws.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Pebble, tailored to the gear. Not one screw on show.",
+  "highlights": [
+    "Sized for a SpeedyBee F405 V4 / BLS 55A stack, a Rush Tank Max Solo and a Foxeer Cat 3 Micro",
+    "No visible screws: a TPU mat hides the deck's, the camera's go in before the shell",
+    "An SMA boss raked 22° and two TPU receiver-antenna tubes leave through the tail",
+    "A grille of 23 holes over the VTX fan, with an air slot in the plate below it",
+    "A printed cradle for the ESC's 12.5 x 25 mm capacitor, held by a zip tie"
+  ],
+  "specs": {
+    "Wheelbase": "235 mm, true X",
+    "Props": "5.1\" (129.5 mm)",
+    "Prop tip gap": "36.7 mm",
+    "Motors": "2207 / 2306, 16 x 16 M3",
+    "Stack": "SpeedyBee F405 V4 / BLS 55A class, 30.5 M3",
+    "VTX": "Rush Tank Max Solo (2.5 W, fan), SMA in the tail",
+    "Camera": "Foxeer Cat 3 Micro, 20-45° tilt",
+    "Receiver": "ELRS, two antennas in TPU tubes",
+    "Carbon mass": "99.8 g + 4.3 g standoffs",
+    "Skin mass": "108.8 g max (PETG/ASA 80 g + TPU 28 g)",
+    "Battery": "6S 1100-1300 mAh on the deck",
+    "Print bed": "180 x 180"
+  },
+  "accent": "#F2F2F4",
+  "materials": [
+    "Carbon fibre 5 mm plate",
+    "Carbon fibre 2 mm deck",
+    "Aluminium standoffs",
+    "PETG or ASA shells, sleeves, motor cups and feet",
+    "PETG camera cradle, VTX tray and capacitor cradle",
+    "TPU 95A belly pad, battery mat and receiver antenna tubes"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "No electronics: just the skin"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "X-ray: the carbon skeleton inside the skin"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the skin lifts off up and down from the parting line"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the carbon deck sits flush with the shell"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From the rear"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "Underneath: the belly pad and the four motor feet"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window, no screws in sight"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_5mm_x1.dxf",
+      "exports/cnc/deck_2mm_x1.dxf",
+      "exports/cnc/plate_5mm_x1.step",
+      "exports/cnc/deck_2mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/sleeve_top.3mf",
+      "exports/print/3mf/sleeve_bottom.3mf",
+      "exports/print/3mf/pod_top.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/belly_pad.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/rx_tube.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Pearl-5inch.FCStd",
+      "exports/assembly/pearl_complete.step",
+      "exports/assembly/pearl_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "pebble",
+      "relation": "successor to"
+    }
+  ],
+  "verified": {
+    "checks": "23/23 frame checks, 12/12 printed parts (7/7 each), 2/2 skin checks, no clashes",
+    "tests": 8,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "shell-line",
+    "fully-clad",
+    "printed-shell",
+    "analog-video",
+    "night-camera",
+    "6s"
+  ]
+}

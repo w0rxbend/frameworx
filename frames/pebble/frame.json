@@ -1,0 +1,141 @@
+{
+  "slug": "pebble",
+  "name": "Pebble",
+  "size_label": "5\"",
+  "display_name": "Pebble 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 225,
+  "collection": "shell",
+  "engine": "standalone",
+  "package": "pebble",
+  "cli": "pebble",
+  "role": "5-inch, fully clad",
+  "summary": "A carbon skeleton wholly dressed in a printed pebble: one parting line, a flush deck, every part prints without supports.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Carbon inside, pebble outside. One seam, zero supports.",
+  "highlights": [
+    "One parting line: every printed part meets on the carbon plate's mid-plane",
+    "Every shell prints without supports: flat-terrace ceilings, walls never past 45°",
+    "Tapered 20 -> 12 mm arms: as strong upwards as a full 20 mm arm at 32 % less mass",
+    "Carbon shows only as the flush 2 mm deck; the battery hides its screws",
+    "Stands level on five points: the TPU belly pad and four motor feet share one plane"
+  ],
+  "specs": {
+    "Wheelbase": "225 mm, true X",
+    "Props": "5.1\" (129.5 mm)",
+    "Prop tip gap": "29.6 mm",
+    "Motors": "2207 / 2306, 16 x 16 M3",
+    "Stack": "30.5 x 30.5 M3",
+    "Plate": "5 mm carbon, arms tapered 20 -> 12 mm",
+    "Deck": "2 mm carbon, flush with the shell",
+    "Carbon mass": "88.6 g + 4.0 g standoffs",
+    "Skin mass": "88.4 g max (PETG/ASA 71 g + TPU 17.5 g)",
+    "Battery": "6S 1100-1300 mAh on the deck",
+    "Video": "\"lite\" digital VTX 25 x 25, 19 mm camera, 20-45° tilt",
+    "Print bed": "180 x 180"
+  },
+  "accent": "#B2B5BA",
+  "materials": [
+    "Carbon fibre 5 mm plate",
+    "Carbon fibre 2 mm deck",
+    "Aluminium standoffs",
+    "PETG or ASA shells, sleeves, motor cups and feet",
+    "PETG camera cradle",
+    "TPU 95A belly pad and battery mat"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "No electronics: just the skin"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "X-ray: the carbon skeleton inside the skin"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the skin lifts off up and down from the parting line"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the carbon deck sits flush with the shell"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "Underneath: the belly pad and the four motor feet"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From the rear"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Cut sheet: the 5 mm plate and the 2 mm deck"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_5mm_x1.dxf",
+      "exports/cnc/deck_2mm_x1.dxf",
+      "exports/cnc/plate_5mm_x1.step",
+      "exports/cnc/deck_2mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/sleeve_top.3mf",
+      "exports/print/3mf/sleeve_bottom.3mf",
+      "exports/print/3mf/pod_top.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/belly_pad.3mf",
+      "exports/print/3mf/battery_pad.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Pebble-5inch.FCStd",
+      "exports/assembly/pebble_complete.step",
+      "exports/assembly/pebble_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "swan",
+      "relation": "support-free printed shell idea first tried on"
+    },
+    {
+      "slug": "pearl",
+      "relation": "succeeded by"
+    }
+  ],
+  "verified": {
+    "checks": "22/22 frame checks, 9/9 printed parts (7/7 each), 2/2 skin checks, no clashes",
+    "tests": 8,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "shell-line",
+    "fully-clad",
+    "printed-shell",
+    "support-free",
+    "digital-video",
+    "6s"
+  ]
+}

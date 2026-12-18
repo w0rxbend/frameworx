@@ -1,0 +1,139 @@
+{
+  "slug": "stingray",
+  "name": "Stingray",
+  "size_label": "7\"",
+  "display_name": "Stingray 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 290,
+  "collection": "shell",
+  "engine": "standalone",
+  "package": "stingray",
+  "cli": "stingray",
+  "role": "7-inch shell, manta-ray style",
+  "summary": "Faceted white body with a sharp ridge, wing-like arm sleeves, four legs, teal accents; analog VTX, one lollipop antenna, 19-22 mm camera.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Faceted, knife-edged, and it lands on its own four legs.",
+  "highlights": [
+    "The Droplet 7\" carbon skeleton, unchanged, under an all-new faceted skin",
+    "Stands on four TPU-booted legs; the belly rides 27.2 mm off the ground",
+    "Sharp chine and gable-roof arm sleeves, every part printable without support",
+    "Analog VTX inside the tail: one SMA, one lollipop, a grille over the fan",
+    "Skeleton 27/27, printed parts 14/14, skin 5/5, 10 tests passing"
+  ],
+  "specs": {
+    "Wheelbase": "290 mm",
+    "Props": "7\"",
+    "Prop tip gap": "27.3 mm",
+    "Motors": "2806.5 (16 x 16 and 19 x 19 M3)",
+    "Stack": "30.5 x 30.5 M3",
+    "Carbon": "5 mm plate + 2 mm deck",
+    "Carbon mass": "128.1 g",
+    "Printed skin": "14 designs, 29 pieces, up to 146.8 g solid",
+    "Video": "Analog, Rush Tank Max Solo class",
+    "Camera": "19-22 mm analog, 20-45 deg tilt",
+    "Battery": "6S2P 21700 or 6S 2200-3000 mAh",
+    "Ground clearance": "27.2 mm under the belly"
+  },
+  "accent": "#009E9E",
+  "materials": [
+    "Woven carbon fibre: 5 mm plate, 2 mm deck",
+    "Aluminium standoffs",
+    "PETG or ASA shells, white and teal (up to 116.1 g solid)",
+    "TPU 95A boots, pads and antenna tubes (up to 30.7 g solid)"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From the rear"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "No electronics: the whole skin"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "X-ray: the carbon skeleton inside the skin"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the skin lifts away up and down from the parting line"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: four legs on teal boots"
+    },
+    {
+      "file": "exports/renders/pod.png",
+      "caption": "Motor cup and landing leg"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose and its camera window"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_5mm_x1.dxf",
+      "exports/cnc/deck_2mm_x1.dxf",
+      "exports/cnc/plate_5mm_x1.step",
+      "exports/cnc/deck_2mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_pad.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/leg_boot.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/pod_top.3mf",
+      "exports/print/3mf/rx_tube.3mf",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/sleeve_bottom.3mf",
+      "exports/print/3mf/sleeve_top.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Stingray-7inch.FCStd",
+      "exports/assembly/stingray_complete.step",
+      "exports/assembly/stingray_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "droplet",
+      "relation": "carbon skeleton taken unchanged, shell code derived from"
+    }
+  ],
+  "verified": {
+    "checks": "27/27 skeleton checks, 14/14 printed parts (7/7 each), 5/5 skin checks, no clashes",
+    "tests": 10,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "long-range",
+    "analog",
+    "printed-shell",
+    "7-inch",
+    "faceted",
+    "legs"
+  ]
+}
