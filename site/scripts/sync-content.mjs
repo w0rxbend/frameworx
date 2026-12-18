@@ -182,17 +182,30 @@ function slugify(s) {
     .replace(/(^|\/)-|-(\/|$)/g, '$1$2');
 }
 
+/**
+ * Drop HTML from a string: everything between angle brackets goes, and so does every bracket, so no
+ * tag can survive (a single regex pass would let nested input such as `<<b>script>` through).
+ */
+function stripTags(s) {
+  let out = '';
+  let depth = 0;
+  for (const ch of s) {
+    if (ch === '<') depth++;
+    else if (ch === '>') depth = Math.max(0, depth - 1);
+    else if (depth === 0) out += ch;
+  }
+  return out;
+}
+
 /** Strip Markdown to plain text for meta descriptions. */
 function plain(md) {
-  return md
+  const text = md
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/(\*\*|__)(.+?)\1/g, '$2')
-    .replace(/(\*|_)(.+?)\1/g, '$2')
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/(\*|_)(.+?)\1/g, '$2');
+  return stripTags(text).replace(/\s+/g, ' ').trim();
 }
 
 function clip(s, n = 200) {
@@ -204,10 +217,20 @@ function clip(s, n = 200) {
 const escapeHtml = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** The file's bytes, or null when it does not exist (read directly: no exists-then-read race). */
+function readIfExists(file) {
+  try {
+    return readFileSync(file);
+  } catch (err) {
+    if (err?.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
 async function writeOut(file, content) {
   written.add(path.resolve(file));
   await fs.mkdir(path.dirname(file), { recursive: true });
-  const prev = existsSync(file) ? readFileSync(file) : null;
+  const prev = readIfExists(file);
   const next = Buffer.isBuffer(content) ? content : Buffer.from(content);
   if (prev && prev.equals(next)) return; // keep mtimes stable for the dev server
   await fs.writeFile(file, next);
@@ -378,7 +401,8 @@ async function makeCutout(absSrc, outAbs, { trim = true } = {}) {
     await img.png({ compressionLevel: 6 }).toFile(cached);
   }
   const want = readFileSync(cached);
-  if (!existsSync(outAbs) || !readFileSync(outAbs).equals(want)) {
+  const have = readIfExists(outAbs);
+  if (!have || !have.equals(want)) {
     await fs.mkdir(path.dirname(outAbs), { recursive: true });
     await fs.writeFile(outAbs, want);
   }
@@ -996,7 +1020,8 @@ async function openGraphImage(frames) {
   }
   await fs.mkdir(path.dirname(target), { recursive: true });
   const want = readFileSync(cached);
-  if (!existsSync(target) || !readFileSync(target).equals(want)) await fs.writeFile(target, want);
+  const have = readIfExists(target);
+  if (!have || !have.equals(want)) await fs.writeFile(target, want);
 }
 
 async function prune(dir) {

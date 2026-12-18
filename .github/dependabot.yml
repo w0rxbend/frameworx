@@ -52,6 +52,9 @@ updates:
       # "swift" in frames/swift/uv.lock is the frame's own editable project (source = "."), not the
       # unrelated PyPI package of the same name; there is nothing on PyPI to update it to.
       - dependency-name: swift
+      # hatchling is only the build backend ([build-system] requires, a >=1.27,<2 range). uv.lock does
+      # not pin it, so Dependabot has no previous version to bump from and the grouped update errors.
+      - dependency-name: hatchling
     commit-message:
       prefix: frames
     labels: [dependencies, frames]

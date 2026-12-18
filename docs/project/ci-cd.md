@@ -133,7 +133,7 @@ One grouped pull request per ecosystem per month, after a 7-day cool-down so bra
 
 Every Dependabot pull request goes through the same CI, so a dependency bump that changes geometry fails a check before it can merge.
 
-Two updates are ignored on purpose. TypeScript majors are skipped because `@astrojs/check` 0.9 only accepts TypeScript 5 or 6, so a major bump cannot install. And `swift` is skipped in the uv lockfiles: in `frames/swift/uv.lock` it is the frame's own project, which happens to share its name with an unrelated PyPI package.
+Three updates are ignored on purpose. TypeScript majors are skipped because `@astrojs/check` 0.9 only accepts TypeScript 5 or 6, so a major bump cannot install. In the uv lockfiles, `swift` is skipped because in `frames/swift/uv.lock` it is the frame's own project, which happens to share its name with an unrelated PyPI package. And `hatchling` is skipped because it is only the build backend: no `uv.lock` pins it, so there is no locked version for Dependabot to bump.
 
 ## Run it locally first
 
