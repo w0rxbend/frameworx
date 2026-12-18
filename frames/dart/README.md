@@ -1,0 +1,278 @@
+# Dart 5"
+
+**A five-inch that did the maths first: arms sized by a beam model, checked by finite elements, and not a gram added for looks.**
+
+![Dart 5", assembled](exports/renders/hero.png)
+
+No bugs this time. Dart is straight lines, one fillet radius and one cut-out motif, and its arm and floor dimensions
+do not come from "what everybody uses": they come from a calculation. Chronologically it is the third frame of the
+collection, and it runs on the [Stinger engine](../stinger/) with its own numbers.
+
+The electronics are Stinger's: a **SpeedyBee F405** stack, an **analog VTX**, a 19 or 22 mm camera.
+
+Every render (each part on its own, each part in its place) is collected in the [gallery](exports/GALLERY.md).
+There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports/print/stl/`) and assemblies
+(`exports/assembly/`).
+
+> [!IMPORTANT]
+> **Status: a CAD model.** The geometry is verified, and the arm is calculated with a beam model and with finite
+> elements. The frame has not been cut, and nothing has been broken on a test rig: the strength figures are
+> comparisons, not datasheet values (see [What this means, and what it does not](#what-this-means-and-what-it-does-not)).
+
+## At a glance
+
+| | |
+|---|---|
+| Layout | wide-X, 225 mm wheelbase, props up to 5.1" |
+| Arms | **6 mm**, widest (16 mm) where they leave the sandwich, 10.5 mm at the motor |
+| Floor | **two thin skins** (2 + 1.5 mm) with the arms between them, instead of one thick plate |
+| Standoffs | **8 identical** M3x28, all standing on one level |
+| Carbon | 6 distinct parts, 135 g |
+| TPU | 13 kinds of parts, full installed set about 62 g |
+| Against Stinger's arm | vertical load **+77 %**, side load **+85 %**, first natural frequency **251 -> 396 Hz**, +3 g per arm |
+| Checks | 59/59 frame checks, every accessory passes its own, no clashes |
+
+## 1. Research
+
+What I found out before drawing a single line.
+
+| Question | What I found | What I took from it |
+|---|---|---|
+| How is the Nazgul Evoque F5 V2 built? | 6 mm arms, a 3 mm bottom plate, a 225 mm wheelbase, a long narrow body with side panels | 6 mm arms, a narrow straight body, side panels |
+| What breaks first? | The arms. The trend is narrower but thicker: less weight and a higher frame resonance | thickness (6 mm) instead of width |
+| How should the arms be held? | Arms clamped between two plates are stiffer than a one-piece "unibody" and damp vibration through friction | a sandwich, and not only in the centre but along the whole body |
+| Where does stress concentrate? | At sharp corners; round cut-outs are better | not a single sharp corner, and no cut-outs in the free part of the arm |
+| Which carbon? | 0/90 weave: along the fibres a modulus of about 60 GPa and a flexural strength of 600-880 MPa; at 45 degrees, several times less | 60 GPa and a cautious 600 MPa in the calculation; **cut the arms along the fibres** |
+
+Sources: [iFlight Nazgul Evoque F5 V2](https://www.racedayquads.com/products/iflight-nazgul-evoque-f5x-v2-5-frame-kit-w-led-side-plates),
+[the specifications on iFlight's site](https://iflight-rc.eu/en/products/nazgul-evoque-f5-v2-frame-kit),
+[Oscar Liang's guide to frames](https://oscarliang.com/fpv-drone-frames/),
+[Toray T300 data](https://www.toraycma.com/wp-content/uploads/T300-Technical-Data-Sheet-1.pdf),
+[a 3K twill data sheet](https://customisedcomposites.squarespace.com/s/Technical-data-sheet-Veneer.pdf).
+
+## 2. Calculation
+
+### The model in one paragraph
+
+The arm is a cantilever from the edge of the sandwich to the motor. Two load cases act on its tip: **vertical**
+(thrust, a hard landing, a hit from above or below) and **side**, in the plane of the frame (an arm flown into a
+branch or a gate). For each one the code computes the peak stress, the stiffness, the natural frequency with the
+motor on the tip, and **the energy the arm absorbs before it fails**. A crash is an energy event, not a force, so that
+last number is the one that says how hard a hit the arm survives.
+
+### Step 1. Beam model: which section to take
+
+Compared with Stinger's arm (5 mm, 13 -> 11 mm), over the free part of the arm without the motor pad:
+
+| Variant | Mass | Load to failure, vertical / side | Stiffness | Frequency |
+|---|---|---|---|---|
+| 5 mm, just longer sandwich "legs" | -16 % | +9 % / +6 % | +39 % | +18 % |
+| 6 mm, 12 -> 10 mm | -4 % | +49 % / +15 % | +127 % | +51 % |
+| 6 mm, 14 -> 9.5 mm | +2 % | +74 % / +56 % | +149 % | +58 % |
+| 6 mm, 16 -> 9 mm | +14 % | +99 % / +104 % | +181 % | +68 % |
+
+Three conclusions:
+
+1. **Thickness pays more than width.** At the same mass, 6 mm against 5 mm is one and a half times as strong
+   vertically and more than twice as stiff.
+2. **A taper pays more than a straight bar.** The bending moment falls from the sandwich to the motor; material that
+   stands where the moment is small is dead weight.
+3. **Longer sandwich "legs" are almost free.** The outer arm bolt moved from 30 to 36 mm: the free length drops from
+   55.9 to 49.1 mm, and every stress drops by a tenth.
+
+### Step 2. Finite elements: a check on the real shape
+
+The real 3D arm, quadratic tetrahedra of 1.6 mm, an orthotropic material (fibres along and across the arm). The part
+under the plates is clamped on both faces, and the force goes into the walls of the four motor-screw holes.
+
+FEA found what the beam model missed: under a side hit the weak spot was **not the root but the 9 mm neck in front of
+the motor**, at 0.25 MPa per newton by FEA, against 0.19 near the sandwich by the beam estimate. The neck was widened
+to 10.5 mm, and now the most loaded spot has moved to the middle of the free part:
+
+![Side load](exports/analysis/stress_side.png)
+
+*Side load at the failure limit, as a share of the allowable stress. Both edges are loaded evenly from the sandwich to
+the neck: all of the material is working.*
+
+![Vertical load](exports/analysis/stress_vertical.png)
+
+*Vertical load: the peak is at the edge of the sandwich, exactly where the arm is widest.*
+
+### Result
+
+Both arms computed by the same code on the same mesh:
+
+| | Stinger | **Dart** | Change |
+|---|---|---|---|
+| Arm mass | 14.6 g | 17.6 g | +21 % |
+| Vertical load to failure | 597 N | **1056 N** | +77 % |
+| Side load to failure | 1514 N | **2806 N** | +85 % |
+| Vertical stiffness | 119 N/mm | **305 N/mm** | +156 % |
+| Side stiffness | 580 N/mm | **1182 N/mm** | +104 % |
+| First natural frequency | 251 Hz | **396 Hz** | +58 % |
+| Energy to failure, vertical | 1.50 J | 1.83 J | +22 % |
+| Energy to failure, side | 1.98 J | 3.33 J | +69 % |
+
+The raw numbers are in [`exports/analysis/analysis.json`](exports/analysis/analysis.json).
+
+### What this means, and what it does not
+
+- **The relative numbers are solid.** "77 % stronger than Stinger's arm" compares two shapes by one method on one mesh.
+- **The absolute ones are not.** 1056 N is for an allowable stress of 600 MPa. A real plate can manage 450 MPa or
+  850 MPa: it depends on the fibre, the resin and the lay-up. Nothing has been tested.
+- **Peaks at the edge of the clamp** are an artefact of the perfectly rigid clamp in the model. That is why the stress
+  is taken as the level exceeded by only 0.5 % of the volume.
+- **Only the arm is calculated.** Plates, bolted joints, fatigue and delamination were not.
+- **Fibre direction is critical.** An arm cut at 45 degrees to the weave will be several times weaker than these
+  numbers.
+
+## 3. How the frame is built
+
+![The carbon parts](exports/renders/cut_sheet.png)
+
+Left to right: bottom skin, top plate, deck (the upper skin), arm, nose core and tail core.
+
+### A sandwich floor
+
+Instead of one 3 mm plate, two thin ones (2 mm below, 1.5 mm above), 6 mm apart. Between them:
+
+- in the centre, the roots of the four arms;
+- in the nose and the tail, **cores**: 6 mm frames cut from the same sheet as the arms.
+
+Everything is bolted through. Why:
+
+- **Stiffness.** The second moment of area of two separated skins (3.5 mm of carbon in total) is about 20 times that
+  of a single 3 mm plate. That is a calculated upper bound: a bolted joint delivers only part of it, because the skins
+  slip a little against each other. How much exactly has not been measured.
+- **The nose.** The front edge is not two thin edges but a solid 9.5 mm slab: two skins with the core between them.
+- **A flat deck.** The stack, the VTX and the camera stand on one level, and all eight standoffs are the same.
+
+The bottom skin is open under both bays: less weight, and the VTX screws are reachable from below.
+
+### The arm
+
+![The frame](exports/renders/frame.png)
+
+- The shape is a spear: it widens to the edge of the sandwich (16 mm), then tapers straight to a 10.5 mm neck.
+- The free part has no hole and no cut-out at all.
+- Both bolts and the stack-bolt slot lie on the arm's axis: in side bending that is the neutral line, so the holes
+  barely weaken the section.
+- As on Stinger, an arm comes out without dismantling the stack (an open slot), and the roots butt against each other.
+- Four 5.5 mm holes under the motor base take about a gram out of each arm, where the carbon carries almost nothing.
+
+### Heights
+
+| Layer | Z, mm |
+|---|---|
+| Bottom skin | 0 - 2 |
+| Arms and cores | 2 - 8 |
+| Deck | 8 - 9.5 |
+| Standoffs (28 mm) | 9.5 - 37.5 |
+| Top plate | 37.5 - 39.5 |
+
+## 4. What to order
+
+### Carbon
+
+Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and lines), STEP and STL.
+
+| Part | Qty | Thickness, mm | Size, mm | Mass, g |
+|---|---|---|---|---|
+| `plate_bottom_2mm` | 1 | 2.0 | 100 x 163 | 20.7 |
+| `plate_mid_1.5mm` (the deck) | 1 | 1.5 | 100 x 163 | 19.6 |
+| `plate_top_2mm` | 1 | 2.0 | 66 x 154 | 17.2 |
+| `arm_6mm_x4` | 4 | 6.0 | 128 x 32 | 17.6 |
+| `core_nose_6mm` | 1 | 6.0 | 48 x 31 | 4.0 |
+| `core_tail_6mm` | 1 | 6.0 | 48 x 22 | 3.4 |
+
+> [!IMPORTANT]
+> **Tell the shop: lay the arms out along the fibres of the weave.** Inside radii are at least 1 mm, carbon webs at
+> least 2.5 mm.
+
+### Hardware
+
+| What | Qty | Where |
+|---|---|---|
+| M3x28 standoff, 5 mm round | 8 | all on the deck |
+| M3x30 + nut (comes with the stack) | 4 | stack bolts, through the 9.5 mm floor |
+| M3x16 | 8 | inner arm bolts (4) and nose and tail bolts (4): from below through the floor into the standoffs |
+| M3x14 + nyloc | 4 | outer arm bolts (M3x16 if you fit the feet) |
+| M3x8 | 8 | top plate |
+| **M3x10** | 16 | motors. The arm is 6 mm: M3x8 leaves only 2 mm of thread in the motor. **Check your motor's thread depth** |
+
+## 5. Printed parts (TPU)
+
+![The printed kit](exports/renders/accessories.png)
+
+Files are in [`exports/print/`](exports/print), already in print orientation, no supports.
+
+| Part | Qty | Mass, g | What it is |
+|---|---|---|---|
+| `skirt_left/right` | 1 each | 5.9 | side panels with upright "gills" (8 slots, 3 mm); snap onto the four standoffs from outside |
+| `camera_mount_19` / `_22` | 1 | 4.2 / 3.8 | camera mount on the front standoffs, 15-45 degree tilt |
+| `nose_shoe` | 1 | 6.5 | nose bumper: a floor and a wall round the edge of the floor, on the two front bolts |
+| `arm_guard` | 4 | 3.1 | arm-tip guard; the motor screws bear on carbon, not on TPU |
+| `tail_mount` | 1 | 3.9 | the VTX antenna's SMA at 40 degrees |
+| `antenna_clip` | 1 | 1.5 | the receiver's T antenna on the rear right arm, away from the VTX antenna |
+| `foot` | 4 | 0.6 | feet under the tips of the sandwich legs: the lowest points, so the quad stands level |
+| `battery_pad` | 1 | 4.7 | battery pad, four pegs in the top plate's slots |
+| `wire_clip` | 4 | 0.6 | motor-wire clips |
+| `gopro_mount` | 1 | 9.1 | action-camera mount |
+| `gps_mount` **or** `xt60_mount` | 1 | 2.7 / 2.5 | GPS tray or XT60 holder: fit one of the two |
+
+Print: TPU 95A, 0.4 mm nozzle, 0.2 mm layers, 4 perimeters. The side panels print top edge down.
+
+![Rear view](exports/renders/complete_rear.png)
+
+The bays are 7 mm shorter than Stinger's (every standoff is 28 mm, all of them on the deck), so the engine's camera
+mount is built here with a thinner, 1.2 mm cradle floor: a 22 mm camera needs it.
+
+> [!CAUTION]
+> Props off on the bench, LiPos charged and stored with care, and fly where your local rules allow it.
+
+## 6. Code
+
+Dart runs on the Stinger engine but with its own dimensions: the `dart` package calls `params.configure()` and supplies
+its own profiles and parts list. So all 59 geometric checks of the engine apply here too.
+
+```sh
+cd frames/dart
+uv sync
+uv run dart check                     # geometry: bolts, props, electronics, webs, printing
+uv run dart analyse                   # the arm calculation: beam model + FEA
+FREECAD_CMD=/path/to/FreeCAD uv run dart export   # exports/ (the .FCStd only if FreeCAD is found)
+xvfb-run -a uv run dart render        # exports/renders/ and GALLERY.md
+uv run pytest -q
+```
+
+FEA needs `gmsh` and `scikit-fem` (installed by `uv sync`) and the system library `libGLU`
+(`apt install libglu1-mesa`). Without them, `analyse` computes the beam model only.
+
+Want another section? Change the numbers in [`src/dart/sizing.py`](src/dart/sizing.py) and run `analyse`.
+
+## What is verified and what is not
+
+**Verified:** no parts intersect; every bolt passes through all of its layers; the body and the accessories stay at
+least 2.5 mm outside the prop discs; the stack, both VTX sizes, the 19 and 22 mm cameras over their whole tilt range,
+and the battery all fit; every printed part rests on the bed and prints without supports.
+
+**Not verified:** everything in [What this means, and what it does not](#what-this-means-and-what-it-does-not); TPU fits
+on your printer; the USB position on your particular flight-controller revision (`GATE_Y` in the side panel).
+
+## What is in `exports/`
+
+```
+exports/
+  cnc/            DXF + STEP + STL of the carbon parts
+  print/          stl/ 3mf/ step/ of the printed parts, in print orientation
+  assembly/       Dart-5inch.FCStd (FreeCAD), dart_frame.step/.stl, dart_complete.step/.stl
+  analysis/       analysis.json and the stress plots of the arm
+  renders/        overview images, parts/ (every part on its own), installed/ (every printed part in place)
+  GALLERY.md      every image on one page
+  manifest.json   dimensions, masses, hole tables, bill of materials, the result of every check
+```
+
+## Licence
+
+Code: [GPL-3.0-or-later](../../LICENSE). Design files and exports (DXF, STEP, STL, 3MF, FCStd, renders):
+[CERN-OHL-S-2.0](../../LICENSE-HARDWARE).

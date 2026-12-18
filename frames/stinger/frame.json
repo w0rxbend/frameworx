@@ -1,0 +1,128 @@
+{
+  "slug": "stinger",
+  "name": "Stinger",
+  "size_label": "5\"",
+  "display_name": "Stinger 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 225,
+  "collection": "stinger",
+  "engine": "engine",
+  "package": "stinger",
+  "cli": "stinger",
+  "role": "5-inch, bee style; home of the Stinger engine",
+  "summary": "The first frame of the collection: SpeedyBee F405, analog VTX, TPU accessories, scalloped carbon plates. Its code is the engine eight other frames are built on.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "The first frame, and the engine under eight others.",
+  "highlights": [
+    "Wide-X 225 mm with 116 g of carbon, props up to 5.1\"",
+    "An arm comes out with two bolts, without touching the stack",
+    "Twelve kinds of TPU parts, every one printable without supports",
+    "Its code is the Stinger engine that eight more frames run on"
+  ],
+  "specs": {
+    "Layout": "Wide-X",
+    "Wheelbase": "225 mm",
+    "Props": "5.1\"",
+    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
+    "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
+    "Camera": "19 mm micro / 22 mm mini",
+    "Arms": "5 mm x 4",
+    "Carbon": "116.1 g",
+    "Standoffs": "8 x M3 (28 / 35 mm)",
+    "Battery bay": "38 x 78 x 40 mm",
+    "Printed kit": "61 g TPU"
+  },
+  "accent": "#F7C21A",
+  "materials": [
+    "Carbon fibre plate, 2 / 2.5 / 5 mm",
+    "TPU 95A printed kit",
+    "M3 aluminium standoffs, 5 mm round"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Bee stripes, yellow TPU, props on: the frame that started it all."
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From the rear: the tail mount carries the SMA and the T antenna."
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: wide-X, 225 mm motor to motor."
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side view: a 28 mm tall stack bay between the plates."
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: a 19 mm camera on its TPU mount, plus the nose bumper."
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: bottom plate, four identical arms, mid plate, standoffs, top plate."
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Five carbon parts as the CNC shop sees them."
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The whole TPU kit, laid out."
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA of the arm under a vertical load: the baseline every later arm is measured against."
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_bottom_2.5mm.dxf",
+      "exports/cnc/plate_mid_2mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/arm_5mm_x4.dxf",
+      "exports/cnc/brace_2mm_x2.dxf"
+    ],
+    "print": [
+      "exports/print/stl/side_panel_right.stl",
+      "exports/print/stl/side_panel_left.stl",
+      "exports/print/stl/camera_mount_19.stl",
+      "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/nose_bumper.stl",
+      "exports/print/stl/arm_guard.stl",
+      "exports/print/stl/tail_mount.stl",
+      "exports/print/stl/gopro_mount.stl",
+      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/xt60_mount.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/cap_holder.stl",
+      "exports/print/stl/wire_clip.stl",
+      "exports/print/stl/brace_skid.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Stinger-5inch.FCStd",
+      "exports/assembly/stinger_frame.step",
+      "exports/assembly/stinger_frame.stl",
+      "exports/assembly/stinger_complete.step",
+      "exports/assembly/stinger_complete.stl"
+    ]
+  },
+  "lineage": [],
+  "verified": {
+    "checks": "56/56 frame checks, 14/14 printed parts",
+    "tests": 26,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "wide-x",
+    "analog",
+    "speedybee-f405",
+    "tpu-kit",
+    "scalloped",
+    "engine"
+  ]
+}

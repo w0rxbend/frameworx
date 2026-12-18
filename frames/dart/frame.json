@@ -1,0 +1,135 @@
+{
+  "slug": "dart",
+  "name": "Dart",
+  "size_label": "5\"",
+  "display_name": "Dart 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 225,
+  "collection": "stinger",
+  "engine": "stinger",
+  "package": "dart",
+  "cli": "dart",
+  "role": "5-inch, sized by calculation",
+  "summary": "Straight lines, arm sections taken from the calculation, nothing added for looks.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A five-inch that did the maths before the carbon.",
+  "highlights": [
+    "6 mm arms sized by a beam model and checked by FEA",
+    "Against Stinger's arm: +77 % vertical load, +85 % side load",
+    "First natural frequency up from 251 Hz to 396 Hz",
+    "Sandwich floor: two thin skins with the arms and cores between them",
+    "Eight identical M3x28 standoffs on one flat deck"
+  ],
+  "specs": {
+    "Layout": "Wide-X",
+    "Wheelbase": "225 mm",
+    "Props": "5.1\"",
+    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
+    "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
+    "Camera": "19 mm micro / 22 mm mini",
+    "Arms": "6 mm x 4",
+    "Carbon": "135.4 g",
+    "Standoffs": "8 x M3 (28 mm)",
+    "Battery bay": "38 x 78 x 40 mm",
+    "Printed kit": "62 g TPU"
+  },
+  "accent": "#1A9EDB",
+  "materials": [
+    "Carbon fibre plate, 1.5 / 2 / 6 mm",
+    "TPU 95A printed kit",
+    "M3 aluminium standoffs, 5 mm round"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Dart: straight lines, one fillet radius, one cut-out motif."
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From the rear: skirts with upright gills."
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the spear-shaped arms."
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The bare frame: arms widest where the sandwich lets go of them."
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: two skins, four arms and two cores make the floor."
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Six carbon parts; cut the arms along the fibres."
+    },
+    {
+      "file": "exports/analysis/stress_side.png",
+      "caption": "FEA, side load: both edges loaded evenly from the sandwich to the neck."
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA, vertical load: the peak sits where the arm is widest."
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The TPU kit."
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/arm_6mm_x4.dxf",
+      "exports/cnc/core_nose_6mm.dxf",
+      "exports/cnc/core_tail_6mm.dxf"
+    ],
+    "print": [
+      "exports/print/stl/skirt_right.stl",
+      "exports/print/stl/skirt_left.stl",
+      "exports/print/stl/camera_mount_19.stl",
+      "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/nose_shoe.stl",
+      "exports/print/stl/arm_guard.stl",
+      "exports/print/stl/tail_mount.stl",
+      "exports/print/stl/foot.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/antenna_clip.stl",
+      "exports/print/stl/wire_clip.stl",
+      "exports/print/stl/gopro_mount.stl",
+      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/xt60_mount.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Dart-5inch.FCStd",
+      "exports/assembly/dart_frame.step",
+      "exports/assembly/dart_frame.stl",
+      "exports/assembly/dart_complete.step",
+      "exports/assembly/dart_complete.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "stinger",
+      "relation": "electronics and engine from; arm sized against"
+    }
+  ],
+  "verified": {
+    "checks": "59/59 frame checks, 14/14 printed parts",
+    "tests": 20,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "wide-x",
+    "analog",
+    "speedybee-f405",
+    "fea-sized",
+    "sandwich-floor",
+    "tpu-kit"
+  ]
+}

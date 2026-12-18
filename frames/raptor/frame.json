@@ -1,0 +1,149 @@
+{
+  "slug": "raptor",
+  "name": "Raptor",
+  "size_label": "7\"",
+  "display_name": "Raptor 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 328,
+  "collection": "stinger",
+  "engine": "stinger",
+  "package": "raptor",
+  "cli": "raptor",
+  "role": "7-inch computer-vision carrier",
+  "summary": "A bay for a single-board computer and a servo camera turret that tilts from the horizon to straight down.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Seven inches, a Pi on board, and a camera that looks down.",
+  "highlights": [
+    "Servo turret tilts a vision camera from +15 to -90 degrees",
+    "Rear bay for a Raspberry Pi 3/4/5 or Radxa ROCK, 12 mm free above it",
+    "8 mm arms moved the first natural frequency from 203 Hz to 310 Hz",
+    "Four 45 mm talons keep the turret off the ground"
+  ],
+  "specs": {
+    "Layout": "Wide-X",
+    "Wheelbase": "328 mm",
+    "Props": "7\"",
+    "Motors": "2806.5 / 2807 (19 x 19 M3)",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
+    "Companion computer": "Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C",
+    "Turret": "+15 to -90 deg, 9 g servo",
+    "Arms": "8 mm x 4",
+    "Carbon": "316.5 g",
+    "Standoffs": "14 x M3 (35 mm)",
+    "Battery bay": "46 x 140 x 46 mm",
+    "Printed kit": "122 g TPU + 17 g PETG"
+  },
+  "accent": "#8CF21A",
+  "materials": [
+    "Carbon fibre plate, 1.5 / 2 / 3 / 8 mm",
+    "TPU 95A panels and talons",
+    "PETG turret",
+    "M3 aluminium standoffs, 5 mm round"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Raptor: acid-green talons, drip-slotted panels, a turret under the chin."
+    },
+    {
+      "file": "exports/renders/turret.png",
+      "caption": "The chin turret: a 9 g servo tilts the camera from the horizon to straight down."
+    },
+    {
+      "file": "exports/renders/stance.png",
+      "caption": "On four talons, the turret always clear of the ground."
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "The rear panels carry the RAPTOR tag; the arrow tail guards the USB plugs."
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: three bays in a row on one deck."
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side view: 35 mm tall bays behind raked panels."
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: two skins, 8 mm arms, cores and pucks, 3 mm braces, top plate."
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Eight carbon parts in four thicknesses."
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The printed kit: panels, turret, talons, trays and mounts."
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA of the chosen 8 mm arm under a vertical load."
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/arm_8mm_x4.dxf",
+      "exports/cnc/brace_3mm_x2.dxf",
+      "exports/cnc/core_nose_8mm.dxf",
+      "exports/cnc/core_tail_8mm.dxf",
+      "exports/cnc/puck_8mm_x4.dxf"
+    ],
+    "print": [
+      "exports/print/stl/panel_front_right.stl",
+      "exports/print/stl/panel_front_left.stl",
+      "exports/print/stl/panel_rear_right.stl",
+      "exports/print/stl/panel_rear_left.stl",
+      "exports/print/stl/turret_bracket.stl",
+      "exports/print/stl/turret_cradle.stl",
+      "exports/print/stl/turret_spacer.stl",
+      "exports/print/stl/talon_front.stl",
+      "exports/print/stl/talon_rear.stl",
+      "exports/print/stl/sbc_tray.stl",
+      "exports/print/stl/sbc_tray_zero.stl",
+      "exports/print/stl/camera_mount_19.stl",
+      "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/crown.stl",
+      "exports/print/stl/arm_guard.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/wire_clip.stl",
+      "exports/print/stl/gopro_mount.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Raptor-7inch.FCStd",
+      "exports/assembly/raptor_frame.step",
+      "exports/assembly/raptor_frame.stl",
+      "exports/assembly/raptor_complete.step",
+      "exports/assembly/raptor_complete.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "stinger",
+      "relation": "runs on the engine of"
+    },
+    {
+      "slug": "dart",
+      "relation": "sandwich floor and arm-sizing method from"
+    }
+  ],
+  "verified": {
+    "checks": "85/85 frame checks, 18/18 printed parts",
+    "tests": 30,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "7-inch",
+    "wide-x",
+    "computer-vision",
+    "companion-computer",
+    "servo-turret",
+    "6s",
+    "fea-sized"
+  ]
+}

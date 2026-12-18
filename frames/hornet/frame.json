@@ -1,0 +1,132 @@
+{
+  "slug": "hornet",
+  "name": "Hornet",
+  "size_label": "5\"",
+  "display_name": "Hornet 5\"",
+  "size_in": 5,
+  "props_in": 5.1,
+  "wheelbase_mm": 225,
+  "collection": "stinger",
+  "engine": "stinger",
+  "package": "hornet",
+  "cli": "hornet",
+  "role": "5-inch, the stylish Stinger",
+  "summary": "The same hard points as Stinger in a new look: fishbone windows, a barbed tail, a two-colour TPU set.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Same hard points as Stinger. Way more attitude.",
+  "highlights": [
+    "Every hole exactly where Stinger has it: same electronics, same checks",
+    "Swept wings, fishbone windows, a forked nose and a barbed stinger",
+    "Two-colour TPU kit: orange parts carry the look, black parts do the chores",
+    "123 g of carbon, 56/56 frame checks passed"
+  ],
+  "specs": {
+    "Layout": "Wide-X",
+    "Wheelbase": "225 mm",
+    "Props": "5.1\"",
+    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
+    "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
+    "Camera": "19 mm micro / 22 mm mini",
+    "Arms": "5 mm x 4",
+    "Carbon": "123.3 g",
+    "Standoffs": "8 x M3 (28 / 35 mm)",
+    "Battery bay": "38 x 78 x 40 mm",
+    "Printed kit": "69 g TPU"
+  },
+  "accent": "#FF6B0A",
+  "materials": [
+    "Carbon fibre plate, 2 / 2.5 / 5 mm",
+    "TPU 95A in two colours",
+    "M3 aluminium standoffs, 5 mm round"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Hornet: wasp waist, swept wings, orange claws."
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "Twin canted fins flank the antenna at the tail."
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the swept-back wings hide the side pods."
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side view: V-shaped pods with a row of shark teeth."
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The jaws: camera mount and bumper in one TPU piece."
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The bare frame: fishbone along a solid spine."
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the same stack-up as Stinger, new outlines."
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Five carbon parts, every bolt on Stinger's hard points."
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The two-colour TPU kit."
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_bottom_2.5mm.dxf",
+      "exports/cnc/plate_mid_2mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/arm_5mm_x4.dxf",
+      "exports/cnc/brace_2mm_x2.dxf"
+    ],
+    "print": [
+      "exports/print/stl/head_19.stl",
+      "exports/print/stl/head_22.stl",
+      "exports/print/stl/side_pod_right.stl",
+      "exports/print/stl/side_pod_left.stl",
+      "exports/print/stl/tail_fins.stl",
+      "exports/print/stl/claw.stl",
+      "exports/print/stl/stripe_pad.stl",
+      "exports/print/stl/gopro_mount.stl",
+      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/xt60_mount.stl",
+      "exports/print/stl/cap_holder.stl",
+      "exports/print/stl/wire_clip.stl",
+      "exports/print/stl/brace_skid.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Hornet-5inch.FCStd",
+      "exports/assembly/hornet_frame.step",
+      "exports/assembly/hornet_frame.stl",
+      "exports/assembly/hornet_complete.step",
+      "exports/assembly/hornet_complete.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "stinger",
+      "relation": "hard points, stack-up and engine shared with"
+    }
+  ],
+  "verified": {
+    "checks": "56/56 frame checks, 13/13 printed parts",
+    "tests": 17,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "5-inch",
+    "wide-x",
+    "analog",
+    "speedybee-f405",
+    "tpu-kit",
+    "two-tone",
+    "styled"
+  ]
+}

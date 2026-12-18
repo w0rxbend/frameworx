@@ -1,0 +1,137 @@
+{
+  "slug": "orb",
+  "name": "Orb",
+  "size_label": "7\"",
+  "display_name": "Orb 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 354,
+  "collection": "stinger",
+  "engine": "stinger",
+  "package": "orb",
+  "cli": "orb",
+  "role": "7-inch cargo",
+  "summary": "A round drum body, payload under the belly, a ring bumper all round, mounts for a Pi Zero or Radxa.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A round cargo hauler that keeps its load out of the wash.",
+  "highlights": [
+    "True-X 354 mm with a 160 mm round body and a barrel hull",
+    "Cargo plate with 21 captive M3 nuts, two strap slots and a servo release",
+    "Only 4.9 % of the prop disc area has carbon under it",
+    "Legs clear a 90 x 90 x 45 mm load; bay for a Raspberry Pi Zero or Radxa Zero"
+  ],
+  "specs": {
+    "Layout": "True-X",
+    "Wheelbase": "354 mm",
+    "Props": "7\"",
+    "Motors": "2806.5 / 2807 (19 x 19 M3)",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
+    "Companion computer": "Zero size (Raspberry Pi Zero, Radxa Zero)",
+    "Cargo": "21 x M3 nuts on a 15 mm grid",
+    "Arms": "8 mm x 4",
+    "Carbon": "300.6 g",
+    "Standoffs": "14 x M3 (35 mm)",
+    "Battery bay": "46 x 132 x 46 mm",
+    "Printed kit": "201 g TPU + 33 g PETG"
+  },
+  "accent": "#ED6B1A",
+  "materials": [
+    "Carbon fibre plate, 1.5 / 2 / 8 mm",
+    "TPU 95A hull, bumper and legs",
+    "PETG cargo plate and release",
+    "M3 aluminium standoffs, 5 mm round"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Orb: a light-grey barrel hull on a true X, one orange marking colour."
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "The belly: a cargo plate with 21 captive nuts, in the rotor-free circle."
+    },
+    {
+      "file": "exports/renders/stance.png",
+      "caption": "Standing on four 60 mm legs, room for a 45 mm tall load."
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the round 160 mm base and the gills over the side bays."
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "Side view: the barrel panels lean in 40 degrees top and bottom."
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: bottom skin, four 8 mm arms, ten pucks, deck and top plate."
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "The carbon: three plates, four 8 mm arms, ten pucks."
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "The printed kit: hull panels, bumper, legs, cargo plate and more."
+    },
+    {
+      "file": "exports/analysis/stress_vertical.png",
+      "caption": "FEA of the 8 mm arm under a vertical load."
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/plate_bottom_2mm.dxf",
+      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_top_2mm.dxf",
+      "exports/cnc/arm_8mm_x4.dxf",
+      "exports/cnc/puck_8mm_x10.dxf"
+    ],
+    "print": [
+      "exports/print/stl/hull_a.stl",
+      "exports/print/stl/hull_b.stl",
+      "exports/print/stl/bumper.stl",
+      "exports/print/stl/leg.stl",
+      "exports/print/stl/cargo_plate.stl",
+      "exports/print/stl/cargo_hook.stl",
+      "exports/print/stl/sbc_tray.stl",
+      "exports/print/stl/camera_mount_19.stl",
+      "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/perch.stl",
+      "exports/print/stl/arm_guard.stl",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/wire_clip.stl"
+    ],
+    "assembly": [
+      "exports/assembly/Orb-7inch.FCStd",
+      "exports/assembly/orb_frame.step",
+      "exports/assembly/orb_frame.stl",
+      "exports/assembly/orb_complete.step",
+      "exports/assembly/orb_complete.stl"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "stinger",
+      "relation": "runs on the engine of"
+    },
+    {
+      "slug": "raptor",
+      "relation": "8 mm arm section taken from"
+    }
+  ],
+  "verified": {
+    "checks": "80/80 frame checks, 13/13 printed parts",
+    "tests": 25,
+    "date": "2026-12-18"
+  },
+  "tags": [
+    "7-inch",
+    "true-x",
+    "cargo",
+    "6s",
+    "companion-computer",
+    "fea-sized",
+    "round"
+  ]
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hornet"
+version = "0.1.0"
+description = "Hornet 5-inch FPV frame: the Stinger hard points in a swept, hornet-styled body with its own TPU set"
+requires-python = ">=3.12,<3.13"
+dependencies = ["stinger"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10"]
+
+[project.scripts]
+hornet = "hornet.__main__:main"
+
+[tool.uv.sources]
+stinger = { path = "../stinger", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hornet"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
