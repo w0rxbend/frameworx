@@ -8,29 +8,29 @@
  "bbox": {
   "min": [
    -202.9,
-   -58.87,
+   -59.62,
    -194.9
   ],
   "max": [
    202.9,
-   58.87,
+   59.62,
    194.9
   ]
  },
  "bbox_exploded": {
   "min": [
    -237.1,
-   -121.79,
+   -122.54,
    -226.69
   ],
   "max": [
    237.06,
-   242.67,
+   244.92,
    226.69
   ]
  },
- "triangles": 39000,
- "bytes": 276304,
+ "triangles": 82216,
+ "bytes": 492780,
  "compression": "meshopt",
  "parts": [
   {
@@ -60,7 +60,7 @@
    "material": "carbon",
    "explode": [
     0,
-    94.03,
+    95.53,
     0
    ],
    "role": "core",
@@ -181,7 +181,7 @@
    "material": "shell",
    "explode": [
     0,
-    82.24,
+    83.74,
     0
    ],
    "role": "core",
@@ -203,7 +203,7 @@
    "material": "accent",
    "explode": [
     0,
-    121.56,
+    123.06,
     0
    ],
    "role": "core",
@@ -214,7 +214,7 @@
    "material": "shell",
    "explode": [
     0,
-    23.6,
+    48.01,
     0
    ],
    "role": "core",
@@ -225,7 +225,7 @@
    "material": "shell",
    "explode": [
     0,
-    23.6,
+    48.01,
     0
    ],
    "role": "core",
@@ -236,7 +236,7 @@
    "material": "shell",
    "explode": [
     0,
-    23.6,
+    48.01,
     0
    ],
    "role": "core",
@@ -247,7 +247,7 @@
    "material": "shell",
    "explode": [
     0,
-    23.6,
+    48.01,
     0
    ],
    "role": "core",
@@ -346,7 +346,7 @@
    "material": "dark",
    "explode": [
     0,
-    82.24,
+    83.74,
     0
    ],
    "role": "core",
@@ -357,7 +357,7 @@
    "material": "dark",
    "explode": [
     0,
-    82.24,
+    83.74,
     0
    ],
    "role": "core",
@@ -401,7 +401,7 @@
    "material": "soft",
    "explode": [
     0,
-    109.77,
+    111.27,
     0
    ],
    "role": "core",
@@ -412,7 +412,7 @@
    "material": "pcb",
    "explode": [
     0,
-    41.95,
+    38.15,
     0
    ],
    "role": "core",
@@ -445,7 +445,7 @@
    "material": "pcb",
    "explode": [
     0,
-    22.47,
+    20.79,
     0
    ],
    "role": "core",
@@ -478,7 +478,7 @@
    "material": "battery",
    "explode": [
     0,
-    186.94,
+    188.44,
     0
    ],
    "role": "battery",
@@ -500,7 +500,7 @@
    "material": "pcb",
    "explode": [
     0,
-    143.36,
+    144.86,
     0
    ],
    "role": "core",
@@ -508,17 +508,6 @@
   },
   {
    "name": "motor_front_right",
-   "material": "motor",
-   "explode": [
-    -34.2,
-    46.7,
-    31.8
-   ],
-   "role": "motor",
-   "group": "gear"
-  },
-  {
-   "name": "motor_screws_front_right",
    "material": "motor",
    "explode": [
     -34.2,
@@ -551,17 +540,6 @@
    "group": "gear"
   },
   {
-   "name": "motor_screws_front_left",
-   "material": "motor",
-   "explode": [
-    34.2,
-    46.7,
-    31.8
-   ],
-   "role": "motor",
-   "group": "gear"
-  },
-  {
    "name": "prop_front_left",
    "material": "prop",
    "explode": [
@@ -574,17 +552,6 @@
   },
   {
    "name": "motor_rear_right",
-   "material": "motor",
-   "explode": [
-    -34.2,
-    46.7,
-    -31.8
-   ],
-   "role": "motor",
-   "group": "gear"
-  },
-  {
-   "name": "motor_screws_rear_right",
    "material": "motor",
    "explode": [
     -34.2,
@@ -617,17 +584,6 @@
    "group": "gear"
   },
   {
-   "name": "motor_screws_rear_left",
-   "material": "motor",
-   "explode": [
-    34.2,
-    46.7,
-    -31.8
-   ],
-   "role": "motor",
-   "group": "gear"
-  },
-  {
    "name": "prop_rear_left",
    "material": "prop",
    "explode": [
@@ -637,6 +593,776 @@
    ],
    "role": "prop",
    "group": "gear"
+  },
+  {
+   "name": "hardware_1",
+   "material": "hardware",
+   "explode": [
+    -9.74,
+    20.79,
+    9.74
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_2",
+   "material": "hardware",
+   "explode": [
+    0,
+    57.65,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_3",
+   "material": "hardware",
+   "explode": [
+    9.74,
+    20.79,
+    9.74
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_4",
+   "material": "hardware",
+   "explode": [
+    0,
+    57.65,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_5",
+   "material": "hardware",
+   "explode": [
+    -9.74,
+    20.79,
+    -9.74
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_6",
+   "material": "hardware",
+   "explode": [
+    0,
+    57.65,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_7",
+   "material": "hardware",
+   "explode": [
+    9.74,
+    20.79,
+    -9.74
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_8",
+   "material": "hardware",
+   "explode": [
+    0,
+    57.65,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_9",
+   "material": "hardware",
+   "explode": [
+    -17.01,
+    20.79,
+    15.82
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_10",
+   "material": "hardware",
+   "explode": [
+    -33.55,
+    20.79,
+    31.2
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_11",
+   "material": "hardware",
+   "explode": [
+    17.01,
+    20.79,
+    15.82
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_12",
+   "material": "hardware",
+   "explode": [
+    33.55,
+    20.79,
+    31.2
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_13",
+   "material": "hardware",
+   "explode": [
+    -17.01,
+    20.79,
+    -15.82
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_14",
+   "material": "hardware",
+   "explode": [
+    -33.55,
+    20.79,
+    -31.2
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_15",
+   "material": "hardware",
+   "explode": [
+    17.01,
+    20.79,
+    -15.82
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_16",
+   "material": "hardware",
+   "explode": [
+    33.55,
+    20.79,
+    -31.2
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_17",
+   "material": "hardware",
+   "explode": [
+    0,
+    -13.32,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_18",
+   "material": "hardware",
+   "explode": [
+    -8.82,
+    58.79,
+    -31.27
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_19",
+   "material": "hardware",
+   "explode": [
+    0,
+    -13.32,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_20",
+   "material": "hardware",
+   "explode": [
+    8.82,
+    58.79,
+    -31.27
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_21",
+   "material": "hardware",
+   "explode": [
+    -32.32,
+    0,
+    33.71
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_22",
+   "material": "hardware",
+   "explode": [
+    -35.97,
+    0,
+    29.78
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_23",
+   "material": "hardware",
+   "explode": [
+    -32.07,
+    0,
+    33.95
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_24",
+   "material": "hardware",
+   "explode": [
+    -36.19,
+    0,
+    29.51
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_25",
+   "material": "hardware",
+   "explode": [
+    35.97,
+    0,
+    29.78
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_26",
+   "material": "hardware",
+   "explode": [
+    32.32,
+    0,
+    33.71
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_27",
+   "material": "hardware",
+   "explode": [
+    36.19,
+    0,
+    29.51
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_28",
+   "material": "hardware",
+   "explode": [
+    32.07,
+    0,
+    33.95
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_29",
+   "material": "hardware",
+   "explode": [
+    -35.97,
+    0,
+    -29.78
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_30",
+   "material": "hardware",
+   "explode": [
+    -32.32,
+    0,
+    -33.71
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_31",
+   "material": "hardware",
+   "explode": [
+    -36.19,
+    0,
+    -29.51
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_32",
+   "material": "hardware",
+   "explode": [
+    -32.07,
+    0,
+    -33.95
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_33",
+   "material": "hardware",
+   "explode": [
+    32.32,
+    0,
+    -33.71
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_34",
+   "material": "hardware",
+   "explode": [
+    35.97,
+    0,
+    -29.78
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_35",
+   "material": "hardware",
+   "explode": [
+    32.07,
+    0,
+    -33.95
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_36",
+   "material": "hardware",
+   "explode": [
+    36.19,
+    0,
+    -29.51
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_37",
+   "material": "hardware",
+   "explode": [
+    -28.3,
+    -9.72,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_38",
+   "material": "hardware",
+   "explode": [
+    28.3,
+    -9.72,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_39",
+   "material": "hardware",
+   "explode": [
+    -16.74,
+    -9.72,
+    35.91
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_40",
+   "material": "hardware",
+   "explode": [
+    16.74,
+    -9.72,
+    35.91
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_41",
+   "material": "hardware",
+   "explode": [
+    -16.2,
+    -9.72,
+    -37.91
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_42",
+   "material": "hardware",
+   "explode": [
+    16.2,
+    -9.72,
+    -37.91
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_43",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_44",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_45",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_46",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_47",
+   "material": "hardware",
+   "explode": [
+    -34.33,
+    -19.47,
+    31.66
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_48",
+   "material": "hardware",
+   "explode": [
+    -28.53,
+    -13.4,
+    36.97
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_49",
+   "material": "hardware",
+   "explode": [
+    -38.95,
+    -13.4,
+    25.77
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_50",
+   "material": "hardware",
+   "explode": [
+    34.07,
+    -19.47,
+    31.94
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_51",
+   "material": "hardware",
+   "explode": [
+    38.95,
+    -13.4,
+    25.77
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_52",
+   "material": "hardware",
+   "explode": [
+    28.53,
+    -13.4,
+    36.97
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_53",
+   "material": "hardware",
+   "explode": [
+    -34.07,
+    -19.47,
+    -31.94
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_54",
+   "material": "hardware",
+   "explode": [
+    -38.95,
+    -13.4,
+    -25.77
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_55",
+   "material": "hardware",
+   "explode": [
+    -28.53,
+    -13.4,
+    -36.97
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_56",
+   "material": "hardware",
+   "explode": [
+    34.33,
+    -19.47,
+    -31.66
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_57",
+   "material": "hardware",
+   "explode": [
+    28.53,
+    -13.4,
+    -36.97
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_58",
+   "material": "hardware",
+   "explode": [
+    38.95,
+    -13.4,
+    -25.77
+   ],
+   "role": "tip",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_59",
+   "material": "hardware",
+   "explode": [
+    -3.83,
+    -13.15,
+    27.36
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_60",
+   "material": "hardware",
+   "explode": [
+    3.83,
+    -13.15,
+    27.36
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_61",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_62",
+   "material": "hardware",
+   "explode": [
+    0,
+    41.95,
+    0
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_63",
+   "material": "hardware",
+   "explode": [
+    -4.4,
+    -13.15,
+    -23.12
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_64",
+   "material": "hardware",
+   "explode": [
+    4.4,
+    -13.15,
+    -23.12
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_65",
+   "material": "hardware",
+   "explode": [
+    -4.36,
+    -13.15,
+    -40.92
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_66",
+   "material": "hardware",
+   "explode": [
+    4.36,
+    -13.15,
+    -40.92
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_67",
+   "material": "hardware",
+   "explode": [
+    -3.29,
+    20.79,
+    19.76
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_68",
+   "material": "hardware",
+   "explode": [
+    -3.33,
+    20.79,
+    13.86
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_69",
+   "material": "hardware",
+   "explode": [
+    3.29,
+    20.79,
+    19.76
+   ],
+   "role": "core",
+   "group": "extra"
+  },
+  {
+   "name": "hardware_70",
+   "material": "hardware",
+   "explode": [
+    3.33,
+    20.79,
+    13.86
+   ],
+   "role": "core",
+   "group": "extra"
   }
  ],
  "materials": {
@@ -723,13 +1449,20 @@
    "metallic": 0,
    "roughness": 0.3,
    "opacity": 0.2
+  },
+  "hardware": {
+   "kind": "printed",
+   "color": "#ccd1d9",
+   "metallic": 0,
+   "roughness": 0.48,
+   "opacity": 1
   }
  },
  "camera": {
   "position": [
-   -534,
-   400.5,
-   667.5
+   -534.3,
+   400.7,
+   667.9
   ],
   "target": [
    0,
@@ -737,8 +1470,8 @@
    0
   ],
   "fov": 30,
-  "near": 18.88,
-  "far": 7551.9
+  "near": 18.89,
+  "far": 7555.9
  },
  "explode": {
   "units": "mm",
@@ -746,7 +1479,7 @@
   "how": "node.position += explode * t, t from 0 (assembled) to 1 (exploded)",
   "wheelbase_est_mm": 311.3,
   "lift_scale": 1.513,
-  "datum_z": 7.42
+  "datum_z": 7.7
  },
  "quantization": {
   "position_bits": 14,

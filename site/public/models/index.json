@@ -33,7 +33,7 @@
   "valkyrie",
   "vulcan"
  ],
- "total_bytes": 9744844,
+ "total_bytes": 12052588,
  "models": [
   {
    "slug": "apex",
@@ -50,9 +50,9 @@
    "name": "Badger 7\"",
    "file": "badger.glb",
    "meta": "badger.json",
-   "bytes": 244940,
-   "triangles": 33950,
-   "parts": 56,
+   "bytes": 492968,
+   "triangles": 82886,
+   "parts": 124,
    "compression": "meshopt"
   },
   {
@@ -60,9 +60,9 @@
    "name": "Blizzard 7\"",
    "file": "blizzard.glb",
    "meta": "blizzard.json",
-   "bytes": 246688,
-   "triangles": 34504,
-   "parts": 55,
+   "bytes": 454440,
+   "triangles": 78806,
+   "parts": 121,
    "compression": "meshopt"
   },
   {
@@ -70,9 +70,9 @@
    "name": "Comet 7\"",
    "file": "comet.glb",
    "meta": "comet.json",
-   "bytes": 187456,
-   "triangles": 29692,
-   "parts": 44,
+   "bytes": 460424,
+   "triangles": 77178,
+   "parts": 113,
    "compression": "meshopt"
   },
   {
@@ -110,9 +110,9 @@
    "name": "Eagle 7\"",
    "file": "eagle.glb",
    "meta": "eagle.json",
-   "bytes": 192988,
-   "triangles": 28070,
-   "parts": 45,
+   "bytes": 429596,
+   "triangles": 76610,
+   "parts": 116,
    "compression": "meshopt"
   },
   {
@@ -120,9 +120,9 @@
    "name": "Fastback 7\"",
    "file": "fastback.glb",
    "meta": "fastback.json",
-   "bytes": 266608,
-   "triangles": 37466,
-   "parts": 53,
+   "bytes": 482520,
+   "triangles": 79924,
+   "parts": 117,
    "compression": "meshopt"
   },
   {
@@ -130,9 +130,9 @@
    "name": "Griffin 7\"",
    "file": "griffin.glb",
    "meta": "griffin.json",
-   "bytes": 268012,
-   "triangles": 38112,
-   "parts": 56,
+   "bytes": 488848,
+   "triangles": 82764,
+   "parts": 124,
    "compression": "meshopt"
   },
   {
@@ -140,9 +140,9 @@
    "name": "Hawk 7\"",
    "file": "hawk.glb",
    "meta": "hawk.json",
-   "bytes": 247912,
-   "triangles": 34028,
-   "parts": 57,
+   "bytes": 464772,
+   "triangles": 79204,
+   "parts": 125,
    "compression": "meshopt"
   },
   {
@@ -170,9 +170,9 @@
    "name": "Mirage 7\"",
    "file": "mirage.glb",
    "meta": "mirage.json",
-   "bytes": 276304,
-   "triangles": 39000,
-   "parts": 55,
+   "bytes": 492780,
+   "triangles": 82216,
+   "parts": 121,
    "compression": "meshopt"
   },
   {
@@ -300,9 +300,9 @@
    "name": "Valkyrie 7\"",
    "file": "valkyrie.glb",
    "meta": "valkyrie.json",
-   "bytes": 193212,
-   "triangles": 28182,
-   "parts": 45,
+   "bytes": 441188,
+   "triangles": 77558,
+   "parts": 116,
    "compression": "meshopt"
   },
   {
@@ -310,9 +310,9 @@
    "name": "Vulcan 7\"",
    "file": "vulcan.glb",
    "meta": "vulcan.json",
-   "bytes": 246240,
-   "triangles": 34428,
-   "parts": 55,
+   "bytes": 470568,
+   "triangles": 79484,
+   "parts": 121,
    "compression": "meshopt"
   }
  ]
