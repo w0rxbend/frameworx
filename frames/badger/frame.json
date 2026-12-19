@@ -1,0 +1,159 @@
+{
+  "slug": "badger",
+  "name": "Badger",
+  "size_label": "7\"",
+  "display_name": "Badger 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 306.0,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "badger",
+  "cli": "badger",
+  "role": "7-inch rally-raid armor",
+  "summary": "Desert-sand rally-raid armor with flared fenders, a black TPU bull-bar and tall orange motor collars over four 8 mm carbon arms on a 3 mm floor; lands on TPU skis.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Rally-raid armor on 8 mm arms. The gravel can try.",
+  "highlights": [
+    "The thickest arms in the Armor Line: replaceable 8 mm carbon on a 3 mm floor, 306 mm true X",
+    "Sand PETG/ASA shell with flared lower flanks, orange roll-cage rails, a black TPU bull-bar",
+    "Lands on four TPU skis that run fore and aft; the belly rides 17 mm off the ground",
+    "Each arm takes 1341 N at the tip before it reaches its strength; first bending mode 206 Hz",
+    "38/38 skeleton checks, 13/13 printed parts at 7/7, no clashes, 32 tests"
+  ],
+  "specs": {
+    "Wheelbase": "306 mm, true X",
+    "Props": "7\", 38.6 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Arms": "8 mm carbon, 22 -> 14 mm taper, x4",
+    "Plates": "3 mm bottom, 2 mm clamp, 2.5 mm deck",
+    "Stack": "30.5 x 30.5 M3",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "Battery": "6S LiPo or 6S2P 21700, on the deck",
+    "Carbon mass": "248.7 g + 7.5 g standoffs",
+    "Printed shell": "13 parts, 24 pieces, <= 239.2 g solid",
+    "Belly clearance": "17 mm (TPU skis)"
+  },
+  "accent": "#E65C1A",
+  "materials": [
+    "Carbon fibre 8 mm arms (2 front + 2 rear)",
+    "Carbon fibre 3 mm bottom plate, 2 mm clamp plate, 2.5 mm top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA armor: sand shell, fairings and tail; orange roll-cage rails",
+    "TPU 95A motor collars, skis, black bull-bar, battery pad and camera shims"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the tail unit, GPS and raked SMA"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "From the side"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the open belly skirt and the four TPU skis"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the armor on its own"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the armor: the carbon sandwich inside"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: carbon sandwich and armor lifted apart"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton: floor, four arms, clamp plate, deck"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Cut sheet: every carbon part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/bottom_plate_3mm_x1.dxf",
+      "exports/cnc/clamp_plate_2mm_x1.dxf",
+      "exports/cnc/top_deck_2.5mm_x1.dxf",
+      "exports/cnc/arm_front_8mm_x2.dxf",
+      "exports/cnc/arm_rear_8mm_x2.dxf",
+      "exports/cnc/bottom_plate_3mm_x1.step",
+      "exports/cnc/clamp_plate_2mm_x1.step",
+      "exports/cnc/top_deck_2.5mm_x1.step",
+      "exports/cnc/arm_front_8mm_x2.step",
+      "exports/cnc/arm_rear_8mm_x2.step"
+    ],
+    "print": [
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/nose_bumper.3mf",
+      "exports/print/3mf/roof_rail.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/battery_pad.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Badger-7inch.FCStd",
+      "exports/assembly/badger_complete.step",
+      "exports/assembly/badger_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "griffin",
+      "relation": "Armor Line sibling: same skeleton outline, nose bumper and roof rails"
+    },
+    {
+      "slug": "vulcan",
+      "relation": "Armor Line sibling: same 3 mm floor and TPU landing skis"
+    },
+    {
+      "slug": "swift",
+      "relation": "engine template forked from the Shell Line code of"
+    }
+  ],
+  "verified": {
+    "checks": "38/38 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 32,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "armor-line",
+    "7-inch",
+    "true-x",
+    "sandwich-floor",
+    "6s",
+    "analog",
+    "gps",
+    "skis"
+  ]
+}

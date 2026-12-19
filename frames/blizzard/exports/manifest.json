@@ -1,0 +1,305 @@
+{
+ "name": "Blizzard 7-inch",
+ "style": "Aerospace orbiter",
+ "layout": "true X",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
+ "wheelbase": 300.0,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "tip_gap": 34.3
+ },
+ "motors": {
+  "front_right": [
+   106.066,
+   106.066
+  ],
+  "front_left": [
+   -106.066,
+   106.066
+  ],
+  "rear_right": [
+   106.066,
+   -106.066
+  ],
+  "rear_left": [
+   -106.066,
+   -106.066
+  ]
+ },
+ "heights_z": {
+  "bottom_plate": [
+   0.0,
+   2.5
+  ],
+  "arms": [
+   2.5,
+   8.5
+  ],
+  "clamp_plate": [
+   8.5,
+   10.5
+  ],
+  "deck": [
+   38.5,
+   40.5
+  ],
+  "waist_seam": 5.0,
+  "belly": -4.0,
+  "ground_skids": -18.0
+ },
+ "arm": {
+  "name": "taper 25 -> 15 mm, 6 mm (Blizzard)",
+  "mass": 16.1,
+  "k_vertical": 57.8,
+  "k_side": 523.3,
+  "f_vertical": 882.4,
+  "f_side": 2209.6,
+  "freq": 149.1
+ },
+ "body_clearance": 2.9,
+ "carbon": [
+  {
+   "part": "bottom_plate",
+   "file": "bottom_plate_2.5mm_x1",
+   "thickness": 2.5,
+   "qty": 1,
+   "area_mm2": 8542.9,
+   "mass_g": 33.1
+  },
+  {
+   "part": "clamp_plate",
+   "file": "clamp_plate_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 4602.5,
+   "mass_g": 14.3
+  },
+  {
+   "part": "top_deck",
+   "file": "top_deck_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 3594.0,
+   "mass_g": 11.1
+  },
+  {
+   "part": "arm_front",
+   "file": "arm_front_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3796.1,
+   "mass_g": 35.3
+  },
+  {
+   "part": "arm_rear",
+   "file": "arm_rear_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3745.3,
+   "mass_g": 34.8
+  }
+ ],
+ "carbon_mass_g": 198.7,
+ "printed": [
+  {
+   "part": "fuselage_top",
+   "title": "Orbiter upper fuselage",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 25.4,
+   "mass_g_solid": 32.3,
+   "size_mm": [
+    73.0,
+    166.4,
+    35.5
+   ],
+   "hardware": "",
+   "notes": "prints standing on its bottom rim; flat facets and 45-degree inner chamfers, no supports",
+   "in_assembly": true
+  },
+  {
+   "part": "thermal_belly",
+   "title": "Thermal belly tub",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 13.75,
+   "mass_g_solid": 17.5,
+   "size_mm": [
+    72.6,
+    166.0,
+    8.7
+   ],
+   "hardware": "",
+   "notes": "prints sole-down; wraps the bottom carbon plate",
+   "in_assembly": true
+  },
+  {
+   "part": "thermal_stripe",
+   "title": "Side thermal stripe (accent)",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.77,
+   "mass_g_solid": 1.0,
+   "size_mm": [
+    3.5,
+    53.6,
+    4.4
+   ],
+   "hardware": "",
+   "notes": "prints flat, in bright vermilion",
+   "in_assembly": true
+  },
+  {
+   "part": "dorsal_fin",
+   "title": "Dorsal fin (GPS + SMA + RX)",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.86,
+   "mass_g_solid": 8.7,
+   "size_mm": [
+    29.0,
+    30.5,
+    21.2
+   ],
+   "hardware": "",
+   "notes": "streamlined fin behind the battery: the M10 GPS, the SMA at 35 deg and two RX antenna channels",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing",
+   "title": "Arm fairing",
+   "qty": 4,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.87,
+   "mass_g_solid": 8.7,
+   "size_mm": [
+    62.0,
+    62.0,
+    14.1
+   ],
+   "hardware": "",
+   "notes": "covers the 6 mm arm and hides the motor wires in its channel",
+   "in_assembly": true
+  },
+  {
+   "part": "motor_pod",
+   "title": "Motor bumper cup",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 4.95,
+   "mass_g_solid": 6.0,
+   "size_mm": [
+    43.5,
+    43.5,
+    14.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "orbiter_skid",
+   "title": "Orbiter landing skid",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 8.36,
+   "mass_g_solid": 10.1,
+   "size_mm": [
+    20.2,
+    44.0,
+    19.0
+   ],
+   "hardware": "",
+   "notes": "prints on its side, no supports; holds the belly 14 mm off the ground",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.5,
+   "mass_g_solid": 1.9,
+   "size_mm": [
+    27.1,
+    12.0,
+    25.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.26,
+   "mass_g_solid": 0.3,
+   "size_mm": [
+    22.2,
+    8.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": false
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.3,
+   "mass_g_solid": 2.9,
+   "size_mm": [
+    28.8,
+    44.8,
+    7.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.72,
+   "mass_g_solid": 0.9,
+   "size_mm": [
+    16.0,
+    15.6,
+    6.4
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 8.54,
+   "mass_g_solid": 10.3,
+   "size_mm": [
+    46.0,
+    80.0,
+    2.6
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 176.3,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 58,
+  "gui": 1
+ }
+}

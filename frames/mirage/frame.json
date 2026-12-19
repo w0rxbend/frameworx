@@ -1,0 +1,158 @@
+{
+  "slug": "mirage",
+  "name": "Mirage",
+  "size_label": "7\"",
+  "display_name": "Mirage 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 311.3,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "mirage",
+  "cli": "mirage",
+  "role": "7-inch long-range cruiser",
+  "summary": "Pearl-ivory long-range cruiser on a 311.3 mm wide X: sky-blue side panniers and belly skirt, a gold dorsal tail bridge for the GPS and SMA, four 6.5 mm carbon arms.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "Long-range cruiser in pearl, sky blue and gold.",
+  "highlights": [
+    "Wide X: 311.3 mm wheelbase, motors 228 mm apart side to side and 212 mm front to back",
+    "Pearl-ivory shell and blade fairings, sky-blue side panniers and belly skirt, gold accents",
+    "A gold dorsal bridge on the tail carries the GPS pocket and the raked SMA turret",
+    "216.3 g of carbon: 6.5 mm arms, 2.5 mm floor, 2 mm clamp plate and deck",
+    "38/38 skeleton checks, 12/12 printed parts at 7/7, no clashes, 31 tests"
+  ],
+  "specs": {
+    "Wheelbase": "311.3 mm, wide X",
+    "Props": "7\", 34.2 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Arms": "6.5 mm carbon, 26 -> 15 mm taper, x4",
+    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
+    "Stack": "30.5 x 30.5 M3",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "Battery": "6S LiPo or 6S2P 21700, on the deck",
+    "Carbon mass": "216.3 g + 7.4 g standoffs",
+    "Printed shell": "12 parts, 23 pieces, <= 198.6 g solid",
+    "Belly clearance": "22 mm (cone legs)"
+  },
+  "accent": "#F5C724",
+  "materials": [
+    "Carbon fibre 6.5 mm arms (2 front + 2 rear)",
+    "Carbon fibre 2.5 mm bottom plate, 2 mm clamp plate and top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA armor: pearl-ivory shell and fairings, sky-blue panniers and belly, gold tail bridge",
+    "TPU 95A gold motor collars, cone legs, battery pad and camera shims"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the tail unit, GPS and raked SMA"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "From the side"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the sky-blue belly skirt and the four cone legs"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the armor on its own"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the armor: the carbon sandwich inside"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: carbon sandwich and armor lifted apart"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton: floor, four arms, clamp plate, deck"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "Cut sheet: every carbon part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
+      "exports/cnc/clamp_plate_2mm_x1.dxf",
+      "exports/cnc/top_deck_2mm_x1.dxf",
+      "exports/cnc/arm_front_6.5mm_x2.dxf",
+      "exports/cnc/arm_rear_6.5mm_x2.dxf",
+      "exports/cnc/bottom_plate_2.5mm_x1.step",
+      "exports/cnc/clamp_plate_2mm_x1.step",
+      "exports/cnc/top_deck_2mm_x1.step",
+      "exports/cnc/arm_front_6.5mm_x2.step",
+      "exports/cnc/arm_rear_6.5mm_x2.step"
+    ],
+    "print": [
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/side_accent.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/battery_pad.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Mirage-7inch.FCStd",
+      "exports/assembly/mirage_complete.step",
+      "exports/assembly/mirage_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "griffin",
+      "relation": "Armor Line sibling: same body, clamp and deck outlines and cone legs"
+    },
+    {
+      "slug": "vulcan",
+      "relation": "Armor Line sibling: same 26 mm arm root, flank-mounted side parts"
+    },
+    {
+      "slug": "swift",
+      "relation": "engine template forked from the Shell Line code of"
+    }
+  ],
+  "verified": {
+    "checks": "38/38 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 31,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "armor-line",
+    "7-inch",
+    "wide-x",
+    "long-range",
+    "sandwich-floor",
+    "6s",
+    "analog",
+    "gps"
+  ]
+}

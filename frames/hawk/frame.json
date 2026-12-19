@@ -1,0 +1,162 @@
+{
+  "slug": "hawk",
+  "name": "Hawk",
+  "size_label": "7\"",
+  "display_name": "Hawk 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 304.6,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "hawk",
+  "cli": "hawk",
+  "role": "7-inch cinema carrier, deadcat armor",
+  "summary": "A titanium-silver two-tier studio shell on a deadcat layout: an action-camera pad on the nose, teal accents, four TPU ski legs and replaceable 6 mm carbon arms clamped in a sandwich.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A deadcat camera ship in titanium silver",
+  "highlights": [
+    "Deadcat layout: front props pushed 12.5 mm wider than the rear ones",
+    "Carries an action camera up to 38 x 26 x 30 mm on a TPU pad over the FPV camera",
+    "Four replaceable 6 mm arms clamped between a 2.5 mm and a 2 mm carbon plate",
+    "M10 GPS and the 35-degree SMA in a tail pod behind the battery",
+    "Stands on four TPU ski legs with the belly 16 mm off the ground"
+  ],
+  "specs": {
+    "Wheelbase": "304.6 mm",
+    "Layout": "Deadcat",
+    "Props": "7\" (29.6 mm tip gap)",
+    "Motors": "2806.5 / 2807",
+    "Stack": "30.5 x 30.5",
+    "Arms": "6 mm carbon, replaceable, sandwich-clamped",
+    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
+    "Carbon mass": "200.7 g + 7.3 g standoffs",
+    "Printed shell": "13 parts, 24 pieces, <= 186.3 g solid",
+    "Camera": "19-22 mm FPV + action camera on top",
+    "GPS": "M10, in the tail pod",
+    "Belly clearance": "16 mm"
+  },
+  "accent": "#0FB8B8",
+  "materials": [
+    "Carbon fibre 6 mm arms",
+    "Carbon fibre 2.5 mm bottom plate",
+    "Carbon fibre 2 mm clamp plate and deck",
+    "Aluminium M3 standoffs",
+    "PETG/ASA titanium-silver fuselage, tail pod and arm fairings",
+    "PETG/ASA graphite belly tub",
+    "PETG/ASA teal accent strips",
+    "TPU 95A motor bumpers, ski legs, camera pad and pads"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window under the action-camera pad"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the deadcat stance, front arms swept wide"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the tail pod with the GPS and the SMA"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the belly tub and the four ski legs"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the titanium-silver shell"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the shell: the 6 mm sandwich skeleton"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the GPS pod and the SMA"
+    },
+    {
+      "file": "exports/renders/frame_top.png",
+      "caption": "The skeleton from above: two front arms, two rear arms"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "The carbon cut sheet"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
+      "exports/cnc/clamp_plate_2mm_x1.dxf",
+      "exports/cnc/top_deck_2mm_x1.dxf",
+      "exports/cnc/arm_front_6mm_x2.dxf",
+      "exports/cnc/arm_rear_6mm_x2.dxf",
+      "exports/cnc/bottom_plate_2.5mm_x1.step",
+      "exports/cnc/clamp_plate_2mm_x1.step",
+      "exports/cnc/top_deck_2mm_x1.step",
+      "exports/cnc/arm_front_6mm_x2.step",
+      "exports/cnc/arm_rear_6mm_x2.step"
+    ],
+    "print": [
+      "exports/print/3mf/action_shoe.3mf",
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/side_accent.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Hawk-7inch.FCStd",
+      "exports/assembly/hawk_complete.step",
+      "exports/assembly/hawk_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "blizzard",
+      "relation": "sandwich skeleton, checks and exporter generalised from"
+    },
+    {
+      "slug": "fastback",
+      "relation": "sibling on the same Armor template and sandwich skeleton as"
+    },
+    {
+      "slug": "eagle",
+      "relation": "deadcat motor layout (within 1 mm) shared with"
+    },
+    {
+      "slug": "swift",
+      "relation": "module layout, print checks and renderer derived from"
+    }
+  ],
+  "verified": {
+    "checks": "41/41 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 16,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "cinema",
+    "deadcat",
+    "analog",
+    "printed-shell",
+    "armor",
+    "action-camera",
+    "replaceable-arms",
+    "gps"
+  ]
+}

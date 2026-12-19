@@ -1,0 +1,157 @@
+{
+  "slug": "fastback",
+  "name": "Fastback",
+  "size_label": "7\"",
+  "display_name": "Fastback 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 302.9,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "fastback",
+  "cli": "fastback",
+  "role": "7-inch long range, GT-supercar fastback armor",
+  "summary": "A crimson GT-supercar fastback body with side gills, a pearl-silver chin splitter and a rear wing carrying the SMA, over replaceable 6 mm carbon arms clamped in a sandwich on a wide X.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A crimson GT fastback over replaceable 6 mm arms",
+  "highlights": [
+    "Wide X at 302.9 mm: the nearest prop disc stays 6 mm off the body",
+    "Crimson fastback body with five gills a side over the stack",
+    "Pearl-silver chin splitter, arm fairings and a twin-pylon rear wing",
+    "The rear wing's turret carries the SMA, raked back 35 degrees",
+    "Four replaceable 6 mm arms clamped between a 2.5 mm and a 2 mm carbon plate"
+  ],
+  "specs": {
+    "Wheelbase": "302.9 mm",
+    "Layout": "Wide X",
+    "Props": "7\" (28.2 mm tip gap)",
+    "Motors": "2806.5 / 2807",
+    "Stack": "30.5 x 30.5",
+    "Arms": "6 mm carbon, replaceable, sandwich-clamped",
+    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
+    "Carbon mass": "199.7 g + 7.3 g standoffs",
+    "Printed shell": "12 parts, 22 pieces, <= 184.3 g solid",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "Body clearance": "6 mm",
+    "Belly clearance": "12.4 mm"
+  },
+  "accent": "#C21C24",
+  "materials": [
+    "Carbon fibre 6 mm arms",
+    "Carbon fibre 2.5 mm bottom plate",
+    "Carbon fibre 2 mm clamp plate and deck",
+    "Aluminium M3 standoffs",
+    "PETG/ASA crimson fuselage",
+    "PETG/ASA pearl-silver splitter, rear wing and arm fairings",
+    "PETG/ASA graphite belly tub",
+    "TPU 95A motor bumpers, landing pods and pads"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window over the chin splitter"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the rear wing and the SMA turret"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the rear wing on its twin pylons, the SMA turret between them"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the wide-X stance"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the belly tub and the four landing pods"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the crimson GT body"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the shell: the 6 mm sandwich skeleton"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded"
+    },
+    {
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "The carbon cut sheet: plates, two front arms, two rear arms"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
+      "exports/cnc/clamp_plate_2mm_x1.dxf",
+      "exports/cnc/top_deck_2mm_x1.dxf",
+      "exports/cnc/arm_front_6mm_x2.dxf",
+      "exports/cnc/arm_rear_6mm_x2.dxf",
+      "exports/cnc/bottom_plate_2.5mm_x1.step",
+      "exports/cnc/clamp_plate_2mm_x1.step",
+      "exports/cnc/top_deck_2mm_x1.step",
+      "exports/cnc/arm_front_6mm_x2.step",
+      "exports/cnc/arm_rear_6mm_x2.step"
+    ],
+    "print": [
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/front_splitter.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Fastback-7inch.FCStd",
+      "exports/assembly/fastback_complete.step",
+      "exports/assembly/fastback_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "blizzard",
+      "relation": "sandwich skeleton, checks and exporter generalised from"
+    },
+    {
+      "slug": "hawk",
+      "relation": "sibling on the same Armor template and sandwich skeleton as"
+    },
+    {
+      "slug": "mirage",
+      "relation": "wide-X layout shared with"
+    },
+    {
+      "slug": "swift",
+      "relation": "module layout, print checks and renderer derived from"
+    }
+  ],
+  "verified": {
+    "checks": "39/39 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 16,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "long-range",
+    "analog",
+    "printed-shell",
+    "armor",
+    "supercar",
+    "wide-x",
+    "replaceable-arms",
+    "rear-wing"
+  ]
+}

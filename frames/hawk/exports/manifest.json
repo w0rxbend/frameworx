@@ -1,0 +1,321 @@
+{
+ "name": "Hawk 7-inch",
+ "style": "Cinema deadcat studio shell",
+ "layout": "deadcat",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
+ "wheelbase": 304.6,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "min_tip_gap": 29.6
+ },
+ "motors": {
+  "front_right": [
+   118.0,
+   97.0
+  ],
+  "front_left": [
+   -118.0,
+   97.0
+  ],
+  "rear_right": [
+   105.5,
+   -110.0
+  ],
+  "rear_left": [
+   -105.5,
+   -110.0
+  ]
+ },
+ "heights_z": {
+  "bottom_plate": [
+   0.0,
+   2.5
+  ],
+  "arms": [
+   2.5,
+   8.5
+  ],
+  "clamp_plate": [
+   8.5,
+   10.5
+  ],
+  "deck": [
+   38.5,
+   40.5
+  ],
+  "waist_seam": 5.0,
+  "belly": -4.0,
+  "ground_legs": -20.0
+ },
+ "arm": {
+  "name": "taper 25 -> 15 mm, 6 mm (Hawk)",
+  "mass": 16.6,
+  "k_vertical": 53.4,
+  "k_side": 483.1,
+  "f_vertical": 859.2,
+  "f_side": 2151.5,
+  "freq": 143.2
+ },
+ "body_clearance": 3.5,
+ "carbon": [
+  {
+   "part": "bottom_plate",
+   "file": "bottom_plate_2.5mm_x1",
+   "thickness": 2.5,
+   "qty": 1,
+   "area_mm2": 8487.8,
+   "mass_g": 32.9
+  },
+  {
+   "part": "clamp_plate",
+   "file": "clamp_plate_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 4602.5,
+   "mass_g": 14.3
+  },
+  {
+   "part": "top_deck",
+   "file": "top_deck_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 3586.2,
+   "mass_g": 11.1
+  },
+  {
+   "part": "arm_front",
+   "file": "arm_front_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3874.2,
+   "mass_g": 36.0
+  },
+  {
+   "part": "arm_rear",
+   "file": "arm_rear_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3785.7,
+   "mass_g": 35.2
+  }
+ ],
+ "carbon_mass_g": 200.7,
+ "printed": [
+  {
+   "part": "fuselage_top",
+   "title": "Upper fuselage",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 27.5,
+   "mass_g_solid": 34.9,
+   "size_mm": [
+    72.4,
+    166.4,
+    35.5
+   ],
+   "hardware": "",
+   "notes": "prints standing on its bottom rim, the waist seam",
+   "in_assembly": true
+  },
+  {
+   "part": "belly_tub",
+   "title": "Belly tub",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 13.54,
+   "mass_g_solid": 17.2,
+   "size_mm": [
+    72.0,
+    166.0,
+    8.7
+   ],
+   "hardware": "",
+   "notes": "prints sole-down; wraps the bottom carbon plate",
+   "in_assembly": true
+  },
+  {
+   "part": "tail_unit",
+   "title": "Tail pod (GPS + SMA)",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 8.9,
+   "mass_g_solid": 11.3,
+   "size_mm": [
+    31.0,
+    31.2,
+    21.2
+   ],
+   "hardware": "",
+   "notes": "sits on the deck behind the battery: the M10 GPS in a pocket on top, the SMA at 35 deg",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing",
+   "title": "Arm fairing",
+   "qty": 4,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.64,
+   "mass_g_solid": 8.4,
+   "size_mm": [
+    65.4,
+    59.5,
+    13.6
+   ],
+   "hardware": "",
+   "notes": "covers the 6 mm arm and hides the motor wires in its channel",
+   "in_assembly": true
+  },
+  {
+   "part": "motor_pod",
+   "title": "Motor bumper",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 4.49,
+   "mass_g_solid": 5.4,
+   "size_mm": [
+    43.1,
+    43.1,
+    14.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "landing_leg",
+   "title": "Ski landing leg",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 9.55,
+   "mass_g_solid": 11.6,
+   "size_mm": [
+    22.2,
+    48.0,
+    19.0
+   ],
+   "hardware": "",
+   "notes": "prints on its side, no supports; holds the belly 16 mm off the ground",
+   "in_assembly": true
+  },
+  {
+   "part": "action_shoe",
+   "title": "Action-camera pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 2.77,
+   "mass_g_solid": 3.3,
+   "size_mm": [
+    34.0,
+    17.5,
+    4.6
+   ],
+   "hardware": "",
+   "notes": "a TPU riser on the nose crown for an action camera up to 38 x 26 x 30 mm; strap the camera on",
+   "in_assembly": true
+  },
+  {
+   "part": "side_accent",
+   "title": "Side accent strip",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.58,
+   "mass_g_solid": 0.7,
+   "size_mm": [
+    3.0,
+    48.0,
+    4.0
+   ],
+   "hardware": "",
+   "notes": "one each side, seated on the fuselage flank; prints flat in teal",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.48,
+   "mass_g_solid": 1.9,
+   "size_mm": [
+    27.1,
+    12.0,
+    24.7
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.25,
+   "mass_g_solid": 0.3,
+   "size_mm": [
+    21.7,
+    8.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": false
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.3,
+   "mass_g_solid": 2.9,
+   "size_mm": [
+    28.8,
+    44.8,
+    7.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.72,
+   "mass_g_solid": 0.9,
+   "size_mm": [
+    16.0,
+    15.6,
+    6.4
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 8.53,
+   "mass_g_solid": 10.3,
+   "size_mm": [
+    46.0,
+    80.0,
+    2.6
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 186.3,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 60,
+  "gui": 1
+ }
+}

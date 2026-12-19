@@ -1,0 +1,320 @@
+{
+ "name": "Badger 7\"",
+ "style": "Armored Dakar Rally Raid",
+ "layout": "true_x",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
+ "heights_z": {
+  "bottom_plate": [
+   0.0,
+   3.0
+  ],
+  "arms": [
+   3.0,
+   11.0
+  ],
+  "clamp_plate": [
+   11.0,
+   13.0
+  ],
+  "top_deck": [
+   41.0,
+   43.5
+  ],
+  "shell_split": 5.5,
+  "belly": -5.0,
+  "ground": -22.0
+ },
+ "wheelbase": 306.0,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "min_tip_gap": 38.6
+ },
+ "motors": {
+  "front_right": [
+   108.2,
+   108.2
+  ],
+  "front_left": [
+   -108.2,
+   108.2
+  ],
+  "rear_right": [
+   108.2,
+   -108.2
+  ],
+  "rear_left": [
+   -108.2,
+   -108.2
+  ]
+ },
+ "arm": {
+  "name": "taper 22 -> 14 mm, 8 mm (Badger)",
+  "mass": 20.1,
+  "k_vertical": 112.4,
+  "k_side": 468.3,
+  "f_vertical": 1340.7,
+  "f_side": 2347.1,
+  "freq": 206.4
+ },
+ "carbon": [
+  {
+   "part": "bottom_plate",
+   "file": "bottom_plate_3mm_x1",
+   "thickness": 3.0,
+   "qty": 1,
+   "area_mm2": 8487.8,
+   "mass_g": 39.5
+  },
+  {
+   "part": "clamp_plate",
+   "file": "clamp_plate_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 4602.5,
+   "mass_g": 14.3
+  },
+  {
+   "part": "top_deck",
+   "file": "top_deck_2.5mm_x1",
+   "thickness": 2.5,
+   "qty": 1,
+   "area_mm2": 3586.2,
+   "mass_g": 13.9
+  },
+  {
+   "part": "arm_front",
+   "file": "arm_front_8mm_x2",
+   "thickness": 8.0,
+   "qty": 2,
+   "area_mm2": 3673.8,
+   "mass_g": 45.6
+  },
+  {
+   "part": "arm_rear",
+   "file": "arm_rear_8mm_x2",
+   "thickness": 8.0,
+   "qty": 2,
+   "area_mm2": 3617.5,
+   "mass_g": 44.9
+  }
+ ],
+ "carbon_mass_g": 248.7,
+ "printed": [
+  {
+   "part": "fuselage_top",
+   "title": "Top shell",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 30.88,
+   "mass_g_solid": 39.2,
+   "size_mm": [
+    76.7,
+    166.4,
+    38.0
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "belly_tub",
+   "title": "Belly tub",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 14.64,
+   "mass_g_solid": 18.6,
+   "size_mm": [
+    72.0,
+    166.0,
+    10.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "tail_unit",
+   "title": "Antenna tail unit (GPS and SMA)",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 7.9,
+   "mass_g_solid": 10.0,
+   "size_mm": [
+    29.6,
+    30.0,
+    21.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing",
+   "title": "Arm fairing",
+   "qty": 4,
+   "material": "PETG/ASA",
+   "volume_cm3": 9.93,
+   "mass_g_solid": 12.6,
+   "size_mm": [
+    62.0,
+    62.0,
+    16.6
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "motor_pod",
+   "title": "Motor bumper collar",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 8.68,
+   "mass_g_solid": 10.5,
+   "size_mm": [
+    44.3,
+    44.3,
+    21.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "landing_leg",
+   "title": "Landing ski",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 10.24,
+   "mass_g_solid": 12.4,
+   "size_mm": [
+    24.7,
+    48.0,
+    19.0
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "nose_bumper",
+   "title": "Heavy nose bumper",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 4.09,
+   "mass_g_solid": 4.9,
+   "size_mm": [
+    34.0,
+    37.5,
+    7.7
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "roof_rail",
+   "title": "Roll-cage roof rail",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 3.06,
+   "mass_g_solid": 3.9,
+   "size_mm": [
+    18.0,
+    72.0,
+    4.0
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.57,
+   "mass_g_solid": 2.0,
+   "size_mm": [
+    27.1,
+    12.0,
+    26.7
+   ],
+   "hardware": "2x M2 from below through the bottom plate; 2x M2 side screws through the camera's pivot",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.28,
+   "mass_g_solid": 0.3,
+   "size_mm": [
+    23.7,
+    8.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "only for a 19 mm camera: one each side, inside the cradle's cheeks",
+   "in_assembly": false
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.3,
+   "mass_g_solid": 2.9,
+   "size_mm": [
+    28.8,
+    44.8,
+    7.2
+   ],
+   "hardware": "4x M2 from below through the bottom plate",
+   "notes": "sized for a 25 x 41 x 12 mm VTX envelope (Rush Tank Max Solo class): test-fit yours",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.72,
+   "mass_g_solid": 0.9,
+   "size_mm": [
+    16.0,
+    15.6,
+    6.4
+   ],
+   "hardware": "4x M2 into the clamp plate; one zip tie through the tunnel under the capacitor",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 8.53,
+   "mass_g_solid": 10.3,
+   "size_mm": [
+    46.0,
+    80.0,
+    2.6
+   ],
+   "hardware": "",
+   "notes": "glue to the top deck; six pockets underneath clear the standoff screw heads, the strap slots stay open",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 239.2,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 59,
+  "gui": 1
+ }
+}

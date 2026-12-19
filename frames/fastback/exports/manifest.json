@@ -1,0 +1,305 @@
+{
+ "name": "Fastback 7-inch",
+ "style": "GT supercar fastback",
+ "layout": "wide_x",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
+ "wheelbase": 302.9,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "min_tip_gap": 28.2
+ },
+ "motors": {
+  "front_right": [
+   111.0,
+   103.0
+  ],
+  "front_left": [
+   -111.0,
+   103.0
+  ],
+  "rear_right": [
+   111.0,
+   -103.0
+  ],
+  "rear_left": [
+   -111.0,
+   -103.0
+  ]
+ },
+ "heights_z": {
+  "bottom_plate": [
+   0.0,
+   2.5
+  ],
+  "arms": [
+   2.5,
+   8.5
+  ],
+  "clamp_plate": [
+   8.5,
+   10.5
+  ],
+  "deck": [
+   38.5,
+   40.5
+  ],
+  "waist_seam": 5.0,
+  "belly": -3.6,
+  "ground_pods": -16.0
+ },
+ "arm": {
+  "name": "taper 25 -> 15 mm, 6 mm (Fastback)",
+  "mass": 16.4,
+  "k_vertical": 55.5,
+  "k_side": 501.9,
+  "f_vertical": 870.2,
+  "f_side": 2179.1,
+  "freq": 146.0
+ },
+ "body_clearance": 6.0,
+ "carbon": [
+  {
+   "part": "bottom_plate",
+   "file": "bottom_plate_2.5mm_x1",
+   "thickness": 2.5,
+   "qty": 1,
+   "area_mm2": 8487.8,
+   "mass_g": 32.9
+  },
+  {
+   "part": "clamp_plate",
+   "file": "clamp_plate_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 4602.5,
+   "mass_g": 14.3
+  },
+  {
+   "part": "top_deck",
+   "file": "top_deck_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 3586.2,
+   "mass_g": 11.1
+  },
+  {
+   "part": "arm_front",
+   "file": "arm_front_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3830.1,
+   "mass_g": 35.6
+  },
+  {
+   "part": "arm_rear",
+   "file": "arm_rear_6mm_x2",
+   "thickness": 6.0,
+   "qty": 2,
+   "area_mm2": 3773.7,
+   "mass_g": 35.1
+  }
+ ],
+ "carbon_mass_g": 199.7,
+ "printed": [
+  {
+   "part": "fuselage_top",
+   "title": "Upper fuselage",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 27.54,
+   "mass_g_solid": 35.0,
+   "size_mm": [
+    72.4,
+    166.4,
+    35.5
+   ],
+   "hardware": "",
+   "notes": "prints standing on its bottom rim, the waist seam",
+   "in_assembly": true
+  },
+  {
+   "part": "belly_tub",
+   "title": "Belly tub",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 13.15,
+   "mass_g_solid": 16.7,
+   "size_mm": [
+    72.0,
+    166.0,
+    8.3
+   ],
+   "hardware": "",
+   "notes": "prints sole-down; wraps the bottom carbon plate",
+   "in_assembly": true
+  },
+  {
+   "part": "tail_unit",
+   "title": "Rear wing (SMA turret)",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 11.06,
+   "mass_g_solid": 14.0,
+   "size_mm": [
+    70.0,
+    26.0,
+    26.5
+   ],
+   "hardware": "",
+   "notes": "the rear wing on twin pylons with end plates; the SMA turret in the middle, raked 35 deg",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing",
+   "title": "Arm fairing",
+   "qty": 4,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.5,
+   "mass_g_solid": 8.3,
+   "size_mm": [
+    62.9,
+    60.6,
+    13.6
+   ],
+   "hardware": "",
+   "notes": "covers the 6 mm arm and hides the motor wires in its channel",
+   "in_assembly": true
+  },
+  {
+   "part": "motor_pod",
+   "title": "Motor bumper",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 4.49,
+   "mass_g_solid": 5.4,
+   "size_mm": [
+    43.1,
+    43.1,
+    14.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "landing_leg",
+   "title": "Landing pod",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 9.09,
+   "mass_g_solid": 11.0,
+   "size_mm": [
+    37.2,
+    37.2,
+    18.1
+   ],
+   "hardware": "",
+   "notes": "a turned TPU pod under each motor; holds the belly 12.4 mm off the ground",
+   "in_assembly": true
+  },
+  {
+   "part": "front_splitter",
+   "title": "Front splitter",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.51,
+   "mass_g_solid": 3.2,
+   "size_mm": [
+    53.0,
+    22.7,
+    11.0
+   ],
+   "hardware": "",
+   "notes": "the chin splitter ahead of the nose, clear of the shell and the belly",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.48,
+   "mass_g_solid": 1.9,
+   "size_mm": [
+    27.1,
+    12.0,
+    24.7
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.25,
+   "mass_g_solid": 0.3,
+   "size_mm": [
+    21.7,
+    8.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": false
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.3,
+   "mass_g_solid": 2.9,
+   "size_mm": [
+    28.8,
+    44.8,
+    7.2
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.72,
+   "mass_g_solid": 0.9,
+   "size_mm": [
+    16.0,
+    15.6,
+    6.4
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 8.53,
+   "mass_g_solid": 10.3,
+   "size_mm": [
+    46.0,
+    80.0,
+    2.6
+   ],
+   "hardware": "",
+   "notes": "",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 184.3,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 56,
+  "gui": 1
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "slug": "eagle",
+  "name": "Eagle",
+  "size_label": "7\"",
+  "display_name": "Eagle 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 304,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "eagle",
+  "cli": "eagle",
+  "role": "7-inch stealth deadcat",
+  "summary": "A graphite stealth deadcat on one 6.5 mm carbon plate, arms included: a sharp chine down each flank, twin canted V-fins round the SMA turret, gold trim, four raked TPU landing claws; analog VTX, one lollipop, 19-22 mm camera.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A graphite stealth deadcat with chines and gold trim",
+  "highlights": [
+    "One 6.5 mm carbon plate, arms included: the 26 -> 15 mm taper holds 1032 N up at the motor",
+    "Deadcat on a 304 mm wheelbase: front motors 236 mm apart, rear motors 211 mm",
+    "Graphite stealth shell with a sharp chine, twin canted V-fins round the SMA turret, gold strakes",
+    "Stands on four raked TPU landing claws, pocketed for the motor screws; the belly rides 18.2 mm up",
+    "29/29 skeleton checks, 13/13 printed parts (7/7 each), no clashes"
+  ],
+  "specs": {
+    "Wheelbase": "304 mm",
+    "Layout": "Deadcat",
+    "Props": "7\"",
+    "Motors": "2806.5 / 2807",
+    "Stack": "30.5 x 30.5",
+    "Plate": "6.5 mm carbon, arms included",
+    "Deck": "2.5 mm carbon",
+    "Carbon mass": "205.8 g + 6.9 g standoffs",
+    "Printed shell": "13 parts, 23 pieces, <= 173.1 g solid",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope",
+    "Belly clearance": "18.2 mm"
+  },
+  "accent": "#E0AD2E",
+  "materials": [
+    "Carbon fibre 6.5 mm plate",
+    "Carbon fibre 2.5 mm deck",
+    "Aluminium standoffs",
+    "PETG/ASA graphite shells, tail fins and arm covers",
+    "PETG/ASA gold side strakes",
+    "TPU 95A gold motor bumpers",
+    "TPU 95A black landing claws, battery pad and camera shims"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the twin V-fins round the SMA turret"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window in the chined shell"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the deadcat stance, front motors spread wide"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the belly tub and the four raked landing claws"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the graphite stealth shell and its gold trim"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the shell: the 6.5 mm carbon plate inside"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the SMA turret between the V-fins"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the shells lifted off the plate"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton: one 6.5 mm plate, one 2.5 mm deck"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/main_plate_6.5mm_x1.dxf",
+      "exports/cnc/top_deck_2.5mm_x1.dxf",
+      "exports/cnc/main_plate_6.5mm_x1.step",
+      "exports/cnc/top_deck_2.5mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/arm_fairing_front.3mf",
+      "exports/print/3mf/arm_fairing_rear.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/side_accent.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Eagle-7inch.FCStd",
+      "exports/assembly/eagle_complete.step",
+      "exports/assembly/eagle_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "valkyrie",
+      "relation": "Armor Line unibody sibling: front motor positions and the arm-cover, landing-claw and strake designs shared with"
+    },
+    {
+      "slug": "comet",
+      "relation": "Armor Line unibody sibling: the same one-piece plate design, in a stretched X"
+    },
+    {
+      "slug": "hawk",
+      "relation": "Armor Line deadcat sibling, on replaceable sandwich arms"
+    },
+    {
+      "slug": "swift",
+      "relation": "Armor Line engine template (params, geometry, shell, accessories, print checks, exports) descends from the Shell Line code of"
+    }
+  ],
+  "verified": {
+    "checks": "29/29 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 18,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "long-range",
+    "analog",
+    "printed-shell",
+    "armor",
+    "unibody",
+    "deadcat",
+    "stealth",
+    "landing-legs"
+  ]
+}

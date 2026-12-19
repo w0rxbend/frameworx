@@ -1,0 +1,154 @@
+{
+  "slug": "comet",
+  "name": "Comet",
+  "size_label": "7\"",
+  "display_name": "Comet 7\"",
+  "size_in": 7,
+  "props_in": 7,
+  "wheelbase_mm": 306.9,
+  "collection": "armor",
+  "engine": "standalone",
+  "package": "comet",
+  "cli": "comet",
+  "role": "7-inch teardrop monocoque, stretched X",
+  "summary": "A cobalt teardrop monocoque on one 6 mm carbon plate, arms included: cyan halo visor across the nose, rocket-nozzle tail, four TPU landing pods; analog VTX, one lollipop, 19-22 mm camera.",
+  "hero": "exports/renders/hero.png",
+  "tagline": "A cobalt teardrop with a cyan halo and a rocket tail",
+  "highlights": [
+    "One 6 mm carbon plate, arms included: the 25 -> 14 mm taper holds 838 N up at the motor",
+    "Stretched X on a 306.9 mm wheelbase: 36.2 mm between prop tips",
+    "Cobalt teardrop monocoque, cyan halo visor across the nose, rocket-nozzle tail",
+    "Stands on four TPU landing pods, pocketed for the motor screws; the belly rides 12.2 mm up",
+    "29/29 skeleton checks, 12/12 printed parts (7/7 each), no clashes"
+  ],
+  "specs": {
+    "Wheelbase": "306.9 mm",
+    "Layout": "Stretched X",
+    "Props": "7\"",
+    "Motors": "2806.5 / 2807",
+    "Stack": "30.5 x 30.5",
+    "Plate": "6 mm carbon, arms included",
+    "Deck": "2 mm carbon",
+    "Carbon mass": "184.4 g + 6.7 g standoffs",
+    "Printed shell": "12 parts, 22 pieces, <= 166.8 g solid",
+    "Camera": "19-22 mm analog, 20-45 deg",
+    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope",
+    "Belly clearance": "12.2 mm"
+  },
+  "accent": "#1AD1F5",
+  "materials": [
+    "Carbon fibre 6 mm plate",
+    "Carbon fibre 2 mm deck",
+    "Aluminium standoffs",
+    "PETG/ASA cobalt shells and arm fairings",
+    "PETG/ASA dark belly tub",
+    "PETG/ASA cyan tail unit and halo visor",
+    "TPU 95A cyan motor bumpers",
+    "TPU 95A dark landing pods, battery pad and camera shims"
+  ],
+  "gallery": [
+    {
+      "file": "exports/renders/hero.png",
+      "caption": "Assembled, from the front"
+    },
+    {
+      "file": "exports/renders/complete_rear.png",
+      "caption": "From behind: the rocket-nozzle tail and the raked lollipop"
+    },
+    {
+      "file": "exports/renders/nose.png",
+      "caption": "The nose: the camera window over the cyan halo visor"
+    },
+    {
+      "file": "exports/renders/complete_top.png",
+      "caption": "From above: the stretched X under the teardrop body"
+    },
+    {
+      "file": "exports/renders/low.png",
+      "caption": "Low angle"
+    },
+    {
+      "file": "exports/renders/belly.png",
+      "caption": "From below: the belly tub and the four landing pods"
+    },
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the cobalt monocoque"
+    },
+    {
+      "file": "exports/renders/xray.png",
+      "caption": "Through the shell: the 6 mm carbon plate inside"
+    },
+    {
+      "file": "exports/renders/tail.png",
+      "caption": "The tail: the nozzle cowl and the SMA pod"
+    },
+    {
+      "file": "exports/renders/frame_exploded.png",
+      "caption": "Exploded: the shells lifted off the plate"
+    },
+    {
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton: one 6 mm plate, one 2 mm deck"
+    },
+    {
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part"
+    }
+  ],
+  "downloads": {
+    "cnc": [
+      "exports/cnc/main_plate_6mm_x1.dxf",
+      "exports/cnc/top_deck_2mm_x1.dxf",
+      "exports/cnc/main_plate_6mm_x1.step",
+      "exports/cnc/top_deck_2mm_x1.step"
+    ],
+    "print": [
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/halo_visor.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/vtx_tray.3mf"
+    ],
+    "assembly": [
+      "exports/assembly/Comet-7inch.FCStd",
+      "exports/assembly/comet_complete.step",
+      "exports/assembly/comet_frame.step"
+    ]
+  },
+  "lineage": [
+    {
+      "slug": "eagle",
+      "relation": "Armor Line unibody sibling: the same one-piece plate design, in a deadcat layout"
+    },
+    {
+      "slug": "valkyrie",
+      "relation": "Armor Line unibody sibling: the same one-piece plate design, in a deadcat layout"
+    },
+    {
+      "slug": "swift",
+      "relation": "Armor Line engine template (params, geometry, shell, accessories, print checks, exports) descends from the Shell Line code of"
+    }
+  ],
+  "verified": {
+    "checks": "29/29 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
+    "tests": 18,
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "long-range",
+    "analog",
+    "printed-shell",
+    "armor",
+    "unibody",
+    "stretched-x",
+    "landing-legs"
+  ]
+}

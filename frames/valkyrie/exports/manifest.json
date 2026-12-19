@@ -1,0 +1,288 @@
+{
+ "name": "Valkyrie 7\"",
+ "style": "Sci-Fi Winged Interceptor",
+ "layout": "deadcat",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the carbon plate",
+ "wheelbase": 305.1,
+ "prop": {
+  "diameter": 177.8,
+  "margin": 2.5,
+  "min_tip_gap": 28.5
+ },
+ "motors": {
+  "front_right": [
+   118.0,
+   96.0
+  ],
+  "front_left": [
+   -118.0,
+   96.0
+  ],
+  "rear_right": [
+   107.0,
+   -110.0
+  ],
+  "rear_left": [
+   -107.0,
+   -110.0
+  ]
+ },
+ "heights_z": {
+  "plate": [
+   0.0,
+   6.0
+  ],
+  "parting_line": 3.0,
+  "deck": [
+   35.0,
+   37.0
+  ],
+  "belly": -3.8,
+  "ground_legs": -20.0
+ },
+ "arm": {
+  "name": "taper 26 -> 14.5 mm, 6 mm (Valkyrie)",
+  "mass": 17.0,
+  "k_vertical": 50.5,
+  "k_side": 463.3,
+  "f_vertical": 871.0,
+  "f_side": 2109.6,
+  "freq": 139.1
+ },
+ "carbon": [
+  {
+   "part": "main_plate",
+   "file": "main_plate_6mm_x1",
+   "thickness": 6.0,
+   "qty": 1,
+   "area_mm2": 19006.5,
+   "mass_g": 176.8
+  },
+  {
+   "part": "top_deck",
+   "file": "top_deck_2mm_x1",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 3586.2,
+   "mass_g": 11.1
+  }
+ ],
+ "carbon_mass_g": 187.9,
+ "printed": [
+  {
+   "part": "fuselage_top",
+   "title": "Top fuselage shell",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 26.58,
+   "mass_g_solid": 33.8,
+   "size_mm": [
+    76.7,
+    166.4,
+    34.0
+   ],
+   "hardware": "",
+   "notes": "prints standing on its rim (the plate's mid-plane); the deck comes up through its roof",
+   "in_assembly": true
+  },
+  {
+   "part": "belly_tub",
+   "title": "Belly tub",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 12.07,
+   "mass_g_solid": 15.3,
+   "size_mm": [
+    72.0,
+    166.0,
+    6.5
+   ],
+   "hardware": "",
+   "notes": "prints sole-down; its floor is open under the stack and the VTX",
+   "in_assembly": true
+  },
+  {
+   "part": "tail_unit",
+   "title": "Antenna tail unit",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 8.18,
+   "mass_g_solid": 10.4,
+   "size_mm": [
+    55.0,
+    31.0,
+    28.0
+   ],
+   "hardware": "the SMA bulkhead of the video antenna through its raked 6.6 mm bore",
+   "notes": "",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing_front",
+   "title": "Arm fairing, front",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.23,
+   "mass_g_solid": 7.9,
+   "size_mm": [
+    65.0,
+    58.9,
+    15.1
+   ],
+   "hardware": "",
+   "notes": "drops over the arm from above; the motor wires run in the channel over the carbon. The deadcat's front arms reach 152.1 mm, the rear ones 153.5 mm: print two front and two rear fairings",
+   "in_assembly": true
+  },
+  {
+   "part": "arm_fairing_rear",
+   "title": "Arm fairing, rear",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 6.36,
+   "mass_g_solid": 8.1,
+   "size_mm": [
+    62.8,
+    63.7,
+    15.1
+   ],
+   "hardware": "",
+   "notes": "drops over the arm from above; the motor wires run in the channel over the carbon. The deadcat's front arms reach 152.1 mm, the rear ones 153.5 mm: print two front and two rear fairings",
+   "in_assembly": true
+  },
+  {
+   "part": "motor_pod",
+   "title": "Motor bumper collar",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 4.51,
+   "mass_g_solid": 5.5,
+   "size_mm": [
+    43.1,
+    43.1,
+    14.2
+   ],
+   "hardware": "",
+   "notes": "TPU bumper round the edge of the motor pad",
+   "in_assembly": true
+  },
+  {
+   "part": "landing_leg",
+   "title": "Landing leg",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 6.03,
+   "mass_g_solid": 7.3,
+   "size_mm": [
+    45.0,
+    45.0,
+    19.7
+   ],
+   "hardware": "",
+   "notes": "its top carries a pocket for each of the motor's four M3 screw heads (16 x 16 or 19 x 19)",
+   "in_assembly": true
+  },
+  {
+   "part": "side_accent",
+   "title": "Side accent strake",
+   "qty": 2,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.64,
+   "mass_g_solid": 2.1,
+   "size_mm": [
+    6.9,
+    47.5,
+    6.5
+   ],
+   "hardware": "",
+   "notes": "the file is the right-hand strake: mirror it in the slicer for the left one",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_cradle",
+   "title": "Camera cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 1.21,
+   "mass_g_solid": 1.5,
+   "size_mm": [
+    27.1,
+    12.0,
+    18.7
+   ],
+   "hardware": "2x M2 from below through the plate (1.8 mm pilot holes); 2x M2 camera side screws",
+   "notes": "takes a 22 mm camera, or a 19 mm one with the two TPU shims; tilt 20-45 deg",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_shim",
+   "title": "Shim for a 19 mm camera",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.18,
+   "mass_g_solid": 0.2,
+   "size_mm": [
+    15.7,
+    8.0,
+    1.5
+   ],
+   "hardware": "",
+   "notes": "only for a 19 mm camera, one each side; not in the assembly",
+   "in_assembly": false
+  },
+  {
+   "part": "vtx_tray",
+   "title": "VTX tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.3,
+   "mass_g_solid": 2.9,
+   "size_mm": [
+    28.8,
+    44.8,
+    7.2
+   ],
+   "hardware": "4x M2 from below through the plate (1.8 mm pilot holes)",
+   "notes": "sized for a Rush Tank Max Solo class VTX (25 x 41 x 12 envelope): test-fit yours first",
+   "in_assembly": true
+  },
+  {
+   "part": "cap_cradle",
+   "title": "Capacitor cradle",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 0.72,
+   "mass_g_solid": 0.9,
+   "size_mm": [
+    16.0,
+    15.6,
+    6.4
+   ],
+   "hardware": "4x M2 from below through the plate (1.8 mm pilot holes); one zip tie through the tunnel",
+   "notes": "for a capacitor up to 13 mm across and 27 mm long, lying across the frame",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Battery pad",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 8.53,
+   "mass_g_solid": 10.3,
+   "size_mm": [
+    46.0,
+    80.0,
+    2.6
+   ],
+   "hardware": "",
+   "notes": "grip mat on the deck, cut clear of the strap slots and the standoff screw heads",
+   "in_assembly": true
+  }
+ ],
+ "skin_mass_g": 162.9,
+ "printed_clashes": [],
+ "freecad": {
+  "objects": 52,
+  "gui": 1
+ }
+}
