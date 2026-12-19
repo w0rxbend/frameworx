@@ -20,6 +20,7 @@ Output, for each frame `<slug>`:
 | `site/public/models/<slug>.json` | metadata: units, bounding boxes, parts, materials, explode offsets, camera |
 | `site/public/models/index.json` | every model in the folder (`slugs`, plus size and triangle count per model) |
 | `site/public/cutouts/<slug>.webp` | optional (`WEB3D_CUTOUTS=1`): the hero shot with a real alpha channel, 1600 px wide, for dark sections |
+| `site/public/cutouts/layers/<slug>/skeleton.webp`, `armored.webp` | with the cutouts, for the Armor Line (every frame with `WEB3D_LAYERS=1`): two pictures that register pixel for pixel, the bare skeleton and the armored quad |
 
 The site works without any of these: a frame without a model falls back to its hero render.
 
@@ -62,6 +63,12 @@ flowchart LR
    and once over black. The difference between the two gives every pixel's true coverage, so
    anti-aliased edges keep their alpha. Prop discs are drawn fainter than in the hero, since over a
    dark page they would outshine the frame.
+6. **Story layers** (`cutout.py --layers`, with the cutouts, Armor Line frames): the landing page's
+   Armor Line scene prints each frame's armor over its bare carbon. For that it needs two pictures that
+   line up exactly: `skeleton` (the frame's own parts, that is carbon and standoffs, plus the motors)
+   and `armored` (the whole quad minus the prop discs and the battery). Both scenes hold every one of
+   those parts, so the camera frames them identically; the parts a layer leaves out are drawn fully
+   transparent. Both are cropped to the same box (the union of the two) and saved 1600 px wide.
 
 ## Conventions (the contract the site reads)
 
@@ -148,18 +155,28 @@ move up from parts that move down.
 ## Budgets
 
 At most 2.5 MB per model (4 MB for the shell line: swift, stingray, droplet, pearl, pebble), at most
-45 MB in all, and a triangle count a phone can draw. `optimize.mjs` simplifies a model only above
+45 MB in all, and a triangle count a phone can draw. The Armor Line frames (griffin, badger, mirage, vulcan,
+blizzard, hawk, fastback, comet, eagle, valkyrie) use the default budget and sit far below it. `optimize.mjs` simplifies a model only above
 180 000 triangles (300 000 for the shell line), within 0.2 % of each mesh's radius.
 
-Where they stand (built 2026-12-18):
+Where they stand (built 2026-12-19):
 
 | model | parts | triangles | size |
 |---|---:|---:|---:|
 | apex | 40 | 38 926 | 0.26 MB |
+| badger | 52 | 30 206 | 0.22 MB |
+| blizzard | 51 | 30 760 | 0.22 MB |
+| comet | 44 | 29 692 | 0.19 MB |
+| coral | 26 | 50 184 | 0.32 MB |
 | dart | 51 | 48 764 | 0.30 MB |
 | droplet | 47 | 95 392 | 0.55 MB |
+| eagle | 45 | 28 070 | 0.19 MB |
+| fastback | 49 | 33 474 | 0.22 MB |
+| griffin | 52 | 33 936 | 0.21 MB |
+| hawk | 53 | 30 284 | 0.21 MB |
 | hornet | 48 | 54 722 | 0.34 MB |
 | longbow | 57 | 59 510 | 0.37 MB |
+| mirage | 51 | 34 824 | 0.22 MB |
 | orb | 71 | 75 014 | 0.45 MB |
 | pearl | 46 | 90 018 | 0.52 MB |
 | pebble | 41 | 78 960 | 0.44 MB |
@@ -172,7 +189,9 @@ Where they stand (built 2026-12-18):
 | tiger-beetle-v2 | 49 | 52 780 | 0.31 MB |
 | tigerbee | 51 | 50 508 | 0.31 MB |
 | tigerbee-lr | 51 | 55 580 | 0.34 MB |
-| **all 17** | | | **7.06 MB** |
+| valkyrie | 45 | 28 182 | 0.19 MB |
+| vulcan | 51 | 30 684 | 0.22 MB |
+| **all 28** | | | **9.46 MB** |
 
 `site/public/models/index.json` always has the current numbers.
 
@@ -192,7 +211,8 @@ Where they stand (built 2026-12-18):
 | `WEB3D_CACHE` | `tools/web3d/.cache` | the triangulation cache (git-ignored) |
 | `WEB3D_FRESH=1` | off | ignore the cache: capture and triangulate again |
 | `WEB3D_REUSE=1` | off | trust any cached triangulation, however old: fast re-runs of stages 2 and 3 |
-| `WEB3D_CUTOUTS=1` | off | also write `site/public/cutouts/<slug>.webp` |
+| `WEB3D_CUTOUTS=1` | off | also write `site/public/cutouts/<slug>.webp` (and, for the Armor Line, `cutouts/layers/<slug>/`) |
+| `WEB3D_LAYERS=1` | off | with `WEB3D_CUTOUTS=1`: write the story layers for every frame, not just the Armor Line |
 
 The cache is considered fresh while `mesh.npz` is newer than every `.py`, `.json`, `.csv` and
 `.npz` under the frame's `src/` (and the Stinger engine's, for frames built on it) and its
@@ -205,7 +225,7 @@ npx @gltf-transform/cli inspect site/public/models/swift.glb
 npx @gltf-transform/cli validate site/public/models/swift.glb
 ```
 
-Every model built on 2026-12-18 validated with no errors and no warnings (the validator only notes that
+Every model built on 2026-12-18 and 2026-12-19 validated with no errors and no warnings (the validator only notes that
 it cannot look inside `EXT_meshopt_compression`). To look at one, load it in any three.js page with
 `GLTFLoader` and `MeshoptDecoder`, apply `explode * t` to each named node, and use the camera from
 the metadata; that is what the site's `src/scripts/three/stage.ts` does.

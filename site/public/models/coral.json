@@ -1,0 +1,416 @@
+{
+ "slug": "coral",
+ "name": "Coral 5\"",
+ "file": "coral.glb",
+ "units": "mm",
+ "up": "+Y",
+ "front": "+Z",
+ "bbox": {
+  "min": [
+   -143.25,
+   -42.56,
+   -143.25
+  ],
+  "max": [
+   143.25,
+   42.56,
+   143.25
+  ]
+ },
+ "bbox_exploded": {
+  "min": [
+   -166.8,
+   -83.69,
+   -166.76
+  ],
+  "max": [
+   166.8,
+   123.97,
+   166.76
+  ]
+ },
+ "triangles": 50184,
+ "bytes": 317080,
+ "compression": "meshopt",
+ "parts": [
+  {
+   "name": "unibody",
+   "material": "pacf",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "belly",
+   "material": "pacf",
+   "explode": [
+    0,
+    -46.63,
+    0
+   ],
+   "role": "core",
+   "group": "frame"
+  },
+  {
+   "name": "leg_tip_1",
+   "material": "tpu",
+   "explode": [
+    -23.55,
+    -19.98,
+    23.55
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_tip_2",
+   "material": "tpu",
+   "explode": [
+    23.55,
+    -19.98,
+    23.55
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_tip_3",
+   "material": "tpu",
+   "explode": [
+    -23.55,
+    -19.98,
+    -23.55
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_tip_4",
+   "material": "tpu",
+   "explode": [
+    23.55,
+    -19.98,
+    -23.55
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "battery_pad",
+   "material": "tpu",
+   "explode": [
+    0,
+    59.95,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "camera_plate_1",
+   "material": "tpu",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "camera_plate_2",
+   "material": "tpu",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "antenna_tube",
+   "material": "tpu",
+   "explode": [
+    0,
+    29.97,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "esc",
+   "material": "pcb",
+   "explode": [
+    0,
+    -17.48,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "fc",
+   "material": "pcb",
+   "explode": [
+    0,
+    10.94,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "vtx",
+   "material": "pcb",
+   "explode": [
+    0,
+    12.15,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "rx",
+   "material": "pcb",
+   "explode": [
+    0,
+    -36.64,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "camera",
+   "material": "camera",
+   "explode": [
+    0,
+    2.84,
+    0
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "battery",
+   "material": "battery",
+   "explode": [
+    0,
+    91.03,
+    0
+   ],
+   "role": "battery",
+   "group": "gear"
+  },
+  {
+   "name": "xt60",
+   "material": "xt60",
+   "explode": [
+    0,
+    -6.66,
+    -33.3
+   ],
+   "role": "tip",
+   "group": "gear"
+  },
+  {
+   "name": "sma",
+   "material": "metal",
+   "explode": [
+    -1.73,
+    32.08,
+    -19.71
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "motor_front_right",
+   "material": "motor",
+   "explode": [
+    -23.55,
+    33.3,
+    23.55
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_front_right",
+   "material": "prop",
+   "explode": [
+    -23.55,
+    71.05,
+    23.55
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_front_left",
+   "material": "motor",
+   "explode": [
+    23.55,
+    33.3,
+    23.55
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_front_left",
+   "material": "prop",
+   "explode": [
+    23.55,
+    71.05,
+    23.55
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_rear_right",
+   "material": "motor",
+   "explode": [
+    -23.55,
+    33.3,
+    -23.55
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_rear_right",
+   "material": "prop",
+   "explode": [
+    -23.55,
+    71.05,
+    -23.55
+   ],
+   "role": "prop",
+   "group": "gear"
+  },
+  {
+   "name": "motor_rear_left",
+   "material": "motor",
+   "explode": [
+    23.55,
+    33.3,
+    -23.55
+   ],
+   "role": "motor",
+   "group": "gear"
+  },
+  {
+   "name": "prop_rear_left",
+   "material": "prop",
+   "explode": [
+    23.55,
+    71.05,
+    -23.55
+   ],
+   "role": "prop",
+   "group": "gear"
+  }
+ ],
+ "materials": {
+  "pacf": {
+   "kind": "printed",
+   "color": "#575961",
+   "metallic": 0,
+   "roughness": 0.72,
+   "opacity": 1
+  },
+  "tpu": {
+   "kind": "tpu",
+   "color": "#ed6b1a",
+   "metallic": 0,
+   "roughness": 0.86,
+   "opacity": 1
+  },
+  "pcb": {
+   "kind": "pcb",
+   "color": "#21664c",
+   "metallic": 0.05,
+   "roughness": 0.55,
+   "opacity": 1
+  },
+  "camera": {
+   "kind": "camera",
+   "color": "#33333b",
+   "metallic": 0.15,
+   "roughness": 0.35,
+   "opacity": 1
+  },
+  "battery": {
+   "kind": "battery",
+   "color": "#4c5261",
+   "metallic": 0,
+   "roughness": 0.6,
+   "opacity": 1
+  },
+  "xt60": {
+   "kind": "printed",
+   "color": "#d9bf1a",
+   "metallic": 0,
+   "roughness": 0.48,
+   "opacity": 1
+  },
+  "metal": {
+   "kind": "printed",
+   "color": "#ccb259",
+   "metallic": 0,
+   "roughness": 0.48,
+   "opacity": 1
+  },
+  "motor": {
+   "kind": "metal",
+   "color": "#6b707a",
+   "metallic": 0.85,
+   "roughness": 0.36,
+   "opacity": 1
+  },
+  "prop": {
+   "kind": "prop",
+   "color": "#99ccfa",
+   "metallic": 0,
+   "roughness": 0.3,
+   "opacity": 0.2
+  }
+ },
+ "camera": {
+  "position": [
+   -384.6,
+   288.4,
+   480.7
+  ],
+  "target": [
+   0,
+   0,
+   0
+  ],
+  "fov": 30,
+  "near": 13.6,
+  "far": 5438.8
+ },
+ "explode": {
+  "units": "mm",
+  "axes": "glTF (Y up, front +Z)",
+  "how": "node.position += explode * t, t from 0 (assembled) to 1 (exploded)",
+  "wheelbase_est_mm": 222,
+  "lift_scale": 3.33,
+  "datum_z": -19.12
+ },
+ "quantization": {
+  "position_bits": 14,
+  "normal_bits": 8,
+  "extension": "KHR_mesh_quantization"
+ }
+}

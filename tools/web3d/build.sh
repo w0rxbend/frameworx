@@ -15,7 +15,9 @@
 #   WEB3D_CACHE=dir      stage-1 cache (default: tools/web3d/.cache)
 #   WEB3D_FRESH=1        ignore the cache: re-capture and re-triangulate every frame asked for
 #   WEB3D_REUSE=1        trust any cached triangulation, however old (fast re-runs of stages 2 and 3)
-#   WEB3D_CUTOUTS=1      also render transparent hero cutouts to site/public/cutouts/<slug>.webp
+#   WEB3D_CUTOUTS=1      also render transparent hero cutouts to site/public/cutouts/<slug>.webp; for the
+#                        Armor Line also the registered story layers site/public/cutouts/layers/<slug>/
+#                        {skeleton,armored}.webp (WEB3D_LAYERS=1: for every frame)
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,6 +27,7 @@ cache="${WEB3D_CACHE:-$here/.cache}"
 fresh="${WEB3D_FRESH:-0}"
 reuse="${WEB3D_REUSE:-0}"
 cutouts="${WEB3D_CUTOUTS:-0}"
+layers_all="${WEB3D_LAYERS:-0}"
 
 # The shell-line frames carry printed skins with many curved faces: they get a bigger budget.
 SHELL_LINE=" swift stingray droplet pearl pebble "
@@ -112,8 +115,12 @@ for slug in "${slugs[@]}"; do
 
   if [ "$cutouts" = 1 ]; then
     mkdir -p "$root/site/public/cutouts"
+    layers=()
+    if [ "$layers_all" = 1 ] || grep -q '"collection": *"armor"' "$fdir/frame.json"; then
+      layers=(--layers "$root/site/public/cutouts/layers/$slug")
+    fi
     (cd "$fdir" && xvfb-run -a uv run --frozen --no-sync python "$here/cutout.py" \
-      --cache "$c" --out "$root/site/public/cutouts/$slug.webp") >"$c/cutout.log" 2>&1 \
+      --cache "$c" --out "$root/site/public/cutouts/$slug.webp" "${layers[@]}") >"$c/cutout.log" 2>&1 \
       || log "$slug: cutout failed (log: $c/cutout.log)"
   fi
   log "$slug: done in $(($(date +%s) - t0)) s"
