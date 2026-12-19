@@ -10,7 +10,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "catalog"))
 
+import catalog
 import matrix
 
 FRAMES = matrix.load()
@@ -54,6 +56,20 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(heavy, sorted(heavy, reverse=True))
         for i in include:
             self.assertEqual(set(i), {"slug", "cli", "heavy", "timeout"})
+
+    def test_all_covers_every_frame_file_with_line_based_timeouts(self) -> None:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(matrix.main(["--all"]), 0)
+        include = json.loads(out.getvalue())["include"]
+        on_disk = {p.parent.name for p in (matrix.ROOT / "frames").glob("*/frame.json")}
+        self.assertEqual({i["slug"] for i in include}, on_disk)
+        self.assertLessEqual(len(include), 256, "GitHub caps a matrix at 256 jobs")
+        lines = {f.slug: f.collection for f in FRAMES}
+        for i in include:
+            self.assertEqual(i["heavy"], lines[i["slug"]] in catalog.HEAVY_COLLECTIONS, i)
+            self.assertEqual(i["timeout"], matrix.TIMEOUT_MIN[i["heavy"]], i)
+            self.assertLessEqual(i["timeout"], 360, "hosted runners stop every job at 6 hours")
 
 
 if __name__ == "__main__":

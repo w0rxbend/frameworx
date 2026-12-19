@@ -8,7 +8,7 @@ Every one of them has a `just` recipe; see `just --list` at the repo root.
 |---|---|---|
 | [`guard/check_english.py`](guard/check_english.py) | `just guard` | Fails on Cyrillic or a retired project name anywhere in the repo |
 | [`catalog/validate.py`](catalog/validate.py) | `just catalog` | Validates every `frames/*/frame.json` against the catalog contract |
-| [`catalog/catalog.py`](catalog/catalog.py) | (library) | Loads the frames, answers "which frames build on the Stinger engine?" |
+| [`catalog/catalog.py`](catalog/catalog.py) | (library) | Loads the frames, knows the lines and their order, answers "which frames build on the Stinger engine?" |
 | [`ci/matrix.py`](ci/matrix.py) | `just ci-matrix` | Decides which frames CI rebuilds for a change |
 | [`release/package.sh`](release/package.sh) | `just release-zip <slug>` | Builds `<slug>-exports.zip` + `SHA256SUMS`, exactly as a release does |
 | [`release/notes.py`](release/notes.py) | `just release-notes <tag>` | Release body: the CHANGELOG section + a download table |
@@ -53,6 +53,24 @@ and CLIs are unique. Anything named Tiger Beetle must carry the "not affiliated"
 
 `just catalog --seed` checks only the seeded keys, for a frame that is still being written.
 
+The lines and their order live in one place, `COLLECTIONS` in `catalog/catalog.py`, and the validator,
+the CI matrix and the release notes all read it from there:
+
+| `collection` | Line |
+|---|---|
+| `shell` | Shell Line |
+| `armor` | Armor Line |
+| `stinger` | Stinger Line |
+| `tiger` | Tiger Line |
+| `specials` | Specials |
+
+Counts are never typed in by hand: they come from `frames/*/frame.json` every time.
+
+```sh
+python3 tools/catalog/catalog.py count         # how many frames
+python3 tools/catalog/catalog.py collections   # id, label and frame count of every line, in order
+```
+
 ## Which frames CI rebuilds
 
 `ci/matrix.py` turns a change set into the CI matrix:
@@ -63,7 +81,9 @@ and CLIs are unique. Anything named Tiger Beetle must carry the "not affiliated"
 - a change to `.github/workflows/ci.yml` or `tools/ci/` rebuilds everything;
 - pushes to `main`, the weekly schedule and manual runs rebuild all frames (manual runs can name some).
 
-The fully shelled frames go first and get the longer timeout, so the slowest jobs start earliest.
+The Shell Line frames (`HEAVY_COLLECTIONS` in `catalog/catalog.py`) go first and get 180 minutes
+instead of 45, so the slowest jobs start earliest. The Armor Line wears printed shells too, but much
+simpler ones: Hawk's whole `check` takes seconds, so those frames run with the light ones.
 
 ## Release packaging
 

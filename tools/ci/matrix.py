@@ -13,8 +13,9 @@ Rules for a change set:
 * a change to the CI itself (.github/workflows/ci.yml, tools/ci/) selects everything.
 
 Prints the matrix JSON; under GitHub Actions it also writes `matrix`, `count` and `slugs` to
-$GITHUB_OUTPUT and a table to the job summary. Heavy (fully shelled) frames come first so the
-longest jobs start earliest.
+$GITHUB_OUTPUT and a table to the job summary. Heavy frames (the Shell Line, see
+catalog.HEAVY_COLLECTIONS) come first so the longest jobs start earliest: there are more frames than
+concurrent jobs on GitHub's Free plan (20), so the rest queue behind them.
 """
 
 from __future__ import annotations
@@ -31,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "catalog"))
 from catalog import ROOT, Frame, dependents, load
 
 EVERYTHING = (".github/workflows/ci.yml", "tools/ci/")
-# heavy shell frames vs. the rest; Swift alone needs ~80 min of check + pytest on a fast desktop
+# Minutes per frame job, heavy (Shell Line) vs. the rest. Swift alone needs ~80 min of check + pytest on a
+# fast desktop and hosted runners are slower; Hawk (Armor Line) did both in 24 s on the same desktop.
 TIMEOUT_MIN = {True: 180, False: 45}
 
 

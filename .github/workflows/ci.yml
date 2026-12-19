@@ -1,11 +1,13 @@
 # CI: the English guard, the catalog contract and lint on every change, then every affected frame
 # rebuilt from scratch: frozen uv sync, ruff, the frame's own geometry checks and its pytest suite.
 #
-# Which frames run (tools/ci/matrix.py):
+# Which frames run (tools/ci/matrix.py, one job per frame; the frame count comes from frames/*/frame.json):
 #   pull requests        frames whose files changed (Markdown and frame.json do not count), plus every
 #                        Stinger-engine frame when frames/stinger changes; a change to this workflow or
 #                        tools/ci runs everything
 #   main, weekly, manual all frames (manual runs can name a subset)
+# The Shell Line frames start first with a 180 minute timeout; every other frame (Armor, Stinger, Tiger,
+# Specials) gets 45 minutes.
 # Branch protection should require the single "ci-ok" check.
 name: CI
 
@@ -182,7 +184,9 @@ jobs:
           enable-cache: true
           cache-dependency-glob: uv.lock
           cache-suffix: ${{ matrix.slug }}
-          prune-cache: true # keep only locally built wheels: 17 frames of VTK/OCP would blow the 10 GB cache
+          # Keep only locally built wheels. Every frame's uv.lock pulls ~400 MB of wheels (VTK, OCP, gmsh):
+          # 28 frames would be ~11 GB, past the 10 GB repository cache, and PyPI serves them fast anyway.
+          prune-cache: true
 
       - name: uv sync --frozen
         run: uv sync --frozen

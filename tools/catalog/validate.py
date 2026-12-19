@@ -25,9 +25,8 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from catalog import ROOT, Frame, by_slug, load
+from catalog import COLLECTIONS, ROOT, Frame, by_slug, collection_counts, load
 
-COLLECTIONS = ("shell", "stinger", "tiger", "specials")
 ENGINES = ("standalone", "stinger", "engine")
 DOWNLOAD_KINDS = ("cnc", "print", "assembly")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -149,7 +148,7 @@ def validate_frame(frame: Frame, everyone: dict[str, Frame], seed_only: bool) ->
     if not SLUG.match(frame.slug):
         res.err(f"directory name {frame.slug!r} is not a kebab-case slug")
     if has("collection", str) and m["collection"] not in COLLECTIONS:
-        res.err(f"collection {m['collection']!r} is not one of {', '.join(COLLECTIONS)}")
+        res.err(f"collection {m['collection']!r} is not one of {', '.join(COLLECTIONS)} (tools/catalog/catalog.py)")
     if has("engine", str) and m["engine"] not in ENGINES:
         res.err(f"engine {m['engine']!r} is not one of {', '.join(ENGINES)}")
     for key in ("size_in", "props_in", "wheelbase_mm"):
@@ -349,6 +348,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FAIL  catalog: {e}")
     mode = "seed keys" if args.seed else "full contract"
     verdict = "FAIL" if n_err else "OK"
+    lines = {COLLECTIONS.get(c, repr(c)): n for c, n in collection_counts(frames).items() if n}
+    print(f"catalog: {len(frames)} frames in {len(lines)} lines ({', '.join(f'{k} {n}' for k, n in lines.items())})")
     print(f"catalog: {verdict}: {len(chosen)} frame(s), {n_err} error(s), {n_warn} warning(s) ({mode})")
     return 1 if n_err else 0
 

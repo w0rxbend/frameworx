@@ -91,6 +91,10 @@ guard *paths:
 catalog *args:
     python3 tools/catalog/validate.py {{ args }}
 
+# Every line and how many frames it has, counted from frames/*/frame.json (never typed in by hand)
+lines:
+    @{{ catalog_py }} collections | awk -F'\t' '{ printf "%-9s %-13s %3d\n", $1, $2, $3; n += $3 } END { printf "%-23s %3d\n", "total", n }'
+
 # Offline check of every relative link in the Markdown (needs lychee)
 links:
     lychee --offline --no-progress --include-fragments --root-dir "$PWD" --exclude-path 'node_modules' --exclude-path 'site/dist' './**/*.md'

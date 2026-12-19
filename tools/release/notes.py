@@ -5,8 +5,9 @@
 
 Prints the CHANGELOG.md section for the tag (a "## [1.2.0]", "## v1.2.0" or "## 1.2.0 - date"
 heading, up to the next "## " heading) when there is one, then a download table with the stable
-links for every frame and how to check the checksums. GitHub's generated notes (the PR list) are
-appended after this by `gh release create --generate-notes`.
+links for every frame (grouped by line, in the catalog's order; the counts come from frames/*/frame.json)
+and how to check the checksums. GitHub's generated notes (the PR list) are appended after this by
+`gh release create --generate-notes`.
 """
 
 from __future__ import annotations
@@ -18,9 +19,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "catalog"))
 
-from catalog import ROOT, load
+from catalog import COLLECTIONS, ROOT, collection_counts, in_collection_order, load
 
 REPO = "w0rxbend/frameworx"
+WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+
+
+def spell(n: int) -> str:
+    """Small counts in words ("five lines"), bigger ones in digits ("28 frames")."""
+    return WORDS[n] if 0 <= n < len(WORDS) else str(n)
 
 
 def changelog_section(text: str, version: str) -> str | None:
@@ -49,22 +56,23 @@ def main(argv: list[str] | None = None) -> int:
     if section:
         parts.append(section)
 
+    frames = load()
+    lines = [c for c, n in collection_counts(frames).items() if n]
     rows = [
         "## Downloads",
         "",
-        "One zip per frame: CNC files (DXF + STEP), print files (STL + 3MF + STEP), assemblies, renders,",
-        "the frame README and both licences. The newest release of any frame is always at",
-        f"`https://github.com/{args.repo}/releases/latest/download/<slug>-exports.zip`.",
+        f"{len(frames)} frames in {spell(len(lines))} lines, one zip per frame: CNC files (DXF + STEP), print files",
+        "(STL + 3MF + STEP), assemblies, renders, the frame README and both licences. The newest release of",
+        f"any frame is always at `https://github.com/{args.repo}/releases/latest/download/<slug>-exports.zip`.",
         "",
         "| Frame | Line | Download |",
         "|---|---|---|",
     ]
-    lines = {"shell": "Shell Line", "stinger": "Stinger Line", "tiger": "Tiger Line", "specials": "Specials"}
-    for f in sorted(load(), key=lambda f: (list(lines).index(f.meta.get("collection", "specials")), f.slug)):
+    for f in in_collection_order(frames):
         name = f.meta.get("display_name", f.slug).replace("|", "\\|")
         url = f"https://github.com/{args.repo}/releases/download/{args.tag}/{f.slug}-exports.zip"
-        rows.append(f"| {name} | {lines.get(f.meta.get('collection'), '')} | [`{f.slug}-exports.zip`]({url}) |")
-    if any("tiger beetle" in f.meta.get("name", "").lower() for f in load()):
+        rows.append(f"| {name} | {COLLECTIONS.get(f.collection, '')} | [`{f.slug}-exports.zip`]({url}) |")
+    if any("tiger beetle" in f.meta.get("name", "").lower() for f in frames):
         rows += [
             "",
             'Tiger Beetle 7" is a measured reconstruction traced from the owner\'s own parts; Tigerbee 5",',

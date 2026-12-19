@@ -29,7 +29,7 @@ body:
     attributes:
       label: The pitch
       description: What it is for and why it should exist. Sell it.
-      placeholder: "A 3-inch cinewhoop on the Stinger engine with printed ducts, because the Swan wants a sibling."
+      placeholder: "A 3-inch cinewhoop on the Stinger engine with printed ducts, because the Swan wants a little sibling."
     validations:
       required: true
   - type: textarea

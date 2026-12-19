@@ -9,7 +9,9 @@ import contextlib
 import hashlib
 import io
 import json
+import re
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -23,6 +25,15 @@ import check_english as G
 
 WORD = "".join(chr(c) for c in (0x0421, 0x0432, 0x0456, 0x0442))  # a four-letter word, built from numbers
 FAKE = "zorblax"  # stands in for a retired name in these tests
+# One synthetic stand-in per token length the guard hashes (4..10 letters), for the multi-name tests.
+FAKES = ("qwyx", "zorbl", "vexkor", "glimtar", "brazolik", "quandrevo", "plixomrund")
+# Retired-name batches in legacy-names.sha256: 15 with v1.0.0, 11 with v1.1.0 (the Armor Line and Coral).
+RETIRED_AT_LEAST = 15 + 11
+REPO = Path(__file__).resolve().parents[2]
+
+
+def salted(token: str) -> str:
+    return hashlib.sha256((G.LEGACY_SALT + token.lower()).encode()).hexdigest()
 
 
 def kinds(rep: G.Report) -> list[str]:
@@ -139,12 +150,79 @@ class LegacyNameTests(unittest.TestCase):
         stl = header + struct.pack("<I", 1) + struct.pack("<12fH", *([0.0] * 12), 0)
         self.assertEqual(kinds(scan(stl, "x.stl")), ["legacy name"])
 
+    def test_cad_zip_member_names_and_content(self) -> None:
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("Document.xml", f'<Property name="Label"><String value="{FAKE.title()}-7inch"/></Property>')
+            zf.writestr(f"3D/Objects/{FAKE}_arm.model", "<model/>")
+        rep = scan(buf.getvalue(), "Frame.3mf")
+        self.assertIn(("Frame.3mf!Document.xml", "legacy name"), [(r[0], r[3]) for r in rep.rows])
+        self.assertIn("legacy name in path", kinds(rep))
+
+    def test_cli_flags_a_file_outside_the_root(self) -> None:
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as elsewhere:
+            outside = Path(elsewhere).resolve() / "notes.md"
+            outside.write_text(f"# Port notes\n\nThe {FAKE.title()} shell, renamed.\n")
+            log = io.StringIO()
+            with contextlib.redirect_stdout(log):
+                self.assertEqual(G.main(["--root", root, "--jobs", "1", str(outside)]), 1)
+            self.assertIn(f"{outside}:3:5: legacy name", log.getvalue())
+
+
+class ManyLegacyNamesTests(unittest.TestCase):
+    """Several retired names at once, one of every length the guard hashes (a v1.1-sized batch)."""
+
+    def setUp(self) -> None:
+        self.saved = G.LEGACY
+        G.LEGACY = frozenset(salted(t) for t in FAKES)
+
+    def tearDown(self) -> None:
+        G.LEGACY = self.saved
+
+    def test_stand_ins_cover_every_hashed_length(self) -> None:
+        self.assertEqual(sorted(len(t) for t in FAKES), list(range(G.LEGACY_LEN[0], G.LEGACY_LEN[1] + 1)))
+
+    def test_each_name_is_flagged_on_its_own_line(self) -> None:
+        forms = ("{t}", "{T}Frame", "src/{t}/params.py", "{U}_7INCH", "{T}-7inch", "the {T} shell", "{t}.FCStd")
+        lines = [forms[i % len(forms)].format(t=t, T=t.title(), U=t.upper()) for i, t in enumerate(FAKES)]
+        rep = scan(("\n".join(["clean header", *lines, "clean footer"]) + "\n").encode())
+        self.assertEqual(sorted(r[1] for r in rep.rows), list(range(2, 2 + len(FAKES))))
+        self.assertEqual(set(kinds(rep)), {"legacy name"})
+
+    def test_new_style_names_and_longer_words_pass(self) -> None:
+        text = " ".join(f"{t}s {t}ification pre{t}" for t in FAKES) + " Griffin Fastback Armor Line\n"
+        self.assertEqual(scan(text.encode()).total, 0)
+
 
 class RepoTests(unittest.TestCase):
     def test_guard_and_its_tests_are_clean(self) -> None:
         for name in ("check_english.py", "test_check_english.py", "legacy-names.sha256"):
             rep = G.scan_file(str(Path(G.__file__).with_name(name)))
             self.assertEqual(rep.total, 0, rep.rows)
+
+    def test_retired_list_is_well_formed(self) -> None:
+        lines = [x.strip() for x in G.LEGACY_HASHES.read_text(encoding="ascii").splitlines()]
+        entries = [x for x in lines if x and not x.startswith("#")]
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{64}", x) for x in entries), entries)
+        self.assertEqual(len(entries), len(set(entries)), "duplicate hash in legacy-names.sha256")
+        self.assertGreaterEqual(len(G.load_legacy()), RETIRED_AT_LEAST)
+
+    def test_the_documented_recipe_matches_the_guard(self) -> None:
+        header = G.LEGACY_HASHES.read_text(encoding="ascii")
+        recipe = re.search(r"python3 -c '([^']+)' WORD", header)
+        self.assertIsNotNone(recipe, "the 'Add one with' one-liner is missing from legacy-names.sha256")
+        out = subprocess.run([sys.executable, "-c", recipe.group(1), FAKE.title()], capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), salted(FAKE))
+
+    def test_current_frame_names_are_not_retired(self) -> None:
+        """Catches a new name hashed by mistake: every slug, package, CLI and name of the catalog passes."""
+        frames = sorted((REPO / "frames").glob("*/frame.json"))
+        self.assertTrue(frames)
+        for path in frames:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+            words = " ".join(str(meta.get(k, "")) for k in ("slug", "name", "display_name", "package", "cli"))
+            words += f" {path.parent.name} {meta.get('collection', '')}"
+            self.assertEqual(G.legacy_tokens(words.encode()), set(), path)
 
     def test_cli_on_a_dirty_tree(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
