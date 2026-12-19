@@ -1,0 +1,139 @@
+{
+ "name": "Coral 5-inch",
+ "units": "mm",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 the flat top of the unibody",
+ "layout": "true X",
+ "motors": {
+  "front_right": [
+   78.5,
+   78.5
+  ],
+  "front_left": [
+   -78.5,
+   78.5
+  ],
+  "rear_right": [
+   78.5,
+   -78.5
+  ],
+  "rear_left": [
+   -78.5,
+   -78.5
+  ]
+ },
+ "diagonal": 222.0,
+ "prop": {
+  "diameter": 129.5,
+  "margin": 2.5,
+  "tip_gap": 27.5
+ },
+ "heights_z": {
+  "deck_top": 0.0,
+  "keel_bottom": -31.0,
+  "foot": -36.0,
+  "ground": -38.5
+ },
+ "arm": {
+  "name": "Coral as built: flange + web + chord, windows",
+  "mass": 8.4,
+  "k_vertical": 191.8,
+  "k_side": 291.2,
+  "f_vertical": 404.1,
+  "f_side": 600.9,
+  "freq": 340.1
+ },
+ "frame": [
+  {
+   "part": "unibody",
+   "material": "PA-CF (PETG-CF works, ~30 % softer; see README)",
+   "volume_cm3": 83.49,
+   "mass_g_solid": 100.2,
+   "size_mm": [
+    192.6,
+    192.6,
+    36.0
+   ],
+   "orientation": "as exported: upside down, on the flat top (deck, arms, motor pads)"
+  },
+  {
+   "part": "belly",
+   "material": "PA-CF (PETG-CF works, ~30 % softer; see README)",
+   "volume_cm3": 7.26,
+   "mass_g_solid": 8.7,
+   "size_mm": [
+    54.3,
+    88.0,
+    2.0
+   ],
+   "orientation": "as exported: flat"
+  }
+ ],
+ "frame_mass_g": 108.9,
+ "printed": [
+  {
+   "part": "leg_tip",
+   "title": "Soft foot tip",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 0.55,
+   "size_mm": [
+    13.3,
+    13.3,
+    8.0
+   ],
+   "hardware": "",
+   "notes": "TPU 95A, 4 pcs; pull it over the foot, a drop of CA; prints sole down",
+   "in_assembly": true
+  },
+  {
+   "part": "battery_pad",
+   "title": "Non-slip battery mat",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 4.4,
+   "size_mm": [
+    33.0,
+    72.0,
+    2.0
+   ],
+   "hardware": "",
+   "notes": "TPU 95A; glue it to the deck, grooves up towards the battery",
+   "in_assembly": true
+  },
+  {
+   "part": "camera_plate",
+   "title": "Soft camera washer",
+   "qty": 2,
+   "material": "TPU 95A",
+   "volume_cm3": 0.31,
+   "size_mm": [
+    17.0,
+    17.0,
+    1.4
+   ],
+   "hardware": "",
+   "notes": "TPU 95A, 2 pcs; between the camera and the cheek, on the M2 side screw",
+   "in_assembly": true
+  },
+  {
+   "part": "antenna_tube",
+   "title": "Receiver antenna tube",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 0.93,
+   "size_mm": [
+    9.0,
+    24.6,
+    51.2
+   ],
+   "hardware": "",
+   "notes": "TPU 95A; pushed up from below through the deck's tail, collar under the deck; the ELRS antenna's coax runs inside",
+   "in_assembly": true
+  }
+ ],
+ "accessory_clashes": [],
+ "freecad": {
+  "objects": 29,
+  "gui": 1
+ }
+}
