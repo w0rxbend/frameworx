@@ -13,7 +13,7 @@ dependencies = ["stinger"]
 fea = ["gmsh>=4.11", "scikit-fem>=10"]
 
 [dependency-groups]
-dev = ["scikit-image>=0.24", "scipy>=1.13", "pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10", "gmsh>=4.11", "scikit-fem>=10"]
+dev = ["scikit-image>=0.24", "scipy>=1.13", "pytest>=8", "ruff>=0.17.7", "vtk>=9.3", "pillow>=10", "gmsh>=4.11", "scikit-fem>=10"]
 
 [project.scripts]
 tigerbeetle = "tigerbeetle.__main__:main"
