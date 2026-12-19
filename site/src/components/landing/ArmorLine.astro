@@ -1,0 +1,631 @@
+---
+// SPDX-License-Identifier: GPL-3.0-or-later
+// (d1b) The Armor Line: one tough skeleton under every personality.
+// A pinned scene: each frame's bare carbon skeleton, then its printed armor "prints" over it, bottom up,
+// layer by layer, before the next one takes the stage. The two pictures per frame come from tools/web3d
+// (same camera, same crop), so the armor lands exactly on its skeleton. Then a light grid of the whole line,
+// where hovering a card shows the carbon under its shell.
+// Without motion (or without JS) the scene is a still diptych, skeleton and armor, and the grid does the rest.
+import { Picture } from 'astro:assets';
+import { accentVars, collectionById, framesIn, inches } from '../../lib/data';
+import { media } from '../../lib/media';
+import { frameUrl } from '../../lib/url';
+
+const coll = collectionById('armor');
+const line = framesIn('armor').map((f) => {
+  const armored = media(f.layers?.armored) ?? media(f.cutout) ?? media(f.hero);
+  const skeleton = media(f.layers?.skeleton);
+  return { f, armored, skeleton, ar: armored ? `${armored.width} / ${armored.height}` : '4 / 3' };
+});
+const n = line.length;
+const pad = (k: number) => String(k).padStart(2, '0');
+const [kickA, ...kickRest] = (coll?.kicker ?? '').split('.');
+const kickB = kickRest.join('.').trim();
+---
+
+{
+  coll && n > 0 && (
+    <>
+      <section class="armor" aria-labelledby="armor-title" data-armor style={accentVars(coll.accent)}>
+        <div class="pin" data-armor-pin>
+          <div class="backdrop" aria-hidden="true">
+            <span class="blueprint" />
+            {line.map(({ f }, i) => (
+              <span class="halo" data-armor-halo={i} style={accentVars(f.accent)} />
+            ))}
+          </div>
+          <div class="scene wrap-wide">
+            <header class="intro">
+              <p class="eyebrow">{coll.name}</p>
+              <h2 id="armor-title" class="h2">
+                {kickA}.
+                <br />
+                <span class="muted">{kickB}</span>
+              </h2>
+            </header>
+
+            <div class="stage" data-armor-stage>
+              {line.map(({ f, armored, skeleton, ar }, i) => (
+                <figure class="slide" data-armor-slide={i} style={`--ar:${ar}`}>
+                  <div class="art">
+                    {skeleton && (
+                      <div class="layer layer--skel">
+                        <Picture
+                          src={skeleton}
+                          alt=""
+                          formats={['avif', 'webp']}
+                          widths={[560, 900, 1300]}
+                          sizes="(max-width: 860px) 92vw, 58vw"
+                          loading="lazy"
+                          decoding="async"
+                          layout="none"
+                          fallbackFormat="webp"
+                        />
+                        <span class="label mono">Skeleton</span>
+                      </div>
+                    )}
+                    {armored && (
+                      <div class="layer layer--armor">
+                        <Picture
+                          src={armored}
+                          alt={`${f.displayName}: ${f.role}`}
+                          formats={['avif', 'webp']}
+                          widths={[560, 900, 1300]}
+                          sizes="(max-width: 860px) 92vw, 58vw"
+                          loading="lazy"
+                          decoding="async"
+                          layout="none"
+                          fallbackFormat="webp"
+                        />
+                        <span class="label mono">Armor</span>
+                      </div>
+                    )}
+                    <span class="scan" aria-hidden="true" />
+                  </div>
+                </figure>
+              ))}
+            </div>
+
+            <div class="captions">
+              {line.map(({ f }, i) => (
+                <div class="cap" data-armor-cap={i} style={accentVars(f.accent)}>
+                  <p class="count mono">
+                    {pad(i + 1)} <span>/ {pad(n)}</span>
+                  </p>
+                  <h3 class="name">
+                    <a href={frameUrl(f.slug)}>
+                      {f.baseName} <span class="size">{f.sizeLabel || inches(f.sizeIn)}</span>
+                    </a>
+                  </h3>
+                  <p class="role">{f.role}</p>
+                  <p class="sum">{f.tagline || f.summary}</p>
+                  <p class="facts mono">
+                    {f.wheelbaseMm !== null && <span>{f.wheelbaseMm} mm wheelbase</span>}
+                    {f.counts.printParts > 0 && <span>{f.counts.printParts} printed parts</span>}
+                    {f.counts.tests > 0 && <span>{f.counts.tests} tests</span>}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <ol class="rail" role="list" aria-label={`The ${coll.name}`} data-armor-rail style={`--n:${n}`}>
+              {line.map(({ f }, i) => (
+                <li>
+                  <button type="button" data-armor-go={i} aria-label={`Show ${f.displayName}`} style={accentVars(f.accent)}>
+                    <span class="rail-name">{f.baseName}</span>
+                    <span class="rail-bar" aria-hidden="true">
+                      <i />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="armor-grid section section--light" aria-labelledby="armor-grid-title">
+        <div class="wrap-wide">
+          <header class="grid-head">
+            <h3 id="armor-grid-title" class="h2">
+              Pick a personality.
+              <br />
+              <span class="muted">Thick carbon under every one.</span>
+            </h3>
+            <p class="lead">{coll.blurb}</p>
+          </header>
+          <ul class="cards" role="list">
+            {line.map(({ f, armored, skeleton }, i) => (
+              <li style={`${accentVars(f.accent)};--reveal-delay:${(i % 5) * 0.06}s`} data-reveal>
+                <a class="card" href={frameUrl(f.slug)}>
+                  <span class="pic" aria-hidden="true">
+                    <span class="glow" />
+                    {armored && (
+                      <Picture
+                        src={armored}
+                        alt=""
+                        formats={['avif', 'webp']}
+                        widths={[320, 520, 760]}
+                        sizes="(max-width: 1000px) 46vw, 18vw"
+                        loading="lazy"
+                        decoding="async"
+                        layout="none"
+                        fallbackFormat="webp"
+                        pictureAttributes={{ class: 'pic-armor' }}
+                      />
+                    )}
+                    {skeleton && (
+                      <Picture
+                        src={skeleton}
+                        alt=""
+                        formats={['avif', 'webp']}
+                        widths={[320, 520, 760]}
+                        sizes="(max-width: 1000px) 46vw, 18vw"
+                        loading="lazy"
+                        decoding="async"
+                        layout="none"
+                        fallbackFormat="webp"
+                        pictureAttributes={{ class: 'pic-skel' }}
+                      />
+                    )}
+                  </span>
+                  <span class="card-name">
+                    {f.baseName} <span class="size">{f.sizeLabel || inches(f.sizeIn)}</span>
+                  </span>
+                  <span class="card-role">{f.role}</span>
+                  <span class="card-facts mono">
+                    {f.wheelbaseMm !== null && <span>{f.wheelbaseMm} mm</span>}
+                    {f.counts.printParts > 0 && <span>{f.counts.printParts} printed</span>}
+                    {f.counts.tests > 0 && <span>{f.counts.tests} tests</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {line.some((l) => l.skeleton) && <p class="hint">Point at a frame to see the carbon under its armor.</p>}
+        </div>
+      </section>
+    </>
+  )
+}
+
+<style>
+  /* ------------------------------------------------------------------ the scene (static by default) */
+  .armor {
+    position: relative;
+    background: var(--ink);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .pin {
+    position: relative;
+    padding-block: clamp(5.5rem, 13vw, 11rem);
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .blueprint {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: center center;
+    mask-image: radial-gradient(60% 55% at 62% 55%, #000 10%, transparent 75%);
+  }
+  .halo {
+    position: absolute;
+    left: 58%;
+    top: 56%;
+    width: min(78vw, 1100px);
+    aspect-ratio: 1.5;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-raw) 26%, transparent), transparent 72%);
+    opacity: 0;
+  }
+  .halo[data-armor-halo='0'] {
+    opacity: 1;
+  }
+  .scene {
+    position: relative;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .intro {
+    max-width: 72rem;
+  }
+  .stage {
+    position: relative;
+  }
+  /* static: the first frame as a diptych, skeleton and armor side by side */
+  .slide {
+    margin: 0;
+  }
+  .slide:not(:first-child),
+  .cap:not(:first-child),
+  .rail,
+  .scan {
+    display: none;
+  }
+  .art {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+  .layer {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+  }
+  .layer :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .captions {
+    max-width: 40rem;
+  }
+
+  /* ------------------------------------------------------------------ the scene, live (pinned, scrubbed) */
+  .armor:global(.is-live) .pin {
+    height: 100vh;
+    height: 100svh;
+    padding-block: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem)) clamp(1rem, 3vh, 2rem);
+  }
+  .armor:global(.is-live) .scene {
+    height: 100%;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.62fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'intro intro'
+      'caps stage'
+      'rail rail';
+    gap: clamp(0.75rem, 2.4vh, 1.75rem) clamp(1.5rem, 4vw, 4rem);
+  }
+  .armor:global(.is-live) .intro {
+    grid-area: intro;
+  }
+  .armor:global(.is-live) .h2 {
+    font-size: clamp(2rem, min(4.6vw, 7.4vh), 4.25rem);
+  }
+  .armor:global(.is-live) .stage {
+    grid-area: stage;
+    container-type: size;
+    min-height: 0;
+  }
+  .armor:global(.is-live) .slide {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    will-change: opacity, transform;
+  }
+  .armor:global(.is-live) .art {
+    display: block;
+    position: relative;
+    width: min(100cqw, calc(100cqh * var(--ar)));
+    aspect-ratio: var(--ar);
+    --reveal: 0;
+    --scan: 0;
+  }
+  .armor:global(.is-live) .layer {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .armor:global(.is-live) .layer :global(picture),
+  .armor:global(.is-live) .layer :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .armor:global(.is-live) .layer--skel :global(img) {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.25)) brightness(1.18);
+  }
+  /* the armor prints from the bed up: everything below the scan line is there, nothing above it yet */
+  .armor:global(.is-live) .layer--armor {
+    clip-path: inset(calc((1 - var(--reveal)) * 100%) -2% -2% -2%);
+  }
+  .armor:global(.is-live) .label {
+    display: none;
+  }
+  .armor:global(.is-live) .scan {
+    display: block;
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: calc((1 - var(--reveal)) * 100%);
+    height: 2px;
+    margin-top: -1px;
+    opacity: var(--scan);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent-raw) 80%, transparent) 18%,
+      #fff7e6 50%,
+      color-mix(in srgb, var(--accent-raw) 80%, transparent) 82%,
+      transparent
+    );
+    box-shadow:
+      0 0 14px 2px color-mix(in srgb, var(--accent-raw) 70%, transparent),
+      0 0 60px 10px color-mix(in srgb, var(--accent-raw) 22%, transparent);
+    pointer-events: none;
+  }
+  .armor:global(.is-live) .captions {
+    grid-area: caps;
+    position: relative;
+    align-self: center;
+    min-height: 15rem;
+  }
+  .armor:global(.is-live) .cap {
+    display: grid;
+    position: absolute;
+    inset: 0 0 auto;
+    gap: 0.55rem;
+  }
+  .count {
+    font-size: 0.875rem;
+    color: var(--accent-on-dark);
+  }
+  .count span {
+    color: var(--mute);
+  }
+  .name {
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .name a {
+    text-decoration: none;
+  }
+  .name a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.1em;
+  }
+  .size {
+    color: var(--mute);
+    font-weight: 600;
+  }
+  .role {
+    font-size: 1.0625rem;
+    font-weight: 650;
+    color: var(--accent-on-dark);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--mute);
+  }
+  .facts:empty {
+    display: none;
+  }
+  .sum {
+    max-width: 34ch;
+    font-size: var(--fs-lead);
+    font-weight: 550;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: rgb(255 255 255 / 0.78);
+    text-wrap: pretty;
+  }
+  .armor:global(.is-live) .rail {
+    grid-area: rail;
+    display: grid;
+    grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr));
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .rail button {
+    display: grid;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.35rem 0 0;
+    border: 0;
+    background: none;
+    color: var(--mute);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  .rail button:hover,
+  .rail button[aria-current='true'] {
+    color: var(--white);
+  }
+  .rail-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rail-bar {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.14);
+    overflow: hidden;
+  }
+  .rail-bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent-on-dark);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+
+  @media (max-width: 860px) {
+    .armor:global(.is-live) .scene {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      grid-template-areas: 'intro' 'stage' 'caps' 'rail';
+    }
+    .armor:global(.is-live) .h2 {
+      font-size: clamp(1.75rem, 8.4vw, 2.5rem);
+    }
+    .armor:global(.is-live) .captions {
+      min-height: 11.5rem;
+      align-self: start;
+    }
+    .name {
+      font-size: clamp(1.9rem, 9vw, 2.5rem);
+    }
+    .sum {
+      font-size: 1rem;
+    }
+    .rail-name {
+      display: none;
+    }
+    .halo {
+      left: 50%;
+      top: 45%;
+      width: 130vw;
+    }
+    .blueprint {
+      mask-image: radial-gradient(80% 45% at 50% 45%, #000 10%, transparent 75%);
+    }
+  }
+  @media (max-height: 640px) and (min-width: 861px) {
+    .armor:global(.is-live) .sum {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------ the grid */
+  .armor-grid {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+  .grid-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 68rem;
+  }
+  .grid-head .lead {
+    max-width: 52ch;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.4vw, 1.1rem);
+    margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  }
+  .card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem 1.15rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--graphite);
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.5s var(--ease-out),
+      box-shadow 0.5s var(--ease-out);
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px -30px color-mix(in srgb, var(--accent) 60%, rgb(0 0 0 / 0.35));
+  }
+  .pic {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    margin: 0 -0.4rem 0.5rem;
+  }
+  .glow {
+    position: absolute;
+    inset: 12% 4% 6%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  }
+  .pic :global(picture) {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.7s var(--ease-out);
+  }
+  .pic :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .pic :global(.pic-skel) {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .card:hover :global(.pic-armor),
+    .card:focus-visible :global(.pic-armor) {
+      opacity: 0;
+    }
+    .card:hover :global(.pic-skel),
+    .card:focus-visible :global(.pic-skel) {
+      opacity: 1;
+    }
+    .card:hover :global(picture) {
+      transform: scale(1.04);
+    }
+  }
+  .card-name {
+    font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .card-name .size {
+    color: var(--mute-light);
+  }
+  .card-role {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--accent-on-light);
+  }
+  .card-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 0.6875rem;
+    color: var(--mute-light);
+  }
+  .hint {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--mute-light);
+  }
+  @media (hover: none) {
+    .hint {
+      display: none;
+    }
+  }
+  @media (max-width: 1000px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card {
+      padding: 0.75rem 0.9rem 1rem;
+      border-radius: 1.25rem;
+    }
+  }
+</style>

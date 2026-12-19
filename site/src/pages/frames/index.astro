@@ -3,12 +3,12 @@
 // The catalogue: every frame as a card, with filter chips (collection, size) and sorting.
 import { Picture } from 'astro:assets';
 import Page from '../../layouts/Page.astro';
-import { accentVars, collections, fmt, frames, inches, stats } from '../../lib/data';
+import { accentVars, capital, collections, fmt, frames, inches, stats } from '../../lib/data';
 import { media } from '../../lib/media';
 import { frameUrl, url } from '../../lib/url';
 
 const sizes = [...new Set(frames.map((f) => f.sizeIn).filter((s): s is number => s !== null))].sort((a, b) => a - b);
-const description = `All ${stats.frames} frameworx FPV frames, from ${stats.sizeMin}" to ${stats.sizeMax}": filter by family and size, compare, download the cut and print files.`;
+const description = `All ${stats.frames} frameworx FPV frames in ${stats.linesWord} lines, from ${stats.sizeMin}" to ${stats.sizeMax}": filter by line and size, compare, download the cut and print files.`;
 ---
 
 <Page title="All frames" description={description} current="frames">
@@ -17,11 +17,11 @@ const description = `All ${stats.frames} frameworx FPV frames, from ${stats.size
       <p class="eyebrow">The lineup</p>
       <h1 id="cat-title" class="display">All {stats.frames} frames.</h1>
       <p class="lead">
-        Four families, one rule: <strong>if the code cannot prove it fits, it does not ship.</strong> Pick by family or by
-        prop size, or put two side by side.
+        {capital(stats.linesWord)} lines, one rule: <strong>if the code cannot prove it fits, it does not ship.</strong> Pick by
+        line or by prop size, or put two side by side.
       </p>
       <div class="controls" role="group" aria-label="Filter and sort the frames" data-controls>
-        <div class="chips" role="group" aria-label="Family">
+        <div class="chips" role="group" aria-label="Line">
           <button type="button" class="fchip" data-filter="collection" data-value="all" aria-pressed="true">All</button>
           {
             collections

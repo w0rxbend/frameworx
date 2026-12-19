@@ -2,7 +2,7 @@
   "name": "frameworx-site",
   "version": "1.0.0",
   "private": true,
-  "description": "The frameworx microsite: an animated product site and the docs for seventeen parametric FPV frames.",
+  "description": "The frameworx microsite: an animated product site and the docs for the parametric FPV frames.",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "engines": {

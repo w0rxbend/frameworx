@@ -15,6 +15,7 @@ Nothing in here is hand-copied from the rest of the repository. `scripts/sync-co
 | `../frames/*/tests/` | test names and counts for "Tested like it matters" |
 | `../docs/**/*.md`, `../docs/nav.json` | the Starlight docs under `/docs/` and their sidebar |
 | `public/models/` (from `tools/web3d`) | the 3D viewers; without a model the hero render stands in |
+| `public/cutouts/` (from `tools/web3d`) | transparent hero shots for dark sections, and the Armor Line's registered skeleton / armor layers |
 
 Everything it writes goes to `src/content/generated/` (gitignored), plus the Open Graph image in `public/og/`.
 
@@ -37,8 +38,12 @@ npm run shots       # QA screenshots of a running preview (see scripts/shots.mjs
 ## How it is put together
 
 - `src/pages/index.astro`: the landing page's scroll story (`src/components/landing/*`,
-  `src/scripts/landing.ts`). GSAP ScrollTrigger pins and scrubs; Lenis smooths the scroll; three.js loads
-  only after the first paint. With `prefers-reduced-motion` there is no pinning and no scrubbing.
+  `src/scripts/landing.ts`), one chapter per line: Shell, Armor, the Stinger engine, Tiger, Specials. GSAP
+  ScrollTrigger pins and scrubs; Lenis smooths the scroll; three.js loads only after the first paint. With
+  `prefers-reduced-motion` there is no pinning and no scrubbing.
+- Counts in the copy ("twenty-eight frames", "five lines") are computed at build time from
+  `../frames/*/frame.json` (`scripts/words.mjs` spells them out); the lines, their order, kickers and accents
+  live in `COLLECTIONS` at the top of `scripts/sync-content.mjs`.
 - `src/pages/frames/[slug].astro`: a product page per frame, themed by its `accent`, with the 3D viewer
   (`src/scripts/frame-viewer.ts`, `src/scripts/three/stage.ts`), specs, gallery and lightbox, the README
   and downloads.

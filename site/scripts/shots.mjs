@@ -7,12 +7,13 @@
 //     baseUrl  default http://localhost:4321/frameworx/   (env SHOTS_BASE)
 //     outDir   default ./shots                             (env SHOTS_OUT)
 //   env CHROMIUM_PATH  use this Chromium binary instead of Playwright's own download
-//   env SHOTS_ONLY     comma-separated subset: landing,pages,reduced,interact
+//   env SHOTS_ONLY     comma-separated subset: landing,armor,pages,reduced,interact
 //   env SHOTS_PAGES    comma-separated subset of the page names in ALL_PAGES
 //   env SHOTS_VIEWPORTS comma-separated subset: desktop,phone
 //
-// Desktop (1440x900) and phone (390x844) shots of the landing page at several scroll depths, the
-// catalogue, a frame page from each collection, compare, six docs pages and the 404 page; a reduced-motion pass; and a few
+// Desktop (1440x900) and phone (390x844) shots of the landing page at several scroll depths, the Armor Line
+// scene step by step, the catalogue (also filtered to the Armor Line), a frame page from each collection, compare,
+// seven docs pages and the 404 page; a reduced-motion pass; and a few
 // interactions (filters, lightbox, compare query string). Console errors, page errors and failed
 // requests are collected into report.json; the exit code is 1 if there were any.
 
@@ -23,7 +24,7 @@ import { chromium } from 'playwright-core';
 
 const BASE = (process.argv[2] ?? process.env.SHOTS_BASE ?? 'http://localhost:4321/frameworx/').replace(/\/?$/, '/');
 const OUT = path.resolve(process.argv[3] ?? process.env.SHOTS_OUT ?? 'shots');
-const ONLY = new Set((process.env.SHOTS_ONLY ?? 'landing,pages,reduced,interact').split(',').map((s) => s.trim()));
+const ONLY = new Set((process.env.SHOTS_ONLY ?? 'landing,armor,pages,reduced,interact').split(',').map((s) => s.trim()));
 mkdirSync(OUT, { recursive: true });
 
 function findChromium() {
@@ -56,14 +57,20 @@ const VIEWPORTS = {
 // one frame page per collection, docs pages with tables, alerts and Mermaid diagrams
 const ALL_PAGES = [
   ['frames', 'frames/'],
+  ['frames-armor', 'frames/?collection=armor'],
   ['frame-swift', 'frames/swift/'],
+  ['frame-griffin', 'frames/griffin/'],
+  ['frame-fastback', 'frames/fastback/'],
+  ['frame-coral', 'frames/coral/'],
   ['frame-dart', 'frames/dart/'],
   ['frame-tiger-beetle', 'frames/tiger-beetle/'],
   ['frame-longbow', 'frames/longbow/'],
   ['compare', 'compare/'],
+  ['compare-armor', 'compare/?frames=griffin,badger,comet'],
   ['docs-index', 'docs/'],
   ['docs-getting-started', 'docs/getting-started/'],
   ['docs-shell-line', 'docs/concepts/the-shell-line/'],
+  ['docs-armor-line', 'docs/concepts/the-armor-line/'],
   ['docs-carbon-cutting', 'docs/guides/carbon-cutting/'],
   ['docs-cli-reference', 'docs/hacking/cli-reference/'],
   ['docs-ci-cd', 'docs/project/ci-cd/'],
@@ -146,6 +153,42 @@ async function landing(browser, vp, reduced = false) {
   await ctx.close();
 }
 
+/** The Armor Line scene, step by step through its pinned scroll range, then the grid after it. */
+async function armor(browser, vp) {
+  const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: vp.deviceScaleFactor, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
+  ctx.setDefaultTimeout(120_000);
+  const page = await ctx.newPage();
+  const tag = `armor-${vp.width}`;
+  watch(page, tag);
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await settle(page, 1500);
+  const range = await page.evaluate(() => {
+    const el = document.querySelector('[data-armor]');
+    if (!el) return null;
+    const spacer = el.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
+    const top = spacer.getBoundingClientRect().top + scrollY;
+    return { top, pinned: spacer.offsetHeight - innerHeight, after: top + spacer.offsetHeight };
+  });
+  if (!range) {
+    report.skipped.push({ shot: tag, error: 'no [data-armor] section' });
+    await ctx.close();
+    return;
+  }
+  const n = 12;
+  for (let k = 0; k <= n; k++) {
+    await scrollTo(page, Math.round(range.top + (Math.max(0, range.pinned) * k) / n));
+    await settle(page, 1300);
+    await shot(page, `${tag}-${String(k).padStart(2, '0')}`);
+  }
+  await scrollTo(page, Math.round(range.after));
+  await settle(page, 1300);
+  await shot(page, `${tag}-grid`);
+  await scrollTo(page, Math.round(range.after + vp.height * 0.6));
+  await settle(page, 1300);
+  await shot(page, `${tag}-grid-2`);
+  await ctx.close();
+}
+
 async function pages(browser, vp) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: vp.deviceScaleFactor, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
   ctx.setDefaultTimeout(120_000);
@@ -157,7 +200,7 @@ async function pages(browser, vp) {
     await settle(page, 1500);
     await shot(page, `${tag}-00-top`);
     const total = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-    const n = name.startsWith('frame-') ? 6 : name === 'frames' ? 3 : name.startsWith('docs') ? 2 : 1;
+    const n = name.startsWith('frame-') ? 6 : name.startsWith('frames') ? 3 : name.startsWith('docs') ? 2 : 1;
     for (let k = 1; k <= n && total > 0; k++) {
       await scrollTo(page, Math.round((total * k) / n));
       await settle(page, 900);
@@ -179,7 +222,7 @@ async function interact(browser) {
   watch(page, 'interact');
   // catalogue: filter by family and sort by size
   await page.goto(`${BASE}frames/`, { waitUntil: 'networkidle' });
-  await page.click('[data-filter="collection"][data-value="tiger"]');
+  await page.click('[data-filter="collection"][data-value="armor"]');
   await page.selectOption('[data-sort]', 'size-desc');
   await settle(page, 1200);
   await shot(page, 'interact-frames-filtered');
@@ -226,6 +269,7 @@ try {
   const vps = (process.env.SHOTS_VIEWPORTS ?? 'desktop,phone').split(',').map((s) => s.trim());
   for (const vp of vps.map((v) => VIEWPORTS[v]).filter(Boolean)) {
     if (ONLY.has('landing')) await landing(browser, vp);
+    if (ONLY.has('armor')) await armor(browser, vp);
     if (ONLY.has('pages')) await pages(browser, vp);
   }
   if (ONLY.has('reduced')) {

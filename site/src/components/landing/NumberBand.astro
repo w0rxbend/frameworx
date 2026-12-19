@@ -4,7 +4,7 @@
 import { fmt, stats } from '../../lib/data';
 
 const items = [
-  { value: stats.frames, label: 'frames', note: 'four families, one repository' },
+  { value: stats.frames, label: 'frames', note: `${stats.linesWord} lines, one repository` },
   {
     value: stats.tests,
     label: stats.testsAllVerified ? 'tests, all green' : 'tests',

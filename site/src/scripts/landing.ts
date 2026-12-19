@@ -277,6 +277,8 @@ function numbers(): void {
 
 // ------------------------------------------------------------------------------------------- lineup
 
+const LINEUP_PACE = 0.62; // page pixels per pixel of horizontal travel
+
 function lineup(): void {
   const section = $('[data-lineup]');
   const viewport = $('[data-lineup-viewport]');
@@ -295,7 +297,8 @@ function lineup(): void {
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: () => `+=${dist()}`,
+        // the row is long: it travels a little faster than the page scrolls, so the pin never drags
+        end: () => `+=${Math.round(dist() * LINEUP_PACE)}`,
         pin: true,
         scrub: 0.6,
         invalidateOnRefresh: true,
@@ -351,6 +354,100 @@ function shellLine(): void {
     slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
     dots.forEach((s, k) => s.classList.toggle('is-on', k === i));
     stepsEls.forEach((s, k) => s.classList.toggle('is-on', k === i));
+  });
+}
+
+// ------------------------------------------------------------------------------------------- armor line
+
+/**
+ * The Armor Line scene: pinned, scrubbed. Each frame's carbon skeleton holds the stage, then its armor prints
+ * over it from the bed up (a clip-path wipe with a glowing scan line), the caption arrives, and the next
+ * frame takes over. The rail under the scene follows along and jumps to a frame on click.
+ */
+function armor(): void {
+  const root = $('[data-armor]');
+  if (!root) return;
+  const pin = $('[data-armor-pin]', root)!;
+  const slides = $$('[data-armor-slide]', root);
+  const caps = $$('[data-armor-cap]', root);
+  const halos = $$('[data-armor-halo]', root);
+  const rail = $$<HTMLButtonElement>('[data-armor-go]', root);
+  const arts = slides.map((s) => $('.art', s)!);
+  const n = slides.length;
+  if (!n) return;
+
+  mm.add(MOTION, () => {
+    root.classList.add('is-live');
+    const LEAD = 0.3; // the first skeleton alone, under the headline
+    const total = LEAD + n; // each frame gets one unit; the last armor holds for its final 0.4
+    gsap.set(slides, { autoAlpha: 0 });
+    gsap.set(slides[0], { autoAlpha: 1 });
+    gsap.set(arts, { '--reveal': 0, '--scan': 0 });
+    gsap.set(caps, { autoAlpha: 0, y: 28 });
+    gsap.set(halos, { autoAlpha: 0 });
+    gsap.set(halos[0] ?? [], { autoAlpha: 1 });
+
+    let active = -1;
+    const setActive = (i: number, local: number) => {
+      rail.forEach((b, k) => {
+        b.style.setProperty('--p', String(k < i ? 1 : k > i ? 0 : Math.min(1, Math.max(0, local))));
+        if (i !== active) b.setAttribute('aria-current', String(k === i));
+      });
+      active = i;
+    };
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: root,
+        start: 'top top',
+        end: () => `+=${Math.round(window.innerHeight * (0.72 * n + 0.5))}`,
+        pin,
+        scrub: 0.6,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const t = self.progress * total - LEAD + 0.12;
+          const i = Math.min(n - 1, Math.max(0, Math.floor(t)));
+          setActive(i, i === n - 1 ? Math.min(1, t - i) : t - i);
+        },
+      },
+    });
+    for (let i = 0; i < n; i++) {
+      const t = LEAD + i;
+      if (i > 0) {
+        tl.to(caps[i - 1], { autoAlpha: 0, y: -28, duration: 0.12, ease: 'power1.in' }, t - 0.2)
+          .to(slides[i - 1], { autoAlpha: 0, scale: 0.94, duration: 0.2, ease: 'power1.in' }, t - 0.16)
+          .fromTo(slides[i], { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'power2.out' }, t - 0.1);
+        if (halos[i]) tl.to(halos[i - 1], { autoAlpha: 0, duration: 0.24 }, t - 0.14).to(halos[i], { autoAlpha: 1, duration: 0.24 }, t - 0.1);
+      }
+      tl.to(arts[i], { '--scan': 1, duration: 0.05 }, t + 0.1)
+        .to(arts[i], { '--reveal': 1, duration: 0.46, ease: 'power1.inOut' }, t + 0.1)
+        .to(arts[i], { '--scan': 0, duration: 0.08 }, t + 0.52)
+        .fromTo(caps[i], { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.16, ease: 'power2.out' }, t + 0.2);
+    }
+    tl.to({}, { duration: Math.max(0, total - tl.duration()) });
+    setActive(0, 0);
+
+    // the rail: jump to a frame, just after its armor has landed
+    const go = (i: number) => {
+      const st = tl.scrollTrigger;
+      if (!st) return;
+      const y = st.start + (st.end - st.start) * Math.min(1, (LEAD + i + 0.68) / total);
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+      else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    const onClick = (e: Event) => go(Number((e.currentTarget as HTMLElement).dataset.armorGo ?? 0));
+    rail.forEach((b) => b.addEventListener('click', onClick));
+    return () => {
+      rail.forEach((b) => {
+        b.removeEventListener('click', onClick);
+        b.removeAttribute('aria-current');
+        b.style.removeProperty('--p');
+      });
+      root.classList.remove('is-live');
+    };
   });
 }
 
@@ -410,6 +507,7 @@ hero();
 numbers();
 lineup();
 shellLine();
+armor();
 engine();
 pipeline();
 tested();

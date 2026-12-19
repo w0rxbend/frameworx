@@ -2,7 +2,7 @@
 // Typed access to the data scripts/sync-content.mjs writes. Nothing here reads the repository itself.
 import raw from '../content/generated/site-data.json';
 
-export type CollectionId = 'shell' | 'stinger' | 'tiger' | 'specials';
+export type CollectionId = 'shell' | 'armor' | 'stinger' | 'tiger' | 'specials';
 
 export interface Spec {
   label: string;
@@ -52,6 +52,8 @@ export interface Frame {
   tags: string[];
   hero: string | null;
   cutout: string | null;
+  /** Registered story pictures from tools/web3d (Armor Line): the bare skeleton and the armored quad. */
+  layers: { skeleton: string; armored: string } | null;
   gallery: GalleryItem[];
   downloads: { cnc: DownloadFile[]; print: DownloadFile[]; assembly: DownloadFile[] };
   lineage: Relation[];
@@ -90,6 +92,11 @@ export interface SiteData {
   frames: Frame[];
   stats: {
     frames: number;
+    /** `frames` in words: "twenty-eight". */
+    framesWord: string;
+    /** Lines (collections) that hold at least one frame, and the same in words. */
+    lines: number;
+    linesWord: string;
     tests: number;
     testsAllVerified: boolean;
     testFunctions: number;
@@ -128,6 +135,11 @@ export function collectionById(id: string): Collection | undefined {
 }
 
 /** Inches as the frames write them: 3.5", 5", 7.5". */
+/** "twenty-eight" -> "Twenty-eight", for the start of a sentence. */
+export function capital(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 export function inches(n: number | null | undefined): string {
   if (n === null || n === undefined) return '';
   return `${Number.isInteger(n) ? n : n.toFixed(1)}"`;

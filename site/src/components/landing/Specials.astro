@@ -23,7 +23,7 @@ const line = framesIn('specials');
           </h2>
           <p class="lead">{coll.blurb}</p>
         </header>
-        <ul class="grid" role="list">
+        <ul class="grid" role="list" style={`--cols:${Math.min(4, Math.max(1, line.length))}`}>
           {line.map((f, i) => {
             const img = media(f.cutout) ?? media(f.hero);
             return (
@@ -41,7 +41,7 @@ const line = framesIn('specials');
                       alt=""
                       formats={['avif', 'webp']}
                       widths={[360, 560, 800]}
-                      sizes="(max-width: 860px) 92vw, 30vw"
+                      sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 24vw"
                       loading="lazy"
                       layout="none"
                 fallbackFormat="webp"
@@ -66,7 +66,7 @@ const line = framesIn('specials');
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
     gap: clamp(0.9rem, 1.6vw, 1.25rem);
     margin: clamp(2rem, 5vw, 4rem) 0 0;
   }
@@ -127,7 +127,12 @@ const line = framesIn('specials');
     font-size: 0.9375rem;
     line-height: 1.45;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
     .grid {
       grid-template-columns: 1fr;
     }

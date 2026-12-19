@@ -7,7 +7,7 @@ import { getEntry, render } from 'astro:content';
 import Gallery from '../../components/frame/Gallery.astro';
 import Viewer from '../../components/frame/Viewer.astro';
 import Page from '../../layouts/Page.astro';
-import { accentVars, bytes, fmt, frameBySlug, frames, inches, onAccent, type Frame } from '../../lib/data';
+import { accentVars, bytes, collectionById, fmt, frameBySlug, frames, framesIn, inches, onAccent, type Frame } from '../../lib/data';
 import { media } from '../../lib/media';
 import { frameUrl, url } from '../../lib/url';
 import '../../styles/prose.css';
@@ -39,6 +39,10 @@ const quick = [
 ].filter(Boolean) as { k: string; v: string }[];
 
 const isTiger = frame.collection === 'tiger';
+// where the frame sits in its line, for the breadcrumb: "Armor Line · 3 of 10"
+const line = framesIn(frame.collection);
+const lineAccent = collectionById(frame.collection)?.accent ?? frame.accent;
+const linePos = line.findIndex((f) => f.slug === frame.slug) + 1;
 const description = frame.tagline ? `${frame.displayName}: ${frame.tagline} ${frame.summary}` : `${frame.displayName}: ${frame.summary}`;
 const dl = frame.downloads;
 const dlGroups = [
@@ -62,7 +66,16 @@ const dlGroups = [
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href={url('frames/')}>Frames</a>
         <span aria-hidden="true">/</span>
-        <a href={url(`frames/?collection=${frame.collection}`)}>{frame.collectionName}</a>
+        <a href={url(`frames/?collection=${frame.collection}`)} class="crumb-line" style={`--line:${lineAccent}`}>
+          <span class="crumb-dot" aria-hidden="true"></span>{frame.collectionName}
+        </a>
+        {
+          line.length > 1 && linePos > 0 && (
+            <span class="crumb-pos mono">
+              {linePos} of {line.length}
+            </span>
+          )
+        }
       </nav>
       <div class="hero-grid">
       <header class="title">
@@ -361,6 +374,8 @@ const dlGroups = [
   }
   .crumbs {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     font-size: 0.8125rem;
     color: var(--mute);
@@ -371,6 +386,26 @@ const dlGroups = [
   }
   .crumbs a:hover {
     color: var(--white);
+  }
+  .crumb-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .crumb-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--line);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--line) 22%, transparent);
+  }
+  .crumb-pos {
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    font-size: 0.6875rem;
+    line-height: 1.6;
   }
   .title {
     display: grid;

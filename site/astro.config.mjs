@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
+import { NumberWord } from './scripts/words.mjs';
 
 const REPO = 'https://github.com/w0rxbend/frameworx';
 const SITE = 'https://w0rxbend.github.io';
@@ -14,6 +15,13 @@ const sidebarFile = fileURLToPath(new URL('./src/content/generated/sidebar.json'
 const sidebar = existsSync(sidebarFile)
   ? JSON.parse(readFileSync(sidebarFile, 'utf8'))
   : [{ label: 'Overview', slug: 'docs' }];
+
+// the docs' meta description counts the frames the repository holds today
+const framesDir = fileURLToPath(new URL('../frames/', import.meta.url));
+const frameCount = existsSync(framesDir)
+  ? readdirSync(framesDir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`${framesDir}${d.name}/frame.json`)).length
+  : 0;
+const docsDescription = `${frameCount ? `${NumberWord(frameCount)} parametric` : 'Parametric'} FPV drone frames, written in Python, checked by tests, exported to carbon and print.`;
 
 export default defineConfig({
   site: SITE,
@@ -31,7 +39,7 @@ export default defineConfig({
     sitemap({ filter: (page) => !page.includes('/404') }),
     starlight({
       title: 'frameworx',
-      description: 'Seventeen parametric FPV drone frames, written in Python, checked by tests, exported to carbon and print.',
+      description: docsDescription,
       logo: { src: './src/assets/logo-mark.svg', alt: '' },
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: REPO }],

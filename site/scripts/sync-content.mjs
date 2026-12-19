@@ -6,7 +6,7 @@
 // Runs before `astro dev`, `astro build` and `astro check`. It reads
 //   ../frames/*/frame.json, README.md, exports/ (renders, manifest, cut and print files), tests/
 //   ../docs/**/*.md, ../docs/nav.json, ../docs/assets/**
-//   public/models/ and public/cutouts/ (written by tools/web3d)
+//   public/models/ and public/cutouts/ (written by tools/web3d, including the Armor Line's story layers)
 // and writes everything the site needs into src/content/generated/ (gitignored):
 //   site-data.json    every frame, normalised, plus the numbers the landing page counts up
 //   sidebar.json      the Starlight sidebar, from docs/nav.json
@@ -21,6 +21,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, promises as fs, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NumberWord, numberWord } from './words.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE, '..');
@@ -42,7 +43,10 @@ const warn = (msg) => warnings.push(msg);
 
 // ------------------------------------------------------------------------------------------ catalogue
 
-/** Collections in the order the site tells the story, with the frames in their family order. */
+/**
+ * Collections in the order the site tells the story, with the frames in their family order. A kicker may be
+ * a function of the frames in the line (and of every frame), so its counts are never typed by hand.
+ */
 const COLLECTIONS = [
   {
     id: 'shell',
@@ -54,9 +58,19 @@ const COLLECTIONS = [
     accent: '#ff6a13',
   },
   {
+    id: 'armor',
+    name: 'Armor Line',
+    kicker: (line) => `${NumberWord(line.length)} personalities. One tough skeleton under each.`,
+    blurb:
+      'Durable 7-inch frames on one engine template: thick carbon (6 to 8 mm, mostly replaceable arms clamped between sandwich floors) under bold printed armor, each with a very different personality.',
+    order: ['griffin', 'badger', 'mirage', 'vulcan', 'blizzard', 'hawk', 'fastback', 'comet', 'eagle', 'valkyrie'],
+    accent: '#f59e0b',
+  },
+  {
     id: 'stinger',
     name: 'Stinger Line',
-    kicker: 'One engine. Nine frames.',
+    kicker: (_line, all) =>
+      `One engine. ${NumberWord(all.filter((f) => f.engine === 'stinger' || f.engine === 'engine').length)} frames.`,
     blurb:
       'Open carbon sandwiches built by the Stinger engine: give it hard points, sheets and outlines, and it hands back plates, arms, a printed kit, checks, cut files and a gallery.',
     order: ['stinger', 'hornet', 'dart', 'orb', 'raptor'],
@@ -75,8 +89,9 @@ const COLLECTIONS = [
     id: 'specials',
     name: 'Specials',
     kicker: 'The ones that refused to fit in.',
-    blurb: 'An all-printed 3.5-inch, a supercar 5-inch and a box-beam 7.5-inch long-ranger.',
-    order: ['swan', 'apex', 'longbow'],
+    blurb:
+      'Two all-printed frames (a 3.5-inch and its bionic 5-inch sibling), a supercar 5-inch and a box-beam 7.5-inch long-ranger.',
+    order: ['swan', 'coral', 'apex', 'longbow'],
     accent: '#a78bfa',
   },
 ];
@@ -106,6 +121,9 @@ const RENDER_CAPTIONS = {
   skin: 'The shell',
   light_bar: 'The light bar',
   pod: 'A motor pod',
+  frame_low: 'The bare frame, low',
+  unibody: 'The unibody',
+  print_plate: 'On the print bed',
 };
 const GALLERY_ORDER = [
   'hero',
@@ -426,6 +444,22 @@ function findWeb3dCutout(slug) {
   return candidates.find((f) => existsSync(f)) ?? null;
 }
 
+/** The registered skeleton / armored pictures tools/web3d draws for the Armor Line story, if any. */
+async function web3dLayers(slug) {
+  const dir = path.join(PUBLIC, 'cutouts', 'layers', slug);
+  const out = {};
+  for (const name of ['skeleton', 'armored']) {
+    const src = ['webp', 'png', 'avif'].map((ext) => path.join(dir, `${name}.${ext}`)).find((f) => existsSync(f));
+    if (!src) return null;
+    const target = path.join(MEDIA, 'cutouts', 'layers', slug, `${name}${path.extname(src)}`);
+    written.add(path.resolve(target));
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    if (!existsSync(target) || !readFileSync(target).equals(readFileSync(src))) await fs.copyFile(src, target);
+    out[name] = posix(path.relative(OUT, target));
+  }
+  return out;
+}
+
 // ------------------------------------------------------------------------------------------ markdown
 
 const ALERT = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'important', WARNING: 'warning', CAUTION: 'caution' };
@@ -660,6 +694,7 @@ async function loadFrame(dir, ctx) {
   const sizeLabel = isStr(fj.size_label) ? fj.size_label : isNum(fj.size_in) ? `${fmtNum(fj.size_in)}"` : '';
   const { base, display } = cleanDisplay(name, sizeLabel, fj.display_name);
   const collection = COLLECTIONS.some((c) => c.id === fj.collection) ? fj.collection : 'specials';
+  if (collection !== fj.collection) warn(`frames/${slug}: unknown collection ${JSON.stringify(fj.collection)}, shown with the Specials`);
   const coll = COLLECTIONS.find((c) => c.id === collection);
   const exportsDir = path.join(dir, 'exports');
   const rendersDir = path.join(exportsDir, 'renders');
@@ -706,6 +741,8 @@ async function loadFrame(dir, ctx) {
     const made = await makeCutout(heroAbs, path.join(MEDIA, 'cutouts', slug, 'hero.png'));
     if (made) cutout = posix(path.relative(OUT, made));
   }
+
+  const layers = await web3dLayers(slug);
 
   // downloads
   const downloads = { cnc: [], print: [], assembly: [] };
@@ -834,6 +871,7 @@ async function loadFrame(dir, ctx) {
     tags: strArr(fj.tags),
     hero,
     cutout,
+    layers,
     gallery,
     downloads,
     lineage,
@@ -1082,8 +1120,12 @@ async function main() {
   }
 
   const sizes = frames.map((f) => f.sizeIn).filter(isNum);
+  const lines = COLLECTIONS.filter((c) => frames.some((f) => f.collection === c.id)).length;
   const stats = {
     frames: frames.length,
+    framesWord: numberWord(frames.length),
+    lines,
+    linesWord: numberWord(lines),
     tests: frames.reduce((s, f) => s + f.counts.tests, 0),
     testsAllVerified: frames.length > 0 && frames.every((f) => f.counts.testsVerified),
     testFunctions: frames.reduce((s, f) => s + f.counts.testFunctions, 0),
@@ -1102,7 +1144,10 @@ async function main() {
   const data = {
     generatedAt: new Date().toISOString(),
     repo: REPO,
-    collections: COLLECTIONS.map(({ order, ...c }) => ({ ...c, slugs: frames.filter((f) => f.collection === c.id).map((f) => f.slug) })),
+    collections: COLLECTIONS.map(({ order, kicker, ...c }) => {
+      const line = frames.filter((f) => f.collection === c.id);
+      return { ...c, kicker: typeof kicker === 'function' ? kicker(line, frames) : kicker, slugs: line.map((f) => f.slug) };
+    }),
     frames,
     stats,
     snippet: codeSnippet(),
@@ -1116,7 +1161,7 @@ async function main() {
 
   const ms = Date.now() - t0;
   console.log(
-    `[sync] ${frames.length} frames, ${docs.pages.length} doc pages, ${stats.models} web models, ${stats.tests} tests, ${stats.printParts} printed parts, ${stats.cncFiles} cut files (${ms} ms)`,
+    `[sync] ${frames.length} frames in ${lines} lines, ${docs.pages.length} doc pages, ${stats.models} web models, ${stats.tests} tests, ${stats.printParts} printed parts, ${stats.cncFiles} cut files (${ms} ms)`,
   );
   for (const w of warnings) console.warn(`[sync] warning: ${w}`);
 }
