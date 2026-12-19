@@ -1,16 +1,22 @@
-"""What the README tools read: the frames in lineup order, the four lines, and the repo's real numbers.
+"""What the README tools read: the frames in lineup order, the lines, and the repo's real numbers.
 
 Standard library only, so `gen_table.py` runs on a bare runner. `lineup.py` (which needs Pillow) imports
 the same module, so the picture and the table can never disagree about order, names or numbers.
+
+Which lines exist, what they are called and the order they come in belong to `tools/catalog/catalog.py`
+(`COLLECTIONS`), which the validator, the release notes and the CI matrix read too. This module only adds the
+README's words for each line and the story order of the frames inside it.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 import re
 import subprocess
-from dataclasses import dataclass, field
+import sys
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +33,8 @@ class Line:
     order: tuple[str, ...]  # the story order inside the line; frames not listed follow by size
 
 
-LINES = (
+# The README's words per line, keyed by frame.json "collection". Order and names come from the catalog below.
+_COPY = (
     Line(
         "shell",
         "Shell Line",
@@ -35,6 +42,15 @@ LINES = (
         "that meet on one parting line.",
         "Carbon skeletons, fully clad in printed shells",
         ("pebble", "pearl", "droplet", "stingray", "swift"),
+    ),
+    Line(
+        "armor",
+        "Armor Line",
+        "Ten seven-inch frames built to take hits, all from one standalone template: thick carbon arms (6 to 8 mm), "
+        "seven of the ten clamped in a sandwich you can unbolt, under printed armor with ten very different "
+        "personalities.",
+        "Thick carbon under printed armor, ten personalities",
+        ("griffin", "badger", "mirage", "vulcan", "blizzard", "hawk", "fastback", "comet", "eagle", "valkyrie"),
     ),
     Line(
         "stinger",
@@ -56,17 +72,51 @@ LINES = (
     Line(
         "specials",
         "Specials",
-        "Standalone experiments that refused to fit a family: an all-printed unibody, a supercar body and "
+        "Standalone experiments that refused to fit a family: two all-printed unibodies, a supercar body and "
         "box-beam arms.",
         "Standalone experiments",
-        ("swan", "apex", "longbow"),
+        ("swan", "coral", "apex", "longbow"),
     ),
 )
+
+
+def catalog_collections(root: Path = ROOT) -> dict[str, str] | None:
+    """`COLLECTIONS` (line id -> label, in canonical order) from tools/catalog/catalog.py, or None without it."""
+    path = root / "tools" / "catalog" / "catalog.py"
+    if not path.exists():
+        return None
+    name = "_frameworx_catalog"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module  # dataclasses look their module up while the file executes
+        try:
+            spec.loader.exec_module(module)
+        except Exception:
+            del sys.modules[name]
+            raise
+    return dict(sys.modules[name].COLLECTIONS)
+
+
+def _lines() -> tuple[Line, ...]:
+    """The README's lines in the catalog's order and with its labels; README copy that the catalog lacks goes."""
+    copy = {line.key: line for line in _COPY}
+    known = catalog_collections()
+    if known is None:
+        return _COPY
+    out = []
+    for key, label in known.items():
+        line = copy.get(key) or Line(key, label, f"The {label}.", label, ())
+        out.append(replace(line, name=label))
+    return tuple(out)
+
+
+LINES = _lines()
 
 TIGER_NOTE = "Not affiliated with or endorsed by the maker of the Tiger Beetle frame."
 
 _CHECKS = re.compile(r"(\d+)/(\d+) (?:frame|skeleton) checks")
-_PRINTED = re.compile(r"(\d+)/(\d+) printed parts")
+_PRINTED = re.compile(r"(\d+)/(\d+) (?:printed|TPU) parts")  # TPU parts are printed parts too
 _SKIN = re.compile(r"(\d+)/(\d+) skin checks")
 
 
@@ -215,8 +265,36 @@ def stats(frames: list[Frame], root: Path = ROOT) -> Stats:
     )
 
 
+_ONES = (
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+)
+_TENS = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+
+
 def number_word(n: int) -> str:
-    words = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen"
-    words += " seventeen eighteen nineteen twenty"
-    parts = words.split()
-    return parts[n] if 0 <= n < len(parts) else f"{n:,}"
+    """0..99 in words, hyphenated the English way (28 -> "twenty-eight"); larger numbers as digits."""
+    if 0 <= n < 20:
+        return _ONES[n]
+    if 20 <= n < 100:
+        tens, ones = divmod(n, 10)
+        return _TENS[tens] + (f"-{_ONES[ones]}" if ones else "")
+    return f"{n:,}"

@@ -21,15 +21,16 @@ class GenTable(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.frames = readme_data.load_frames()
+        cls.stats = readme_data.stats(cls.frames)  # counted once, so a file written meanwhile cannot flip a test
 
     def test_every_frame_is_listed_once(self):
-        out = gen_table.render(SKELETON, self.frames)
+        out = gen_table.render(SKELETON, self.frames, st=self.stats)
         for f in self.frames:
             self.assertEqual(out.count(f"](frames/{f.slug}/)"), 1, f.slug)
 
     def test_render_is_idempotent_and_keeps_the_rest(self):
-        once = gen_table.render(SKELETON, self.frames)
-        self.assertEqual(gen_table.render(once, self.frames), once)
+        once = gen_table.render(SKELETON, self.frames, st=self.stats)
+        self.assertEqual(gen_table.render(once, self.frames, st=self.stats), once)
         self.assertTrue(once.startswith("# x\n"))
         self.assertIn("\ntext\n", once)
         self.assertNotIn("\nold\n", once)
@@ -54,6 +55,58 @@ class GenTable(unittest.TestCase):
 
     def test_table_cells_escape_pipes(self):
         self.assertEqual(gen_table.md("a | b"), "a \\| b")
+
+
+class Lines(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.frames = readme_data.load_frames()
+
+    def test_lines_follow_the_catalog(self):
+        known = readme_data.catalog_collections()
+        self.assertIsNotNone(known, "tools/catalog/catalog.py is missing")
+        self.assertEqual([line.key for line in readme_data.LINES], list(known))
+        self.assertEqual([line.name for line in readme_data.LINES], list(known.values()))
+
+    def test_every_line_has_readme_copy(self):
+        copy = {line.key for line in readme_data._COPY}
+        for line in readme_data.LINES:
+            self.assertIn(line.key, copy, f"add the README's pitch for {line.name} to readme_data._COPY")
+
+    def test_every_frame_is_in_a_known_line(self):
+        keys = {line.key for line in readme_data.LINES}
+        strays = [f.slug for f in self.frames if f.meta.get("collection") not in keys]
+        self.assertEqual(strays, [])
+
+    def test_story_orders_name_frames_of_that_line(self):
+        line_of = {f.slug: f.meta.get("collection") for f in self.frames}
+        for line in readme_data.LINES:
+            for slug in line.order:
+                self.assertEqual(line_of.get(slug), line.key, f"{line.name} lists {slug!r}")
+
+    def test_number_words(self):
+        words = {0: "zero", 5: "five", 17: "seventeen", 20: "twenty", 28: "twenty-eight", 99: "ninety-nine"}
+        for n, word in words.items():
+            self.assertEqual(readme_data.number_word(n), word)
+        self.assertEqual(readme_data.number_word(1234), "1,234")
+
+    def test_tpu_parts_count_as_printed_parts(self):
+        f = readme_data.Frame("x", {"verified": {"checks": "34/34 frame checks, 4/4 TPU parts (7/7 each)", "tests": 3}})
+        self.assertEqual(f.printed_parts, (4, 4))
+        self.assertEqual(f.frame_checks, (34, 34))
+        self.assertTrue(f.is_verified)
+
+    def test_readme_prose_counts_match_the_frames(self):
+        text = (readme_data.ROOT / "README.md").read_text(encoding="utf-8")
+        n, lines = len(self.frames), len(readme_data.by_line(self.frames))
+        word, lines_word = readme_data.number_word(n), readme_data.number_word(lines)
+        expected = {
+            f"{word.capitalize()} FPV drone frames.": "the headline under the badges",
+            f"{lines_word.capitalize()} lines, {word} frames": "the first line of What's inside",
+            f"all {word} frames": "the lineup picture's alt text",
+        }
+        for phrase, where in expected.items():
+            self.assertTrue(phrase in text, f"README.md should say {phrase!r} ({where})")
 
 
 class Links(unittest.TestCase):

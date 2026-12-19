@@ -3,10 +3,12 @@
     cd frames/dart && uv run --frozen python ../../tools/readme/lineup.py      # any frame venv has Pillow
     uv run --no-project --with pillow python tools/readme/lineup.py           # or bring your own
 
-Writes assets/lineup.webp (every frame on one dark sheet, grouped by line) and assets/thumbs/<slug>.webp
-(a light card per frame for the README table). Each frame is its hero shot: the transparent cutout the
-microsite uses (site/public/cutouts/<slug>.webp, made by tools/web3d from the frame's own hero render)
-when it exists, otherwise the frame's own exports/renders/hero.png on a white card.
+Writes assets/lineup.webp (every frame on one dark sheet, grouped by line), assets/thumbs/<slug>.webp
+(a light card per frame for the README table) and assets/armor.webp (Griffin 7" twice: bare carbon, then
+armored). Each frame is its hero shot: the transparent cutout the microsite uses
+(site/public/cutouts/<slug>.webp, made by tools/web3d from the frame's own hero render) when it exists,
+otherwise the frame's own exports/renders/hero.png on a white card. The armor picture uses the two story
+layers tools/web3d renders for the Armor Line (site/public/cutouts/layers/<slug>/), same camera, same crop.
 
 Type is Inter and JetBrains Mono from the site's node_modules when they are installed (`npm ci` in site/),
 otherwise DejaVu, otherwise Pillow's own font. Names, order and numbers come from readme_data.py, the same
@@ -36,6 +38,7 @@ WHITE = (255, 255, 255)
 SNOW = (245, 245, 247)
 MUTE = (134, 134, 139)
 ORANGE = (255, 106, 19)
+AMBER = (245, 158, 11)  # the Armor Line's colour on the microsite
 
 FONT_DIRS = [
     ROOT / "site/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -217,13 +220,22 @@ def stats_card(size: tuple[int, int], fonts: Fonts, st: Stats) -> Image.Image:
         (f"{st.printed_parts:,}", "printed parts"),
         (f"{st.export_files:,}", "generated files"),
     ]
-    cols = 2 if size[0] < 2 * TILE_W else 4
+    if size[0] < 2 * TILE_W:  # one tile wide: a list, number then label on one baseline
+        top = 96
+        rh = (size[1] - top - 30) / len(cells)
+        for i, (num, label) in enumerate(cells):
+            base = top + rh * (i + 0.78)
+            w = text(d, (38, base), num, fonts.get("sans", 54, 750), SNOW, tracking=-0.03)
+            text(d, (38 + w + 14, base), label, fonts.get("sans", 27, 500), MUTE)
+        return c
+    cols = 2 if size[0] < 3 * TILE_W else 4
     cw = (size[0] - 80) / cols
     rows = (len(cells) + cols - 1) // cols
-    rh = (size[1] - 60) / rows
+    top = 30 if rows == 1 else 84  # two rows: start below the title
+    rh = (size[1] - top - 30) / rows
     for i, (num, label) in enumerate(cells):
         cx = 40 + (i % cols) * cw
-        cy = 30 + (i // cols) * rh
+        cy = top + (i // cols) * rh
         text(d, (cx, cy + rh * 0.58), num, fonts.get("sans", 72, 750), SNOW, tracking=-0.03)
         text(d, (cx + 2, cy + rh * 0.58 + 42), label, fonts.get("sans", 27, 500), MUTE)
     return c
@@ -237,7 +249,8 @@ def sheet(frames: list[Frame], fonts: Fonts, source: str) -> Image.Image:
         rows = (len(fs) + COLS - 1) // COLS
         row_heights.append(78 + rows * TILE_H + (rows - 1) * GAP)
     header = 250
-    h = header + sum(row_heights) + (len(groups) - 1) * 64 + MARGIN
+    band = 0 if groups and len(groups[-1][1]) % COLS else TILE_H + 64  # no free tile at the end: a band of its own
+    h = header + sum(row_heights) + (len(groups) - 1) * 64 + band + MARGIN
     im = Image.new("RGBA", (W, h), (*INK, 255))
     im.alpha_composite(glow((1800, 900), ORANGE, 0.10), (W - 1500, -420))
     d = ImageDraw.Draw(im)
@@ -272,11 +285,13 @@ def sheet(frames: list[Frame], fonts: Fonts, source: str) -> Image.Image:
             if line.key == "tiger" and has_tiger_beetle:
                 body = f"Tiger Beetle 7\" is a measured reconstruction, traced from the owner's own parts. {TIGER_NOTE}"
                 card = note_card(size, fonts, "HONEST LABEL", body)
-            elif not stats_placed and free >= 2 and gi == len(groups) - 1:
+            elif not stats_placed and gi == len(groups) - 1:
                 card, stats_placed = stats_card(size, fonts, st), True
             if card is not None:
                 im.alpha_composite(card, (fx, ty + r * (TILE_H + GAP)))
         y += row_heights[gi] + 64
+    if not stats_placed:
+        im.alpha_composite(stats_card((W - 2 * MARGIN, TILE_H), fonts, st), (MARGIN, y))
 
     im.putalpha(ImageChops.multiply(im.getchannel("A"), rounded_mask(im.size, 48)))
     return im
@@ -292,6 +307,67 @@ def wrap(s: str, font, max_width: float) -> list[str]:
         else:
             cur = trial
     return [*lines, cur] if cur else lines
+
+
+# ------------------------------------------------------------------------------------------------ armor
+
+ARMOR_W, ARMOR_H = 2400, 1060
+ARMOR_STORY = "griffin"  # the captions below are true of it: a sandwich frame with arms that unbolt
+
+
+def layer(frame: Frame, name: str) -> Image.Image | None:
+    p = ROOT / "site/public/cutouts/layers" / frame.slug / f"{name}.webp"
+    return Image.open(p).convert("RGBA") if p.exists() else None
+
+
+def armor_story(frames: list[Frame], fonts: Fonts) -> Image.Image | None:
+    """ARMOR_STORY twice, from the same camera with the same crop: bare carbon on the left, armored on the right."""
+    frame = next((f for f in frames if f.slug == ARMOR_STORY), None)
+    if frame is None:
+        return None
+    skeleton, armored = layer(frame, "skeleton"), layer(frame, "armored")
+    if skeleton is None or armored is None or skeleton.size != armored.size:
+        return None
+    # one crop box for both (the union of what each shows), so the armor sits exactly on its skeleton
+    boxes = [pic.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox() for pic in (skeleton, armored)]
+    boxes = [b for b in boxes if b] or [(0, 0, *skeleton.size)]
+    crop = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+    accent = hex_rgb(frame.meta.get("accent", ""), AMBER)
+    im = Image.new("RGBA", (ARMOR_W, ARMOR_H), (*INK, 255))
+    half = ARMOR_W // 2
+    im.alpha_composite(glow((1500, 1000), (120, 130, 150), 0.16), (half - 1300, 120))
+    im.alpha_composite(glow((1500, 1000), accent, 0.20), (half - 200, 120))
+    d = ImageDraw.Draw(im)
+
+    text(d, (MARGIN, 118), "THE ARMOR LINE", fonts.get("mono", 26, 500), AMBER, tracking=0.14)
+    text(d, (MARGIN, 196), "Thick carbon underneath. Printed armor on top.", fonts.get("sans", 64, 750), SNOW, -0.025)
+    n = sum(1 for f in frames if f.meta.get("collection") == "armor")
+    count = f"{number_word(n).capitalize()} frames, one template, {number_word(n)} personalities"
+    text(d, (MARGIN, 254), count, fonts.get("sans", 38, 500), MUTE, tracking=-0.01)
+    name = f"{frame.meta.get('name', frame.slug)} {frame.meta.get('size_label', '')}".strip()
+    text(d, (ARMOR_W - MARGIN, 118), f"{name}, same camera, same crop", fonts.get("mono", 26, 400), MUTE, 0.04, "rs")
+
+    box = (half - MARGIN - 48, ARMOR_H - 300 - 160)
+    sides = (
+        (skeleton, "THE SKELETON", "Carbon, cut flat. Arms you can unbolt.", MUTE),
+        (armored, "THE ARMOR", "Printed over it. Crack it, reprint it.", accent),
+    )
+    for i, (pic, label, caption, colour) in enumerate(sides):
+        x0 = MARGIN + i * (half - MARGIN + 48)
+        fitted = fit(pic.crop(crop), box)
+        im.alpha_composite(fitted, (x0 + (box[0] - fitted.width) // 2, 300 + (box[1] - fitted.height) // 2))
+        base = ARMOR_H - 96
+        text(d, (x0, base - 52), label, fonts.get("mono", 26, 500), colour, tracking=0.14)
+        text(d, (x0, base), caption, fonts.get("sans", 40, 600), SNOW, tracking=-0.01)
+
+    # the seam between the two: a faint rule (drawn on its own layer so it blends) and an amber arrow head
+    seam = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(seam).line((half, 330, half, ARMOR_H - 170), fill=(255, 255, 255, 40), width=2)
+    im.alpha_composite(seam)
+    ImageDraw.Draw(im).polygon([(half - 16, 600), (half + 18, 620), (half - 16, 640)], fill=AMBER)
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), rounded_mask(im.size, 48)))
+    return im
 
 
 # ----------------------------------------------------------------------------------------------- thumbs
@@ -321,8 +397,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quality", type=int, default=90, help="WebP quality of the sheet (default 90)")
     ap.add_argument("--sans", type=Path, default=FONT_DIRS[0], help="sans font file (Inter variable)")
     ap.add_argument("--mono", type=Path, default=FONT_DIRS[1], help="mono font file (JetBrains Mono variable)")
-    ap.add_argument("--no-sheet", action="store_true", help="only the thumbnails")
-    ap.add_argument("--no-thumbs", action="store_true", help="only the sheet")
+    ap.add_argument("--no-sheet", action="store_true", help="skip the lineup sheet")
+    ap.add_argument("--no-thumbs", action="store_true", help="skip the thumbnails")
+    ap.add_argument("--no-armor", action="store_true", help="skip the Armor Line picture")
     args = ap.parse_args(argv)
 
     frames = load_frames()
@@ -339,6 +416,14 @@ def main(argv: list[str] | None = None) -> int:
         out = args.out / "lineup.webp"
         sheet(frames, fonts, args.source).save(out, "WEBP", quality=args.quality, method=6)
         print(f"{shown(out)}: {out.stat().st_size / 1e6:.2f} MB")
+    if not args.no_armor:
+        story = armor_story(frames, fonts)
+        if story is None:
+            print(f"warning: no story layers for {ARMOR_STORY}; assets/armor.webp left as it was", file=sys.stderr)
+        else:
+            out = args.out / "armor.webp"
+            story.save(out, "WEBP", quality=args.quality, method=6)
+            print(f"{shown(out)}: {out.stat().st_size / 1e6:.2f} MB")
     if not args.no_thumbs:
         folder = args.out / "thumbs"
         folder.mkdir(exist_ok=True)
