@@ -1,30 +1,41 @@
 # CLI reference
 
-Every command, flag, environment variable and `just` recipe, for all seventeen frames. The frames come in three CLI flavours (engine frames, standalone frames and the Tiger Beetle reconstruction), and this page spells out exactly how they differ.
+Every command, flag, environment variable and `just` recipe, for all twenty-eight frames. The frames come in three CLI flavours (engine frames, standalone frames and the Tiger Beetle reconstruction), and this page spells out exactly how they differ.
 
 ## Which CLI is which
 
 Every frame installs one console script, named in its `pyproject.toml` and in `frame.json` (`cli`). Run it from the frame's folder with `uv run --frozen <cli> <command>`.
 
-| Frame | Folder | CLI | Flavour |
-|---|---|---|---|
-| Stinger 5" | `frames/stinger` | `stinger` | engine |
-| Hornet 5" | `frames/hornet` | `hornet` | engine |
-| Dart 5" | `frames/dart` | `dart` | engine |
-| Raptor 7" | `frames/raptor` | `raptor` | engine |
-| Orb 7" | `frames/orb` | `orb` | engine |
-| Tigerbee 5" | `frames/tigerbee` | `tigerbee` | engine |
-| Tiger Beetle V2 6" HD | `frames/tiger-beetle-v2` | `tigerbeetle-v2` | engine |
-| Tigerbee 7" LR | `frames/tigerbee-lr` | `tigerbee-lr` | engine |
-| Tiger Beetle 7" | `frames/tiger-beetle` | `tigerbeetle` | reconstruction |
-| Swan 3.5" | `frames/swan` | `swan` | standalone |
-| Apex 5" | `frames/apex` | `apex` | standalone |
-| Longbow 7.5" | `frames/longbow` | `longbow` | standalone |
-| Pebble 5" | `frames/pebble` | `pebble` | standalone |
-| Pearl 5" | `frames/pearl` | `pearl` | standalone |
-| Droplet 7" | `frames/droplet` | `droplet` | standalone |
-| Stingray 7" | `frames/stingray` | `stingray` | standalone |
-| Swift 7" | `frames/swift` | `swift` | standalone |
+| Line | Frame | Folder | CLI | Flavour |
+|---|---|---|---|---|
+| Shell | Pebble 5" | `frames/pebble` | `pebble` | standalone |
+|  | Pearl 5" | `frames/pearl` | `pearl` | standalone |
+|  | Droplet 7" | `frames/droplet` | `droplet` | standalone |
+|  | Stingray 7" | `frames/stingray` | `stingray` | standalone |
+|  | Swift 7" | `frames/swift` | `swift` | standalone |
+| Armor | Griffin 7" | `frames/griffin` | `griffin` | standalone |
+|  | Badger 7" | `frames/badger` | `badger` | standalone |
+|  | Mirage 7" | `frames/mirage` | `mirage` | standalone |
+|  | Vulcan 7" | `frames/vulcan` | `vulcan` | standalone |
+|  | Blizzard 7" | `frames/blizzard` | `blizzard` | standalone |
+|  | Hawk 7" | `frames/hawk` | `hawk` | standalone |
+|  | Fastback 7" | `frames/fastback` | `fastback` | standalone |
+|  | Comet 7" | `frames/comet` | `comet` | standalone |
+|  | Eagle 7" | `frames/eagle` | `eagle` | standalone |
+|  | Valkyrie 7" | `frames/valkyrie` | `valkyrie` | standalone |
+| Stinger | Stinger 5" | `frames/stinger` | `stinger` | engine |
+|  | Hornet 5" | `frames/hornet` | `hornet` | engine |
+|  | Dart 5" | `frames/dart` | `dart` | engine |
+|  | Raptor 7" | `frames/raptor` | `raptor` | engine |
+|  | Orb 7" | `frames/orb` | `orb` | engine |
+| Tiger | Tiger Beetle 7" | `frames/tiger-beetle` | `tigerbeetle` | reconstruction |
+|  | Tigerbee 5" | `frames/tigerbee` | `tigerbee` | engine |
+|  | Tiger Beetle V2 6" HD | `frames/tiger-beetle-v2` | `tigerbeetle-v2` | engine |
+|  | Tigerbee 7" LR | `frames/tigerbee-lr` | `tigerbee-lr` | engine |
+| Specials | Swan 3.5" | `frames/swan` | `swan` | standalone |
+|  | Coral 5" | `frames/coral` | `coral` | standalone |
+|  | Apex 5" | `frames/apex` | `apex` | standalone |
+|  | Longbow 7.5" | `frames/longbow` | `longbow` | standalone |
 
 ## Engine frames
 
@@ -36,7 +47,7 @@ Every frame installs one console script, named in its `pyproject.toml` and in `f
 |---|---|---|
 | `check` | frame checks, then each printed part's checks, then a clash check of every installed part against every other; prints `ALL CHECKS PASSED` or `SOME CHECKS FAILED` | 1 if any check failed |
 | `export` | writes `exports/`: DXF + STEP + STL per carbon part, STL + 3MF + STEP per printed part, the frame and complete assemblies, `manifest.json` with every check result, and the `.FCStd` if FreeCAD is found. Computes the checks itself | 1 if any check failed (the files are still written, and the manifest says `all_checks_passed: false`) |
-| `render` | writes `exports/renders/*.png` and `exports/GALLERY.md` | 0 |
+| `render` | writes `exports/renders/*.png` and `exports/GALLERY.md`, and prints how many pictures it made | 0 |
 | `all` | `export`, then `render` | 1 if any check failed |
 | `analyse` | the arm's beam model; then, if `gmsh` and `scikit-fem` import, the FEA with two stress plots. Writes `exports/analysis/analysis.json` | 0 |
 
@@ -61,11 +72,13 @@ The command is the first argument; with none, it is `check`.
 
 | Command | Does |
 |---|---|
-| `check` | frame checks, each printed part's checks (one summary line per part, failures in full), the printed-part clash check, and (Shell Line) the skin checks. Exit 1 if anything failed |
-| `analyse` | prints the frame's studies (wheelbase, arm, bridges; Longbow: the box-beam study). `export` writes the same tables to `exports/analysis/` |
-| `export` | writes `exports/` and the manifest, then the `.FCStd` if `FREECAD_APPRUN` is set |
+| `check` | frame checks, each printed part's checks (one summary line per part, failures in full), the printed-part clash check, and (Shell Line, Armor Line) the skin checks. Exit 1 if anything failed |
+| `analyse` | prints the frame's studies (wheelbase, arm, bridges; Longbow: the box-beam study; Coral: layout, arm and layers). `export` writes the same tables to `exports/analysis/` |
+| `export` | writes `exports/` and the manifest, then the `.FCStd` if `FREECAD_APPRUN` is set; prints a one-line summary (Armor Line: `exported; carbon <g> g, skin <g> g`; Coral: `exported; printed frame <g> g; FreeCAD: ...`) |
 | `render` | writes `exports/renders/*.png` and `exports/GALLERY.md` |
 | `all` | `check`; **if it fails, stops with exit 1**; otherwise `analyse`, `export`, `render` in one process, sharing the slow geometry |
+
+The Armor Line's ten `__main__.py` files are Swift's, line for line, except that the export summary leaves out the FreeCAD status. Coral's is the same shape without a skin group (its stance rows are among its frame checks), and its check ends with `accessory clashes: none`.
 
 Behaviours worth knowing:
 
@@ -126,6 +139,7 @@ The repository root has a [`justfile`](../../justfile) that wraps all of the abo
 | `just lint [slug]` | ruff for one frame, or the whole repo |
 | `just guard [paths]` | the English guard |
 | `just catalog [args]` | validate every `frame.json` (`--seed` for drafts) |
+| `just lines` | every line and how many frames it has, counted from `frame.json` |
 | `just links` | offline check of every relative link in the Markdown (needs `lychee`) |
 | `just tools-test` | the repo tooling's own unit tests |
 | `just ci` | what CI's guard job runs, locally |
@@ -145,6 +159,8 @@ The repository root has a [`justfile`](../../justfile) that wraps all of the abo
 | `python3 tools/catalog/catalog.py slugs` | every slug, one per line |
 | `python3 tools/catalog/catalog.py get <slug> <key>` | one field of one `frame.json` |
 | `python3 tools/catalog/catalog.py dependents stinger` | every frame built on the engine |
+| `python3 tools/catalog/catalog.py count` | how many frames there are |
+| `python3 tools/catalog/catalog.py collections` | every line in order, with its label and frame count |
 | `python3 tools/ci/matrix.py --all \| --only <slugs> \| --changed <base> <head>` | the CI frame matrix |
 | `tools/release/package.sh <slug> \| --all [-o dir]` | reproducible release zips plus `SHA256SUMS` |
 

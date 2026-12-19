@@ -18,7 +18,7 @@ Yes. Every part and both assemblies are exported as STEP (`exports/cnc/*.step`, 
 
 ### Which frame should I start with?
 
-[Choosing a frame](../choosing-a-frame.md) has the comparison tables and a decision tree. Short version: Stinger 5" if you want the simplest open frame and the engine's reference design, Swift 7" if you want the showpiece, Apex 5" if you want the cleverest small one.
+[Choosing a frame](../choosing-a-frame.md) has the comparison tables and a decision tree. Short version: Stinger 5" if you want the simplest open frame and the engine's reference design, Swift 7" if you want the showpiece, Badger 7" or Griffin 7" if you expect to land hard, Apex 5" if you want the cleverest small one.
 
 ### Can I just download the files without installing anything?
 
@@ -30,13 +30,17 @@ Yes. Every release has one zip per frame, `<slug>-exports.zip`, with the cut fil
 
 The DXFs in `exports/cnc/`. Thickness and quantity are in the file name (`arm_6mm_x4.dxf`: cut four, 6 mm). Tell them to cut the arms along the fibres. Everything else is in [Carbon cutting](../guides/carbon-cutting.md).
 
+### Can I really replace a broken arm on the Armor Line?
+
+On seven of the ten, yes: Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk and Fastback clamp four separate arms between the bottom plate and the clamp plate, each on two M3 bolts, and an arm is its own DXF. Comet, Eagle and Valkyrie cut body and arms as one main plate, so a broken arm means a new plate. See [The Armor Line](../concepts/the-armor-line.md#the-sandwich-thick-arms-you-can-replace).
+
 ### Can I use a different plate thickness?
 
 On paper, yes: change the number in the frame's parameters and run `check`. Every Z level above it moves, standoffs re-length themselves where the design allows, and the checks tell you what no longer fits. Then re-run `analyse` to see what it did to the arm. In practice, do not just order 3 mm instead of 2 mm and hope: the bolts, standoffs and printed parts are all sized for the modelled stack.
 
 ### PETG or TPU?
 
-TPU 95A for anything that touches the ground or takes a hit, PETG or ASA for rigid parts that hold a shape or a screw. The Shell Line's shells are PETG/ASA; the engine frames' kits are TPU. Apex's README puts it best: PETG gives you the gloss, but it will crack in a crash. More in [3D printing](../guides/3d-printing.md).
+TPU 95A for anything that touches the ground or takes a hit, PETG or ASA for rigid parts that hold a shape or a screw. The Shell Line's shells and the Armor Line's armor are PETG/ASA, with TPU pods, legs and bumpers on the Armor Line; the engine frames' kits are TPU. Apex's README puts it best: PETG gives you the gloss, but it will crack in a crash. More in [3D printing](../guides/3d-printing.md).
 
 ### My electronics are not the ones the frame was sized for. Will they fit?
 
@@ -58,15 +62,15 @@ CI runs on Ubuntu 24.04, and that is the only platform that is tested. The Pytho
 
 ### Why does every frame have its own virtual environment?
 
-So each one is reproducible on its own, pinned to the exact versions it was checked with, and so CI can build seventeen frames in parallel without one frame's dependency bump changing another's geometry. The price is disk space: the engine frames' environments are large (Stinger's is about 1.4 GB, mostly VTK, gmsh and the CAD kernel).
+So each one is reproducible on its own, pinned to the exact versions it was checked with, and so CI can build twenty-eight frames in parallel without one frame's dependency bump changing another's geometry. The price is disk space: the engine frames' environments are large (Stinger's is about 1.4 GB, mostly VTK, gmsh and the CAD kernel).
 
 ### Why does Swift take 40 minutes to check?
 
-A clad frame is many lofted shells cut by many other solids, and every check is an exact boolean on B-rep geometry, not a mesh approximation. Stingray takes about 13 minutes, Droplet 25 to 30, Swift about 40. Open frames are much quicker. Run `check` and `pytest` in two terminals.
+A clad frame is many lofted shells cut by many other solids, and every check is an exact boolean on B-rep geometry, not a mesh approximation. Stingray takes about 13 minutes, Droplet 25 to 30, Swift about 40. Open frames are much quicker, and so is the Armor Line, whose simpler lofted armor checks in about 15 to 20 seconds (from the frame READMEs). Run `check` and `pytest` in two terminals.
 
 ### Why are the exports committed to Git?
 
-So you can download a frame without running anything, review a change by its effect on `manifest.json`, and build reproducible release zips from exactly what was reviewed. The catch is size: all frames' exports together are about 1 GB, which is why [Getting started](../getting-started.md#clone-it-the-smart-way) shows how to clone without them.
+So you can download a frame without running anything, review a change by its effect on `manifest.json`, and build reproducible release zips from exactly what was reviewed. The catch is size: all frames' exports together are about 1.3 GB, which is why [Getting started](../getting-started.md#clone-it-the-smart-way) shows how to clone without them.
 
 ### I changed a number and a check I did not expect failed. Is that a bug?
 

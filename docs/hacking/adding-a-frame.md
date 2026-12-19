@@ -38,7 +38,7 @@ The catalog entry. The README generator, the microsite and the release packager 
 | `size_in` | number | `7` | positive |
 | `props_in` | number | `7` | positive |
 | `wheelbase_mm` | number | `290` | positive |
-| `collection` | string | `"shell"` | one of `shell`, `stinger`, `tiger`, `specials` |
+| `collection` | string | `"shell"` | one of `shell`, `armor`, `stinger`, `tiger`, `specials` (the list, and its order, live in `COLLECTIONS` in `tools/catalog/catalog.py`) |
 | `engine` | string | `"standalone"` | one of `standalone`, `stinger` (runs on the engine), `engine` (hosts it: only Stinger) |
 | `package` | string | `"swift"` | unique |
 | `cli` | string | `"swift"` | unique; a `[project.scripts]` entry |
@@ -93,11 +93,11 @@ There is no list of frames to edit. `tools/ci/matrix.py` discovers every `frames
 - every frame that builds on a changed frame, transitively (so a change to `frames/stinger` rebuilds all eight engine designs);
 - everything, if the CI itself changed.
 
-Each frame job does `uv sync --frozen`, `ruff check`, `<cli> check`, then `pytest` under `xvfb-run`. Frames in the `shell` collection are treated as **heavy**: they start first and get a 180 minute timeout, against 45 for the rest. Details in [CI/CD](../project/ci-cd.md).
+Each frame job does `uv sync --frozen`, `ruff check`, `<cli> check`, then `pytest` under `xvfb-run`. Frames in the `shell` collection are treated as **heavy**: they start first and get a 180 minute timeout, against 45 for the rest. The Armor Line wears printed shells too, but much simpler ones, and runs with the light frames. Details in [CI/CD](../project/ci-cd.md).
 
 ## The README
 
-Every frame README follows the same arc, so a reader who knows one knows them all. Use an existing one as the template: [Swift](../../frames/swift/README.md) for a shell frame, [Dart](../../frames/dart/README.md) for an engine design, [Longbow](../../frames/longbow/README.md) for a standalone open frame.
+Every frame README follows the same arc, so a reader who knows one knows them all. Use an existing one as the template: [Swift](../../frames/swift/README.md) for a shell frame, [Griffin](../../frames/griffin/README.md) for an armored one, [Dart](../../frames/dart/README.md) for an engine design, [Longbow](../../frames/longbow/README.md) for a standalone open frame.
 
 1. **Title and hero render.** `# Name Size`, then `exports/renders/hero.png`.
 2. **One paragraph:** what it is and what it is for.

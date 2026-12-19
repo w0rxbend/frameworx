@@ -1,6 +1,6 @@
 # Parametric design
 
-How a frame goes from named numbers to geometry to checks to files, and the conventions (units, datum, names, mirroring) that keep seventeen codebases readable. If you are about to change a number, read this first.
+How a frame goes from named numbers to geometry to checks to files, and the conventions (units, datum, names, mirroring) that keep twenty-eight frames' code readable. If you are about to change a number, read this first.
 
 ![From parameters to exports](../assets/pipeline.svg)
 
@@ -79,7 +79,7 @@ The rules every outline obeys, from the engine's `checks.py` and `params.py`:
 
 | Rule | Value | Why |
 |---|---|---|
-| Minimum carbon web | 2.0 mm (Shell Line plates also use 2.0) | narrower webs crack or burn on the router |
+| Minimum carbon web | 2.0 mm (Shell Line and Armor Line plates also use 2.0) | narrower webs crack or burn on the router |
 | Minimum inside radius | R1 | cut with a 2 mm router bit |
 | M3 clearance hole | 3.2 mm | |
 | M2 clearance hole | 2.2 mm | |
@@ -161,12 +161,13 @@ uv run --frozen stinger render       # new pictures
 | Key | Engine frames | Standalone frames |
 |---|---|---|
 | `name`, `units`, `datum` | yes | yes |
-| `wheelbase`, `motors`, `prop` | yes | yes (Swan: `layout` and `diagonal`) |
-| Heights | `stack_up_z` | `heights_z` (Shell Line), `stack_up_z` (Apex, Longbow) |
+| `wheelbase`, `motors`, `prop` | yes | yes (Swan, Coral: `layout` and `diagonal`) |
+| `style`, `layout`, `arm` | no | Armor Line: the look in words, the layout (`true_x`, `wide_x`, `stretched_x`, `deadcat`) and the chosen arm's beam numbers; Coral: `layout` and `arm` |
+| Heights | `stack_up_z` | `heights_z` (Shell Line, Armor Line, Coral), `stack_up_z` (Apex, Longbow) |
 | Carbon | `carbon`: part, qty, thickness, size, mass each, files | `carbon`: part, file, thickness, qty, area, mass |
 | Printed parts | `accessories`: with print size, triangle count, hardware, notes, files, and every check row | `printed`: with material, volume, solid mass, size, hardware, notes |
 | Bill of materials | `bom`: carbon, standoffs, screws, each with where it goes | in the README |
-| Masses | `mass_g`: carbon, standoffs | `carbon_mass_g`, `skin_mass_g` (Shell Line), `frame_mass_g` (Swan) |
+| Masses | `mass_g`: carbon, standoffs | `carbon_mass_g`, `skin_mass_g` (Shell Line, Armor Line), `frame_mass_g` (Swan, Coral) |
 | Check results | `frame_checks`, `accessory_clashes`, `all_checks_passed` | `printed_clashes` / `accessory_clashes`; frame checks on the console |
 | FreeCAD | `freecad`: file, features, invalid | `freecad`: objects, or a `skipped` reason |
 

@@ -18,7 +18,7 @@ The envelopes are **published outer dimensions, rounded up**. Where there is no 
 
 ## The common stack
 
-Every frame except Swan carries a **30.5 x 30.5 M3 stack**. The envelopes the engine uses, sized for the SpeedyBee F405 V3/V4 with its BLS 4-in-1:
+Every frame except Swan carries a **30.5 x 30.5 M3 stack** (Coral's hangs from M3 heat-set inserts in its printed frame). The envelopes the engine uses, sized for the SpeedyBee F405 V3/V4 with its BLS 4-in-1:
 
 | Item | Envelope (mm) | Source |
 |---|---|---|
@@ -26,25 +26,12 @@ Every frame except Swan carries a **30.5 x 30.5 M3 stack**. The envelopes the en
 | Flight controller | 41.6 x 39.4 x 7.8 | SpeedyBee F405 V4 |
 | Stack height | 18.3, deck to the top of the FC, standoffs and grommets included | |
 
-The Shell Line rounds those up to 46 x 44.5 x 8.5 (ESC) and 42 x 40 x 8 (FC). Apex sizes for a smaller 38 x 38 x 6 ESC on soft mounts in a 22 mm bay, and also takes 20 x 20. Longbow puts a 46 x 46 x 7 ESC **inside its box-beam cavity**, on grommets. Swan uses a 20 x 20 M2 stack of three 27 x 27 x 5 boards (ESC, FC, analog VTX).
+The Shell Line, the Armor Line and Coral round those up to 46 x 44.5 x 8.5 (ESC) and 42 x 40 x 8 (FC). Apex sizes for a smaller 38 x 38 x 6 ESC on soft mounts in a 22 mm bay, and also takes 20 x 20. Longbow puts a 46 x 46 x 7 ESC **inside its box-beam cavity**, on grommets. Swan uses a 20 x 20 M2 stack of three 27 x 27 x 5 boards (ESC, FC, analog VTX).
 
 > [!NOTE]
 > The size of the ESC is not a detail. On Pearl, moving from Pebble's generic envelope to the 46 mm BLS 55A made the body wider, and the wheelbase went from 225 to 235 mm to keep the props clear of the shell.
 
 ## Frame by frame
-
-### Stinger Line and Tiger Line (the engine frames)
-
-| Frame | VTX | Camera | Battery envelope | Extras |
-|---|---|---|---|---|
-| Stinger 5", Hornet 5", Dart 5", Tigerbee 5" | analog, 20 x 20 (28 x 28 x 7, TX800 class) or 30.5 x 30.5 (36 x 36 x 8), rear bay | 19 mm micro, 22 mm mini variant, 15 to 45 degrees | 38 x 78 x 40 (6S 1100 to 1300) | GPS tray 22 x 20 or XT60 holder (Stinger kit) |
-| Raptor 7" | analog, 20 x 20 or 30.5 x 30.5, **front** bay | 19 / 22 mm; plus a Raspberry Pi Camera Module 2 / 3 on a servo turret | 46 x 140 x 46 | companion computer: 85 x 56 board (Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or Zero-size; 9 g SG90 / MG90S class tilt servo |
-| Orb 7" | 20 x 20 behind the camera; 30.5 or 20 x 20 in either side bay | 19 / 22 mm | 46 x 132 x 46 (6S 3000 to 3300) | Zero-size companion computer (Pi Zero / Zero 2 W, Radxa Zero / Zero 3W / 3E); cargo up to 90 x 90 x 45 between the legs |
-| Tiger Beetle V2 6" HD | **digital HD air unit up to 36 x 36 x 15**, 30.5 or 20 mm holes, rear bay | HD camera 20 mm wide (19 and 22 mm mounts too) | 40 x 95 x 40 (6S 1500 to 2200) | two antennas 70 degrees apart |
-| Tigerbee 7" LR | analog, 20 x 20 or 30.5 x 30.5, rear bay | 19 / 22 mm | 46 x 110 x 46 | GPS on a 40 mm mast above the tail; receiver T antenna on the rear right arm |
-| Tiger Beetle 7" (reconstruction) | 30.5 class analog with fan or heat sink (36 x 36 x 9), front bay on the camera plate | 19 mm only in the assumed 25 mm gap | 40 x 110 x 42 (6S 1800 to 2200, or 6S1P 21700) | GPS tray, XT60 holder |
-
-Raptor's README has a fit note worth reading before you buy a computer: 100 x 72 mm boards do **not** fit, because there are only 61 mm between the middle standoffs.
 
 ### Shell Line
 
@@ -60,18 +47,58 @@ The Shell Line also models what an open frame can ignore: an **ELRS receiver** (
 
 Pearl's README grades each envelope's source. The Rush Tank Max Solo is the weakest: its size comes from sellers (about 40 x 24 x 10.5 mm, 15 g), not the manufacturer, so it is marked medium confidence. **Test-fit your VTX before you print its tray.**
 
+### Armor Line
+
+All ten carry the same envelopes, from each frame's `gear.py`:
+
+| Item | Envelope (mm) | Where |
+|---|---|---|
+| 4-in-1 ESC, FC | 46 x 44.5 x 8.5, 42 x 40 x 8 | the 30.5 stack on the clamp plate (on the main plate on Comet, Eagle, Valkyrie) |
+| ELRS receiver | 18 x 13 x 4 | on top of the FC |
+| VTX | 25 x 41 x 12 (Rush Tank Max Solo class) | a printed tray on the bottom plate, under the tail |
+| Capacitor | 13 x 27 | a printed cradle across the frame |
+| Camera | 22 mm, swept 20 to 45 degrees; TPU shims for a 19 mm one | a printed cradle in the nose |
+| Battery | 45 x 85 x 45 (6S LiPo, or 6S2P 21700) | on the deck, on a TPU pad, strapped |
+| Video antenna | lollipop 30 x 26 x 12 on an SMA raked 35 degrees | in the tail unit, clear of every prop disc |
+
+Where they differ:
+
+| Frame | GPS (25 x 25 x 8) | Extras |
+|---|---|---|
+| Griffin 7" | in the tail unit, behind the battery | |
+| Badger 7" | in the tail unit, behind the battery, as Griffin | |
+| Mirage 7" | in the pocket on the gold tail bridge | |
+| Vulcan 7" | in the roof of the tail cowl | twin antenna pylons |
+| Blizzard 7" | in a pocket on top of the dorsal fin | the receiver antennas in channels in the fin |
+| Hawk 7" | in a pocket on top of the tail pod | an **action camera** up to 38 x 26 x 30 on a TPU pad on the nose |
+| Fastback 7", Comet 7", Eagle 7", Valkyrie 7" | none | |
+
+### Stinger Line and Tiger Line (the engine frames)
+
+| Frame | VTX | Camera | Battery envelope | Extras |
+|---|---|---|---|---|
+| Stinger 5", Hornet 5", Dart 5", Tigerbee 5" | analog, 20 x 20 (28 x 28 x 7, TX800 class) or 30.5 x 30.5 (36 x 36 x 8), rear bay | 19 mm micro, 22 mm mini variant, 15 to 45 degrees | 38 x 78 x 40 (6S 1100 to 1300) | GPS tray 22 x 20 or XT60 holder (Stinger kit) |
+| Raptor 7" | analog, 20 x 20 or 30.5 x 30.5, **front** bay | 19 / 22 mm; plus a Raspberry Pi Camera Module 2 / 3 on a servo turret | 46 x 140 x 46 | companion computer: 85 x 56 board (Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or Zero-size; 9 g SG90 / MG90S class tilt servo |
+| Orb 7" | 20 x 20 behind the camera; 30.5 or 20 x 20 in either side bay | 19 / 22 mm | 46 x 132 x 46 (6S 3000 to 3300) | Zero-size companion computer (Pi Zero / Zero 2 W, Radxa Zero / Zero 3W / 3E); cargo up to 90 x 90 x 45 between the legs |
+| Tiger Beetle V2 6" HD | **digital HD air unit up to 36 x 36 x 15**, 30.5 or 20 mm holes, rear bay | HD camera 20 mm wide (19 and 22 mm mounts too) | 40 x 95 x 40 (6S 1500 to 2200) | two antennas 70 degrees apart |
+| Tigerbee 7" LR | analog, 20 x 20 or 30.5 x 30.5, rear bay | 19 / 22 mm | 46 x 110 x 46 | GPS on a 40 mm mast above the tail; receiver T antenna on the rear right arm |
+| Tiger Beetle 7" (reconstruction) | 30.5 class analog with fan or heat sink (36 x 36 x 9), front bay on the camera plate | 19 mm only in the assumed 25 mm gap | 40 x 110 x 42 (6S 1800 to 2200, or 6S1P 21700) | GPS tray, XT60 holder |
+
+Raptor's README has a fit note worth reading before you buy a computer: 100 x 72 mm boards do **not** fit, because there are only 61 mm between the middle standoffs.
+
 ### Specials
 
 | Frame | Stack | VTX | Camera | Battery envelope | Notes |
 |---|---|---|---|---|---|
 | Swan 3.5" | 20 x 20 M2: ESC, FC, analog VTX | analog, on the stack | 19 mm, 20 to 40 degrees in 5 degree steps | 30 x 68 x 28 (4S 650 to 850), **under the floor** on a strap | receiver 11 x 16 x 3 in the tail; antennas on the TPU tail fin |
+| Coral 5" | 30.5 x 30.5 on four M3 heat-set inserts: ESC 46 x 44.5 x 8.5, FC 42 x 40 x 8 | 20 x 20 M2, analog or a digital "lite" board with its heat sink (29 x 29 x 10) | 19 mm micro, 20 to 45 degrees, between TPU shims | 35 x 75 x 35 (6S 1100 to 1300), on the deck | ELRS receiver 18 x 13 x 4 on the belly; SMA straight up through the tail of the deck; XT60 in a pocket under the tail |
 | Apex 5" | 30.5 and 20 x 20, 22 mm bay | 30 x 30 x 10 digital in the tail, on 2 mm nylon spacers, M2 at 25.5 mm | 19 mm, 20 to 50 degrees | 35 x 70 x 35 (6S 1100 to 1300), on the roof | rear wing carries two VTX antennas 90 degrees apart, receiver antenna between them |
 | Longbow 7.5" | 30.5 FC on the deck; ESC inside the box | analog 36 x 36 x 9, 30.5 or 20 holes | 19 mm, 10 to 40 degrees | 46 x 110 x 46 (6S 3000 to 4500 LiPo, or 6S1P / 6S2P 21700) | GPS 25 x 25 x 8 at the nose of the roof; tail trident with the SMA raked 25 degrees back, two receiver antennas 90 degrees apart, XT60 |
 
 ## Things the fit checks do not cover
 
 - **Cables and connectors.** Wires are not modelled. Stinger's side panels have a USB gate at the FC's height; if your FC revision puts the connector elsewhere, move it (`GATE_Y` in `frames/stinger/src/stinger/accessories/side_panel.py`).
-- **Heat.** A fit check says the VTX fits in its bay, not that it stays cool there. The Shell Line encloses its VTX: there is a grille over the fan and no thermal model. Do not run a VTX at full power on the bench.
+- **Heat.** A fit check says the VTX fits in its bay, not that it stays cool there. The Shell Line and the Armor Line enclose their VTX and there is no thermal model. Do not run a VTX at full power on the bench.
 - **Radio.** Antenna positions are chosen to clear the props and point the right way; nothing models reception. PETG is transparent to radio, carbon is not.
 - **Servo and payload loads.** Orb's README says plainly that neither the cargo plate's strength nor the motors' thrust was calculated for its payload figures.
 

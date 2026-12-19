@@ -9,7 +9,7 @@ The single rule that matters most. A quad on the bench with a battery plugged in
 - **Fit props at the field**, after the quad is configured and you mean to fly.
 - **First power-up through a current limiter** ("smoke stopper"), not straight off a pack. A pinched wire or a screw in a winding shows up as a fault, not as a fire.
 - **Arm only when you mean to fly.** Know where your arm switch is, and that the failsafe works, before the props go on.
-- **Seven-inch props on 6S do not forgive.** The long-range frames here (Droplet, Stingray, Swift, Raptor, Orb, Tigerbee 7" LR, Longbow, Tiger Beetle) spin big blades with a lot of energy.
+- **Seven-inch props on 6S do not forgive.** The seven-inch frames here (Droplet, Stingray, Swift, the ten Armor Line frames, Raptor, Orb, Tiger Beetle, Tigerbee 7" LR, Longbow) spin big blades with a lot of energy.
 
 ## Batteries
 
@@ -25,7 +25,7 @@ LiPo and Li-ion packs store a lot of energy in a small, soft package.
 
 - **Carbon dust is not something to breathe.** Let the CNC shop cut the plates. If you sand, drill or file carbon yourself, do it wet, wear a mask, and clean up with a damp cloth rather than a brush or compressed air.
 - **Epoxy and glue** (Longbow's box beams, light pipes, belly pads): ventilate, wear gloves, follow the label.
-- **Printers and dryers get hot.** Swan's PA-CF wants drying for 8 hours at 80 °C. Use a dryer made for filament, not a kitchen oven you also cook in.
+- **Printers and dryers get hot.** Swan's PA-CF wants drying for 8 hours at 80 °C, and Coral's README asks for dry filament too. Use a dryer made for filament, not a kitchen oven you also cook in.
 
 ## First flights
 
@@ -35,10 +35,10 @@ LiPo and Li-ion packs store a lot of energy in a small, soft package.
 
 ## Heat
 
-No frame in this repository has a thermal model. The Shell Line encloses its VTX inside a printed body, with a grille over the fan and a slot under it, but nothing calculates how hot it gets.
+No frame in this repository has a thermal model. The Shell Line encloses its VTX inside a printed body, with a grille over the fan and a slot under it, and the Armor Line puts its VTX in a tray inside the shell at the tail; nothing calculates how hot either gets.
 
 > [!WARNING]
-> **Do not run a VTX at full power on the bench**, and especially not inside a Shell Line body. Use low power or pit mode until the quad is in the air, where it gets airflow.
+> **Do not run a VTX at full power on the bench**, and especially not inside a Shell Line or Armor Line body. Use low power or pit mode until the quad is in the air, where it gets airflow.
 
 ## The law
 
@@ -50,6 +50,7 @@ Every frame passes its checks. That proves the geometry is consistent, not that 
 
 - **Nothing here has been flown.** The frame READMEs say so: none of these frames has been cut, printed or flown yet. You are, quite possibly, the first.
 - **Strength is statics.** Arm loads and frequencies come from beam models and FEA with assumed material properties (woven carbon at 600 MPa, PA-CF at 60 MPa), not from breaking parts. A crash is a dynamic event none of them model.
+- **Armor is not a safety feature.** The Armor Line's thick arms and TPU bumpers are there to save the frame, not to make a 7" quad harmless to anyone it hits. And their arms' vibration has not been checked by FEA: watch for jello and hot motors on the first flights.
 - **Fibre direction matters.** An arm cut at 45 degrees to the weave is several times weaker than its numbers. Tell your shop to cut along the fibres.
 - **Payloads are not rated.** Orb's README states that neither the cargo plate's strength nor the motors' thrust was calculated for its payload figures. Do not hang anything you cannot afford to drop.
 - **Your parts are not the envelopes.** A fit check passes on a modelled box. Test-fit your real electronics.

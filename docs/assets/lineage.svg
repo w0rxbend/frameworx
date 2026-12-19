@@ -1,16 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820" role="img" aria-labelledby="t d">
-  <title id="t">Family tree of the seventeen frames</title>
-  <desc id="d">Four columns. Stinger Line: Stinger hosts the engine; Hornet keeps its hard points with a new look; Dart parameterises the engine; Raptor scales Dart's construction to seven inches; Orb reuses Raptor's arm section. Tiger Line: the Tiger Beetle reconstruction, then three new designs in its style, Tigerbee, Tiger Beetle V2 and Tigerbee LR, built on the engine with Dart's sandwich floor. Specials: Longbow, then Apex reusing its toolkit, then the all-printed Swan. Shell Line: Pebble takes Swan's supportless shell idea, Pearl builds it round specific hardware, Droplet scales it to seven inches, and Stingray and Swift dress Droplet's carbon in new skins.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-labelledby="t d">
+  <title id="t">Family tree of the twenty-eight frames</title>
+  <desc id="d">Five columns, in two rows. Shell Line: Pebble takes Swan's supportless shell idea, Pearl builds it round specific hardware, Droplet scales it to seven inches, and Stingray and Swift dress Droplet's carbon in new skins. Armor Line: Swift's code becomes a shared template; seven frames with sandwich-clamped, replaceable arms (Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk, Fastback) and three with a one-piece main plate (Comet, Eagle, Valkyrie) are copied from it. Stinger Line: Stinger hosts the engine; Hornet keeps its hard points with a new look; Dart parameterises the engine; Raptor scales Dart's construction to seven inches; Orb reuses Raptor's arm section. Tiger Line: the Tiger Beetle reconstruction, then three new designs in its style, Tigerbee, Tiger Beetle V2 and Tigerbee LR, built on the engine with Dart's sandwich floor. Specials: Longbow, then Apex reusing its toolkit, then the all-printed Swan, then Coral taking Swan's toolkit to five inches.</desc>
   <style>
     .bg { fill: #0a0a0b; }
     .col { fill: #141416; stroke: #2c2c30; stroke-width: 1.5; }
+    .grp { fill: #18181b; stroke: #2c2c30; stroke-width: 1.2; }
     .h1 { font: 700 30px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; letter-spacing: -0.5px; }
     .sub { font: 400 15px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #86868b; }
     .ch { font: 700 19px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; }
+    .gh { font: 650 13px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9c9cf; }
     .cm { font: 500 12px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #86868b; }
     .node { fill: #1d1d1f; stroke: #3a3a40; stroke-width: 1.5; }
-    .nodeE { fill: #1d1d1f; stroke: #ff6a13; stroke-width: 2; }
-    .nodeR { fill: #1d1d1f; stroke: #f5b014; stroke-width: 2; stroke-dasharray: 6 4; }
+    .nodeE { fill: #1d1d1f; stroke: #f5b301; stroke-width: 2; }
+    .nodeT { fill: #1d1d1f; stroke: #f59e0b; stroke-width: 2; }
+    .nodeR { fill: #1d1d1f; stroke: #c9c9cf; stroke-width: 2; stroke-dasharray: 6 4; }
     .n { font: 650 16px Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f5f5f7; }
     .ns { font: 500 11.5px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #86868b; }
     .e { stroke: #86868b; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
@@ -22,106 +25,157 @@
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#86868b"/></marker>
     <marker id="ahT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14b8a6"/></marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="1200" height="820" rx="28"/>
-  <text class="h1" x="48" y="66">Seventeen frames, four bloodlines</text>
-  <text class="sub" x="48" y="94">Arrows read "grew out of". Dashed teal links carry an idea across lines. Orange outline: the frame that hosts the Stinger engine.</text>
-
-  <!-- columns -->
-  <rect class="col" x="40" y="120" width="260" height="660" rx="20"/>
-  <rect class="col" x="330" y="120" width="260" height="660" rx="20"/>
-  <rect class="col" x="620" y="120" width="260" height="660" rx="20"/>
-  <rect class="col" x="910" y="120" width="260" height="660" rx="20"/>
-  <rect x="64" y="146" width="36" height="5" rx="2.5" fill="#ff6a13"/>
-  <rect x="354" y="146" width="36" height="5" rx="2.5" fill="#f5b014"/>
-  <rect x="644" y="146" width="36" height="5" rx="2.5" fill="#86868b"/>
-  <rect x="934" y="146" width="36" height="5" rx="2.5" fill="#14b8a6"/>
-  <text class="ch" x="64" y="180">Stinger Line</text>
-  <text class="ch" x="354" y="180">Tiger Line</text>
-  <text class="ch" x="644" y="180">Specials</text>
-  <text class="ch" x="934" y="180">Shell Line</text>
-
-  <!-- Stinger Line -->
-  <rect class="nodeE" x="70" y="220" width="200" height="64" rx="14"/>
-  <text class="n" x="88" y="248">Stinger 5"</text><text class="ns" x="88" y="270">hosts the engine</text>
-  <rect class="node" x="48" y="340" width="118" height="64" rx="14"/>
-  <text class="n" x="60" y="368">Hornet 5"</text><text class="ns" x="60" y="390">new look</text>
-  <rect class="node" x="174" y="340" width="118" height="64" rx="14"/>
-  <text class="n" x="186" y="368">Dart 5"</text><text class="ns" x="186" y="390">by calculation</text>
-  <rect class="node" x="70" y="460" width="200" height="64" rx="14"/>
-  <text class="n" x="88" y="488">Raptor 7"</text><text class="ns" x="88" y="510">vision carrier</text>
-  <rect class="node" x="70" y="580" width="200" height="64" rx="14"/>
-  <text class="n" x="88" y="608">Orb 7"</text><text class="ns" x="88" y="630">round cargo</text>
-  <path class="e" d="M140 286 L110 336"/>
-  <path class="e" d="M200 286 L230 336"/>
-  <path class="e" d="M233 406 L200 456"/>
-  <path class="e" d="M170 526 V576"/>
-  <text class="el" x="50" y="300">same hard</text><text class="el" x="50" y="313">points</text>
-  <text class="el" x="222" y="300">configure()</text>
-  <text class="el" x="232" y="438">8 mm</text><text class="el" x="232" y="451">arms</text>
-  <text class="el" x="180" y="556">same arm section</text>
-  <text class="cm" x="64" y="690">one engine, five designs:</text>
-  <text class="cm" x="64" y="710">new numbers, new outlines,</text>
-  <text class="cm" x="64" y="730">new printed kits, the same</text>
-  <text class="cm" x="64" y="750">checks for every one</text>
-
-  <!-- Tiger Line -->
-  <rect class="nodeR" x="360" y="220" width="210" height="64" rx="14"/>
-  <text class="n" x="378" y="248">Tiger Beetle 7"</text><text class="ns" x="378" y="270">traced from scans</text>
-  <rect class="node" x="370" y="340" width="200" height="64" rx="14"/>
-  <text class="n" x="388" y="368">Tigerbee 5"</text><text class="ns" x="388" y="390">freestyle</text>
-  <rect class="node" x="370" y="460" width="200" height="64" rx="14"/>
-  <text class="n" x="388" y="488">Tiger Beetle V2 6" HD</text><text class="ns" x="388" y="510">digital video</text>
-  <rect class="node" x="370" y="580" width="200" height="64" rx="14"/>
-  <text class="n" x="388" y="608">Tigerbee 7" LR</text><text class="ns" x="388" y="630">long range</text>
-  <path d="M360 252 H350 V612" stroke="#86868b" stroke-width="1.8" fill="none"/>
-  <path class="e" d="M350 372 H366"/>
-  <path class="e" d="M350 492 H366"/>
-  <path class="e" d="M350 612 H366"/>
-  <path class="x" d="M292 360 C318 360 322 340 346 334"/>
-  <text class="el" x="372" y="306">in its style</text><text class="xl" x="372" y="326">floor from Dart</text>
-  <text class="cm" x="354" y="690">dashed: a reconstruction,</text>
-  <text class="cm" x="354" y="710">not an original design.</text>
-  <text class="cm" x="354" y="730">The three below are new,</text>
-  <text class="cm" x="354" y="750">on Dart's sandwich floor</text>
-
-  <!-- Specials -->
-  <rect class="node" x="650" y="220" width="200" height="64" rx="14"/>
-  <text class="n" x="668" y="248">Longbow 7.5"</text><text class="ns" x="668" y="270">box-beam arms</text>
-  <rect class="node" x="650" y="340" width="200" height="64" rx="14"/>
-  <text class="n" x="668" y="368">Apex 5"</text><text class="ns" x="668" y="390">supercar body</text>
-  <rect class="node" x="650" y="460" width="200" height="64" rx="14"/>
-  <text class="n" x="668" y="488">Swan 3.5"</text><text class="ns" x="668" y="510">fully printed</text>
-  <path class="e" d="M750 286 V336"/>
-  <path class="e" d="M750 406 V456"/>
-  <text class="el" x="760" y="318">its toolkit</text>
-  <text class="el" x="760" y="438">its toolkit</text>
-  <text class="cm" x="644" y="690">standalone packages that</text>
-  <text class="cm" x="644" y="710">share a toolkit (render,</text>
-  <text class="cm" x="644" y="730">print checks, export), not</text>
-  <text class="cm" x="644" y="750">an engine</text>
-
-  <!-- Shell Line -->
-  <rect class="node" x="940" y="220" width="200" height="64" rx="14"/>
-  <text class="n" x="958" y="248">Pebble 5"</text><text class="ns" x="958" y="270">first clad skeleton</text>
-  <rect class="node" x="940" y="340" width="200" height="64" rx="14"/>
-  <text class="n" x="958" y="368">Pearl 5"</text><text class="ns" x="958" y="390">built round its gear</text>
-  <rect class="node" x="940" y="460" width="200" height="64" rx="14"/>
-  <text class="n" x="958" y="488">Droplet 7"</text><text class="ns" x="958" y="510">scaled to seven</text>
-  <rect class="node" x="918" y="580" width="118" height="64" rx="14"/>
-  <text class="n" x="930" y="608">Stingray 7"</text><text class="ns" x="930" y="630">faceted, legs</text>
-  <rect class="node" x="1044" y="580" width="118" height="64" rx="14"/>
-  <text class="n" x="1056" y="608">Swift 7"</text><text class="ns" x="1056" y="630">light bar</text>
-  <path class="e" d="M1040 286 V336"/>
-  <path class="e" d="M1040 406 V456"/>
-  <path class="e" d="M1010 526 L985 576"/>
-  <path class="e" d="M1070 526 L1095 576"/>
-  <text class="el" x="1050" y="318">specific gear</text>
-  <text class="el" x="1050" y="438">7 inch</text>
-  <text class="el" x="926" y="560">same carbon</text>
-  <path class="x" d="M852 492 C900 492 896 270 936 254"/>
-  <text class="xl" x="914" y="306">shell idea</text>
-  <text class="cm" x="934" y="690">a carbon skeleton wholly</text>
-  <text class="cm" x="934" y="710">clad in printed shells,</text>
-  <text class="cm" x="934" y="730">one parting line, no</text>
-  <text class="cm" x="934" y="750">supports, almost no screws in sight</text>
+  <rect class="bg" x="0" y="0" width="1200" height="1600" rx="28"/>
+  <text class="h1" x="48" y="66">Twenty-eight frames, five bloodlines</text>
+  <text class="sub" x="48" y="94">Arrows read &quot;grew out of&quot;. Dashed teal links carry an idea across lines.</text>
+  <text class="sub" x="48" y="116">Yellow outline: the frame that hosts the Stinger engine. Amber outline: the Armor template, not a frame.</text>
+  <rect class="col" x="40" y="140" width="360" height="680" rx="20"/>
+  <rect x="64" y="166" width="36" height="5" rx="2.5" fill="#ff6a13"/>
+  <text class="ch" x="64" y="200">Shell Line</text>
+  <text class="cm" x="376" y="200" text-anchor="end">5 frames</text>
+  <rect class="col" x="420" y="140" width="740" height="680" rx="20"/>
+  <rect x="444" y="166" width="36" height="5" rx="2.5" fill="#f59e0b"/>
+  <text class="ch" x="444" y="200">Armor Line</text>
+  <text class="cm" x="1136" y="200" text-anchor="end">10 frames</text>
+  <rect class="node" x="60" y="230" width="210" height="64" rx="14"/>
+  <text class="n" x="76" y="257">Pebble 5&quot;</text><text class="ns" x="76" y="279">first clad skeleton</text>
+  <rect class="node" x="60" y="350" width="210" height="64" rx="14"/>
+  <text class="n" x="76" y="377">Pearl 5&quot;</text><text class="ns" x="76" y="399">built round its gear</text>
+  <rect class="node" x="60" y="470" width="210" height="64" rx="14"/>
+  <text class="n" x="76" y="497">Droplet 7&quot;</text><text class="ns" x="76" y="519">scaled to seven</text>
+  <rect class="node" x="56" y="590" width="158" height="64" rx="14"/>
+  <text class="n" x="72" y="617">Stingray 7&quot;</text><text class="ns" x="72" y="639">faceted, legs</text>
+  <rect class="node" x="226" y="590" width="158" height="64" rx="14"/>
+  <text class="n" x="242" y="617">Swift 7&quot;</text><text class="ns" x="242" y="639">light bar</text>
+  <path class="e" d="M165 296 V346"/>
+  <path class="e" d="M165 416 V466"/>
+  <path class="e" d="M140 536 L135 586"/>
+  <path class="e" d="M200 536 L300 586"/>
+  <text class="el" x="177" y="326">specific gear</text>
+  <text class="el" x="177" y="446">7 inch</text>
+  <text class="el" x="268" y="562">same carbon</text>
+  <path class="x" d="M392 262 H276"/>
+  <text class="xl" x="286" y="252">shell idea</text>
+  <text class="xl" x="286" y="284">from Swan</text>
+  <text class="cm" x="64" y="704">a carbon skeleton wholly</text>
+  <text class="cm" x="64" y="724">clad in printed shells,</text>
+  <text class="cm" x="64" y="744">one parting line, no</text>
+  <text class="cm" x="64" y="764">supports, almost no screws</text>
+  <text class="cm" x="64" y="784">in sight</text>
+  <rect class="nodeT" x="660" y="226" width="260" height="64" rx="14"/>
+  <text class="n" x="676" y="253">Armor template</text><text class="ns" x="676" y="275">copied into every frame</text>
+  <path class="x" d="M386 622 C402 622 410 610 410 590 V262 C410 246 420 240 440 240 H656"/>
+  <text class="xl" x="436" y="262">Swift's code:</text>
+  <text class="xl" x="436" y="278">modules, checks,</text>
+  <text class="xl" x="436" y="294">arm taper</text>
+  <rect class="grp" x="436" y="340" width="460" height="352" rx="16"/>
+  <rect class="grp" x="912" y="340" width="232" height="352" rx="16"/>
+  <text class="gh" x="452" y="366">sandwich: arms you can replace</text>
+  <text class="gh" x="928" y="366">one-piece main plate</text>
+  <path class="e" d="M740 292 L666 336"/>
+  <path class="e" d="M840 292 L1028 336"/>
+  <text class="el" x="560" y="318">ARCH = sandwich</text>
+  <text class="el" x="950" y="304">ARCH = unibody</text>
+  <rect class="node" x="452" y="384" width="208" height="60" rx="14"/>
+  <text class="n" x="468" y="408">Griffin 7&quot;</text><text class="ns" x="468" y="428">exo-armor, 7 mm arms</text>
+  <rect class="node" x="676" y="384" width="208" height="60" rx="14"/>
+  <text class="n" x="692" y="408">Badger 7&quot;</text><text class="ns" x="692" y="428">rally-raid, 8 mm arms</text>
+  <rect class="node" x="452" y="458" width="208" height="60" rx="14"/>
+  <text class="n" x="468" y="482">Mirage 7&quot;</text><text class="ns" x="468" y="502">twin-hull cruiser</text>
+  <rect class="node" x="676" y="458" width="208" height="60" rx="14"/>
+  <text class="n" x="692" y="482">Vulcan 7&quot;</text><text class="ns" x="692" y="502">faceted cyber-mech</text>
+  <rect class="node" x="452" y="532" width="208" height="60" rx="14"/>
+  <text class="n" x="468" y="556">Blizzard 7&quot;</text><text class="ns" x="468" y="576">aerospace orbiter</text>
+  <rect class="node" x="676" y="532" width="208" height="60" rx="14"/>
+  <text class="n" x="692" y="556">Hawk 7&quot;</text><text class="ns" x="692" y="576">cinema deadcat</text>
+  <rect class="node" x="452" y="606" width="208" height="60" rx="14"/>
+  <text class="n" x="468" y="630">Fastback 7&quot;</text><text class="ns" x="468" y="650">GT coupe, wide X</text>
+  <rect class="node" x="924" y="384" width="208" height="60" rx="14"/>
+  <text class="n" x="940" y="408">Comet 7&quot;</text><text class="ns" x="940" y="428">teardrop, stretched X</text>
+  <rect class="node" x="924" y="458" width="208" height="60" rx="14"/>
+  <text class="n" x="940" y="482">Eagle 7&quot;</text><text class="ns" x="940" y="502">stealth deadcat</text>
+  <rect class="node" x="924" y="532" width="208" height="60" rx="14"/>
+  <text class="n" x="940" y="556">Valkyrie 7&quot;</text><text class="ns" x="940" y="576">gull-wing deadcat</text>
+  <text class="cm" x="444" y="724">one template, copied into ten standalone packages:</text>
+  <text class="cm" x="444" y="744">6 to 8 mm carbon arms under printed PETG or ASA</text>
+  <text class="cm" x="444" y="764">armor, TPU pods and legs, and ten different faces</text>
+  <text class="cm" x="928" y="616">arms cut with</text>
+  <text class="cm" x="928" y="636">the body: one</text>
+  <text class="cm" x="928" y="656">sheet, no clamp</text>
+  <rect class="col" x="40" y="860" width="360" height="680" rx="20"/>
+  <rect x="64" y="886" width="36" height="5" rx="2.5" fill="#f5b301"/>
+  <text class="ch" x="64" y="920">Stinger Line</text>
+  <text class="cm" x="376" y="920" text-anchor="end">5 frames</text>
+  <rect class="col" x="420" y="860" width="360" height="680" rx="20"/>
+  <rect x="444" y="886" width="36" height="5" rx="2.5" fill="#14b8a6"/>
+  <text class="ch" x="444" y="920">Tiger Line</text>
+  <text class="cm" x="756" y="920" text-anchor="end">4 frames</text>
+  <rect class="col" x="800" y="860" width="360" height="680" rx="20"/>
+  <rect x="824" y="886" width="36" height="5" rx="2.5" fill="#a78bfa"/>
+  <text class="ch" x="824" y="920">Specials</text>
+  <text class="cm" x="1136" y="920" text-anchor="end">4 frames</text>
+  <rect class="nodeE" x="120" y="960" width="200" height="64" rx="14"/>
+  <text class="n" x="136" y="987">Stinger 5&quot;</text><text class="ns" x="136" y="1009">hosts the engine</text>
+  <rect class="node" x="98" y="1080" width="118" height="64" rx="14"/>
+  <text class="n" x="114" y="1107">Hornet 5&quot;</text><text class="ns" x="114" y="1129">new look</text>
+  <rect class="node" x="224" y="1080" width="118" height="64" rx="14"/>
+  <text class="n" x="240" y="1107">Dart 5&quot;</text><text class="ns" x="240" y="1129">by calculation</text>
+  <rect class="node" x="120" y="1200" width="200" height="64" rx="14"/>
+  <text class="n" x="136" y="1227">Raptor 7&quot;</text><text class="ns" x="136" y="1249">vision carrier</text>
+  <rect class="node" x="120" y="1320" width="200" height="64" rx="14"/>
+  <text class="n" x="136" y="1347">Orb 7&quot;</text><text class="ns" x="136" y="1369">round cargo</text>
+  <path class="e" d="M190 1026 L160 1076"/>
+  <path class="e" d="M250 1026 L280 1076"/>
+  <path class="e" d="M283 1146 L250 1196"/>
+  <path class="e" d="M220 1266 V1316"/>
+  <text class="el" x="60" y="1040">same hard</text>
+  <text class="el" x="60" y="1053">points</text>
+  <text class="el" x="278" y="1040">configure()</text>
+  <text class="el" x="288" y="1178">8 mm</text>
+  <text class="el" x="288" y="1191">arms</text>
+  <text class="el" x="230" y="1296">same arm section</text>
+  <text class="cm" x="64" y="1430">one engine, five designs:</text>
+  <text class="cm" x="64" y="1450">new numbers, new outlines,</text>
+  <text class="cm" x="64" y="1470">new printed kits, the same</text>
+  <text class="cm" x="64" y="1490">checks for every one</text>
+  <rect class="nodeR" x="500" y="960" width="210" height="64" rx="14"/>
+  <text class="n" x="516" y="987">Tiger Beetle 7&quot;</text><text class="ns" x="516" y="1009">traced from scans</text>
+  <rect class="node" x="510" y="1080" width="200" height="64" rx="14"/>
+  <text class="n" x="526" y="1107">Tigerbee 5&quot;</text><text class="ns" x="526" y="1129">freestyle</text>
+  <rect class="node" x="510" y="1200" width="200" height="64" rx="14"/>
+  <text class="n" x="526" y="1227">Tiger Beetle V2 6&quot; HD</text><text class="ns" x="526" y="1249">digital video</text>
+  <rect class="node" x="510" y="1320" width="200" height="64" rx="14"/>
+  <text class="n" x="526" y="1347">Tigerbee 7&quot; LR</text><text class="ns" x="526" y="1369">long range</text>
+  <path d="M500 992 H490 V1352" stroke="#86868b" stroke-width="1.8" fill="none"/>
+  <path class="e" d="M490 1112 H506"/>
+  <path class="e" d="M490 1232 H506"/>
+  <path class="e" d="M490 1352 H506"/>
+  <path class="x" d="M342 1100 C430 1100 470 1080 486 1074"/>
+  <text class="el" x="512" y="1046">in its style</text>
+  <text class="xl" x="512" y="1066">floor from Dart</text>
+  <text class="cm" x="444" y="1430">dashed: a reconstruction,</text>
+  <text class="cm" x="444" y="1450">not an original design.</text>
+  <text class="cm" x="444" y="1470">The three below are new,</text>
+  <text class="cm" x="444" y="1490">on Dart's sandwich floor</text>
+  <rect class="node" x="830" y="960" width="200" height="64" rx="14"/>
+  <text class="n" x="846" y="987">Longbow 7.5&quot;</text><text class="ns" x="846" y="1009">box-beam arms</text>
+  <rect class="node" x="830" y="1080" width="200" height="64" rx="14"/>
+  <text class="n" x="846" y="1107">Apex 5&quot;</text><text class="ns" x="846" y="1129">supercar body</text>
+  <rect class="node" x="830" y="1200" width="200" height="64" rx="14"/>
+  <text class="n" x="846" y="1227">Swan 3.5&quot;</text><text class="ns" x="846" y="1249">printed truss arms</text>
+  <rect class="node" x="830" y="1320" width="200" height="64" rx="14"/>
+  <text class="n" x="846" y="1347">Coral 5&quot;</text><text class="ns" x="846" y="1369">printed T-beam arms</text>
+  <path class="e" d="M930 1026 V1076"/>
+  <path class="e" d="M930 1146 V1196"/>
+  <path class="e" d="M930 1266 V1316"/>
+  <text class="el" x="940" y="1058">its toolkit</text>
+  <text class="el" x="940" y="1178">its toolkit</text>
+  <text class="el" x="940" y="1298">its toolkit, 5 inch</text>
+  <path class="x" d="M1032 1232 H1146"/>
+  <text class="xl" x="1042" y="1222">shell idea</text>
+  <text class="xl" x="1042" y="1252">to Pebble</text>
+  <text class="cm" x="824" y="1430">standalone packages that</text>
+  <text class="cm" x="824" y="1450">share a toolkit (render,</text>
+  <text class="cm" x="824" y="1470">print checks, export), not</text>
+  <text class="cm" x="824" y="1490">an engine</text>
 </svg>

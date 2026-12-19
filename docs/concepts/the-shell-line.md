@@ -161,4 +161,4 @@ These are carried in every Shell Line README, and they are the line's to-do list
 - **Seller dimensions.** The Rush Tank Max Solo's size comes from sellers, not the manufacturer. Test-fit your VTX before printing its tray.
 - **Statics, not crashes.** The arm numbers are Euler-Bernoulli beam statics (E = 60 GPa, 600 MPa), not a drop test. Stingray's PETG legs survive a hard landing on paper; a hard side hit may snap one.
 
-See also: [3D printing](../guides/3d-printing.md) for how to print these shells, and [Checks and analysis](checks-and-analysis.md) for what the skin checks measure.
+See also: [3D printing](../guides/3d-printing.md) for how to print these shells, [Checks and analysis](checks-and-analysis.md) for what the skin checks measure, and [The Armor Line](the-armor-line.md) for the ten durable frames whose template grew out of Swift's code.

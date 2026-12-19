@@ -19,7 +19,7 @@ You do **not** need to install Python yourself: each frame pins Python 3.12 (`.p
 
 ## Clone it (the smart way)
 
-The generated files in `frames/*/exports/` total about **1 GB**. You probably want one or two frames, not seventeen.
+The generated files in `frames/*/exports/` total about **1.3 GB**. You probably want one or two frames, not twenty-eight.
 
 ### Option A: everything
 
@@ -91,7 +91,7 @@ What each step looks like when it goes right:
 
 ### A standalone frame
 
-Standalone frames (the Shell Line and the Specials) use the same verbs with one extra, `analyse`, and an `all` that runs everything in order:
+Standalone frames (the Shell Line, the Armor Line and the Specials) use the same verbs with one extra, `analyse`, and an `all` that runs everything in order:
 
 ```sh
 cd frames/apex
@@ -106,12 +106,13 @@ The full list of commands, flags and environment variables is in the [CLI refere
 
 ## How long things take
 
-An open frame checks in minutes. The clad Shell Line frames boolean a lot of lofted solids and are much slower. Timings from the frame READMEs and one measured run:
+An open frame checks in minutes. The clad Shell Line frames boolean a lot of lofted solids and are much slower; the Armor Line's simpler armor is quick again. Timings from the frame READMEs and measured runs:
 
 | Frame | `check` | `pytest -q` |
 |---|---|---|
 | Stinger 5" (measured) | 82 s of CPU time; about 6 min wall-clock on a machine busy with other jobs | a few minutes |
 | Other open frames | minutes | minutes |
+| Armor Line (from the frame READMEs) | about 15 s (Griffin, Badger, Mirage, Vulcan) to 20 s (the other six) | about 15 to 20 s |
 | Stingray 7" | about 13 min | |
 | Droplet 7" | 25 to 30 min | about 30 min |
 | Swift 7" | about 40 min (43 min on the last recorded run) | about 38 min |
@@ -132,7 +133,7 @@ The `.FCStd` document is a convenience for looking and measuring in FreeCAD; the
 
 | Frames | Variable | Example |
 |---|---|---|
-| Standalone (Shell Line, Specials) | `FREECAD_APPRUN`: path to the `AppRun` of an extracted FreeCAD AppImage | `FREECAD_APPRUN=$HOME/freecad/squashfs-root/AppRun uv run --frozen pearl export` |
+| Standalone (Shell Line, Armor Line, Specials) | `FREECAD_APPRUN`: path to the `AppRun` of an extracted FreeCAD AppImage | `FREECAD_APPRUN=$HOME/freecad/squashfs-root/AppRun uv run --frozen pearl export` |
 | Stinger engine (Stinger Line, Tiger Line) | `FREECAD_CMD`: the command that starts FreeCAD, split like a shell would | `FREECAD_CMD="xvfb-run -a freecad" uv run --frozen dart export` |
 
 To extract an AppImage once: `./FreeCAD_1.x.AppImage --appimage-extract` creates `squashfs-root/` with `AppRun` inside. The engine also accepts the AppImage: `FREECAD_CMD="xvfb-run -a /path/to/squashfs-root/AppRun freecad"`. Details in [Rendering and exports](hacking/rendering-and-exports.md#the-freecad-document).

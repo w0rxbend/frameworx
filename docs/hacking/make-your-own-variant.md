@@ -1,14 +1,15 @@
 # Make your own variant
 
-Three ways to make a frame yours, from a one-line edit to a new design on the engine to a new skin on the Shell Line, with the exact files to touch and the loop that keeps you honest. Pick the smallest one that does what you need.
+Four ways to make a frame yours, from a one-line edit to a new design on the engine to a new skin on the Shell Line or a new armored frame, with the exact files to touch and the loop that keeps you honest. Pick the smallest one that does what you need.
 
 | You want | Path | Effort |
 |---|---|---|
 | A thicker plate, taller standoffs, a different battery, a bigger camera | [A. Change numbers](#a-change-numbers-on-an-existing-frame) | minutes |
 | New outlines, a new kit, a new size, on proven bones | [B. A new design on the Stinger engine](#b-a-new-design-on-the-stinger-engine) | an afternoon to a weekend |
 | A new body on a Shell Line skeleton | [C. A new skin on the Shell Line](#c-a-new-skin-on-the-shell-line) | a weekend, plus long check runs |
+| A thick-armed 7" with a personality of its own | [D. An eleventh Armor Line frame](#d-an-eleventh-armor-line-frame) | a weekend; the checks take seconds to minutes |
 
-All three end the same way: **every check passes, the tests pass, the exports and renders are regenerated, and the README says what changed and why.**
+All four end the same way: **every check passes, the tests pass, the exports and renders are regenerated, and the README says what changed and why.**
 
 ## The loop
 
@@ -163,6 +164,15 @@ This is how Stingray and Swift were made from Droplet: copy the whole frame, kee
 
 > [!NOTE]
 > Swift's README is the best worked example of this path: it lists every failure of its first full check (thin leg walls, a 0.1 mm step that counted as a bridge and broke the 3MF export, a receiver-tube collar cutting a facet) and the exact fix for each. Read it before you start.
+
+## D. An eleventh Armor Line frame
+
+The Armor Line's template is built for this: one switch for the construction (`ARCH`), one for the layout (`LAYOUT`), two for the GPS and action camera, and a shell whose face is mostly one function. The full recipe, with the checks that usually fail first, is on [The Armor Line](../concepts/the-armor-line.md#how-to-make-an-eleventh). In short:
+
+1. Copy the closest sibling (Griffin for a sandwich true X with GPS, Hawk for a deadcat with an action camera, Comet for a one-piece plate) and rename it as in B.1.
+2. Set the bones in `params.py`: layout, wheelbase, sheet thicknesses, arm taper, ground height, mass limit.
+3. Redraw `_section_half`, the stations, the tail and the legs in `shell.py`; register any new parts in `accessories/__init__.py` with honest print budgets.
+4. Run the loop. Check the arm's first frequency in `analyse` before anything else if you changed the arm.
 
 ## Sharing it
 

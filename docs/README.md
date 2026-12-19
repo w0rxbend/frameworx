@@ -1,6 +1,6 @@
 # frameworx documentation
 
-Everything about seventeen parametric FPV frames: how they are designed, checked and exported, how to cut, print and build one, and how to make your own. Code in. Carbon out.
+Everything about twenty-eight parametric FPV frames: how they are designed, checked and exported, how to cut, print and build one, and how to make your own. Code in. Carbon out.
 
 ![From parameters to exports](assets/pipeline.svg)
 
@@ -10,9 +10,9 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 
 | Page | What you get |
 |---|---|
-| [Introduction](introduction.md) | What frameworx is, the four lines, the family tree, and what it is not |
-| [Getting started](getting-started.md) | Install, clone smart (the exports weigh about 1 GB), and run your first check, test, export and render |
-| [Choosing a frame](choosing-a-frame.md) | Quick picks, all seventeen side by side, how sure each one is, and a decision tree |
+| [Introduction](introduction.md) | What frameworx is, the five lines, the family tree, and what it is not |
+| [Getting started](getting-started.md) | Install, clone smart (the exports weigh about 1.3 GB), and run your first check, test, export and render |
+| [Choosing a frame](choosing-a-frame.md) | Quick picks, all twenty-eight side by side, how sure each one is, and a decision tree |
 
 ## Concepts
 
@@ -20,6 +20,7 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 |---|---|
 | [Anatomy](concepts/anatomy.md) | Plates, arms, sandwiches, standoffs, bays, shells, parting lines, and how each frame stacks up |
 | [The Shell Line](concepts/the-shell-line.md) | Pebble to Pearl to Droplet to Stingray and Swift: one idea refined, with every fix and why |
+| [The Armor Line](concepts/the-armor-line.md) | Ten durable 7" frames on one template: the modules, the clamped arms, ten shells compared, and how to make an eleventh |
 | [The Stinger engine](concepts/the-stinger-engine.md) | The shared frame builder: modules, how a design configures it, who runs on it |
 | [The Tiger Line](concepts/the-tiger-line.md) | A frame rebuilt from two pen tracings, then three new frames in its style |
 | [Parametric design](concepts/parametric-design.md) | Inputs, derived values, geometry, checks, exports; units, datum, names, the manifest |
@@ -40,7 +41,7 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 | Page | What you get |
 |---|---|
 | [CLI reference](hacking/cli-reference.md) | Every command, flag, environment variable and `just` recipe |
-| [Make your own variant](hacking/make-your-own-variant.md) | Change a number, design on the engine, or reskin a Shell Line frame |
+| [Make your own variant](hacking/make-your-own-variant.md) | Change a number, design on the engine, reskin a Shell Line frame, or armor a new one |
 | [Adding a frame](hacking/adding-a-frame.md) | The folder, `frame.json`, tests, CI, the README, the release |
 | [Rendering and exports](hacking/rendering-and-exports.md) | Every file `export` and `render` write, the FreeCAD document, headless setup |
 
@@ -61,10 +62,11 @@ Contributing? Start with [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | Line | Frames |
 |---|---|
+| **Shell Line** | [Pebble 5"](../frames/pebble/README.md), [Pearl 5"](../frames/pearl/README.md), [Droplet 7"](../frames/droplet/README.md), [Stingray 7"](../frames/stingray/README.md), [Swift 7"](../frames/swift/README.md) |
+| **Armor Line** | [Griffin 7"](../frames/griffin/README.md), [Badger 7"](../frames/badger/README.md), [Mirage 7"](../frames/mirage/README.md), [Vulcan 7"](../frames/vulcan/README.md), [Blizzard 7"](../frames/blizzard/README.md), [Hawk 7"](../frames/hawk/README.md), [Fastback 7"](../frames/fastback/README.md), [Comet 7"](../frames/comet/README.md), [Eagle 7"](../frames/eagle/README.md), [Valkyrie 7"](../frames/valkyrie/README.md) |
 | **Stinger Line** | [Stinger 5"](../frames/stinger/README.md), [Hornet 5"](../frames/hornet/README.md), [Dart 5"](../frames/dart/README.md), [Raptor 7"](../frames/raptor/README.md), [Orb 7"](../frames/orb/README.md) |
 | **Tiger Line** | [Tiger Beetle 7"](../frames/tiger-beetle/README.md) (reconstruction), [Tigerbee 5"](../frames/tigerbee/README.md), [Tiger Beetle V2 6" HD](../frames/tiger-beetle-v2/README.md), [Tigerbee 7" LR](../frames/tigerbee-lr/README.md) |
-| **Specials** | [Swan 3.5"](../frames/swan/README.md), [Apex 5"](../frames/apex/README.md), [Longbow 7.5"](../frames/longbow/README.md) |
-| **Shell Line** | [Pebble 5"](../frames/pebble/README.md), [Pearl 5"](../frames/pearl/README.md), [Droplet 7"](../frames/droplet/README.md), [Stingray 7"](../frames/stingray/README.md), [Swift 7"](../frames/swift/README.md) |
+| **Specials** | [Swan 3.5"](../frames/swan/README.md), [Coral 5"](../frames/coral/README.md), [Apex 5"](../frames/apex/README.md), [Longbow 7.5"](../frames/longbow/README.md) |
 
 "Tiger Beetle" is a commercial frame made by a third party; the `tiger-beetle` design is a measured reconstruction traced from the owner's own parts. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.
 

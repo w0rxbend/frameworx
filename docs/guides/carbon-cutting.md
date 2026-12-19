@@ -24,6 +24,7 @@ The DXFs contain **only `LINE`, `ARC` and `CIRCLE` entities**: no splines, no fa
 | `<part>_<t>mm_x<qty>.dxf` | `arm_5mm_x4.dxf` | cut four, 5 mm thick |
 | `<part>_<t>mm.dxf` | `plate_bottom_2.5mm.dxf` | cut one, 2.5 mm thick (engine frames drop `_x1`) |
 | `<part>_<t>mm_x1.dxf` | `plate_5mm_x1.dxf` | cut one (standalone frames always write the count) |
+| `<part>_<t>mm_x<qty>.dxf` with a decimal | `bottom_plate_2.5mm_x1.dxf` | the thickness keeps its decimal: 2.5 mm, not 2 |
 
 On frames with four identical arms, the left arms are the right ones turned over. Cut four of the same file.
 
@@ -36,7 +37,7 @@ Copy this into your order. Every line comes from the frames' own design rules:
 - **Inside corners are at least R1**, drawn for a 2 mm router bit. No sharp inside corners anywhere.
 - **Holes:** M3 clearance is 3.2 mm, M2 clearance is 2.2 mm. Cut them, do not drill them afterwards.
 - **No chamfers or countersinks are needed.**
-- **Thicknesses are in the file names.** Each sheet thickness is a separate sheet.
+- **Thicknesses are in the file names.** Each sheet thickness is a separate sheet. An Armor Line sandwich frame needs three or four: the arms (6 to 8 mm), the bottom plate (2.5 or 3 mm), the clamp plate and the deck (2 or 2.5 mm).
 
 > [!TIP]
 > Ask for the edges to be sanded or sealed. It is not a design requirement, but raw carbon edges shed fibres and are rough on hands and wires.
@@ -44,6 +45,75 @@ Copy this into your order. Every line comes from the frames' own design rules:
 ## Cut lists
 
 From each frame's `exports/manifest.json`. Masses are per piece.
+
+### Shell Line
+
+Two parts each. Easy order, easy quote.
+
+| Frame | `plate` (5 mm, x1) | `deck` (2 mm, x1) | Total carbon |
+|---|---:|---:|---:|
+| Pebble 5" | 81.9 g | 6.7 g | 88.6 g |
+| Pearl 5" | 91.0 g | 8.8 g | 99.8 g |
+| Droplet 7" | 119.2 g | 8.8 g | 128.0 g |
+| Stingray 7" | 119.2 g | 8.9 g | 128.1 g |
+| Swift 7" | 119.9 g | 8.7 g | 128.6 g |
+
+The plate's inside corners are larger fillets than the R1 minimum on purpose (2 mm on Swift): the printed skirts have to cover them.
+
+### Armor Line
+
+From 184.4 g of carbon (Comet) to 248.7 g (Badger) per frame: only Raptor and Orb need more. Seven sandwich frames cut a bottom plate, a clamp plate, a deck and four arms; the three one-piece frames cut a main plate and a deck. Sizes are the smallest rectangle round each outline, measured from the STLs in `exports/cnc/`.
+
+| Frame | Part | t, mm | Qty | Size, mm | g each |
+|---|---|---:|---:|---|---:|
+| Griffin 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
+| | `clamp_plate` | 2.5 | 1 | 74 x 68 | 17.8 |
+| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
+| | `arm_front` | 7.0 | 2 | 170 x 48 | 41.7 |
+| | `arm_rear` | 7.0 | 2 | 170 x 46 | 41.2 |
+| Badger 7" | `bottom_plate` | 3.0 | 1 | 162 x 68 | 39.5 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
+| | `arm_front` | 8.0 | 2 | 170 x 48 | 45.6 |
+| | `arm_rear` | 8.0 | 2 | 170 x 46 | 44.9 |
+| Mirage 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| | `arm_front` | 6.5 | 2 | 172 x 48 | 39.8 |
+| | `arm_rear` | 6.5 | 2 | 172 x 46 | 39.2 |
+| Vulcan 7" | `bottom_plate` | 3.0 | 1 | 162 x 68 | 39.5 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| | `arm_front` | 7.0 | 2 | 170 x 48 | 42.2 |
+| | `arm_rear` | 7.0 | 2 | 170 x 46 | 41.7 |
+| Blizzard 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 33.1 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| | `arm_front` | 6.0 | 2 | 167 x 48 | 35.3 |
+| | `arm_rear` | 6.0 | 2 | 167 x 46 | 34.8 |
+| Hawk 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| | `arm_front` | 6.0 | 2 | 169 x 48 | 36.0 |
+| | `arm_rear` | 6.0 | 2 | 169 x 46 | 35.2 |
+| Fastback 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
+| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| | `arm_front` | 6.0 | 2 | 168 x 48 | 35.6 |
+| | `arm_rear` | 6.0 | 2 | 168 x 46 | 35.1 |
+| Comet 7" | `main_plate` | 6.0 | 1 | 258 x 252 | 173.3 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+| Eagle 7" | `main_plate` | 6.5 | 1 | 274 x 244 | 191.9 |
+| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
+| Valkyrie 7" | `main_plate` | 6.0 | 1 | 274 x 244 | 176.8 |
+| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+
+Totals, from the manifests: Griffin 230.4 g, Badger 248.7 g, Mirage 216.3 g, Vulcan 232.7 g, Blizzard 198.7 g, Hawk 200.7 g, Fastback 199.7 g, Comet 184.4 g, Eagle 205.8 g, Valkyrie 187.9 g.
+
+**Front and rear arms are different parts.** Each arm root is a quarter of the clamp plate, which reaches further forward than back, so every sandwich frame has two files, `arm_front_<t>mm_x2` and `arm_rear_<t>mm_x2`, two of each. The left arms are the right ones turned over. Keep the two kinds apart on the bench: a front arm turned round into a rear slot pokes up to 3 mm further back, and on Blizzard runs into the VTX tray (from Blizzard's README).
+
+> [!TIP]
+> On the sandwich frames, order a spare arm or two with the first batch. They are the part designed to be replaced, and they come off the same sheet thickness as the rest of the arms.
 
 ### Stinger Line
 
@@ -108,20 +178,6 @@ From each frame's `exports/manifest.json`. Masses are per piece.
 
 Every Tiger frame also has two optional **side-panel inserts** in `exports/cnc/`: `*_insert_carbon_1.5mm.dxf` (1.5 mm carbon, for the composite panel) and `*_insert_clear_1.5mm.dxf` (1.5 mm clear polycarbonate, for the LED panel, which a laser can cut too). Two of each per frame, only if you want those panels.
 
-### Shell Line
-
-Two parts each. Easy order, easy quote.
-
-| Frame | `plate` (5 mm, x1) | `deck` (2 mm, x1) | Total carbon |
-|---|---:|---:|---:|
-| Pebble 5" | 81.9 g | 6.7 g | 88.6 g |
-| Pearl 5" | 91.0 g | 8.8 g | 99.8 g |
-| Droplet 7" | 119.2 g | 8.8 g | 128.0 g |
-| Stingray 7" | 119.2 g | 8.9 g | 128.1 g |
-| Swift 7" | 119.9 g | 8.7 g | 128.6 g |
-
-The plate's inside corners are larger fillets than the R1 minimum on purpose (2 mm on Swift): the printed skirts have to cover them.
-
 ### Specials
 
 | Frame | Part | t, mm | Qty | g each |
@@ -136,6 +192,7 @@ The plate's inside corners are larger fillets than the R1 minimum on purpose (2 
 | | `plate_top` | 2.0 | 1 | 25.3 |
 | | `web` | 2.0 | 8 | 5.0 |
 | Swan 3.5" | none: the frame is printed in PA-CF | | | |
+| Coral 5" | none: the frame is printed in PA-CF | | | |
 
 Apex has two arm shapes (front and rear), two of each: the left arm of a pair is the right one turned over. Longbow is a single 2 mm sheet for everything, which makes it the cheapest frame here to order per part.
 
@@ -150,8 +207,8 @@ Longbow's eight webs have three 10 mm tabs on each long edge that go into 2.15 m
 
 Check against the parts in your hands:
 
-1. Your stack's holes match the plate (30.5 x 30.5 M3 on every frame; Swan uses 20 x 20 M2).
-2. Your motors' bolt pattern matches the arm: 16 x 16 M3 on the 5" frames and Tiger Beetle V2; 19 x 19 M3 on Raptor, Orb and Tigerbee 7" LR; slots for both on Droplet, Stingray, Swift and Longbow; 12 x 12 M2 on Swan; and 4 x M3 on a 19 mm circle on the Tiger Beetle reconstruction, so measure yours.
+1. Your stack's holes match the plate (30.5 x 30.5 M3 on every frame; Swan uses 20 x 20 M2; Coral's printed frame takes 30.5 x 30.5 on M3 heat-set inserts).
+2. Your motors' bolt pattern matches the arm: 16 x 16 M3 on the 5" frames and Tiger Beetle V2; 19 x 19 M3 on Raptor, Orb and Tigerbee 7" LR; slots for both on Droplet, Stingray, Swift, Longbow and the whole Armor Line; 12 x 12 M2 on Swan; and 4 x M3 on a 19 mm circle on the Tiger Beetle reconstruction, so measure yours.
 3. Your camera fits between the plates at the tilt you want.
 4. On the Tiger Beetle reconstruction only: **measure your own plates** for thickness and the large holes. The scans cannot tell either.
 

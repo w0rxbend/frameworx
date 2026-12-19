@@ -1,6 +1,6 @@
 # Contributing to frameworx
 
-Thanks for wanting in. frameworx is seventeen FPV frames written as Python, every one of them checked, tested and exported by code. Contributions are welcome in any size, from "I built one and here is what happened" to a whole new frame. This page tells you how to make yours land cleanly.
+Thanks for wanting in. frameworx is twenty-eight FPV frames in five lines, written as Python, every one of them checked, tested and exported by code. Contributions are welcome in any size, from "I built one and here is what happened" to a whole new frame. This page tells you how to make yours land cleanly.
 
 > [!TIP]
 > The single most valuable thing you can contribute right now is a **build report**. None of these frames has been cut, printed or flown yet. Yours could be the first.
@@ -54,7 +54,7 @@ uv sync --frozen
 uv run --frozen dart check
 ```
 
-The exports of all frames weigh about 1 GB; [Getting started](docs/getting-started.md#clone-it-the-smart-way) shows how to clone only the frames you need. Each frame is its own uv project with its own locked environment. Engine designs (Hornet, Dart, Raptor, Orb, the Tiger Line) also need `frames/stinger` next to them.
+The exports of all frames weigh about 1.3 GB; [Getting started](docs/getting-started.md#clone-it-the-smart-way) shows how to clone only the frames you need. Each frame is its own uv project with its own locked environment. Engine designs (Hornet, Dart, Raptor, Orb, the Tiger Line) also need `frames/stinger` next to them.
 
 On a headless Linux machine, install the system libraries CI uses for VTK, gmsh and the virtual display: they are listed in [Rendering and exports](docs/hacking/rendering-and-exports.md#headless-checklist).
 

@@ -67,7 +67,7 @@ Some frames add checks that only make sense for them: Raptor checks the turret's
 
 ### On standalone frames
 
-The standalone frames (Shell Line and Specials) write their checks in their own `checks.py`, in the same spirit and with the same row format. Swift's list is representative:
+The standalone frames (Shell Line, Armor Line and Specials) write their checks in their own `checks.py`, in the same spirit and with the same row format. Swift's list is representative:
 
 - each skeleton part is one valid solid, and no two overlap;
 - every bolt has its hole, walled round: an M3 pin through the bore must touch nothing, and a ring 1.2 mm round it must be material;
@@ -78,7 +78,9 @@ The standalone frames (Shell Line and Specials) write their checks in their own 
 - each plate's narrowest carbon web;
 - skeleton mass under the limit.
 
-### Skin checks (Shell Line)
+The Armor Line's template keeps that list, drops the LED strip, keeps the prop tips at least 25 mm apart, and adds the GPS module and the action camera to the gear that must fit where a frame carries them. Blizzard, Hawk and Fastback add two more: the electronics, battery and motors clear each other, and every arm on the quad is one of the cut files (the left arms turned over). Coral, printed, checks its own way: every screw has its hole with a wall round it, the struts between the web's windows are wide enough to print, the props clear each other by 20 mm, each motor bell spins free, and its printed frame fits the bed, prints without support and keeps its walls.
+
+### Skin checks (Shell Line and Armor Line)
 
 The clad frames add a third group that judges the printed skin as a whole:
 
@@ -88,6 +90,8 @@ The clad frames add a third group that judges the printed skin as a whole:
 | body shells' side walls | exact line cuts through the top shell and belly at fixed probe positions | shell wall minus 0.15 mm | 1.31 / 1.26 mm on Droplet | 1.51 / 1.20 mm |
 | stands on its legs | lowest point of each leg, and of everything else | legs level within 0.001 mm; everything else at least 10 mm up (Stingray: 20 mm) | legs at -16.4; window 29.3 mm up | boots at -31.6 |
 | stack centre inside the legs | the centre against the quadrilateral of the leg tips | inside | | legs 231 mm apart |
+
+The Armor Line keeps one skin check, the stance: `stands level on 4 landing legs, belly >= 10 mm above ground` (the legs level within 0.001 mm, everything else at least 10 mm above them). Its frames clear that by 12.2 mm (Comet) to 23.5 mm (Griffin). Coral counts its stance among its frame checks: it stands level on its four feet, round the centre; nothing else comes within 3 mm of the ground; the camera stays at least 5 mm up at any tilt; and the prop discs ride at least 40 mm up.
 
 ## Printed-part checks
 
@@ -99,9 +103,9 @@ Every printed part, on every frame, runs a common set before its own:
 | does not cut into the frame | boolean intersection with every carbon part and standoff | none |
 | clear of electronics, motors and prop discs | intersection with every gear envelope, except what the part is meant to touch (`holds`) | none |
 | rests (lies) on a flat face | area of the downward faces at Z = 0 after laying it on the bed | at least 20 mm² |
-| fits a 180 mm bed | footprint after laying it on the bed | 180 x 180 mm |
-| prints without supports | on the triangle mesh: flat downward faces (normal Z below -0.985) count as bridge, faces leaning more than 50 degrees from upright count as overhang; anything within 0.3 mm of the bed is ignored | the part's own allowance + 3 mm² |
-| no walls under 0.9 mm | 1200 rays shot inwards from random surface points; the share that hits the far side in less than 0.9 mm | 2 % of the surface by default; per part on shells |
+| fits a 180 mm bed | footprint after laying it on the bed | 180 x 180 mm (Armor Line: 220 mm; Coral: 256 mm, and it says whether a part also fits 220) |
+| prints without supports | on the triangle mesh: flat downward faces (normal Z below -0.985) count as bridge, faces leaning more than 50 degrees from upright count as overhang; anything within 0.3 mm of the bed is ignored | the part's own allowance + 3 mm² (Armor Line: + 5 mm²) |
+| no walls under 0.9 mm | 1200 rays shot inwards from random surface points (800 on the Armor Line); the share that hits the far side in less than 0.9 mm | 2 % of the surface by default; per part on shells (5 to 9 % on the Armor Line's) |
 
 Then each part's own checks, such as `USB gate reaches past the flight controller` (Stinger side panel), `the skids are the lowest point` (Stinger brace skid), or `the one lollipop clears every prop disc` (Droplet tail). Finally, **all installed parts together** are checked for clashes with each other.
 
@@ -118,10 +122,12 @@ Then each part's own checks, such as `USB gate reaches past the flight controlle
 
 | Study | Frames | Question |
 |---|---|---|
-| wheelbase | Shell Line, Apex, Longbow | the smallest round wheelbase at which the props clear the body (with margin) |
-| arm | all standalone frames | taper against full-width and parallel arms: mass, stiffness, load, frequency |
+| wheelbase | Shell Line, Apex, Longbow, Blizzard | the smallest round wheelbase at which the props clear the body (with margin) |
+| arm | all standalone frames | taper against full-width and parallel arms: mass, stiffness, load, frequency (Armor Line: also the same taper at 5 mm) |
+| layout | Armor Line (not Blizzard), Coral | the layout, wheelbase and smallest prop tip gap; Hawk and Fastback add the body clearance to the nearest prop disc (Coral: tip gaps of 20, 27.5 and 35 mm, a wide X and a stretched X compared) |
 | bridges | Shell Line | bridge and overhang areas of every printed part, against their allowances |
 | truss | Swan | flat planks, solid arms and trusses at equal mass |
+| T-beam and layers | Coral | flat planks, a plan truss and the T-beam at equal strength; the layer bonds in the web, the chord and the feet |
 | box beam | Longbow | solid arms against skins, spacers and boxes (`arm_study.txt`) |
 
 Swift's wheelbase study, as an example of the format: at each candidate wheelbase, the clearance between each prop disc and the body, and the smallest one that clears it.
@@ -144,17 +150,36 @@ The tests (`frames/<slug>/tests/`) pin down the properties that must stay true a
 
 Test counts collected by `pytest --collect-only`:
 
-| Frame | Tests | Frame | Tests |
-|---|---:|---|---:|
-| Apex | 50 | Pebble | 8 |
-| Dart | 20 | Raptor | 30 |
-| Droplet | 9 | Stinger | 26 |
-| Hornet | 17 | Stingray | 10 |
-| Orb | 25 | Swan | 13 |
-| Pearl | 8 | Swift | 10 |
-| Longbow | 62 | Tiger Beetle | 24 |
-| Tigerbee | 26 | Tiger Beetle V2 | 26 |
-| Tigerbee 7" LR | 26 | | |
+| Line | Frame | Tests |
+|---|---|---:|
+| Shell Line | Pebble | 8 |
+|  | Pearl | 8 |
+|  | Droplet | 9 |
+|  | Stingray | 10 |
+|  | Swift | 10 |
+| Armor Line | Griffin | 32 |
+|  | Badger | 32 |
+|  | Mirage | 31 |
+|  | Vulcan | 31 |
+|  | Blizzard | 15 |
+|  | Hawk | 16 |
+|  | Fastback | 16 |
+|  | Comet | 18 |
+|  | Eagle | 18 |
+|  | Valkyrie | 18 |
+| Stinger Line | Stinger | 26 |
+|  | Hornet | 17 |
+|  | Dart | 20 |
+|  | Raptor | 30 |
+|  | Orb | 25 |
+| Tiger Line | Tiger Beetle | 24 |
+|  | Tigerbee | 26 |
+|  | Tiger Beetle V2 | 26 |
+|  | Tigerbee 7" LR | 26 |
+| Specials | Swan | 13 |
+|  | Coral | 32 |
+|  | Apex | 50 |
+|  | Longbow | 62 |
 
 ## What the checks do not prove
 
@@ -165,6 +190,7 @@ Test counts collected by `pytest --collect-only`:
 > - **Envelopes are only as good as their sources.** If your VTX is 2 mm bigger than the published size, the fit check passed on the wrong box.
 > - **Printability is measured, not printed.** Bridges and overhangs are computed from the mesh. Your printer, your filament and your cooling decide the rest.
 > - **Strength is statics.** Beam and FEA results compare designs reliably; absolute numbers depend on the real carbon (450 to 850 MPa) and on fibre direction.
-> - **Heat is not modelled.** No frame has a thermal model, and the Shell Line encloses its VTX.
+> - **Heat is not modelled.** No frame has a thermal model, and the Shell Line and the Armor Line enclose their VTX.
+> - **Vibration is estimated, not checked.** No check compares an arm's natural frequency with motor rpm. The engine frames have an FEA frequency, the standalone frames a beam-model estimate at most, and the Armor Line's (137 to 206 Hz) is low enough to matter: see [The Armor Line](the-armor-line.md#why-they-are-built-to-take-hits).
 
 The fastest way to make the checks better is a build report: see [Contributing](../../CONTRIBUTING.md).

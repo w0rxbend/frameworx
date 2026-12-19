@@ -39,9 +39,9 @@ Runs on pushes to `main`, on every pull request, on a weekly schedule (Mondays 0
 `tools/ci/matrix.py` decides which frames to build:
 
 - **Pull requests:** frames whose files changed (Markdown excepted), plus every frame built on a changed frame. A change to `frames/stinger` therefore rebuilds all eight engine designs. A change to the CI itself rebuilds everything.
-- **Main, weekly, manual:** all seventeen (or the subset asked for).
+- **Main, weekly, manual:** all twenty-eight (or the subset asked for).
 
-Shell Line frames are marked heavy, start first, and get a 180 minute timeout instead of 45 (Swift alone needs about 80 minutes of check plus pytest on a fast desktop, and hosted runners are slower).
+Shell Line frames are marked heavy, start first, and get a 180 minute timeout instead of 45 (Swift alone needs about 80 minutes of check plus pytest on a fast desktop, and hosted runners are slower). The Armor Line wears printed shells too, but far simpler ones, and runs with the light frames: Hawk's whole `check` took 11 s on the same desktop, per the note next to `HEAVY_COLLECTIONS` in `tools/catalog/catalog.py`, and the frame READMEs give about 15 to 20 s on a busy machine.
 
 ### `frame (<slug>)`
 
