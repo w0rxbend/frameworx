@@ -101,9 +101,13 @@ links:
 
 # Self-tests of the repo tooling (stdlib unittest)
 tools-test:
-    for d in tools/guard tools/catalog tools/ci tools/release tools/readme; do \
+    for d in tools/guard tools/catalog tools/ci tools/release tools/readme tools/cad_audit; do \
         if compgen -G "$d/test_*.py" > /dev/null; then python3 -m unittest discover -s "$d" -t "$d"; fi; \
     done
+
+# 3D parametric design & CAD verification harness (DXF, STEP, STL/3MF, FreeCAD, collisions, freshness)
+cad-audit *args:
+    python3 tools/cad_audit/audit.py {{ args }}
 
 # What the CI guard job runs: English guard, catalog, tooling tests, ruff, links
 ci: guard catalog tools-test lint
