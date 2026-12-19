@@ -11,40 +11,40 @@
   "package": "fastback",
   "cli": "fastback",
   "role": "7-inch long range, GT-supercar fastback armor",
-  "summary": "A crimson GT-supercar fastback body with side gills, a pearl-silver chin splitter and a rear wing carrying the SMA, over replaceable 6 mm carbon arms clamped in a sandwich on a wide X.",
+  "summary": "A crimson GT-supercar fastback coupe with side gills, a bolted pearl-silver chin splitter and a twin-pylon rear wing carrying the SMA, over replaceable 8 mm carbon arms clamped in a sandwich on a 302.9 mm wide X that ring at 260 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "A crimson GT fastback over replaceable 6 mm arms",
+  "tagline": "A crimson GT fastback coupe over replaceable 8 mm arms",
   "highlights": [
-    "Wide X at 302.9 mm: the nearest prop disc stays 6 mm off the body",
-    "Crimson fastback body with five gills a side over the stack",
-    "Pearl-silver chin splitter, arm fairings and a twin-pylon rear wing",
-    "The rear wing's turret carries the SMA, raked back 35 degrees",
-    "Four replaceable 6 mm arms clamped between a 2.5 mm and a 2 mm carbon plate"
+    "Wide X at 302.9 mm (222 mm across, 206 mm fore and aft): the nearest prop disc stays 6.1 mm off the crimson coupe body",
+    "Four replaceable 8 mm carbon arms with clamp ears and three M3 bolts each: 260 Hz first bending mode with all 92.7 g a motor pad carries (302 Hz bare), twisting 365 Hz",
+    "Every printed part is fastened and checked: 68 fitted screws, 12 M3 heat-set inserts, 16 M3 nyloc nuts and 10 washers (70.0 g), each proven on the model",
+    "Crimson fastback body with five gills a side, bolted pearl-silver chin splitter, roof-down arm fairings, twin-pylon rear wing with 35-deg SMA turret and low teardrop landing pods",
+    "39/39 skeleton checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
-    "Wheelbase": "302.9 mm",
-    "Layout": "Wide X",
-    "Props": "7\" (28.2 mm tip gap)",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Arms": "6 mm carbon, replaceable, sandwich-clamped",
-    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
-    "Carbon mass": "199.7 g + 7.3 g standoffs",
-    "Printed shell": "12 parts, 22 pieces, <= 184.3 g solid",
-    "Camera": "19-22 mm analog, 20-45 deg",
-    "Body clearance": "6 mm",
-    "Belly clearance": "12.4 mm"
+    "Wheelbase": "302.9 mm, wide X",
+    "Props": "7\", 28.2 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
+    "Arm first mode": "260 Hz with all the pad carries (302 Hz bare), target 250 Hz",
+    "Plates + stack": "2.5 mm bottom, 2 mm clamp and deck; 30.5 x 30.5 M3 stack",
+    "Video + camera": "Analog VTX (wing SMA turret), 19-22 mm camera (20-45 deg)",
+    "Battery": "6S LiPo or 6S2P 21700, on the deck",
+    "Carbon mass": "280.7 g + 7.5 g standoffs",
+    "Printed shell": "12 parts, 22 pieces, <= 181.5 g solid",
+    "Hardware": "68 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 10 washers, 70.0 g",
+    "Clearances": "6.1 mm prop-to-body, 12.4 mm belly-to-ground"
   },
   "accent": "#C21C24",
   "materials": [
-    "Carbon fibre 6 mm arms",
-    "Carbon fibre 2.5 mm bottom plate",
-    "Carbon fibre 2 mm clamp plate and deck",
-    "Aluminium M3 standoffs",
-    "PETG/ASA crimson fuselage",
-    "PETG/ASA pearl-silver splitter, rear wing and arm fairings",
-    "PETG/ASA graphite belly tub",
-    "TPU 95A motor bumpers, landing pods and pads"
+    "Carbon fibre 8 mm arms (2 front + 2 rear)",
+    "Carbon fibre 2.5 mm bottom plate, 2 mm clamp plate and top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA crimson fastback fuselage",
+    "PETG/ASA pearl-silver chin splitter, twin-pylon rear wing and arm fairings",
+    "PETG/ASA obsidian belly tub",
+    "TPU 95A motor bumper collars, low teardrop landing pods, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
   ],
   "gallery": [
     {
@@ -53,7 +53,7 @@
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window over the chin splitter"
+      "caption": "The nose: the camera window over the bolted chin splitter"
     },
     {
       "file": "exports/renders/complete_rear.png",
@@ -69,7 +69,7 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub and the four landing pods"
+      "caption": "From below: the belly tub, six hull screws and four landing pods"
     },
     {
       "file": "exports/renders/skin.png",
@@ -77,11 +77,15 @@
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 6 mm sandwich skeleton"
+      "caption": "Through the body: the 8 mm sandwich skeleton"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in crimson, through the ghosted GT body"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded"
+      "caption": "Exploded: carbon sandwich and GT body lifted apart"
     },
     {
       "file": "exports/renders/cut_sheet.png",
@@ -93,13 +97,13 @@
       "exports/cnc/bottom_plate_2.5mm_x1.dxf",
       "exports/cnc/clamp_plate_2mm_x1.dxf",
       "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/arm_front_6mm_x2.dxf",
-      "exports/cnc/arm_rear_6mm_x2.dxf",
+      "exports/cnc/arm_front_8mm_x2.dxf",
+      "exports/cnc/arm_rear_8mm_x2.dxf",
       "exports/cnc/bottom_plate_2.5mm_x1.step",
       "exports/cnc/clamp_plate_2mm_x1.step",
       "exports/cnc/top_deck_2mm_x1.step",
-      "exports/cnc/arm_front_6mm_x2.step",
-      "exports/cnc/arm_rear_6mm_x2.step"
+      "exports/cnc/arm_front_8mm_x2.step",
+      "exports/cnc/arm_rear_8mm_x2.step"
     ],
     "print": [
       "exports/print/3mf/arm_fairing.3mf",
@@ -140,8 +144,8 @@
     }
   ],
   "verified": {
-    "checks": "39/39 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 16,
+    "checks": "39/39 frame checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 43,
     "date": "2026-12-19"
   },
   "tags": [

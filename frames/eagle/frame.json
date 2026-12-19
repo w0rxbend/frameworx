@@ -5,45 +5,46 @@
   "display_name": "Eagle 7\"",
   "size_in": 7,
   "props_in": 7,
-  "wheelbase_mm": 304,
+  "wheelbase_mm": 304.0,
   "collection": "armor",
   "engine": "standalone",
   "package": "eagle",
   "cli": "eagle",
   "role": "7-inch stealth deadcat",
-  "summary": "A graphite stealth deadcat on one 6.5 mm carbon plate, arms included: a sharp chine down each flank, twin canted V-fins round the SMA turret, gold trim, four raked TPU landing claws; analog VTX, one lollipop, 19-22 mm camera.",
+  "summary": "A graphite stealth deadcat on an 8 mm unibody carbon plate with a bolted 2.5 mm carbon root brace: a sharp chine down each flank, twin canted V-fins round the SMA turret, gold trim, four canted octagonal TPU landing claws; every printed part is screwed, pinned or trapped, and the arms ring at 251 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "A graphite stealth deadcat with chines and gold trim",
+  "tagline": "Graphite stealth deadcat bolted over 8 mm unibody carbon",
   "highlights": [
-    "One 6.5 mm carbon plate, arms included: the 26 -> 15 mm taper holds 1032 N up at the motor",
-    "Deadcat on a 304 mm wheelbase: front motors 236 mm apart, rear motors 211 mm",
-    "Graphite stealth shell with a sharp chine, twin canted V-fins round the SMA turret, gold strakes",
-    "Stands on four raked TPU landing claws, pocketed for the motor screws; the belly rides 18.2 mm up",
-    "29/29 skeleton checks, 13/13 printed parts (7/7 each), no clashes"
+    "One-piece 8 mm unibody carbon plate with a bolted 2.5 mm carbon root brace reaching out along every arm in an ear: three M3 bolts per arm root, 28 -> 17 mm straight taper",
+    "First bending mode 251 Hz on the governing 152.4 mm rear deadcat arm with all 92.1 g a motor pad carries (291 Hz bare, twisting 379 Hz), against 134 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 70 fitted screws, 10 M3 heat-set inserts and 16 M3 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
+    "Graphite chined stealth shell clamping onto the brace ears with six hull screws, twin canted V-fins round the 35-deg SMA turret, gold four-gill strakes and low gold TPU motor collars; four canted octagonal TPU claws hold the belly 18.2 mm up",
+    "32/32 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
-    "Wheelbase": "304 mm",
-    "Layout": "Deadcat",
-    "Props": "7\"",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Plate": "6.5 mm carbon, arms included",
-    "Deck": "2.5 mm carbon",
-    "Carbon mass": "205.8 g + 6.9 g standoffs",
-    "Printed shell": "13 parts, 23 pieces, <= 173.1 g solid",
+    "Wheelbase": "304 mm, deadcat",
+    "Props": "7\", 28.6 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Plate": "8 mm unibody carbon, 28 -> 17 mm straight taper, lightened pads",
+    "Arm first mode": "251 Hz with all the pad carries (291 Hz bare), target 250 Hz",
+    "Brace + deck": "2.5 mm carbon root brace + 2.5 mm deck on six M3 standoffs; 30.5 stack",
+    "Video": "Analog VTX (Rush Tank Max Solo class), single 35-deg SMA lollipop",
     "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope",
-    "Belly clearance": "18.2 mm"
+    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope, on the deck",
+    "Carbon mass": "304.5 g + 7.1 g standoffs",
+    "Printed shell": "13 parts, 23 pieces, <= 171.5 g solid",
+    "Hardware": "70 screws (M3 and M2), 10 M3 inserts, 16 M3 nyloc nuts, 8 washers, 69.6 g"
   },
   "accent": "#E0AD2E",
   "materials": [
-    "Carbon fibre 6.5 mm plate",
-    "Carbon fibre 2.5 mm deck",
-    "Aluminium standoffs",
-    "PETG/ASA graphite shells, tail fins and arm covers",
-    "PETG/ASA gold side strakes",
-    "TPU 95A gold motor bumpers",
-    "TPU 95A black landing claws, battery pad and camera shims"
+    "Carbon fibre 8 mm unibody main plate",
+    "Carbon fibre 2.5 mm root brace plate and 2.5 mm top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA graphite shells, V-fin tail unit and faceted front/rear arm covers",
+    "PETG/ASA gold four-gill side strakes",
+    "TPU 95A gold motor bumper collars",
+    "TPU 95A near-black canted octagonal landing claws, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
   ],
   "gallery": [
     {
@@ -63,12 +64,12 @@
       "caption": "From above: the deadcat stance, front motors spread wide"
     },
     {
-      "file": "exports/renders/low.png",
-      "caption": "Low angle"
+      "file": "exports/renders/complete_side.png",
+      "caption": "From the side"
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub and the four raked landing claws"
+      "caption": "From below: the belly tub, the six hull screws and the four raked landing claws"
     },
     {
       "file": "exports/renders/skin.png",
@@ -76,46 +77,48 @@
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 6.5 mm carbon plate inside"
+      "caption": "Through the shell: the 8 mm unibody plate and 2.5 mm root brace inside"
     },
     {
-      "file": "exports/renders/tail.png",
-      "caption": "The tail: the SMA turret between the V-fins"
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in gold, through the ghosted shell"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: the shells lifted off the plate"
+      "caption": "Exploded: unibody plate, brace, deck and shells lifted apart"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: one 6.5 mm plate, one 2.5 mm deck"
+      "caption": "The carbon skeleton: 8 mm unibody plate, 2.5 mm root brace, 2.5 mm deck"
     },
     {
-      "file": "exports/renders/accessories.png",
-      "caption": "Every printed part"
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "The carbon cut sheet"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/main_plate_6.5mm_x1.dxf",
+      "exports/cnc/main_plate_8mm_x1.dxf",
+      "exports/cnc/brace_plate_2.5mm_x1.dxf",
       "exports/cnc/top_deck_2.5mm_x1.dxf",
-      "exports/cnc/main_plate_6.5mm_x1.step",
+      "exports/cnc/main_plate_8mm_x1.step",
+      "exports/cnc/brace_plate_2.5mm_x1.step",
       "exports/cnc/top_deck_2.5mm_x1.step"
     ],
     "print": [
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
       "exports/print/3mf/arm_fairing_front.3mf",
       "exports/print/3mf/arm_fairing_rear.3mf",
-      "exports/print/3mf/battery_pad.3mf",
-      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/side_accent.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
       "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/side_accent.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/vtx_tray.3mf"
+      "exports/print/3mf/battery_pad.3mf"
     ],
     "assembly": [
       "exports/assembly/Eagle-7inch.FCStd",
@@ -142,8 +145,8 @@
     }
   ],
   "verified": {
-    "checks": "29/29 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 18,
+    "checks": "32/32 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 43,
     "date": "2026-12-19"
   },
   "tags": [

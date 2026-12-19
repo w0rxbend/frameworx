@@ -1,4 +1,4 @@
-"""Off-screen VTK renderer for Comet 7" (Teardrop Speedster Monocoque)."""
+"""Off-screen VTK renderer for Comet 7" (Cobalt Teardrop Speedster)."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -8,6 +8,7 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.14, 0.145, 0.16),
     "aluminium": (0.74, 0.76, 0.79),
+    "hardware": (0.80, 0.82, 0.85),
     "shell": (0.11, 0.24, 0.56),
     "dark": (0.14, 0.16, 0.22),
     "accent": (0.1, 0.82, 0.96),

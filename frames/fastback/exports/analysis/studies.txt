@@ -1,10 +1,17 @@
 layout: wide_x, wheelbase: 302.9 mm, min prop tip gap: 28.2 mm
-body clearance (nearest prop disc to the fuselage): 6.0 mm
+body clearance (nearest prop disc to the fuselage): 6.1 mm
+target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
 
-arm, clamp to motor                          g   k up  k side   F up  F side  f1 Hz
------------------------------------------------------------------------------------
-uniform 14 mm, 6 mm                       13.5   41.0   223.2    487    1137    126
-uniform 18 mm, 6 mm                       17.3   52.7   474.4    627    1880    142
-uniform 25 mm, 6 mm                       24.0   73.2  1271.1    870    3626    165
-taper 25 -> 15 mm, 5 mm                   13.6   32.1   418.3    604    1816    112
-taper 25 -> 15 mm, 6 mm (Fastback)        16.4   55.5   501.9    870    2179    146
+on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.6 g, pod (TPU, solid) 8.1 g, screws, nuts, washers 7.1 g = 92.7 g; along the arm: fairing and pin 11.0 g
+
+arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
+-----------------------------------------------------------------------------------------------------------
+v1.1 as published: 6 mm, bare 62 g tip        16.4   62.0   55.5   501.9    870    3626    147   142    219
+v1.1 with what its pad carried                16.4   89.9   55.5   501.9    870    3626    122   140    198
+  + 8 mm thick                                21.8   92.7  131.5   669.2   1547    4834    183   213    279
+  + ears and a bolt at u = 67                 16.4   92.7  182.6   732.7   1304    2803    216   252    297
+  + straight taper 28 -> 17 mm (Fastback)     22.9   92.7  265.9  2156.1   1881    5832    260   302    365
+
+f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
+
+reached: 260 Hz with the 92.7 g the pad carries (302 Hz with a motor and a prop only), twisting 365 Hz; target 250 Hz, prop band 110-190 Hz

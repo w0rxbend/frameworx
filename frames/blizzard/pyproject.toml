@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "blizzard"
 version = "0.1.0"
-description = "Blizzard 7-inch: aerospace orbiter shell over a 6 mm sandwich-clamped durable carbon frame"
+description = "Blizzard 7-inch: aerospace orbiter shell over an 8 mm sandwich-clamped durable carbon frame"
 requires-python = ">=3.12,<3.13"
 dependencies = ["build123d>=0.9", "numpy>=1.26", "ezdxf>=1.3"]
 

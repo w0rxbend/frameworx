@@ -1,4 +1,6 @@
-"""Blizzard's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold) and the stance."""
+"""Blizzard's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold, the arm cut
+files), then the whole aircraft (its stance on four skids and the arms' first bending mode). The printed
+parts' own checks are in accessories/base.py, the screws' in fastening.py."""
 
 from itertools import combinations
 from math import hypot
@@ -6,6 +8,7 @@ from math import hypot
 from blizzard import gear as G
 from blizzard import geometry as GEO
 from blizzard import params as P
+from blizzard.hardware import overlap
 
 Row = tuple[str, bool, str]
 EPS = 1e-3
@@ -14,25 +17,6 @@ ALUMINIUM = 2.7e-3
 PETG = 1.27e-3
 TPU = 1.21e-3
 MIN_WEB = 2.0
-MASS_LIMIT = 240.0  # g: the 6 mm sandwich-clamped carbon skeleton plus its 6 standoffs
-
-
-def overlap(a, b) -> float:
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
-        return 0.0
-    try:
-        r = a & b
-        return float(r.volume) if r is not None else 0.0
-    except Exception:  # noqa: BLE001
-        return 0.0
 
 
 def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
@@ -133,8 +117,9 @@ def frame_checks() -> list[Row]:
         f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg": G.camera_sweep(),
         "battery on deck": gear["battery"][0],
         "ESC capacitor": gear["capacitor"][0],
-        "GPS module": gear["gps"][0],
     }
+    if P.HAS_GPS:
+        probes["GPS module"] = gear["gps"][0]
     for label, probe in probes.items():
         inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
         rows.append((f"{label} fits the skeleton", not inside, str(inside or "clear")))
@@ -150,19 +135,24 @@ def frame_checks() -> list[Row]:
         rows.append((f"{name}: narrowest carbon web", web >= MIN_WEB - 1e-6, f"{web:.2f} mm"))
     c, a = carbon_mass()
     rows.append(
-        (f"skeleton mass under {MASS_LIMIT:g} g", c + a < MASS_LIMIT, f"{c:.1f} g carbon + {a:.1f} g standoffs")
+        (f"skeleton mass under {P.MASS_LIMIT:g} g", c + a < P.MASS_LIMIT, f"{c:.1f} g carbon + {a:.1f} g standoffs")
     )
     return rows
 
 
+LEGS = "orbiter_skid"  # the printed part the aircraft stands on
+
+
 def skin_checks() -> list[Row]:
+    """The whole aircraft: how it stands, and how its arms ring."""
     from blizzard import accessories as ACC
+    from blizzard import analysis as AN
 
     rows: list[Row] = []
-    skids = [a for a in ACC.assembly() if a.name == "orbiter_skid"]
+    skids = [a for a in ACC.assembly() if a.name == LEGS]
     lows = [p.bounding_box().min.Z for a in skids for p in (a.part, *a.instances)]
     ground = min(lows)
-    rest = [p for a in ACC.assembly() if a.name != "orbiter_skid" for p in (a.part, *a.instances)]
+    rest = [p for a in ACC.assembly() if a.name != LEGS for p in (a.part, *a.instances)]
     rest += [p for n, (p, _c, _o) in G.build().items() if not n.startswith("prop")]
     rest += list(GEO.parts().values())
     lowest_else = min(p.bounding_box().min.Z for p in rest)
@@ -174,6 +164,8 @@ def skin_checks() -> list[Row]:
             f"skids at z {ground:.1f}; next lowest {lowest_else - ground:.1f} mm up",
         )
     )
+    ok, detail = AN.verdict()
+    rows.append((f"arms' first bending mode at least {AN.TARGET_HZ:g} Hz with all the pad carries", ok, detail))
     return rows
 
 

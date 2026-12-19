@@ -1,4 +1,4 @@
-"""Off-screen VTK renderer for Blizzard 7-inch: arctic white orbiter shell, obsidian tub, vermilion stripes."""
+"""Off-screen VTK renderer for Blizzard 7": arctic white orbiter shell, obsidian tub, vermilion stripes."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -8,6 +8,7 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.14, 0.145, 0.16),
     "aluminium": (0.74, 0.76, 0.79),
+    "hardware": (0.80, 0.82, 0.85),
     "shell": (0.94, 0.95, 0.97),  # arctic orbiter white
     "dark": (0.18, 0.19, 0.22),  # obsidian thermal tub & motor pods
     "accent": (0.92, 0.24, 0.12),  # vermilion thermal-stripe accent
@@ -96,8 +97,9 @@ def render(items: list[Item], png: Path, view="front_iso", size=(1400, 1050), zo
             em.ScalarVisibilityOff()
             ea = vtk.vtkActor()
             ea.SetMapper(em)
-            light = it.color in ("carbon", "dark", "soft", "battery", "camera", "motor")
-            ea.GetProperty().SetColor(*((0.62, 0.64, 0.68) if light else (0.28, 0.30, 0.34)))
+            col = PALETTE[it.color] if isinstance(it.color, str) else it.color
+            lum = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2]
+            ea.GetProperty().SetColor(*((0.62, 0.64, 0.68) if lum < 0.35 else (0.26, 0.28, 0.32)))
             ea.GetProperty().SetLineWidth(1.0)
             ea.GetProperty().SetOpacity(0.55 * it.opacity)
             ren.AddActor(ea)

@@ -1,63 +1,98 @@
 {
- "model": "Euler-Bernoulli cantilever from the clamp's edge to the motor",
+ "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, arm and ears as one section out to the outer clamp bolt, the arm alone from there to the motor; first mode by Rayleigh's quotient on the static shape",
  "E_MPa": 60000.0,
  "strength_MPa": 600.0,
- "tip_mass_g": 62.0,
+ "target_Hz": 250.0,
+ "prop_band_Hz": [
+  110.0,
+  190.0
+ ],
+ "tip_mass_g": {
+  "motor": 55.0,
+  "prop": 9.5,
+  "prop nut": 2.0,
+  "pad beyond the arm's width (carbon)": 6.4,
+  "collar (TPU, solid)": 4.6,
+  "leg (TPU, solid)": 7.9,
+  "screws, nuts, washers": 7.1
+ },
+ "tip_mass_total_g": 92.5,
+ "fairing_and_pin_g": 11.7,
  "arms": [
   {
-   "name": "uniform 14 mm, 8 mm",
-   "mass": 18.231108733106513,
-   "k_vertical": 92.83202208286099,
-   "k_side": 284.29806762876177,
-   "f_vertical": 853.1878245975313,
-   "f_side": 1493.0786930456798,
-   "freq": 188.219772856666
-  },
-  {
-   "name": "uniform 18 mm, 8 mm",
-   "mass": 23.439996942565525,
-   "k_vertical": 119.35545696367842,
-   "k_side": 604.2370008786221,
-   "f_vertical": 1096.9557744825402,
-   "f_side": 2468.1504925857157,
-   "freq": 211.43929801171905
-  },
-  {
-   "name": "uniform 22 mm, 8 mm",
-   "mass": 28.64888515202452,
-   "k_vertical": 145.87889184449585,
-   "k_side": 1103.209119574,
+   "name": "v1.1 as published: 8 mm, bare 62 g tip",
+   "mass": 20.125249900182848,
+   "tip_mass": 62.0,
+   "k_vertical": 112.42927782806369,
+   "k_side": 468.2652634466934,
    "f_vertical": 1340.7237243675493,
    "f_side": 3686.99024201076,
-   "freq": 231.62383305225265
+   "freq": 207.55488069975834,
+   "freq_bare": 200.8320387557661,
+   "torsion": 287.4951450371129
   },
   {
-   "name": "taper 22 -> 14 mm, 5 mm",
-   "mass": 12.578285835190993,
-   "k_vertical": 27.44851152999028,
-   "k_side": 292.6653946211843,
-   "f_vertical": 523.7202048310737,
-   "f_side": 1466.9416063138046,
-   "freq": 103.40941805906114
+   "name": "v1.1 with what its pad carried",
+   "mass": 20.125249900182848,
+   "tip_mass": 99.0,
+   "k_vertical": 112.42927782806369,
+   "k_side": 468.2652634466934,
+   "f_vertical": 1340.7237243675493,
+   "f_side": 3686.99024201076,
+   "freq": 163.95305465693835,
+   "freq_bare": 196.91490248402513,
+   "torsion": 253.68635643624333
   },
   {
-   "name": "taper 22 -> 14 mm, 8 mm (Badger)",
-   "mass": 20.125257336305587,
-   "k_vertical": 112.42910322684018,
-   "k_side": 468.2646313938949,
-   "f_vertical": 1340.7237243675488,
-   "f_side": 2347.1065701020875,
-   "freq": 206.4303617855465
+   "name": "  + lighter leg, collar and pad windows",
+   "mass": 20.125249900182848,
+   "tip_mass": 92.5,
+   "k_vertical": 112.42927782806369,
+   "k_side": 468.2652634466934,
+   "f_vertical": 1340.7237243675493,
+   "f_side": 3686.99024201076,
+   "freq": 169.40040096971254,
+   "freq_bare": 197.18910833234656,
+   "torsion": 259.4957460294332
+  },
+  {
+   "name": "  + ears and a bolt at u = 67",
+   "mass": 15.409456568759545,
+   "tip_mass": 92.5,
+   "k_vertical": 158.63874427882175,
+   "k_side": 518.8716072746729,
+   "f_vertical": 1102.615559877019,
+   "f_side": 2042.3677205428455,
+   "freq": 201.46177226669704,
+   "freq_bare": 234.60844853951863,
+   "torsion": 276.87405104994053
+  },
+  {
+   "name": "  + straight taper 28 -> 17 mm (Badger)",
+   "mass": 23.314712413385738,
+   "tip_mass": 92.5,
+   "k_vertical": 256.6365181397456,
+   "k_side": 2072.5503565758254,
+   "f_vertical": 1845.3382748016086,
+   "f_side": 5720.5486518849875,
+   "freq": 255.0009566201808,
+   "freq_bare": 296.44757101171297,
+   "torsion": 362.1156030661885
   }
  ],
  "chosen_arm": {
-  "name": "taper 22 -> 14 mm, 8 mm (Badger)",
-  "mass": 20.125257336305587,
-  "k_vertical": 112.42910322684018,
-  "k_side": 468.2646313938949,
-  "f_vertical": 1340.7237243675488,
-  "f_side": 2347.1065701020875,
-  "freq": 206.4303617855465
+  "name": "  + straight taper 28 -> 17 mm (Badger)",
+  "mass": 23.314712413385738,
+  "tip_mass": 92.5,
+  "k_vertical": 256.6365181397456,
+  "k_side": 2072.5503565758254,
+  "f_vertical": 1845.3382748016086,
+  "f_side": 5720.5486518849875,
+  "freq": 255.0009566201808,
+  "freq_bare": 296.44757101171297,
+  "torsion": 362.1156030661885
  },
+ "target_reached": true,
+ "verdict": "255 Hz with the 92.5 g the pad carries (296 Hz with a motor and a prop only), twisting 362 Hz; target 250 Hz, prop band 110-190 Hz",
  "min_tip_gap_mm": 38.6
 }

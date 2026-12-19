@@ -49,19 +49,21 @@ def on_arm(quad: str, u: float, v: float = 0.0) -> tuple[float, float]:
 
 
 ARCH = "unibody"
-T_PLATE = 6.0
+T_PLATE = 8.0  # 6 -> 8 mm in v1.2: bending stiffness goes with the cube of it (see analysis.py)
 T_ARM = T_PLATE
+T_BRACE = 2.5  # bolted carbon root brace over the plate's centre and arm roots
 T_DECK = 2.0
 
 Z_BOTTOM = 0.0
 Z_ARM = 0.0
 Z_CLAMP = T_PLATE
-Z_FLOOR = T_PLATE
-BAY_H = 29.0
+Z_FLOOR = T_PLATE + T_BRACE
+BAY_H = 28.0
 Z_DECK = Z_FLOOR + BAY_H
 Z_TOP = Z_DECK + T_DECK
 Z_SPLIT = T_PLATE / 2
-PROP_Z = (T_PLATE + MOTOR_H + 0.5, T_PLATE + MOTOR_H + 8.5)
+PROP_Z = (Z_CLAMP + MOTOR_H + 0.5, Z_CLAMP + MOTOR_H + 8.5)
+U_BOLT = 36.0  # the inner brace bolt, inside the hull
 
 BODY_HALF = [
     (0.0, 76.0),
@@ -75,8 +77,8 @@ BODY_HALF = [
     (0.0, -86.0),
 ]
 CLAMP_HALF = [
-    (0.0, 38.5),
-    (26.0, 38.0),
+    (0.0, 40.5),
+    (26.0, 40.0),
     (34.0, 34.0),
     (34.0, -34.0),
     (26.0, -35.5),
@@ -93,18 +95,28 @@ DECK_HALF = [
 ]
 
 BODY_ROUND = 3.0
-U_CLAMP = 46.0
-W_CLAMP = 26.0
-W_MIN = 14.5
+# The arm along its own axis (u from the stack's centre). The 2.5 mm brace plate reaches out along each arm
+# in an "ear" that carries an outer clamp bolt: the arm is free only from that bolt to the motor.
+U_HULL = 48.0  # where the body outline crosses the arm: the ears start here
+U_BOLT2 = 75.0  # the outer brace bolt, in the ears: the arm's root for bending
+U_CLAMP = 81.0  # the ears' tips; the arm tapers from here
+U_PAD = 16.0  # the taper ends this far short of the motor, at the pad
+W_CLAMP = 28.0
+W_MIN = 17.0
 PAD_D = 38.0
+PAD_WINDOWS = (11.0, 8.0)  # four lightening holes in the pad, between the motor's slots: radius, diameter
 STRENGTH = 600.0
 E_CARBON = 60_000.0
 
 
 def arm_width(u: float) -> float:
+    """Full width under the brace ear, then a straight taper to the motor pad."""
+    u_pad = U_MOTOR - U_PAD
     if u <= U_CLAMP:
         return W_CLAMP
-    return max(W_MIN, W_CLAMP * (U_MOTOR - u) / (U_MOTOR - U_CLAMP))
+    if u >= u_pad:
+        return W_MIN
+    return W_CLAMP + (W_MIN - W_CLAMP) * (u - U_CLAMP) / (u_pad - U_CLAMP)
 
 
 STACK = 30.5
@@ -125,9 +137,9 @@ STANDOFFS = STACK_STANDOFFS + REAR_STANDOFFS
 
 VTX_Y = -58.5
 VTX_TRAY_HOLES = [(8.0, -42.0), (-8.0, -42.0), (8.0, -75.0), (-8.0, -75.0)]
-CRADLE_HOLES = [(7.0, 50.0), (-7.0, 50.0)]
-CAP_HOLES = [(sx * 6.0, 30.5 + sy * 3.8) for sx in (1, -1) for sy in (1, -1)]
-TAIL_HOLES = [(7.5, -80.5), (-7.5, -80.5)]
+CRADLE_HOLES = [(7.0, 46.0), (-7.0, 46.0)]
+# the capacitor cradle's screws come up through both main_plate and brace_plate
+CAP_HOLES = [(sx * 6.0, 30.5 + sy * 5.5) for sx in (1, -1) for sy in (1, -1)]
 
 STRAP_X = 16.5
 STRAP = (18.0, 3.0)
@@ -137,9 +149,9 @@ GAP = 0.35
 WALL = 1.8
 Z_BELLY = -3.8
 Z_GROUND = -20.0
-MASS_LIMIT = 215.0
+MASS_LIMIT = 310.0  # 215 before v1.2: the 8 mm unibody plate and 2.5 mm root brace plate add stiffness
 HAS_GPS = False
-HAS_GOPRO = False
+HAS_ACTION_CAM = False
 SMA_POS = (0.0, -82.0, Z_TOP + 16.0)
 SMA_RAKE_DEG = 35.0
 
@@ -147,3 +159,22 @@ SMA_RAKE_DEG = 35.0
 def sma_dir() -> tuple[float, float, float]:
     r = radians(SMA_RAKE_DEG)
     return (0.0, -cos(r), sin(r))
+
+
+# ---- fastening: where the printed shell and gear are screwed, pinned and trapped (features in shell.py,
+# the screws themselves in fastening.py) ----
+HULL_LUGS = [(39.0, 0.0), (-39.0, 0.0), (28.9, 62.0), (-28.9, 62.0), (28.2, -66.0), (-28.2, -66.0)]
+LUG_D = 8.0  # outside diameter of a hull lug
+LUG_H = 7.0  # height of the top shell's half of a lug, above the split
+LUG_CBORE = 3.2  # depth of the head's counterbore under the belly's half
+SIDE_Y = (-24.0, 24.0)  # fore-aft span of the amethyst gull-wing accent strakes
+SIDE_Z = (13.0, 19.5)  # vertical span of the strakes, on the vertical gull-wing chine belt above the middle lug
+SIDE_SCREWS_Y = (-16.0, 16.0)  # two M2 screws per strake, driven horizontally from inside the top shell on the bench
+SIDE_SCREW_Z = (SIDE_Z[0] + SIDE_Z[1]) / 2
+PIN_U = 110.0  # station of each arm fairing's cross pin under the arm
+PIN_LEN = 30.0  # M3 x 30
+PIN_Z = Z_ARM - 1.7  # the pin's axis: its shank clears the arm's underside by 0.2 mm
+POD_EAR = PAD_D / 2 + GAP + 2.4 + 4.1  # radius of the collar-to-claw bolts: their washers clear the collar's wall
+POD_EAR_D = 8.4
+POD_EAR_H = 6.0  # thickness of an ear, on the collar and on the claw
+NUT_POCKET = 3.0  # depth of the M3 nyloc's hexagonal pocket under a claw ear

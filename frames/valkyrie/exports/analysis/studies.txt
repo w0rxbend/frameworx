@@ -1,9 +1,16 @@
 layout: deadcat, wheelbase: 305.1 mm, min prop tip gap: 28.5 mm
+target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
 
-arm, body to motor                           g   k up  k side   F up  F side  f1 Hz
------------------------------------------------------------------------------------
-uniform 14 mm, 6 mm                       14.0   36.6   199.0    469    1094    119
-uniform 18 mm, 6 mm                       18.0   47.0   423.0    603    1809    134
-uniform 26 mm, 6 mm                       26.0   67.9  1274.8    871    3775    159
-taper 26 -> 14.5 mm, 5 mm                 14.2   29.2   386.1    605    1758    106
-taper 26 -> 14.5 mm, 6 mm (Valkyrie)      17.0   50.5   463.3    871    2110    139
+on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.5 g, landing claw (TPU, solid) 8.2 g, screws, nuts, washers 7.1 g = 92.7 g; along the arm: fairing and pin 10.1 g
+
+arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
+-----------------------------------------------------------------------------------------------------------
+v1.1 as published: 6 mm, bare 62 g tip        17.0   62.0   50.5   463.3    871    3775    140   135    214
+v1.1 with what its pad carried                17.0   86.0   50.5   463.3    871    3775    119   134    196
+  + 8 mm unibody plate                        22.1   92.7  124.8   630.6   1549    4939    179   208    272
+  + brace ears and bolt at u = 75             14.6   92.7  173.1   684.1   1287    2540    210   245    298
+  + straight taper 28 -> 17 mm (Valkyrie)     21.2   92.7  253.2  2105.6   2023    6272    253   294    378
+
+f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
+
+reached: 253 Hz with the 92.7 g the pad carries (294 Hz with a motor and a prop only), twisting 378 Hz; target 250 Hz, prop band 110-190 Hz

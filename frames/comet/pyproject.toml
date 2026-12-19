@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "comet"
 version = "0.1.0"
-description = "Comet 7-inch: cobalt teardrop monocoque, cyan LED halo visor, rocket-nozzle tail over 6 mm stretched-X frame"
+description = "Comet 7-inch: cobalt teardrop speedster, cyan halo visor, rocket-nozzle tail over 8 mm unibody stretched-X frame"
 requires-python = ">=3.12,<3.13"
 dependencies = ["build123d>=0.9", "numpy>=1.26", "ezdxf>=1.3"]
 

@@ -1,4 +1,6 @@
-"""Hawk's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold) and the stance."""
+"""Hawk's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold, the arm cut
+files), then the whole aircraft (its stance and the arms' first bending mode). The printed parts' own checks
+are in accessories/base.py, the screws' in fastening.py."""
 
 from itertools import combinations
 from math import hypot
@@ -6,6 +8,7 @@ from math import hypot
 from hawk import gear as G
 from hawk import geometry as GEO
 from hawk import params as P
+from hawk.hardware import overlap
 
 Row = tuple[str, bool, str]
 EPS = 1e-3
@@ -14,24 +17,6 @@ ALUMINIUM = 2.7e-3
 PETG = 1.27e-3
 TPU = 1.21e-3
 MIN_WEB = 2.0
-
-
-def overlap(a, b) -> float:
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
-        return 0.0
-    try:
-        r = a & b
-        return float(r.volume) if r is not None else 0.0
-    except Exception:  # noqa: BLE001
-        return 0.0
 
 
 def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
@@ -155,14 +140,19 @@ def frame_checks() -> list[Row]:
     return rows
 
 
+LEGS = "landing_leg"  # the printed part the aircraft stands on
+
+
 def skin_checks() -> list[Row]:
+    """The whole aircraft: how it stands, and how its arms ring."""
     from hawk import accessories as ACC
+    from hawk import analysis as AN
 
     rows: list[Row] = []
-    legs = [a for a in ACC.assembly() if a.name == "landing_leg"]
+    legs = [a for a in ACC.assembly() if a.name == LEGS]
     lows = [p.bounding_box().min.Z for a in legs for p in (a.part, *a.instances)]
     ground = min(lows)
-    rest = [p for a in ACC.assembly() if a.name != "landing_leg" for p in (a.part, *a.instances)]
+    rest = [p for a in ACC.assembly() if a.name != LEGS for p in (a.part, *a.instances)]
     rest += [p for n, (p, _c, _o) in G.build().items() if not n.startswith("prop")]
     rest += list(GEO.parts().values())
     lowest_else = min(p.bounding_box().min.Z for p in rest)
@@ -174,6 +164,8 @@ def skin_checks() -> list[Row]:
             f"legs at z {ground:.1f}; next lowest {lowest_else - ground:.1f} mm up",
         )
     )
+    ok, detail = AN.verdict()
+    rows.append((f"arms' first bending mode at least {AN.TARGET_HZ:g} Hz with all the pad carries", ok, detail))
     return rows
 
 

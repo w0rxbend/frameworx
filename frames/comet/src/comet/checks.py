@@ -1,4 +1,6 @@
-"""Geometric, structural, clearance, and ground checks for Comet 7"."""
+"""Comet's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold), then the
+whole aircraft (its stance and the arms' first bending mode). The printed parts' own checks are in
+accessories/base.py, the screws' in fastening.py."""
 
 from itertools import combinations
 from math import hypot
@@ -6,6 +8,7 @@ from math import hypot
 from comet import gear as G
 from comet import geometry as GEO
 from comet import params as P
+from comet.hardware import overlap
 
 Row = tuple[str, bool, str]
 EPS = 1e-3
@@ -14,24 +17,6 @@ ALUMINIUM = 2.7e-3
 PETG = 1.27e-3
 TPU = 1.21e-3
 MIN_WEB = 2.0
-
-
-def overlap(a, b) -> float:
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
-        return 0.0
-    try:
-        r = a & b
-        return float(r.volume) if r is not None else 0.0
-    except Exception:  # noqa: BLE001
-        return 0.0
 
 
 def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
@@ -69,23 +54,28 @@ def frame_checks() -> list[Row]:
     hits = [(a, b, round(v, 3)) for (a, pa), (b, pb) in combinations(parts.items(), 2) if (v := overlap(pa, pb)) > EPS]
     rows.append(("no two skeleton parts overlap", not hits, str(hits or "none")))
 
-    mp, dk = parts["main_plate"], parts["top_deck"]
+    mp, bp, dk = parts["main_plate"], parts["brace_plate"], parts["top_deck"]
     bad = []
-    for xy in sorted(set(GEO.stack_holes()) | set(P.STANDOFFS)):
-        ok, det = bore(mp, xy, 3.0, 0.05, P.T_PLATE - 0.05)
+    for xy in GEO.clamp_bolts():
+        for nm, pt, z0, z1 in (("main", mp, P.Z_BOTTOM, P.Z_CLAMP), ("brace", bp, P.Z_CLAMP, P.Z_FLOOR)):
+            ok, det = bore(pt, xy, 3.0, z0 + 0.05, z1 - 0.05)
+            if not ok:
+                bad.append(f"{nm} {xy}: {det}")
+    for xy in P.REAR_STANDOFFS:
+        ok, det = bore(mp, xy, 3.0, P.Z_BOTTOM + 0.05, P.Z_CLAMP - 0.05)
         if not ok:
-            bad.append(f"plate {xy}: {det}")
+            bad.append(f"main rear {xy}: {det}")
     for xy in P.STANDOFFS:
         ok, det = bore(dk, xy, 3.0, P.Z_DECK + 0.05, P.Z_TOP - 0.05)
         if not ok:
             bad.append(f"deck {xy}: {det}")
     for q in P.QUADS:
         for xy in GEO.motor_holes(q):
-            ok, det = bore(mp, xy, 3.0, 0.05, P.T_PLATE - 0.05)
+            ok, det = bore(mp, xy, 3.0, P.Z_BOTTOM + 0.05, P.Z_CLAMP - 0.05)
             if not ok:
                 bad.append(f"motor {q} {xy}: {det}")
 
-    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, standoffs, motors"))
+    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, brace, standoffs, motors"))
 
     gaps = [hypot(a[0] - b[0], a[1] - b[1]) - P.PROP_D for a, b in combinations(P.MOTORS.values(), 2)]
     rows.append(("props clear each other", min(gaps) >= P.TIP_GAP_MIN, f"{min(gaps):.1f} mm between tips"))
@@ -109,12 +99,16 @@ def frame_checks() -> list[Row]:
     }
     if P.HAS_GPS:
         probes["GPS module"] = gear["gps"][0]
-    if P.HAS_GOPRO:
-        probes["action camera"] = gear["gopro"][0]
+    if P.HAS_ACTION_CAM:
+        probes["action camera"] = gear["action_cam"][0]
     for label, probe in probes.items():
         inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
         rows.append((f"{label} fits the skeleton", not inside, str(inside or "clear")))
 
+    kit = {n: p for n, (p, _c, _o) in gear.items() if not n.startswith(("prop", "camera"))}
+    kit["camera sweep"] = probes[f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg"]
+    hits = [(a, b, round(v, 1)) for (a, pa), (b, pb) in combinations(kit.items(), 2) if (v := overlap(pa, pb)) > EPS]
+    rows.append(("electronics, battery and motors clear each other", not hits, str(hits or "none")))
     for name, make in GEO.PLATES.items():
         web = plate_web(make().face)
         rows.append((f"{name}: narrowest carbon web", web >= MIN_WEB - 1e-6, f"{web:.2f} mm"))
@@ -125,14 +119,19 @@ def frame_checks() -> list[Row]:
     return rows
 
 
+LEGS = "landing_leg"  # the printed part the aircraft stands on
+
+
 def skin_checks() -> list[Row]:
+    """The whole aircraft: how it stands, and how its arms ring."""
     from comet import accessories as ACC
+    from comet import analysis as AN
 
     rows: list[Row] = []
-    legs = [a for a in ACC.assembly() if a.name == "landing_leg"]
+    legs = [a for a in ACC.assembly() if a.name == LEGS]
     lows = [p.bounding_box().min.Z for a in legs for p in (a.part, *a.instances)]
     ground = min(lows)
-    rest = [p for a in ACC.assembly() if a.name != "landing_leg" for p in (a.part, *a.instances)]
+    rest = [p for a in ACC.assembly() if a.name != LEGS for p in (a.part, *a.instances)]
     rest += [p for n, (p, _c, _o) in G.build().items() if not n.startswith("prop")]
     rest += list(GEO.parts().values())
     lowest_else = min(p.bounding_box().min.Z for p in rest)
@@ -144,6 +143,8 @@ def skin_checks() -> list[Row]:
             f"legs at z {ground:.1f}; next lowest {lowest_else - ground:.1f} mm up",
         )
     )
+    ok, detail = AN.verdict()
+    rows.append((f"arms' first bending mode at least {AN.TARGET_HZ:g} Hz with all the pad carries", ok, detail))
     return rows
 
 

@@ -72,14 +72,23 @@ def prism(face, z0: float, z1: float) -> Part:
     return Pos(0, 0, z0) * extrude(face, amount=z1 - z0)
 
 
+def ears() -> Sketch:
+    """The plates' reach along each arm, from inside the body out to the ears' tips: the arm's own planform."""
+    out = None
+    for q in P.QUADS:
+        ear = arm_strip(q, P.U_HULL - 14.0, P.U_CLAMP)
+        out = ear if out is None else out + ear
+    return out
+
+
 @lru_cache
 def body_outline() -> Sketch:
-    return soften(poly(whole(P.BODY_HALF)), P.BODY_ROUND)
+    return soften(poly(whole(P.BODY_HALF)) + ears(), P.BODY_ROUND)
 
 
 @lru_cache
 def clamp_outline() -> Sketch:
-    return soften(poly(whole(P.CLAMP_HALF)), P.BODY_ROUND)
+    return soften(poly(whole(P.CLAMP_HALF)) + ears(), P.BODY_ROUND)
 
 
 @lru_cache
@@ -88,7 +97,8 @@ def deck_outline() -> Sketch:
 
 
 def arm_strip(quad: str, u0: float, u1: float, grow: float = 0.0, steps: int = 16) -> Sketch:
-    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in (P.U_CLAMP,) if u0 < u < u1})
+    knees = (P.U_CLAMP, P.U_MOTOR - P.U_PAD)
+    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in knees if u0 < u < u1})
     left = [P.on_arm(quad, u, P.arm_width(u) / 2 + grow) for u in us]
     right = [P.on_arm(quad, u, -(P.arm_width(u) / 2 + grow)) for u in reversed(us)]
     return poly(left + right)
@@ -111,8 +121,8 @@ def stack_holes() -> list[tuple[float, float]]:
 
 
 def arm_bolts() -> list[tuple[float, float]]:
-    u_b = getattr(P, "U_BOLT", 36.0)
-    return [P.on_arm(q, u_b) for q in P.QUADS]
+    """Two clamp bolts per arm besides its stack bolt: one inside the hull, one out in the ears."""
+    return [P.on_arm(q, u) for q in P.QUADS for u in (P.U_BOLT, P.U_BOLT2)]
 
 
 def clamp_bolts() -> list[tuple[float, float]]:
@@ -151,9 +161,22 @@ def arm(quad: str) -> Plate:
     for xy in clamp_bolts():
         if in_quad(quad, xy):
             face -= disc(xy, P.D_M3)
+    for xy in P.CAP_HOLES:
+        if in_quad(quad, xy):
+            face -= disc(xy, P.D_M2)
     face -= disc(P.MOTORS[quad], P.MOTOR_BORE)
     for sl in motor_slots(quad):
         face -= sl
+    # lightening where the root carries nothing: the wire well at the centre, and the corner beside the hull's
+    # flank, off the line of the three clamp bolts
+    sx, sy = P.sign(quad)
+    face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
+    face -= slot((sx * 21.0, sy * 7.5), (sx * 27.0, sy * 7.5), 8.0)
+    if not any(in_quad(quad, xy) for xy in P.CAP_HOLES):  # the other corner, where no cradle screw passes
+        face -= slot((sx * 7.5, sy * 21.0), (sx * 7.5, sy * 27.0), 8.0)
+    r, d = P.PAD_WINDOWS  # carbon the motor does not need, right where mass costs the most
+    for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        face -= disc(P.on_arm(quad, u_m + a * r, b * r), d)
     return Plate(f"arm_{quad}", face, P.T_ARM, P.Z_ARM, count=2)  # a right one, and a left one flipped over
 
 
@@ -162,7 +185,7 @@ def bottom_plate() -> Plate:
     face = body_outline()
     for xy in clamp_bolts() + list(P.REAR_STANDOFFS):
         face -= disc(xy, P.D_M3)
-    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.TAIL_HOLES):
+    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.CAP_HOLES):
         face -= disc(xy, P.D_M2)
     face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
     face -= slot((0.0, -49.0), (0.0, -65.0), 10.0)
@@ -215,9 +238,9 @@ def build() -> dict[str, tuple[Part, str]]:
     return out
 
 
-# Front and rear arms are different parts: each root is a quarter of the clamp plate, and the clamp plate
-# reaches further forward than back. A front arm flipped into a rear corner would stand 3 mm proud of the
-# sandwich and cut into the VTX tray, so the cut list has two of each.
+# Front and rear arms are different parts: each root is a quarter of the clamp plate, the clamp plate reaches
+# further forward than back, and only the front roots carry the capacitor cradle's screw holes. A front arm
+# flipped into a rear corner would stand proud of the sandwich, so the cut list has two of each.
 PLATES = {
     "bottom_plate": bottom_plate,
     "clamp_plate": clamp_plate,

@@ -11,40 +11,42 @@
   "package": "valkyrie",
   "cli": "valkyrie",
   "role": "7-inch winged interceptor, deadcat",
-  "summary": "A pearl-white sci-fi interceptor on one 6 mm carbon plate, arms included: gull-wing flanks, twin swept winglets round the SMA spire, amethyst strakes and motor bumpers, four raked TPU landing claws; analog VTX, one lollipop, 19-22 mm camera.",
+  "summary": "A pearl-white sci-fi interceptor on an 8 mm unibody carbon plate braced at the arm roots by a bolted 2.5 mm carbon plate: gull-wing flanks, twin swept winglets round the 35-deg SMA spire, amethyst strakes and motor bumpers, four canted octagonal TPU landing claws; every printed part is screwed, pinned or trapped, and the arms ring at 253 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "A pearl-white interceptor with gull-wing flanks",
+  "tagline": "Pearl-white winged interceptor bolted over 8 mm carbon",
   "highlights": [
-    "One 6 mm carbon plate, arms included: the 26 -> 14.5 mm taper holds 871 N up at the motor",
-    "Deadcat on a 305.1 mm wheelbase: front motors 236 mm apart, rear motors 214 mm",
-    "Pearl-white canopy with gull-wing flanks, twin swept winglets round the SMA spire, amethyst strakes",
-    "Stands on four raked TPU landing claws, pocketed for the motor screws; the belly rides 16.2 mm up",
-    "29/29 skeleton checks, 13/13 printed parts (7/7 each), no clashes"
+    "8 mm unibody carbon plate (arms included) braced at the roots by a bolted 2.5 mm carbon plate whose ears carry an outer M3 bolt at u = 75 mm",
+    "First bending mode 253 Hz with all 92.7 g a motor pad carries (294 Hz with a motor and a prop only), twisting 378 Hz, against 119 Hz for v1.1 counted the same way",
+    "Deadcat on a 305.1 mm wheelbase: front motors 236 mm apart, rear motors 214 mm, 28.5 mm between prop tips",
+    "Every printed part is fastened and checked: 70 fitted screws, 10 M3 heat-set inserts, 16 M3 nyloc nuts and 8 washers, each with its hole, thread, seat, head room and driver path proven on the model",
+    "32/32 skeleton checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
-    "Wheelbase": "305.1 mm",
-    "Layout": "Deadcat",
-    "Props": "7\"",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Plate": "6 mm carbon, arms included",
-    "Deck": "2 mm carbon",
-    "Carbon mass": "187.9 g + 6.9 g standoffs",
-    "Printed shell": "13 parts, 23 pieces, <= 162.9 g solid",
+    "Wheelbase": "305.1 mm, deadcat",
+    "Props": "7\", 28.5 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Plate": "8 mm carbon unibody (arms included), 28 -> 17 mm straight taper",
+    "Arm first mode": "253 Hz with all the pad carries (294 Hz bare), twisting 378 Hz, target 250 Hz",
+    "Brace + deck": "2.5 mm carbon root brace plate, 2 mm carbon top deck; 30.5 x 30.5 M3 stack",
+    "Video": "Analog VTX (Rush Tank Max Solo class), single 35-deg SMA lollipop",
     "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope",
-    "Belly clearance": "16.2 mm"
+    "Battery + stance": "6S LiPo or 6S2P 21700 on deck; 16.2 mm belly clearance on 4 canted octagonal claws",
+    "Carbon mass": "296.0 g + 6.9 g standoffs",
+    "Printed shell": "13 parts, 23 pieces, <= 170.8 g solid",
+    "Hardware": "70 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers, 69.2 g"
   },
   "accent": "#8A3DD6",
   "materials": [
-    "Carbon fibre 6 mm plate",
-    "Carbon fibre 2 mm deck",
-    "Aluminium standoffs",
-    "PETG/ASA pearl-white canopy, tail and arm covers",
-    "PETG/ASA slate belly tub",
-    "PETG/ASA amethyst side strakes",
-    "TPU 95A amethyst motor bumpers",
-    "TPU 95A dark landing claws, battery pad and camera shims"
+    "Carbon fibre 8 mm unibody main plate",
+    "Carbon fibre 2.5 mm root brace plate",
+    "Carbon fibre 2 mm top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA pearl-white gull-wing canopy, twin-winglet tail and front/rear gable-ridge arm fairings",
+    "PETG/ASA slate belly tub and internal cradles",
+    "PETG/ASA amethyst gull-wing side strakes",
+    "TPU 95A amethyst motor bumper collars",
+    "TPU 95A dark canted octagonal landing claws, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
   ],
   "gallery": [
     {
@@ -69,7 +71,7 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub and the four raked landing claws"
+      "caption": "From below: the belly window, the six hull screws and the four raked landing claws"
     },
     {
       "file": "exports/renders/skin.png",
@@ -77,7 +79,11 @@
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 6 mm carbon plate inside"
+      "caption": "Through the shell: the 8 mm unibody plate and 2.5 mm root brace inside"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in amethyst, through the ghosted canopy"
     },
     {
       "file": "exports/renders/tail.png",
@@ -85,38 +91,36 @@
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: the shells lifted off the plate"
+      "caption": "Exploded: the shells lifted off the unibody plate and root brace"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: one 6 mm plate, one 2 mm deck"
-    },
-    {
-      "file": "exports/renders/accessories.png",
-      "caption": "Every printed part"
+      "caption": "The carbon skeleton: 8 mm unibody plate, 2.5 mm root brace, 2 mm deck"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/main_plate_6mm_x1.dxf",
+      "exports/cnc/main_plate_8mm_x1.dxf",
+      "exports/cnc/brace_plate_2.5mm_x1.dxf",
       "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/main_plate_6mm_x1.step",
+      "exports/cnc/main_plate_8mm_x1.step",
+      "exports/cnc/brace_plate_2.5mm_x1.step",
       "exports/cnc/top_deck_2mm_x1.step"
     ],
     "print": [
+      "exports/print/3mf/fuselage_top.3mf",
+      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
       "exports/print/3mf/arm_fairing_front.3mf",
       "exports/print/3mf/arm_fairing_rear.3mf",
-      "exports/print/3mf/battery_pad.3mf",
-      "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/side_accent.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
       "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/side_accent.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/vtx_tray.3mf"
+      "exports/print/3mf/battery_pad.3mf"
     ],
     "assembly": [
       "exports/assembly/Valkyrie-7inch.FCStd",
@@ -126,12 +130,12 @@
   },
   "lineage": [
     {
-      "slug": "eagle",
-      "relation": "Armor Line unibody sibling: front motor positions and the arm-cover, landing-claw and strake designs shared with"
+      "slug": "comet",
+      "relation": "Armor Line unibody sibling: the same 8 mm unibody + 2.5 mm root brace plate architecture, in a stretched X"
     },
     {
-      "slug": "comet",
-      "relation": "Armor Line unibody sibling: the same one-piece plate design, in a stretched X"
+      "slug": "eagle",
+      "relation": "Armor Line unibody sibling: front motor positions and the arm-cover, landing-claw and strake designs shared with"
     },
     {
       "slug": "hawk",
@@ -143,8 +147,8 @@
     }
   ],
   "verified": {
-    "checks": "29/29 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 18,
+    "checks": "32/32 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 44,
     "date": "2026-12-19"
   },
   "tags": [

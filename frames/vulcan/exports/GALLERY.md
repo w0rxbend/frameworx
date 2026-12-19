@@ -36,6 +36,14 @@
 
 ![Through the armor: the carbon skeleton inside](renders/xray.png)
 
+### Every screw, in magma orange, through the ghosted armor
+
+![Every screw, in magma orange, through the ghosted armor](renders/fastening.png)
+
+### The same from below: the hull screws, the cradle screws, the motor screws
+
+![The same from below: the hull screws, the cradle screws, the motor screws](renders/fastening_under.png)
+
 ### The tail: GPS, SMA antenna and the VTX bay
 
 ![The tail: GPS, SMA antenna and the VTX bay](renders/tail.png)

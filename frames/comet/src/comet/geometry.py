@@ -1,4 +1,4 @@
-"""Carbon skeleton geometry for Comet 7"."""
+"""Carbon skeleton geometry for Comet 7" (unibody main plate, root brace plate, and top deck)."""
 
 from dataclasses import dataclass
 from functools import lru_cache
@@ -72,6 +72,15 @@ def prism(face, z0: float, z1: float) -> Part:
     return Pos(0, 0, z0) * extrude(face, amount=z1 - z0)
 
 
+def ears() -> Sketch:
+    """The brace plate's reach along each arm, from inside the body out to the ears' tips."""
+    out = None
+    for q in P.QUADS:
+        ear = arm_strip(q, P.U_HULL - 14.0, P.U_CLAMP)
+        out = ear if out is None else out + ear
+    return out
+
+
 @lru_cache
 def body_outline() -> Sketch:
     return soften(poly(whole(P.BODY_HALF)), P.BODY_ROUND)
@@ -79,7 +88,7 @@ def body_outline() -> Sketch:
 
 @lru_cache
 def clamp_outline() -> Sketch:
-    return soften(poly(whole(P.CLAMP_HALF)), P.BODY_ROUND)
+    return soften(poly(whole(P.CLAMP_HALF)) + ears(), P.BODY_ROUND)
 
 
 @lru_cache
@@ -88,16 +97,11 @@ def deck_outline() -> Sketch:
 
 
 def arm_strip(quad: str, u0: float, u1: float, grow: float = 0.0, steps: int = 16) -> Sketch:
-    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in (P.U_CLAMP,) if u0 < u < u1})
+    knees = (P.U_CLAMP, P.U_MOTOR - P.U_PAD)
+    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in knees if u0 < u < u1})
     left = [P.on_arm(quad, u, P.arm_width(u) / 2 + grow) for u in us]
     right = [P.on_arm(quad, u, -(P.arm_width(u) / 2 + grow)) for u in reversed(us)]
     return poly(left + right)
-
-
-def quadrant(quad: str) -> Sketch:
-    sx, sy = P.sign(quad)
-    g, big = getattr(P, "ROOT_GAP", 1.0), 220.0
-    return rect(min(sx * g, sx * big), min(sy * g, sy * big), max(sx * g, sx * big), max(sy * g, sy * big))
 
 
 def in_quad(quad: str, xy) -> bool:
@@ -111,8 +115,8 @@ def stack_holes() -> list[tuple[float, float]]:
 
 
 def arm_bolts() -> list[tuple[float, float]]:
-    u_b = getattr(P, "U_BOLT", 36.0)
-    return [P.on_arm(q, u_b) for q in P.QUADS]
+    """Two brace bolts per arm besides its stack bolt: one inside the hull, one out in the ear."""
+    return [P.on_arm(q, u) for q in P.QUADS for u in (P.U_BOLT, P.U_BOLT2)]
 
 
 def clamp_bolts() -> list[tuple[float, float]]:
@@ -153,18 +157,38 @@ def plate_outline() -> Sketch:
 @lru_cache
 def main_plate() -> Plate:
     face = plate_outline()
-    for xy in sorted(set(stack_holes()) | set(P.STANDOFFS)):
+    for xy in clamp_bolts() + list(P.REAR_STANDOFFS):
         face -= disc(xy, P.D_M3)
-    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.CAP_HOLES) + list(P.TAIL_HOLES):
+    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.CAP_HOLES):
         face -= disc(xy, P.D_M2)
+    r, d = P.PAD_WINDOWS
     for q in P.QUADS:
+        u_m = P.arm_len(q)
         face -= disc(P.MOTORS[q], P.MOTOR_BORE)
         for sl in motor_slots(q):
             face -= sl
+        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            face -= disc(P.on_arm(q, u_m + a * r, b * r), d)
+    # wire wells and lightening pockets where the 8 mm body carries no bolt path
     face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
+    for sx in (1, -1):
+        for sy in (1, -1):
+            face -= slot((sx * 21.0, sy * 7.5), (sx * 27.0, sy * 7.5), 8.0)
+        face -= slot((sx * 7.5, -21.0), (sx * 7.5, -27.0), 8.0)
     face -= slot((0.0, -49.0), (0.0, -65.0), 10.0)
     face -= slot((0.0, 56.0), (0.0, 64.0), 8.0)
-    return Plate("main_plate", face, P.T_PLATE, 0.0)
+    return Plate("main_plate", face, P.T_PLATE, P.Z_BOTTOM)
+
+
+@lru_cache
+def brace_plate() -> Plate:
+    face = clamp_outline()
+    for xy in clamp_bolts():
+        face -= disc(xy, P.D_M3)
+    for xy in P.CAP_HOLES:
+        face -= disc(xy, P.D_M2)
+    face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
+    return Plate("brace_plate", face, P.T_BRACE, P.Z_CLAMP)
 
 
 @lru_cache
@@ -187,10 +211,13 @@ def top_deck() -> Plate:
 def build() -> dict[str, tuple[Part, str]]:
     out: dict[str, tuple[Part, str]] = {
         "main_plate": (main_plate().placed(), "carbon"),
+        "brace_plate": (brace_plate().placed(), "carbon"),
         "top_deck": (top_deck().placed(), "carbon"),
     }
-    for i, (x, y) in enumerate(P.STANDOFFS):
-        out[f"standoff_{i}"] = (Pos(x, y, P.T_PLATE) * standoff(P.Z_DECK - P.T_PLATE), "aluminium")
+    for i, (x, y) in enumerate(P.STACK_STANDOFFS):
+        out[f"standoff_stack_{i}"] = (Pos(x, y, P.Z_FLOOR) * standoff(P.Z_DECK - P.Z_FLOOR), "aluminium")
+    for i, (x, y) in enumerate(P.REAR_STANDOFFS):
+        out[f"standoff_rear_{i}"] = (Pos(x, y, P.Z_CLAMP) * standoff(P.Z_DECK - P.Z_CLAMP), "aluminium")
     for name, (part, _m) in out.items():
         part.label = name
     return out
@@ -198,6 +225,7 @@ def build() -> dict[str, tuple[Part, str]]:
 
 PLATES = {
     "main_plate": main_plate,
+    "brace_plate": brace_plate,
     "top_deck": top_deck,
 }
 

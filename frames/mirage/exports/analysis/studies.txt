@@ -1,9 +1,16 @@
 layout: wide_x, wheelbase: 311.3 mm, min prop tip gap: 34.2 mm
+target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
 
-arm, clamp to motor                          g   k up  k side   F up  F side  f1 Hz
------------------------------------------------------------------------------------
-uniform 14 mm, 6.5 mm                     15.2   46.2   214.4    549    1183    134
-uniform 18 mm, 6.5 mm                     19.5   59.4   455.6    706    1956    150
-uniform 26 mm, 6.5 mm                     28.2   85.8  1373.0   1020    4081    178
-taper 26 -> 15 mm, 5 mm                   14.5   29.3   398.5    604    1813    106
-taper 26 -> 15 mm, 6.5 mm (Mirage)        18.8   64.3   518.1   1020    2356    157
+on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.6 g, leg (TPU, solid) 8.7 g, screws, nuts, washers 7.1 g = 93.3 g; along the arm: fairing and pin 11.1 g
+
+arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
+-----------------------------------------------------------------------------------------------------------
+v1.1 as published: 6.5 mm, bare 62 g tip      18.8   62.0   64.3   518.1   1020    4081    158   152    239
+v1.1 with what its pad carried                18.8   92.8   64.3   518.1   1020    4081    129   150    214
+  + 8 mm thick                                23.1   93.3  120.0   637.7   1546    5023    174   203    275
+  + ears and a bolt at u = 71                 16.5   93.3  175.7   707.0   1303    2807    211   247    296
+  + straight taper 28 -> 17 mm (Mirage)       22.9   93.3  252.9  2000.8   1876    5817    252   294    364
+
+f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
+
+reached: 252 Hz with the 93.3 g the pad carries (294 Hz with a motor and a prop only), twisting 364 Hz; target 250 Hz, prop band 110-190 Hz

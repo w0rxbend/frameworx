@@ -11,15 +11,15 @@
   ],
   "arms": [
    3.0,
-   10.0
+   11.0
   ],
   "clamp_plate": [
-   10.0,
-   12.0
+   11.0,
+   13.0
   ],
   "top_deck": [
-   40.0,
-   42.0
+   41.0,
+   43.0
   ],
   "shell_split": 5.5,
   "belly": -4.5,
@@ -50,30 +50,34 @@
   ]
  },
  "arm": {
-  "name": "taper 26 -> 15 mm, 7 mm (Vulcan)",
-  "mass": 19.7,
-  "k_vertical": 86.6,
-  "k_side": 601.2,
-  "f_vertical": 1213.1,
-  "f_side": 2601.7,
-  "freq": 181.3
+  "name": "  + straight taper 28 -> 17 mm (Vulcan)",
+  "mass": 23.3,
+  "tip_mass": 93.2,
+  "k_vertical": 256.6,
+  "k_side": 2072.6,
+  "f_vertical": 1845.3,
+  "f_side": 5720.5,
+  "freq": 254.1,
+  "freq_bare": 296.4,
+  "torsion": 361.2
  },
+ "arm_target_hz": 250.0,
  "carbon": [
   {
    "part": "bottom_plate",
    "file": "bottom_plate_3mm_x1",
    "thickness": 3.0,
    "qty": 1,
-   "area_mm2": 8487.8,
-   "mass_g": 39.5
+   "area_mm2": 11461.2,
+   "mass_g": 53.3
   },
   {
    "part": "clamp_plate",
    "file": "clamp_plate_2mm_x1",
    "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 4602.5,
-   "mass_g": 14.3
+   "area_mm2": 8055.4,
+   "mass_g": 25.0
   },
   {
    "part": "top_deck",
@@ -85,37 +89,40 @@
   },
   {
    "part": "arm_front",
-   "file": "arm_front_7mm_x2",
-   "thickness": 7.0,
+   "file": "arm_front_8mm_x2",
+   "thickness": 8.0,
    "qty": 2,
-   "area_mm2": 3891.4,
-   "mass_g": 42.2
+   "area_mm2": 4136.4,
+   "mass_g": 51.3
   },
   {
    "part": "arm_rear",
-   "file": "arm_rear_7mm_x2",
-   "thickness": 7.0,
+   "file": "arm_rear_8mm_x2",
+   "thickness": 8.0,
    "qty": 2,
-   "area_mm2": 3842.3,
-   "mass_g": 41.7
+   "area_mm2": 3963.8,
+   "mass_g": 49.2
   }
  ],
- "carbon_mass_g": 232.7,
+ "carbon_mass_g": 290.4,
  "printed": [
   {
    "part": "fuselage_top",
    "title": "Top shell",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 28.46,
-   "mass_g_solid": 36.1,
+   "volume_cm3": 30.34,
+   "mass_g_solid": 38.5,
    "size_mm": [
-    74.6,
+    86.0,
     166.4,
-    36.5
+    37.5
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "underside down",
+   "hardware": "6x M3 heat-set inserts in its lugs, pressed in from the split",
+   "notes": "lowered over the finished frame; it sits on the four clamp-plate ears, and the six hull screws through the belly's lugs pull it down onto them. Fit the gill strakes from inside first",
+   "held_by": "hull clamshell > bottom_plate",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -123,15 +130,18 @@
    "title": "Belly tub",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 14.21,
-   "mass_g_solid": 18.0,
+   "volume_cm3": 13.7,
+   "mass_g_solid": 17.4,
    "size_mm": [
-    72.0,
+    86.0,
     166.0,
     9.7
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "underside down",
+   "hardware": "6x M3 x 10 socket head up through its counterbored lugs into the top shell's inserts",
+   "notes": "goes on from below, last; it bears on the underside of the bottom plate's ears. Every other screw under the bottom plate stays reachable through its window, except the four inner arm bolts",
+   "held_by": "hull clamshell > bottom_plate",
+   "goes_on": "from below",
    "in_assembly": true
   },
   {
@@ -139,15 +149,18 @@
    "title": "Antenna tail unit (GPS and SMA)",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 9.52,
-   "mass_g_solid": 12.1,
+   "volume_cm3": 9.65,
+   "mass_g_solid": 12.3,
    "size_mm": [
-    31.0,
-    31.2,
-    23.7
+    40.0,
+    32.2,
+    24.0
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "underside down",
+   "hardware": "2x M3 x 10 button head through its lugs and the deck into the rear standoffs",
+   "notes": "its two lugs take the place of the rear deck screws' washers",
+   "held_by": "tail/deck_0 > top_deck",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -155,15 +168,18 @@
    "title": "Arm fairing",
    "qty": 4,
    "material": "PETG/ASA",
-   "volume_cm3": 10.29,
-   "mass_g_solid": 13.1,
+   "volume_cm3": 7.73,
+   "mass_g_solid": 9.8,
    "size_mm": [
-    63.5,
-    63.5,
-    15.6
+    63.0,
+    63.0,
+    19.8
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "top down",
+   "hardware": "1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm",
+   "notes": "printed roof down. It drops over the arm between the clamp ear and the motor collar and sits on the arm's top face; the pin under the arm keeps it there. Motor wires run in its tunnel",
+   "held_by": "fairing seat front_right > clamp_plate (and 3 more like it)",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -171,15 +187,18 @@
    "title": "Motor bumper collar",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 6.47,
-   "mass_g_solid": 7.8,
+   "volume_cm3": 3.78,
+   "mass_g_solid": 4.6,
    "size_mm": [
-    43.9,
-    43.9,
-    17.5
+    45.0,
+    45.0,
+    11.0
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "underside down",
+   "hardware": "2x M3 x 14 button head with washers, down through its ears and the ski's into nyloc nuts",
+   "notes": "goes over the motor pad from above; with the ski below it clamps the pad. Snug the bolts, do not crush the TPU",
+   "held_by": "pad clamp front_right > arm_front_right (and 3 more like it)",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -187,15 +206,18 @@
    "title": "Landing ski",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 10.24,
-   "mass_g_solid": 12.4,
+   "volume_cm3": 7.12,
+   "mass_g_solid": 8.6,
    "size_mm": [
-    24.7,
-    48.0,
-    19.0
+    45.0,
+    45.0,
+    24.7
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "top down",
+   "hardware": "2x M3 nyloc nuts in the hexagonal pockets under its ears",
+   "notes": "printed flange down. Four blind pockets in the flange clear the heads of the motor's M3 screws (16 x 16 and 19 x 19): the motor screws go in first, and the ski comes off to reach them",
+   "held_by": "pad clamp front_right > arm_front_right (and 3 more like it)",
+   "goes_on": "from below",
    "in_assembly": true
   },
   {
@@ -203,15 +225,18 @@
    "title": "Side strake with cooling gills",
    "qty": 2,
    "material": "PETG/ASA",
-   "volume_cm3": 1.46,
-   "mass_g_solid": 1.9,
+   "volume_cm3": 1.56,
+   "mass_g_solid": 2.0,
    "size_mm": [
-    6.6,
-    47.1,
-    6.5
+    6.5,
+    48.0,
+    5.9
    ],
-   "hardware": "",
-   "notes": "",
+   "print_face": "inner side down",
+   "hardware": "2x M2 x 6 pan head driven horizontally from inside the top shell into its pilots",
+   "notes": "screwed on from inside the top shell, on the bench, before the shell goes on the frame",
+   "held_by": "side/right_0 > fuselage_top > hull clamshell > bottom_plate (and 1 more like it)",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -219,15 +244,18 @@
    "title": "Camera cradle",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 1.52,
-   "mass_g_solid": 1.9,
+   "volume_cm3": 1.71,
+   "mass_g_solid": 2.2,
    "size_mm": [
     27.1,
     12.0,
-    25.7
+    26.7
    ],
-   "hardware": "2x M2 from below through the bottom plate; 2x M2 side screws through the camera's pivot",
-   "notes": "",
+   "print_face": "underside down",
+   "hardware": "2x M2 x 6 from below through the bottom plate into its bosses; 2x M2 x 6 through the cheeks into the camera's pivot threads",
+   "notes": "screw it down before the top shell goes on. The camera goes in last, through the nose window; its pivot screws go in through the ports in the hull's flanks, so the tilt can be set with the shell on",
+   "held_by": "cradle/base_0 > bottom_plate",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -235,15 +263,18 @@
    "title": "Shim for a 19 mm camera",
    "qty": 2,
    "material": "TPU 95A",
-   "volume_cm3": 0.26,
+   "volume_cm3": 0.28,
    "mass_g_solid": 0.3,
    "size_mm": [
-    22.7,
+    23.7,
     8.0,
     1.5
    ],
-   "hardware": "",
+   "print_face": "outer side down",
+   "hardware": "the camera's pivot screw passes through it",
    "notes": "only for a 19 mm camera: one each side, inside the cradle's cheeks",
+   "held_by": "cradle/pivot_right > camera_cradle > cradle/base_0 > bottom_plate",
+   "goes_on": "from above",
    "in_assembly": false
   },
   {
@@ -251,15 +282,18 @@
    "title": "VTX tray",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 2.3,
-   "mass_g_solid": 2.9,
+   "volume_cm3": 4.52,
+   "mass_g_solid": 5.7,
    "size_mm": [
     28.8,
     44.8,
-    7.2
+    9.2
    ],
-   "hardware": "4x M2 from below through the bottom plate",
+   "print_face": "underside down",
+   "hardware": "4x M2 x 6 from below through the bottom plate, self-tapping into its 3.6 mm floor",
    "notes": "sized for a 25 x 41 x 12 mm VTX envelope (Rush Tank Max Solo class): test-fit yours",
+   "held_by": "vtx/0 > bottom_plate",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -267,15 +301,18 @@
    "title": "Capacitor cradle",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 0.72,
-   "mass_g_solid": 0.9,
+   "volume_cm3": 0.81,
+   "mass_g_solid": 1.0,
    "size_mm": [
-    16.0,
+    18.0,
     15.6,
     6.4
    ],
-   "hardware": "4x M2 into the clamp plate; one zip tie through the tunnel under the capacitor",
+   "print_face": "underside down",
+   "hardware": "4x M2 x 16 from below through the bottom plate, the front arm roots and the clamp plate; one zip tie through the tunnel under the capacitor",
    "notes": "",
+   "held_by": "cap/0 > bottom_plate",
+   "goes_on": "from above",
    "in_assembly": true
   },
   {
@@ -283,22 +320,1484 @@
    "title": "Battery pad",
    "qty": 1,
    "material": "TPU 95A",
-   "volume_cm3": 8.53,
-   "mass_g_solid": 10.3,
+   "volume_cm3": 8.41,
+   "mass_g_solid": 10.2,
    "size_mm": [
     46.0,
     80.0,
     2.6
    ],
-   "hardware": "",
-   "notes": "glue to the top deck; six pockets underneath clear the standoff screw heads, the strap slots stay open",
+   "print_face": "top down",
+   "hardware": "contact adhesive or 3M VHB to the top deck",
+   "notes": "glue to the top deck; its holes leave the deck screws reachable, the strap slots stay open",
+   "held_by": "pad glued to the deck > top_deck",
+   "goes_on": "from above",
    "in_assembly": true
   }
  ],
- "skin_mass_g": 219.8,
+ "skin_mass_g": 183.9,
  "printed_clashes": [],
+ "hardware": [
+  {
+   "item": "M2 x 6 pan head screw",
+   "qty": 10,
+   "mass_g": 2.4,
+   "where": "side, cradle, vtx"
+  },
+  {
+   "item": "M2 x 6 socket head screw",
+   "qty": 2,
+   "mass_g": 0.5,
+   "where": "cradle"
+  },
+  {
+   "item": "M2 x 16 pan head screw",
+   "qty": 4,
+   "mass_g": 1.8,
+   "where": "cap"
+  },
+  {
+   "item": "M3 x 6 button head screw",
+   "qty": 6,
+   "mass_g": 3.1,
+   "where": "deck, frame"
+  },
+  {
+   "item": "M3 x 10 button head screw",
+   "qty": 2,
+   "mass_g": 1.4,
+   "where": "tail"
+  },
+  {
+   "item": "M3 x 10 socket head screw",
+   "qty": 6,
+   "mass_g": 5.2,
+   "where": "hull"
+  },
+  {
+   "item": "M3 x 12 socket head screw",
+   "qty": 16,
+   "mass_g": 15.5,
+   "where": "motor"
+  },
+  {
+   "item": "M3 x 14 button head screw",
+   "qty": 8,
+   "mass_g": 7.1,
+   "where": "pod"
+  },
+  {
+   "item": "M3 x 16 button head screw",
+   "qty": 4,
+   "mass_g": 3.9,
+   "where": "frame"
+  },
+  {
+   "item": "M3 x 20 button head screw",
+   "qty": 8,
+   "mass_g": 9.3,
+   "where": "frame"
+  },
+  {
+   "item": "M3 x 30 button head screw",
+   "qty": 4,
+   "mass_g": 6.5,
+   "where": "fairing"
+  },
+  {
+   "item": "M3 heat-set insert, 4 mm long (4 mm bore)",
+   "qty": 10,
+   "mass_g": 2.6,
+   "where": "hull, fairing"
+  },
+  {
+   "item": "M3 nyloc nut",
+   "qty": 16,
+   "mass_g": 9.6,
+   "where": "frame, pod"
+  },
+  {
+   "item": "M3 washer, 7 mm",
+   "qty": 8,
+   "mass_g": 1.0,
+   "where": "pod"
+  },
+  {
+   "item": "contact adhesive or 3M VHB",
+   "qty": 1,
+   "mass_g": 0.0,
+   "where": "battery_pad"
+  }
+ ],
+ "hardware_mass_g": 69.9,
+ "fastening": {
+  "screws": [
+   {
+    "name": "frame/stack_0",
+    "screw": "M3 x 16 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_right",
+     "clamp_plate"
+    ],
+    "into": "standoff_stack_0",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "clamps the arm's root and carries the stack standoff"
+   },
+   {
+    "name": "deck/stack_0",
+    "screw": "M3 x 6 button",
+    "through": [
+     "top_deck"
+    ],
+    "into": "standoff_stack_0",
+    "thread": "tapped",
+    "engagement_mm": 4.0,
+    "access": "behind battery",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "under the battery: the pad has a hole over each"
+   },
+   {
+    "name": "frame/stack_1",
+    "screw": "M3 x 16 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_left",
+     "clamp_plate"
+    ],
+    "into": "standoff_stack_1",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "clamps the arm's root and carries the stack standoff"
+   },
+   {
+    "name": "deck/stack_1",
+    "screw": "M3 x 6 button",
+    "through": [
+     "top_deck"
+    ],
+    "into": "standoff_stack_1",
+    "thread": "tapped",
+    "engagement_mm": 4.0,
+    "access": "behind battery",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "under the battery: the pad has a hole over each"
+   },
+   {
+    "name": "frame/stack_2",
+    "screw": "M3 x 16 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_right",
+     "clamp_plate"
+    ],
+    "into": "standoff_stack_2",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "clamps the arm's root and carries the stack standoff"
+   },
+   {
+    "name": "deck/stack_2",
+    "screw": "M3 x 6 button",
+    "through": [
+     "top_deck"
+    ],
+    "into": "standoff_stack_2",
+    "thread": "tapped",
+    "engagement_mm": 4.0,
+    "access": "behind battery",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "under the battery: the pad has a hole over each"
+   },
+   {
+    "name": "frame/stack_3",
+    "screw": "M3 x 16 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_left",
+     "clamp_plate"
+    ],
+    "into": "standoff_stack_3",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "clamps the arm's root and carries the stack standoff"
+   },
+   {
+    "name": "deck/stack_3",
+    "screw": "M3 x 6 button",
+    "through": [
+     "top_deck"
+    ],
+    "into": "standoff_stack_3",
+    "thread": "tapped",
+    "engagement_mm": 4.0,
+    "access": "behind battery",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "under the battery: the pad has a hole over each"
+   },
+   {
+    "name": "frame/arm_in_front_right",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_right",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "behind belly_tub",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "frame/arm_out_front_right",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_right",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the outer one, in the ears, is the arm's root"
+   },
+   {
+    "name": "frame/arm_in_front_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_left",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "behind belly_tub",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "frame/arm_out_front_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_front_left",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the outer one, in the ears, is the arm's root"
+   },
+   {
+    "name": "frame/arm_in_rear_right",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_right",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "behind belly_tub",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "frame/arm_out_rear_right",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_right",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the outer one, in the ears, is the arm's root"
+   },
+   {
+    "name": "frame/arm_in_rear_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_left",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "behind belly_tub",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "frame/arm_out_rear_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "bottom_plate",
+     "arm_rear_left",
+     "clamp_plate"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 7.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the outer one, in the ears, is the arm's root"
+   },
+   {
+    "name": "frame/rear_0",
+    "screw": "M3 x 6 button",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "standoff_rear_0",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "tail/deck_0",
+    "screw": "M3 x 10 button",
+    "through": [
+     "tail_unit",
+     "top_deck"
+    ],
+    "into": "standoff_rear_0",
+    "thread": "tapped",
+    "engagement_mm": 5.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the rear deck screws, through the tail unit's lugs"
+   },
+   {
+    "name": "frame/rear_1",
+    "screw": "M3 x 6 button",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "standoff_rear_1",
+    "thread": "tapped",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "tail/deck_1",
+    "screw": "M3 x 10 button",
+    "through": [
+     "tail_unit",
+     "top_deck"
+    ],
+    "into": "standoff_rear_1",
+    "thread": "tapped",
+    "engagement_mm": 5.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the rear deck screws, through the tail unit's lugs"
+   },
+   {
+    "name": "motor/front_right_16_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_16_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_16_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_16_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_19_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_19_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_19_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_right_19_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_right"
+    ],
+    "into": "motor_front_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_16_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_16_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_16_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_16_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_19_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_19_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_19_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/front_left_19_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_front_left"
+    ],
+    "into": "motor_front_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:front_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_16_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_16_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_16_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_16_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_19_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_19_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_19_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_right_19_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_right"
+    ],
+    "into": "motor_rear_right",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_right",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_16_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_16_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_16_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_16_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": true,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_19_0",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_19_1",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_19_2",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "motor/rear_left_19_3",
+    "screw": "M3 x 12 socket",
+    "through": [
+     "arm_rear_left"
+    ],
+    "into": "motor_rear_left",
+    "thread": "device",
+    "engagement_mm": 4.0,
+    "access": "behind landing_leg:rear_left",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "check the motor's thread depth: 4 mm goes in"
+   },
+   {
+    "name": "hull/lug_0",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "hull/lug_1",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "hull/lug_2",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "hull/lug_3",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "hull/lug_4",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "hull/lug_5",
+    "screw": "M3 x 10 socket",
+    "through": [
+     "belly_tub"
+    ],
+    "into": "fuselage_top",
+    "thread": "insert",
+    "engagement_mm": 3.5,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "pulls the two shells together onto the clamp ears"
+   },
+   {
+    "name": "side/right_0",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "fuselage_top"
+    ],
+    "into": "side_accent:right",
+    "thread": "self_tap",
+    "engagement_mm": 4.15,
+    "access": "on the bench",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "from inside the top shell, before it goes on the frame"
+   },
+   {
+    "name": "side/right_1",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "fuselage_top"
+    ],
+    "into": "side_accent:right",
+    "thread": "self_tap",
+    "engagement_mm": 4.15,
+    "access": "on the bench",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "from inside the top shell, before it goes on the frame"
+   },
+   {
+    "name": "side/left_0",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "fuselage_top"
+    ],
+    "into": "side_accent:left",
+    "thread": "self_tap",
+    "engagement_mm": 4.15,
+    "access": "on the bench",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "from inside the top shell, before it goes on the frame"
+   },
+   {
+    "name": "side/left_1",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "fuselage_top"
+    ],
+    "into": "side_accent:left",
+    "thread": "self_tap",
+    "engagement_mm": 4.15,
+    "access": "on the bench",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "from inside the top shell, before it goes on the frame"
+   },
+   {
+    "name": "fairing/pin_front_right",
+    "screw": "M3 x 30 button",
+    "through": [
+     "arm_fairing:front_right"
+    ],
+    "into": "arm_fairing:front_right",
+    "thread": "insert",
+    "engagement_mm": 4.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "a cross pin under the arm, clear of the carbon"
+   },
+   {
+    "name": "pod/front_right_0",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:front_right",
+     "landing_leg:front_right"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "pod/front_right_1",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:front_right",
+     "landing_leg:front_right"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "fairing/pin_front_left",
+    "screw": "M3 x 30 button",
+    "through": [
+     "arm_fairing:front_left"
+    ],
+    "into": "arm_fairing:front_left",
+    "thread": "insert",
+    "engagement_mm": 4.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "a cross pin under the arm, clear of the carbon"
+   },
+   {
+    "name": "pod/front_left_0",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:front_left",
+     "landing_leg:front_left"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "pod/front_left_1",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:front_left",
+     "landing_leg:front_left"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "fairing/pin_rear_right",
+    "screw": "M3 x 30 button",
+    "through": [
+     "arm_fairing:rear_right"
+    ],
+    "into": "arm_fairing:rear_right",
+    "thread": "insert",
+    "engagement_mm": 4.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "a cross pin under the arm, clear of the carbon"
+   },
+   {
+    "name": "pod/rear_right_0",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:rear_right",
+     "landing_leg:rear_right"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "pod/rear_right_1",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:rear_right",
+     "landing_leg:rear_right"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "fairing/pin_rear_left",
+    "screw": "M3 x 30 button",
+    "through": [
+     "arm_fairing:rear_left"
+    ],
+    "into": "arm_fairing:rear_left",
+    "thread": "insert",
+    "engagement_mm": 4.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "a cross pin under the arm, clear of the carbon"
+   },
+   {
+    "name": "pod/rear_left_0",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:rear_left",
+     "landing_leg:rear_left"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "pod/rear_left_1",
+    "screw": "M3 x 14 button",
+    "through": [
+     "motor_pod:rear_left",
+     "landing_leg:rear_left"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 4.65,
+    "access": "behind prop",
+    "washer": true,
+    "alternative_pattern": false,
+    "note": "snug, not tight: both ears are TPU"
+   },
+   {
+    "name": "cradle/base_0",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "camera_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cradle/base_1",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "camera_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cradle/pivot_right",
+    "screw": "M2 x 6 socket",
+    "through": [
+     "camera_cradle",
+     "camera_shim"
+    ],
+    "into": "camera",
+    "thread": "device",
+    "engagement_mm": 3.45,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the camera's own side screws, through the ports in the hull's flanks"
+   },
+   {
+    "name": "cradle/pivot_left",
+    "screw": "M2 x 6 socket",
+    "through": [
+     "camera_cradle"
+    ],
+    "into": "camera",
+    "thread": "device",
+    "engagement_mm": 3.45,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": "the camera's own side screws, through the ports in the hull's flanks"
+   },
+   {
+    "name": "vtx/0",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "vtx_tray",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "vtx/1",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "vtx_tray",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "vtx/2",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "vtx_tray",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "vtx/3",
+    "screw": "M2 x 6 pan",
+    "through": [
+     "bottom_plate"
+    ],
+    "into": "vtx_tray",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cap/0",
+    "screw": "M2 x 16 pan",
+    "through": [
+     "bottom_plate",
+     "arm_front_right",
+     "clamp_plate"
+    ],
+    "into": "cap_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cap/1",
+    "screw": "M2 x 16 pan",
+    "through": [
+     "bottom_plate",
+     "arm_front_right",
+     "clamp_plate"
+    ],
+    "into": "cap_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cap/2",
+    "screw": "M2 x 16 pan",
+    "through": [
+     "bottom_plate",
+     "arm_front_left",
+     "clamp_plate"
+    ],
+    "into": "cap_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "cap/3",
+    "screw": "M2 x 16 pan",
+    "through": [
+     "bottom_plate",
+     "arm_front_left",
+     "clamp_plate"
+    ],
+    "into": "cap_cradle",
+    "thread": "self_tap",
+    "engagement_mm": 3.0,
+    "access": "open",
+    "washer": false,
+    "alternative_pattern": false,
+    "note": ""
+   }
+  ],
+  "trapped": [
+   {
+    "name": "hull clamshell",
+    "parts": [
+     "fuselage_top",
+     "belly_tub"
+    ],
+    "by": [
+     "bottom_plate",
+     "clamp_plate",
+     "arm_"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "pad clamp front_right",
+    "parts": [
+     "motor_pod:front_right",
+     "landing_leg:front_right"
+    ],
+    "by": [
+     "arm_front_right"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "fairing seat front_right",
+    "parts": [
+     "arm_fairing:front_right"
+    ],
+    "by": [
+     "arm_front_right",
+     "clamp_plate",
+     "motor_pod:front_right"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "pad clamp front_left",
+    "parts": [
+     "motor_pod:front_left",
+     "landing_leg:front_left"
+    ],
+    "by": [
+     "arm_front_left"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "fairing seat front_left",
+    "parts": [
+     "arm_fairing:front_left"
+    ],
+    "by": [
+     "arm_front_left",
+     "clamp_plate",
+     "motor_pod:front_left"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "pad clamp rear_right",
+    "parts": [
+     "motor_pod:rear_right",
+     "landing_leg:rear_right"
+    ],
+    "by": [
+     "arm_rear_right"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "fairing seat rear_right",
+    "parts": [
+     "arm_fairing:rear_right"
+    ],
+    "by": [
+     "arm_rear_right",
+     "clamp_plate",
+     "motor_pod:rear_right"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "pad clamp rear_left",
+    "parts": [
+     "motor_pod:rear_left",
+     "landing_leg:rear_left"
+    ],
+    "by": [
+     "arm_rear_left"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "fairing seat rear_left",
+    "parts": [
+     "arm_fairing:rear_left"
+    ],
+    "by": [
+     "arm_rear_left",
+     "clamp_plate",
+     "motor_pod:rear_left"
+    ],
+    "play_mm": 0.6
+   }
+  ],
+  "glued": [
+   {
+    "name": "pad glued to the deck",
+    "part": "battery_pad",
+    "to": "top_deck",
+    "glue": "contact adhesive or 3M VHB"
+   }
+  ]
+ },
  "freecad": {
-  "objects": 58,
+  "objects": 125,
   "gui": 1
  }
 }

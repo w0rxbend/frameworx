@@ -7,6 +7,7 @@ from build123d import Pos
 from vulcan import accessories as ACC
 from vulcan import gear as G
 from vulcan import geometry as GEO
+from vulcan.export import screw_solids
 from vulcan.render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
@@ -50,25 +51,33 @@ def _accessories(explode: float = 0.0) -> list[Item]:
     return items
 
 
+def _hardware(color: str = "hardware") -> list[Item]:
+    """Every screw that is fitted, head and shank (and nut)."""
+    return [Item(part, color, edges=False) for part in screw_solids().values()]
+
+
 def _gear(props: bool = True) -> list[Item]:
     items = []
     for name, (part, color, opacity) in G.build().items():
-        if name.startswith("prop") and not props:
+        if (name.startswith("prop") and not props) or name.startswith("motor_screws"):
             continue
         items.append(Item(part, color, opacity, edges=not name.startswith("prop")))
     return items
 
 
 def frame_renders() -> list[Path]:
-    full = _frame() + _accessories() + _gear()
+    full = _frame() + _accessories() + _gear() + _hardware()
+    ghost = [Item(i.part, i.color, 0.22, False) for i in _accessories()]
     shots = [
         (full, "hero.png", "front_iso", 1.05),
         (full, "complete_rear.png", "rear_iso", 1.05),
         (full, "complete_top.png", "top", 1.0),
         (full, "complete_side.png", "side", 1.05),
         (full, "low.png", "low", 1.05),
-        (_frame() + _accessories() + _gear(False), "belly.png", "under", 1.05),
-        (_frame() + _accessories(), "skin.png", "front_iso", 1.05),
+        (_frame() + _accessories() + _gear(False) + _hardware(), "belly.png", "under", 1.05),
+        (_frame() + _accessories() + _hardware(), "skin.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening_under.png", "under", 1.05),
         (_frame(), "frame.png", "iso", 1.05),
         (_frame(), "frame_top.png", "top", 1.0),
         (_frame(13.0) + _accessories(13.0), "frame_exploded.png", "iso", 1.0),
@@ -140,6 +149,8 @@ def gallery_md() -> Path:
         img("belly.png", "From below: the belly tub and the four landing skis"),
         img("skin.png", "Without the electronics: the armor on its own"),
         img("xray.png", "Through the armor: the carbon skeleton inside"),
+        img("fastening.png", "Every screw, in magma orange, through the ghosted armor"),
+        img("fastening_under.png", "The same from below: the hull screws, the cradle screws, the motor screws"),
         img("tail.png", "The tail: GPS, SMA antenna and the VTX bay"),
         img("frame.png", "The carbon skeleton"),
         img("frame_top.png", "The skeleton from above"),

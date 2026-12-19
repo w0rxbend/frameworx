@@ -1,5 +1,6 @@
 """Every file a builder needs for Mirage 7": cut files for the carbon, print files for the armor,
-assemblies (STEP, STL and a FreeCAD document), the arm study and a manifest with the numbers."""
+assemblies (STEP, STL and a FreeCAD document, screws included), the arm study and a manifest with the
+numbers, the hardware list and every joint."""
 
 import json
 import os
@@ -11,10 +12,12 @@ from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, expo
 
 from mirage import accessories as ACC
 from mirage import analysis as AN
+from mirage import fastening as F
 from mirage import gear as G
 from mirage import geometry as GEO
 from mirage import params as P
 from mirage.checks import CARBON, PETG, TPU
+from mirage.hardware import body
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
@@ -91,32 +94,50 @@ def print_files() -> list[dict]:
                 "volume_cm3": round(acc.part.volume / 1000, 2),
                 "mass_g_solid": round(acc.part.volume * (TPU if acc.material.startswith("TPU") else PETG), 1),
                 "size_mm": [round(bb.size.X, 1), round(bb.size.Y, 1), round(bb.size.Z, 1)],
+                "print_face": _face(acc.bed),
                 "hardware": acc.hardware,
                 "notes": acc.notes,
+                "held_by": F.held(acc)[1],
+                "goes_on": ACC.base.goes_on(acc)[1].split(":")[0],
                 "in_assembly": acc.in_assembly,
             }
         )
     return rows
 
 
+def _face(bed) -> str:
+    """Which face of the part, as it sits on the aircraft, goes on the print bed."""
+    names = {(0, 0, -1): "underside", (0, 0, 1): "top", (0, -1, 0): "rear", (0, 1, 0): "front"}
+    if tuple(bed) in names:
+        return names[tuple(bed)] + " down"
+    if bed[0] < 0:
+        return "inner face down"
+    if bed[0] > 0:
+        return "outer side down"
+    return f"{tuple(bed)} down"
+
+
+def screw_solids() -> dict:
+    """The screws that are bought and fitted (one motor pattern, not both), as solids for the assembly."""
+    return {s.name.replace("/", "_"): body(s) for s in F.screws() if not s.alt}
+
+
 def assemblies() -> dict[str, Path]:
     frame = GEO.parts()
-    acc = {}
-    for a in ACC.assembly():
-        for i, p in enumerate((a.part, *a.instances)):
-            acc[a.name if i == 0 else f"{a.name}_{i + 1}"] = p
-    gear = {n: p for n, (p, _c, _o) in G.build().items()}
+    acc = {n.replace(":", "_"): p for n, p in ACC.placed().items()}
+    gear = {n: p for n, (p, _c, _o) in G.build().items() if not n.startswith("motor_screws")}
+    hardware = screw_solids()
     out = OUT / "assembly"
     out.mkdir(parents=True, exist_ok=True)
     files = {}
-    for name, parts in ((f"{SLUG}_frame", frame), (f"{SLUG}_complete", {**frame, **acc})):
+    for name, parts in ((f"{SLUG}_frame", frame), (f"{SLUG}_complete", {**frame, **acc, **hardware})):
         comp = Compound(children=[p.moved(p.location) for p in parts.values()])
         _solid_files(comp, out / name)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
     tmp = Path(tempfile.mkdtemp(prefix=f"{SLUG}_parts_"))
     index = []
-    for g, parts in (("frame", frame), ("accessories", acc), ("gear", gear)):
+    for g, parts in (("frame", frame), ("accessories", acc), ("hardware", hardware), ("gear", gear)):
         for n, p in parts.items():
             f = tmp / f"{g}__{n}.step"
             export_step(p, str(f))
@@ -134,6 +155,8 @@ def _color(group: str, name: str) -> tuple[float, float, float]:
     if group == "accessories":
         a = next((x for x in ACC.build_all() if name.startswith(x.name)), None)
         return PALETTE[a.color] if a else PALETTE["shell"]
+    if group == "hardware":
+        return PALETTE["hardware"]
     gear = G.build()
     return PALETTE[gear[name][1]] if name in gear else PALETTE["pcb"]
 
@@ -202,19 +225,59 @@ def freecad_document(index: Path | None) -> dict:
 
 
 def analysis() -> dict:
+    ok, text = AN.verdict()
     data = {
-        "model": "Euler-Bernoulli cantilever from the clamp's edge to the motor",
+        "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, arm and ears as one section out "
+        "to the outer clamp bolt, the arm alone from there to the motor; first mode by Rayleigh's quotient on "
+        "the static shape",
         "E_MPa": AN.E,
         "strength_MPa": AN.STRENGTH,
-        "tip_mass_g": AN.TIP_MASS,
+        "target_Hz": AN.TARGET_HZ,
+        "prop_band_Hz": list(AN.BAND_HZ),
+        "tip_mass_g": AN.tip_mass(),
+        "tip_mass_total_g": round(sum(AN.tip_mass().values()), 1),
+        "fairing_and_pin_g": round(AN.line_mass(), 1),
         "arms": [r.__dict__ for r in AN.arm_study()],
         "chosen_arm": AN.chosen().__dict__,
+        "target_reached": ok,
+        "verdict": text,
         "min_tip_gap_mm": round(AN.min_tip_gap(), 1),
     }
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "studies.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
     (OUT / "analysis" / "studies.txt").write_text(AN.tables() + "\n", encoding="utf-8")
     return data
+
+
+def fastening() -> dict:
+    """Every joint, for the manifest: the screws with how each is reached, what is trapped, what is glued."""
+
+    def access(s) -> str:
+        if s.bench:
+            return "on the bench"
+        return "behind " + ", ".join(c.rstrip("_") for c in s.covered_by) if s.covered_by else "open"
+
+    return {
+        "screws": [
+            {
+                "name": s.name,
+                "screw": f"{s.size} x {s.length:g} {s.head}",
+                "through": list(s.clamps),
+                "into": s.into,
+                "thread": s.thread,
+                "engagement_mm": round(s.engagement, 2),
+                "access": access(s),
+                "washer": s.washer,
+                "alternative_pattern": s.alt,
+                "note": s.note,
+            }
+            for s in F.screws()
+        ],
+        "trapped": [
+            {"name": c.name, "parts": list(c.parts), "by": list(c.by), "play_mm": c.play} for c in F.captures()
+        ],
+        "glued": [{"name": b.name, "part": b.part, "to": b.to, "glue": b.glue} for b in F.bonds()],
+    }
 
 
 def manifest(cut: list, prints: list) -> dict:
@@ -238,11 +301,15 @@ def manifest(cut: list, prints: list) -> dict:
         "prop": {"diameter": P.PROP_D, "margin": P.PROP_MARGIN, "min_tip_gap": round(AN.min_tip_gap(), 1)},
         "motors": {q: [round(v, 3) for v in xy] for q, xy in P.MOTORS.items()},
         "arm": {k: round(v, 1) if isinstance(v, float) else v for k, v in arm.__dict__.items()},
+        "arm_target_hz": AN.TARGET_HZ,
         "carbon": cut,
         "carbon_mass_g": round(sum(r["mass_g"] * r["qty"] for r in cut), 1),
         "printed": prints,
         "skin_mass_g": round(sum(r["mass_g_solid"] * r["qty"] for r in prints), 1),
         "printed_clashes": ACC.clashes(),
+        "hardware": F.hardware(),
+        "hardware_mass_g": F.hardware_mass(),
+        "fastening": fastening(),
     }
 
 

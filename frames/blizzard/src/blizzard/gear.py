@@ -1,7 +1,7 @@
-"""Electronics and hardware envelopes for Blizzard 7-inch clearance checks and renders."""
+"""Electronics and hardware envelopes for Blizzard 7" clearance checks and renders."""
 
 from functools import lru_cache
-from math import radians
+from math import cos, radians, sin
 
 from build123d import Axis, Circle, Cylinder, Part, Plane, Pos, RectangleRounded, extrude
 
@@ -16,17 +16,18 @@ RX = (18.0, 13.0, 4.0)
 RX_Y = -4.0
 RX_Z = FC_Z + FC[2] + 0.5
 VTX = (25.0, 41.0, 12.0)  # Rush Tank Max Solo class, seated on bottom plate behind clamp
-VTX_Z = P.Z_ARM + 1.5
+VTX_TRAY_BASE = 3.6  # the tray's floor: thick enough for its four M2 screws
+VTX_Z = P.Z_ARM + VTX_TRAY_BASE
 CAP = (13.0, 27.0, 30.5)  # d, length, y (across frame in front of stack, on clamp plate)
-CAP_Z = P.Z_FLOOR + 1.5
+CAP_Z = P.Z_FLOOR + 2.2
 GPS = (25.0, 25.0, 8.0)  # M10 GPS module mounted on top of rear dorsal fin
-GPS_POS = (0.0, -68.0, 48.0)
+GPS_POS = (0.0, -68.0, P.Z_TOP + 7.5)
 BATTERY = (45.0, 85.0, 45.0)  # 6S 2600-3300 LiPo or 6S2P 21700
 BATTERY_Y = P.STRAP_Y
 PAD_T = 2.6
 
 CAMERA = (22.0, 5.0, 9.0, 14.0, 12.0)  # w, ahead, behind, lens_d, lens_l
-CAM_PIVOT = (0.0, 56.0, 24.5)
+CAM_PIVOT = (0.0, 56.0, P.Z_FLOOR + 14.0)
 TILT = (20.0, 45.0)
 EYE = (13.0, 15.0, 4.5, -4.0, 36.0)
 
@@ -66,8 +67,6 @@ def camera_sweep(grow: float = 0.3) -> Part:
 
 
 def eye() -> Part:
-    from math import cos, sin
-
     a = radians((TILT[0] + TILT[1]) / 2)
     ax = (0.0, cos(a), sin(a))
     rx, rz, r, d0, d1 = EYE
@@ -133,10 +132,11 @@ def build() -> dict[str, tuple[Part, str, float]]:
         "vtx": (_board(VTX, VTX_Z, P.VTX_Y), "pcb", 1.0),
         "camera": (camera(), "camera", 1.0),
         "capacitor": (capacitor(), "battery", 1.0),
-        "gps": (gps(), "pcb", 1.0),
         "battery": (battery(), "battery", 1.0),
         "lollipop": (lollipop(), "camera", 1.0),
     }
+    if P.HAS_GPS:
+        out["gps"] = (gps(), "pcb", 1.0)
     for q, xy in P.MOTORS.items():
         out[f"motor_{q}"] = (motor(xy), "motor", 1.0)
         out[f"motor_screws_{q}"] = (screw_heads(q), "motor", 1.0)

@@ -10,41 +10,42 @@
   "engine": "standalone",
   "package": "hawk",
   "cli": "hawk",
-  "role": "7-inch cinema carrier, deadcat armor",
-  "summary": "A titanium-silver two-tier studio shell on a deadcat layout: an action-camera pad on the nose, teal accents, four TPU ski legs and replaceable 6 mm carbon arms clamped in a sandwich.",
+  "role": "7-inch cinema carrier, deadcat studio shell",
+  "summary": "A titanium-silver two-tier studio shell on a 304.6 mm deadcat layout: an action-camera pad on the nose, teal flank strips, four arched TPU skis and replaceable 8 mm carbon arms clamped in a sandwich; every printed part is screwed, pinned or trapped, and the arms ring at 252 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "A deadcat camera ship in titanium silver",
+  "tagline": "Titanium-silver deadcat camera ship bolted over 8 mm carbon",
   "highlights": [
-    "Deadcat layout: front props pushed 12.5 mm wider than the rear ones",
-    "Carries an action camera up to 38 x 26 x 30 mm on a TPU pad over the FPV camera",
-    "Four replaceable 6 mm arms clamped between a 2.5 mm and a 2 mm carbon plate",
-    "M10 GPS and the 35-degree SMA in a tail pod behind the battery",
-    "Stands on four TPU ski legs with the belly 16 mm off the ground"
+    "Deadcat layout (304.6 mm wheelbase): front props pushed 12.5 mm wider than the rear ones, with 3.5 mm body clearance",
+    "Four replaceable 8 mm carbon arms, each clamped by three M3 bolts: the plates reach out along every arm in an ear that carries the outer one",
+    "First bending mode 252 Hz with all 93.9 g a motor pad carries (295 Hz with a motor and a prop only), against 119 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 72 fitted screws, 10 heat-set inserts and 16 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
+    "Carries an action camera up to 38 x 26 x 30 mm on a bolted TPU pad ahead of the battery, M10 GPS and 35-deg SMA in the tail pod, and four arched TPU skis holding the belly 16 mm off the ground"
   ],
   "specs": {
-    "Wheelbase": "304.6 mm",
-    "Layout": "Deadcat",
-    "Props": "7\" (29.6 mm tip gap)",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Arms": "6 mm carbon, replaceable, sandwich-clamped",
-    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
-    "Carbon mass": "200.7 g + 7.3 g standoffs",
-    "Printed shell": "13 parts, 24 pieces, <= 186.3 g solid",
-    "Camera": "19-22 mm FPV + action camera on top",
-    "GPS": "M10, in the tail pod",
-    "Belly clearance": "16 mm"
+    "Wheelbase": "304.6 mm, deadcat",
+    "Props": "7\", 29.6 mm tip gap (3.5 mm body clearance)",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4 (2 front + 2 rear), three M3 bolts each",
+    "Arm first mode": "252 Hz with all the pad carries (295 Hz bare), target 250 Hz",
+    "Plates + stack": "2.5 mm bottom, 2 mm clamp, 2 mm deck; 30.5 x 30.5 M3 stack",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS in tail pod",
+    "Camera": "19-22 mm FPV (20-45 deg) + action camera up to 38 x 26 x 30 mm on top",
+    "Battery + stance": "6S LiPo or 6S2P 21700 on deck; 16 mm belly clearance on 4 arched skis",
+    "Carbon mass": "282.6 g + 7.5 g standoffs",
+    "Printed shell": "14 parts, 24 pieces, <= 185.5 g solid",
+    "Hardware": "72 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers, 70.4 g"
   },
   "accent": "#0FB8B8",
   "materials": [
-    "Carbon fibre 6 mm arms",
+    "Carbon fibre 8 mm arms (2 front + 2 rear)",
     "Carbon fibre 2.5 mm bottom plate",
-    "Carbon fibre 2 mm clamp plate and deck",
-    "Aluminium M3 standoffs",
-    "PETG/ASA titanium-silver fuselage, tail pod and arm fairings",
-    "PETG/ASA graphite belly tub",
-    "PETG/ASA teal accent strips",
-    "TPU 95A motor bumpers, ski legs, camera pad and pads"
+    "Carbon fibre 2 mm clamp plate and top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA titanium-silver fuselage, tail pod and front/rear arm fairings",
+    "PETG/ASA graphite belly tub and internal cradles",
+    "PETG/ASA teal flank accent strips",
+    "TPU 95A motor collars, arched landing skis, action-camera pad, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
   ],
   "gallery": [
     {
@@ -61,19 +62,23 @@
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the tail pod with the GPS and the SMA"
+      "caption": "From behind: the tail pod with the GPS and the 35-deg SMA"
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub and the four ski legs"
+      "caption": "From below: the belly tub, the six hull screws and the four arched skis"
     },
     {
       "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the titanium-silver shell"
+      "caption": "Without the electronics: the titanium-silver studio shell"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 6 mm sandwich skeleton"
+      "caption": "Through the shell: the 8 mm sandwich skeleton inside"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in teal, through the ghosted studio shell"
     },
     {
       "file": "exports/renders/tail.png",
@@ -85,7 +90,7 @@
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded"
+      "caption": "Exploded: carbon sandwich and studio shell lifted apart"
     },
     {
       "file": "exports/renders/cut_sheet.png",
@@ -97,28 +102,29 @@
       "exports/cnc/bottom_plate_2.5mm_x1.dxf",
       "exports/cnc/clamp_plate_2mm_x1.dxf",
       "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/arm_front_6mm_x2.dxf",
-      "exports/cnc/arm_rear_6mm_x2.dxf",
+      "exports/cnc/arm_front_8mm_x2.dxf",
+      "exports/cnc/arm_rear_8mm_x2.dxf",
       "exports/cnc/bottom_plate_2.5mm_x1.step",
       "exports/cnc/clamp_plate_2mm_x1.step",
       "exports/cnc/top_deck_2mm_x1.step",
-      "exports/cnc/arm_front_6mm_x2.step",
-      "exports/cnc/arm_rear_6mm_x2.step"
+      "exports/cnc/arm_front_8mm_x2.step",
+      "exports/cnc/arm_rear_8mm_x2.step"
     ],
     "print": [
-      "exports/print/3mf/action_shoe.3mf",
-      "exports/print/3mf/arm_fairing.3mf",
-      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
       "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/arm_fairing_front.3mf",
+      "exports/print/3mf/arm_fairing_rear.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/action_shoe.3mf",
+      "exports/print/3mf/side_accent.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
       "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/side_accent.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/vtx_tray.3mf"
+      "exports/print/3mf/battery_pad.3mf"
     ],
     "assembly": [
       "exports/assembly/Hawk-7inch.FCStd",
@@ -145,8 +151,8 @@
     }
   ],
   "verified": {
-    "checks": "41/41 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 16,
+    "checks": "41/41 frame checks, 14/14 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 45,
     "date": "2026-12-19"
   },
   "tags": [

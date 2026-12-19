@@ -1,4 +1,4 @@
-"""Fastback's gallery: every render in exports/renders/ and the captions in exports/GALLERY.md."""
+"""Every render of Fastback 7" and the GALLERY.md that captions them."""
 
 from pathlib import Path
 
@@ -7,6 +7,7 @@ from build123d import Pos
 from fastback import accessories as ACC
 from fastback import gear as G
 from fastback import geometry as GEO
+from fastback.export import screw_solids
 from fastback.render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
@@ -45,25 +46,33 @@ def _accessories(explode: float = 0.0) -> list[Item]:
     return items
 
 
+def _hardware(color: str = "hardware") -> list[Item]:
+    """Every screw that is fitted, head and shank (and nut)."""
+    return [Item(part, color, edges=False) for part in screw_solids().values()]
+
+
 def _gear(props: bool = True) -> list[Item]:
     items = []
     for name, (part, color, opacity) in G.build().items():
-        if name.startswith("prop") and not props:
+        if (name.startswith("prop") and not props) or name.startswith("motor_screws"):
             continue
         items.append(Item(part, color, opacity, edges=not name.startswith("prop")))
     return items
 
 
 def frame_renders() -> list[Path]:
-    full = _frame() + _accessories() + _gear()
+    full = _frame() + _accessories() + _gear() + _hardware()
+    ghost = [Item(i.part, i.color, 0.22, False) for i in _accessories()]
     shots = [
         (full, "hero.png", "front_iso", 1.05),
         (full, "complete_rear.png", "rear_iso", 1.05),
         (full, "complete_top.png", "top", 1.0),
         (full, "complete_side.png", "side", 1.05),
         (full, "low.png", "low", 1.05),
-        (_frame() + _accessories() + _gear(False), "belly.png", "under", 1.05),
-        (_frame() + _accessories(), "skin.png", "front_iso", 1.05),
+        (_frame() + _accessories() + _gear(False) + _hardware(), "belly.png", "under", 1.05),
+        (_frame() + _accessories() + _hardware(), "skin.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("shell"), "fastening.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("shell"), "fastening_under.png", "under", 1.05),
         (_frame(), "frame.png", "iso", 1.05),
         (_frame(), "frame_top.png", "top", 1.0),
         (_frame(13.0) + _accessories(13.0), "frame_exploded.png", "iso", 1.0),
@@ -125,23 +134,28 @@ def gallery_md() -> Path:
         return f"### {title}\n\n![{title}](renders/{rel})\n"
 
     parts = [
-        '# Fastback 7": the gallery\n',
+        '# Fastback 7" gallery\n',
         img("hero.png", "Assembled, from the front"),
         img("complete_rear.png", "From behind: the rear wing and the SMA turret"),
-        img("nose.png", "The nose: the camera window over the chin splitter"),
+        img("nose.png", "The nose: the camera window over the bolted chin splitter"),
         img("complete_top.png", "From above: the wide-X stance"),
         img("complete_side.png", "From the side"),
         img("low.png", "A low angle"),
-        img("belly.png", "From below: the belly tub and the four landing pods"),
+        img("belly.png", "From below: the belly tub, six hull screws and four landing pods"),
         img("skin.png", "Without the electronics: the crimson GT body"),
-        img("xray.png", "Through the shell: the 6 mm sandwich skeleton"),
+        img("xray.png", "Through the body: the 8 mm sandwich skeleton inside"),
+        img("fastening.png", "Every screw, in crimson, through the ghosted GT body"),
+        img("fastening_under.png", "The same from below: the hull screws, the cradle screws, the motor screws"),
         img("tail.png", "The tail: the rear wing on its twin pylons, the SMA turret between them"),
         img("frame.png", "The carbon skeleton"),
         img("frame_top.png", "The skeleton from above"),
-        img("frame_exploded.png", "Exploded"),
+        img("frame_exploded.png", "Exploded: carbon sandwich and GT body lifted apart"),
         img("cut_sheet.png", "The carbon cut sheet"),
         img("accessories.png", "Every printed part"),
+        "## Every printed part, on the bed\n",
     ]
+    for a in ACC.build_all():
+        parts.append(img(f"parts/{a.name}.png", f"{a.title} (`{a.name}`, {a.material}, x{a.qty})"))
     path = OUT.parent / "GALLERY.md"
     path.write_text("\n".join(parts), encoding="utf-8")
     return path

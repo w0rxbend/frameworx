@@ -11,37 +11,38 @@
   "package": "mirage",
   "cli": "mirage",
   "role": "7-inch long-range cruiser",
-  "summary": "Pearl-ivory long-range cruiser on a 311.3 mm wide X: sky-blue side panniers and belly skirt, a gold dorsal tail bridge for the GPS and SMA, four 6.5 mm carbon arms.",
+  "summary": "Pearl-ivory long-range cruiser on a 311.3 mm wide X: sky-blue bolted side panniers and belly skirt, a gold dorsal tail bridge for the GPS and SMA, and four replaceable 8 mm carbon arms that ring at 252 Hz.",
   "hero": "exports/renders/hero.png",
   "tagline": "Long-range cruiser in pearl, sky blue and gold.",
   "highlights": [
-    "Wide X: 311.3 mm wheelbase, motors 228 mm apart side to side and 212 mm front to back",
-    "Pearl-ivory shell and blade fairings, sky-blue side panniers and belly skirt, gold accents",
-    "A gold dorsal bridge on the tail carries the GPS pocket and the raked SMA turret",
-    "216.3 g of carbon: 6.5 mm arms, 2.5 mm floor, 2 mm clamp plate and deck",
-    "38/38 skeleton checks, 12/12 printed parts at 7/7, no clashes, 31 tests"
+    "Four replaceable 8 mm carbon arms on a 311.3 mm wide X (228 mm across, 212 mm fore and aft), each clamped by three M3 bolts with ears on both plates",
+    "First bending mode 252 Hz with all 93.3 g a motor pad carries (294 Hz with a motor and a prop only), twisting 364 Hz, against 129 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 70 fitted screws, 10 M3 heat-set inserts, 16 M3 nyloc nuts and 8 washers (69.2 g), each proven on the model",
+    "Pearl-ivory shell and blade fairings, sky-blue bolted catamaran side panniers and belly skirt, gold dorsal tail bridge and TPU motor collars over four tall cone legs",
+    "40/40 skeleton checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
     "Wheelbase": "311.3 mm, wide X",
     "Props": "7\", 34.2 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "6.5 mm carbon, 26 -> 15 mm taper, x4",
-    "Plates": "2.5 mm bottom, 2 mm clamp, 2 mm deck",
-    "Stack": "30.5 x 30.5 M3",
+    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
+    "Arm first mode": "252 Hz with all the pad carries (294 Hz bare), target 250 Hz",
+    "Plates + stack": "2.5 mm bottom, 2 mm clamp and deck; 30.5 x 30.5 M3 stack",
     "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
     "Camera": "19-22 mm analog, 20-45 deg",
     "Battery": "6S LiPo or 6S2P 21700, on the deck",
-    "Carbon mass": "216.3 g + 7.4 g standoffs",
-    "Printed shell": "12 parts, 23 pieces, <= 198.6 g solid",
-    "Belly clearance": "22 mm (cone legs)"
+    "Carbon mass": "289.6 g + 7.5 g standoffs",
+    "Printed shell": "12 parts, 23 pieces, <= 184.7 g solid",
+    "Hardware": "70 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers, 69.2 g"
   },
   "accent": "#F5C724",
   "materials": [
-    "Carbon fibre 6.5 mm arms (2 front + 2 rear)",
+    "Carbon fibre 8 mm arms (2 front + 2 rear)",
     "Carbon fibre 2.5 mm bottom plate, 2 mm clamp plate and top deck",
     "Aluminium M3 standoffs (6)",
-    "PETG/ASA armor: pearl-ivory shell and fairings, sky-blue panniers and belly, gold tail bridge",
-    "TPU 95A gold motor collars, cone legs, battery pad and camera shims"
+    "PETG/ASA armor: pearl-ivory shell and blade fairings, sky-blue panniers and belly skirt, gold tail bridge",
+    "TPU 95A gold motor collars, slate cone legs, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
   ],
   "gallery": [
     {
@@ -50,7 +51,7 @@
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the tail unit, GPS and raked SMA"
+      "caption": "From behind: the tail bridge, GPS and raked SMA"
     },
     {
       "file": "exports/renders/nose.png",
@@ -65,12 +66,8 @@
       "caption": "From the side"
     },
     {
-      "file": "exports/renders/low.png",
-      "caption": "Low angle"
-    },
-    {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the sky-blue belly skirt and the four cone legs"
+      "caption": "From below: the sky-blue belly skirt, six hull screws and four cone legs"
     },
     {
       "file": "exports/renders/skin.png",
@@ -79,6 +76,10 @@
     {
       "file": "exports/renders/xray.png",
       "caption": "Through the armor: the carbon sandwich inside"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in gold, through the ghosted armor"
     },
     {
       "file": "exports/renders/frame_exploded.png",
@@ -98,13 +99,13 @@
       "exports/cnc/bottom_plate_2.5mm_x1.dxf",
       "exports/cnc/clamp_plate_2mm_x1.dxf",
       "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/arm_front_6.5mm_x2.dxf",
-      "exports/cnc/arm_rear_6.5mm_x2.dxf",
+      "exports/cnc/arm_front_8mm_x2.dxf",
+      "exports/cnc/arm_rear_8mm_x2.dxf",
       "exports/cnc/bottom_plate_2.5mm_x1.step",
       "exports/cnc/clamp_plate_2mm_x1.step",
       "exports/cnc/top_deck_2mm_x1.step",
-      "exports/cnc/arm_front_6.5mm_x2.step",
-      "exports/cnc/arm_rear_6.5mm_x2.step"
+      "exports/cnc/arm_front_8mm_x2.step",
+      "exports/cnc/arm_rear_8mm_x2.step"
     ],
     "print": [
       "exports/print/3mf/fuselage_top.3mf",
@@ -128,12 +129,12 @@
   },
   "lineage": [
     {
-      "slug": "griffin",
-      "relation": "Armor Line sibling: same body, clamp and deck outlines and cone legs"
+      "slug": "badger",
+      "relation": "Armor Line sibling: same body, clamp and deck outlines"
     },
     {
       "slug": "vulcan",
-      "relation": "Armor Line sibling: same 26 mm arm root, flank-mounted side parts"
+      "relation": "Armor Line sibling: flank-mounted side armor pods"
     },
     {
       "slug": "swift",
@@ -141,8 +142,8 @@
     }
   ],
   "verified": {
-    "checks": "38/38 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 31,
+    "checks": "40/40 frame checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 42,
     "date": "2026-12-19"
   },
   "tags": [
@@ -153,6 +154,7 @@
     "sandwich-floor",
     "6s",
     "analog",
-    "gps"
+    "gps",
+    "landing-legs"
   ]
 }

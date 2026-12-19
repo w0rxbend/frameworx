@@ -24,9 +24,9 @@
 
 ![Low angle](renders/low.png)
 
-### From below: the belly tub and the four landing legs
+### From below: the belly skirt and the four landing legs
 
-![From below: the belly tub and the four landing legs](renders/belly.png)
+![From below: the belly skirt and the four landing legs](renders/belly.png)
 
 ### Without the electronics: the armor on its own
 
@@ -35,6 +35,14 @@
 ### Through the armor: the carbon skeleton inside
 
 ![Through the armor: the carbon skeleton inside](renders/xray.png)
+
+### Every screw, in gold, through the ghosted armor
+
+![Every screw, in gold, through the ghosted armor](renders/fastening.png)
+
+### The same from below: the hull screws, the cradle screws, the motor screws
+
+![The same from below: the hull screws, the cradle screws, the motor screws](renders/fastening_under.png)
 
 ### The tail: GPS, SMA antenna and the VTX bay
 

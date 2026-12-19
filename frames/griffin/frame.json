@@ -11,37 +11,38 @@
   "package": "griffin",
   "cli": "griffin",
   "role": "7-inch tactical exo-armor",
-  "summary": "Olive exo-armor shell, orange roll-cage rails and a TPU bull-bar over four replaceable 7 mm carbon arms on a 306 mm true X; stands tall on TPU cone legs.",
+  "summary": "Olive exo-armor shell, orange roll-cage rails and a TPU bull-bar over four replaceable 8 mm carbon arms on a 306 mm true X; every printed part is screwed, pinned or trapped, and the arms ring at 253 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Olive exo-armor over 7 mm carbon. Bring the rocks.",
+  "tagline": "Olive exo-armor bolted over 8 mm carbon. Bring the rocks.",
   "highlights": [
-    "Four replaceable 7 mm carbon arms clamped in a 2.5 mm carbon sandwich on a 306 mm true X",
-    "Olive PETG/ASA armor, orange roll-cage rails beside the battery, a TPU bull-bar round the camera",
-    "Stands tall on four TPU cone legs: the belly rides 23.5 mm off the ground",
-    "Sized for a 30.5 stack, a Rush Tank Max Solo class VTX, an M10 GPS and a 19-22 mm camera",
-    "38/38 skeleton checks, 13/13 printed parts at 7/7, no clashes, 32 tests"
+    "Four replaceable 8 mm carbon arms on a 306 mm true X, each clamped by three M3 bolts: the plates reach out along every arm in an ear that carries the outer one",
+    "First bending mode 253 Hz with all 93.7 g a motor pad carries (296 Hz with a motor and a prop only), against 143 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 72 fitted screws, 12 heat-set inserts and 16 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
+    "Olive PETG/ASA armor that clamps onto the carbon ears with six hull screws, orange roll-cage rails, a TPU bull-bar on two inserts in the nose; four TPU cone legs bolted to the motor collars round the pads",
+    "40/40 skeleton checks, 13/13 printed parts at 10/10, 11/11 fastening checks, no clashes"
   ],
   "specs": {
     "Wheelbase": "306 mm, true X",
     "Props": "7\", 38.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "7 mm carbon, 25 -> 15 mm taper, x4",
-    "Plates": "2.5 mm bottom, 2.5 mm clamp, 2.5 mm deck",
-    "Stack": "30.5 x 30.5 M3",
+    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
+    "Arm first mode": "253 Hz with all the pad carries (296 Hz bare), target 250 Hz",
+    "Plates + stack": "2.5 mm bottom, clamp and deck; 30.5 x 30.5 M3 stack",
     "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
     "Camera": "19-22 mm analog, 20-45 deg",
     "Battery": "6S LiPo or 6S2P 21700, on the deck",
-    "Carbon mass": "230.4 g + 7.4 g standoffs",
-    "Printed shell": "13 parts, 24 pieces, <= 233.9 g solid",
-    "Belly clearance": "23.5 mm (cone legs)"
+    "Carbon mass": "290.5 g + 7.5 g standoffs",
+    "Printed shell": "13 parts, 24 pieces, <= 197.9 g solid",
+    "Hardware": "72 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 71.9 g"
   },
   "accent": "#F29E14",
   "materials": [
-    "Carbon fibre 7 mm arms (2 front + 2 rear)",
+    "Carbon fibre 8 mm arms (2 front + 2 rear)",
     "Carbon fibre 2.5 mm bottom plate, clamp plate and top deck",
     "Aluminium M3 standoffs (6)",
     "PETG/ASA armor: olive shell, fairings and tail; orange roll-cage rails",
-    "TPU 95A motor collars, cone legs, bull-bar, battery pad and camera shims"
+    "TPU 95A motor collars, cone legs, bull-bar, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
   ],
   "gallery": [
     {
@@ -65,12 +66,8 @@
       "caption": "From the side"
     },
     {
-      "file": "exports/renders/low.png",
-      "caption": "Low angle"
-    },
-    {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the open belly skirt and the four cone legs"
+      "caption": "From below: the belly's window, the six hull screws and the four cone legs"
     },
     {
       "file": "exports/renders/skin.png",
@@ -79,6 +76,10 @@
     {
       "file": "exports/renders/xray.png",
       "caption": "Through the armor: the carbon sandwich inside"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in orange, through the ghosted armor"
     },
     {
       "file": "exports/renders/frame_exploded.png",
@@ -98,13 +99,13 @@
       "exports/cnc/bottom_plate_2.5mm_x1.dxf",
       "exports/cnc/clamp_plate_2.5mm_x1.dxf",
       "exports/cnc/top_deck_2.5mm_x1.dxf",
-      "exports/cnc/arm_front_7mm_x2.dxf",
-      "exports/cnc/arm_rear_7mm_x2.dxf",
+      "exports/cnc/arm_front_8mm_x2.dxf",
+      "exports/cnc/arm_rear_8mm_x2.dxf",
       "exports/cnc/bottom_plate_2.5mm_x1.step",
       "exports/cnc/clamp_plate_2.5mm_x1.step",
       "exports/cnc/top_deck_2.5mm_x1.step",
-      "exports/cnc/arm_front_7mm_x2.step",
-      "exports/cnc/arm_rear_7mm_x2.step"
+      "exports/cnc/arm_front_8mm_x2.step",
+      "exports/cnc/arm_rear_8mm_x2.step"
     ],
     "print": [
       "exports/print/3mf/fuselage_top.3mf",
@@ -134,7 +135,7 @@
     },
     {
       "slug": "vulcan",
-      "relation": "Armor Line sibling: same 306 mm true X and 7 mm arms"
+      "relation": "Armor Line sibling: same 306 mm true X"
     },
     {
       "slug": "mirage",
@@ -146,8 +147,8 @@
     }
   ],
   "verified": {
-    "checks": "38/38 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 32,
+    "checks": "40/40 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 43,
     "date": "2026-12-19"
   },
   "tags": [

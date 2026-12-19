@@ -10,41 +10,40 @@
   "engine": "standalone",
   "package": "comet",
   "cli": "comet",
-  "role": "7-inch teardrop monocoque, stretched X",
-  "summary": "A cobalt teardrop monocoque on one 6 mm carbon plate, arms included: cyan halo visor across the nose, rocket-nozzle tail, four TPU landing pods; analog VTX, one lollipop, 19-22 mm camera.",
+  "role": "7-inch teardrop speedster, stretched X",
+  "summary": "A cobalt teardrop speedster on an 8 mm unibody carbon plate with a bolted 2.5 mm root brace: cyan halo visor across the nose, rocket-nozzle tail, four low teardrop TPU landing pods; every printed part is screwed, pinned or trapped, and the arms ring at 254 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "A cobalt teardrop with a cyan halo and a rocket tail",
+  "tagline": "A cobalt teardrop speedster with a cyan halo and rocket tail",
   "highlights": [
-    "One 6 mm carbon plate, arms included: the 25 -> 14 mm taper holds 838 N up at the motor",
-    "Stretched X on a 306.9 mm wheelbase: 36.2 mm between prop tips",
-    "Cobalt teardrop monocoque, cyan halo visor across the nose, rocket-nozzle tail",
-    "Stands on four TPU landing pods, pocketed for the motor screws; the belly rides 12.2 mm up",
-    "29/29 skeleton checks, 12/12 printed parts (7/7 each), no clashes"
+    "One 8 mm unibody carbon plate with a bolted 2.5 mm root brace on a 306.9 mm stretched X (36.2 mm between prop tips)",
+    "First bending mode 254 Hz with all 92.1 g a motor pad carries (294 Hz with a motor and a prop only), against 115 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 68 fitted screws, 12 heat-set inserts and 16 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
+    "Cobalt teardrop shell clamping onto the carbon brace ears with six hull screws, bolted cyan halo visor across the nose, rocket-nozzle tail and four low teardrop TPU landing pods (12.2 mm belly clearance)",
+    "32/32 skeleton checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
-    "Wheelbase": "306.9 mm",
-    "Layout": "Stretched X",
-    "Props": "7\"",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Plate": "6 mm carbon, arms included",
-    "Deck": "2 mm carbon",
-    "Carbon mass": "184.4 g + 6.7 g standoffs",
-    "Printed shell": "12 parts, 22 pieces, <= 166.8 g solid",
+    "Wheelbase": "306.9 mm, stretched X",
+    "Props": "7\", 36.2 mm tip gap",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
+    "Plate": "8 mm carbon unibody, 28 -> 17 mm straight taper + 2.5 mm root brace",
+    "Arm first mode": "254 Hz with all the pad carries (294 Hz bare), target 250 Hz",
+    "Deck + stack": "2 mm carbon deck; 30.5 x 30.5 M3 stack",
+    "Video": "Analog VTX (Rush Tank Max Solo class), one raked SMA lollipop",
     "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope",
+    "Carbon mass": "293.8 g + 6.9 g standoffs",
+    "Printed shell": "12 parts, 22 pieces, <= 165.4 g solid",
+    "Hardware": "68 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 70.1 g",
     "Belly clearance": "12.2 mm"
   },
   "accent": "#1AD1F5",
   "materials": [
-    "Carbon fibre 6 mm plate",
-    "Carbon fibre 2 mm deck",
-    "Aluminium standoffs",
-    "PETG/ASA cobalt shells and arm fairings",
-    "PETG/ASA dark belly tub",
-    "PETG/ASA cyan tail unit and halo visor",
-    "TPU 95A cyan motor bumpers",
-    "TPU 95A dark landing pods, battery pad and camera shims"
+    "Carbon fibre 8 mm unibody main plate",
+    "Carbon fibre 2.5 mm root brace plate",
+    "Carbon fibre 2 mm top deck",
+    "Aluminium M3 standoffs (6)",
+    "PETG/ASA cobalt teardrop shell and arm fairings, dark belly tub, cyan tail unit and halo visor",
+    "TPU 95A cyan motor bumpers, dark teardrop landing pods, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
   ],
   "gallery": [
     {
@@ -64,20 +63,20 @@
       "caption": "From above: the stretched X under the teardrop body"
     },
     {
-      "file": "exports/renders/low.png",
-      "caption": "Low angle"
-    },
-    {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub and the four landing pods"
+      "caption": "From below: the belly window, the six hull screws and the four landing pods"
     },
     {
       "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the cobalt monocoque"
+      "caption": "Without the electronics: the cobalt teardrop speedster"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 6 mm carbon plate inside"
+      "caption": "Through the shell: the 8 mm unibody plate and 2.5 mm root brace inside"
+    },
+    {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in cyan, through the ghosted shell"
     },
     {
       "file": "exports/renders/tail.png",
@@ -85,37 +84,39 @@
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: the shells lifted off the plate"
+      "caption": "Exploded: the shells lifted off the unibody plate and root brace"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: one 6 mm plate, one 2 mm deck"
+      "caption": "The carbon skeleton: 8 mm unibody plate, 2.5 mm root brace, 2 mm deck"
     },
     {
-      "file": "exports/renders/accessories.png",
-      "caption": "Every printed part"
+      "file": "exports/renders/cut_sheet.png",
+      "caption": "The carbon cut sheet"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/main_plate_6mm_x1.dxf",
+      "exports/cnc/main_plate_8mm_x1.dxf",
+      "exports/cnc/brace_plate_2.5mm_x1.dxf",
       "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/main_plate_6mm_x1.step",
+      "exports/cnc/main_plate_8mm_x1.step",
+      "exports/cnc/brace_plate_2.5mm_x1.step",
       "exports/cnc/top_deck_2mm_x1.step"
     ],
     "print": [
-      "exports/print/3mf/arm_fairing.3mf",
-      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/fuselage_top.3mf",
       "exports/print/3mf/belly_tub.3mf",
+      "exports/print/3mf/tail_unit.3mf",
+      "exports/print/3mf/arm_fairing.3mf",
+      "exports/print/3mf/motor_pod.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/halo_visor.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
       "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/halo_visor.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/vtx_tray.3mf"
+      "exports/print/3mf/battery_pad.3mf"
     ],
     "assembly": [
       "exports/assembly/Comet-7inch.FCStd",
@@ -138,8 +139,8 @@
     }
   ],
   "verified": {
-    "checks": "29/29 frame checks, 12/12 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 18,
+    "checks": "32/32 frame checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 42,
     "date": "2026-12-19"
   },
   "tags": [

@@ -1,4 +1,5 @@
-"""Fastback's printed parts: the shell, the tail, arm fairings, motor bumpers, landing legs and the inner mounts."""
+"""Fastback's printed parts: the GT coupe shell, belly tub, rear wing, chin splitter, arm fairings,
+motor bumper collars, landing pods and the inner mounts."""
 
 from functools import lru_cache
 
@@ -8,30 +9,56 @@ from fastback import gear as G
 from fastback import geometry as GEO
 from fastback import params as P
 from fastback import shell as S
-from fastback.accessories.base import Accessory, box, check, cyl, disc, prism  # noqa: F401
+from fastback.accessories.base import N_CHECKS, Accessory, box, check, cyl, disc, prism  # noqa: F401
 from fastback.checks import overlap
+from fastback.hardware import SIZES
 
 FIRST = P.QUADS[0]
 REST = P.QUADS[1:]
+M2 = SIZES["M2"]
+CRADLE_T = 2.2  # the camera cradle's cheeks
+CRADLE_BOSS = 5.0  # height of the bosses its two base screws thread into
+PILOT = 4.0  # depth of an M2 pilot
+
+
+def cradle_cheek() -> float:
+    """Outer face of a cradle cheek: where the heads of the camera's two pivot screws sit."""
+    return G.CAMERA[0] / 2 + 0.35 + CRADLE_T
 
 
 def _camera_cradle() -> list[Accessory]:
     in_w = G.CAMERA[0] / 2 + 0.35
-    t = 2.2
+    t = CRADLE_T
     z0 = P.Z_ARM
     part = box(-(in_w + t), 46.0, z0, in_w + t, 54.0, z0 + 2.2)
     top = G.CAM_PIVOT[2] + 3.2
     for sx in (1, -1):
         lo, hi = sorted((sx * in_w, sx * (in_w + t)))
         part = part + box(lo, 48.0, z0, hi, 58.0, top)
-    part = part - Pos(0, G.CAM_PIVOT[1], G.CAM_PIVOT[2]) * Cylinder(P.D_M2 / 2, 2 * (in_w + t + 2), rotation=(0, 90, 0))
     for xy in P.CRADLE_HOLES:
-        part = part - cyl(*xy, z0 - 1, z0 + 4, 1.8)
+        part = part + cyl(*xy, z0, z0 + CRADLE_BOSS, 6.0)
+    part = part - Pos(0, G.CAM_PIVOT[1], G.CAM_PIVOT[2]) * Cylinder(
+        M2.clear / 2, 2 * (in_w + t + 2), rotation=(0, 90, 0)
+    )
+    for xy in P.CRADLE_HOLES:
+        part = part - cyl(*xy, z0 - 1, z0 + PILOT, M2.pilot[0])
     shim_t = (G.CAMERA[0] - 19.0) / 2
     shim = box(in_w - shim_t, 49.0, z0 + 3.0, in_w, 57.0, top)
-    shim = shim - Pos(0, G.CAM_PIVOT[1], G.CAM_PIVOT[2]) * Cylinder(P.D_M2 / 2 + 0.2, 40, rotation=(0, 90, 0))
+    shim = shim - Pos(0, G.CAM_PIVOT[1], G.CAM_PIVOT[2]) * Cylinder(M2.clear / 2 + 0.15, 40, rotation=(0, 90, 0))
     return [
-        Accessory("camera_cradle", "Camera cradle", part, holds=("camera",), bridges=15.0, overhang=15.0, color="soft"),
+        Accessory(
+            "camera_cradle",
+            "Camera cradle",
+            part,
+            holds=("camera",),
+            bridges=15.0,
+            overhang=15.0,
+            color="soft",
+            hardware="2x M2 x 6 from below through the bottom plate into its bosses; 2x M2 x 6 through the cheeks "
+            "into the camera's pivot threads",
+            notes="screw it down before the top shell goes on. The camera goes in last, through the nose window; its "
+            "pivot screws go in through the ports in the hull's flanks, so the tilt can be set with the shell on",
+        ),
         Accessory(
             "camera_shim",
             "Shim for a 19 mm camera",
@@ -42,37 +69,59 @@ def _camera_cradle() -> list[Accessory]:
             color="soft",
             in_assembly=False,
             holds=("camera",),
+            hardware="the camera's pivot screw passes through it",
+            notes="only for a 19 mm camera: one each side, inside the cradle's cheeks",
         ),
     ]
 
 
 def _vtx_tray() -> Accessory:
     vx, vy, _vh = G.VTX
-    wall, base, h = 1.6, 1.5, 6.0
+    wall, base, h = 1.6, G.VTX_TRAY_BASE, 6.0
     x0, x1 = -vx / 2 - 0.3 - wall, vx / 2 + 0.3 + wall
     y0, y1 = P.VTX_Y - vy / 2 - 0.3 - wall, P.VTX_Y + vy / 2 + 0.3 + wall
     z0 = P.Z_ARM
     out = box(x0, y0, z0, x1, y1, z0 + base + h) - box(
         x0 + wall, y0 + wall, z0 + base, x1 - wall, y1 - wall, z0 + base + h + 1
     )
-    for xy in P.VTX_TRAY_HOLES:
-        out = out + cyl(*xy, z0, z0 + base, 5.4) - cyl(*xy, z0 - 1, z0 + base + 1, 1.8)
-    out = out - box(-6.0, P.VTX_Y - 12.0, z0 - 1, 6.0, P.VTX_Y + 12.0, z0 + base + 1)
+    for xy in P.VTX_TRAY_HOLES:  # pilots right through the floor: the screws stop 0.1 mm short of the VTX
+        out = out - cyl(*xy, z0 - 1, z0 + base + 1, M2.pilot[0])
+    out = out - box(-5.0, P.VTX_Y - 12.0, z0 - 1, 5.0, P.VTX_Y + 12.0, z0 + base + 1)
     out = out - box(-6.0, y0 - 1, z0 + base, 6.0, y0 + wall + 1, z0 + base + h + 1)
     out = out - S.carbon_room()
-    return Accessory("vtx_tray", "VTX tray", out, holds=("vtx",), color="soft", bridges=25.0, overhang=15.0)
+    return Accessory(
+        "vtx_tray",
+        "VTX tray",
+        out,
+        holds=("vtx",),
+        before=("top_deck",),
+        color="soft",
+        bridges=25.0,
+        overhang=15.0,
+        hardware="4x M2 x 6 from below through the bottom plate, self-tapping into its 3.6 mm floor",
+        notes="sized for a 25 x 41 x 12 mm VTX envelope (Rush Tank Max Solo class): test-fit yours",
+    )
 
 
 def _cap_cradle() -> Accessory:
     d, _length, y = G.CAP
     z0, zc = P.Z_FLOOR, G.CAP_Z + d / 2
-    part = box(-8.0, y - 7.8, z0, 8.0, y + 7.8, zc - 1.6)
+    part = box(-9.0, y - 7.8, z0, 9.0, y + 7.8, zc - 1.6)
     part = part - Pos(0, y, zc) * Cylinder(d / 2 + 0.2, 20.0, rotation=(0, 90, 0))
     part = part - box(-1.8, y - 9.0, z0 + 1.0, 1.8, y + 9.0, z0 + 2.5)
     for xy in P.CAP_HOLES:
-        part = part - cyl(*xy, z0 - 1, z0 + 3.0, 1.8)
+        part = part - cyl(*xy, z0 - 1, z0 + 3.9, M2.pilot[0])
     return Accessory(
-        "cap_cradle", "Capacitor cradle", part, holds=("capacitor",), color="soft", bridges=60.0, overhang=60.0
+        "cap_cradle",
+        "Capacitor cradle",
+        part,
+        holds=("capacitor",),
+        before=("top_deck", "esc", "fc", "rx"),
+        color="soft",
+        bridges=60.0,
+        overhang=60.0,
+        hardware="4x M2 x 16 from below through the bottom plate, the front arm roots and the clamp plate; one zip "
+        "tie through the tunnel under the capacitor",
     )
 
 
@@ -90,9 +139,18 @@ def _battery_pad() -> Accessory:
             P.STRAP_Y + length / 2 + 0.8,
         )
     grip = prism(region, P.Z_TOP, P.Z_TOP + G.PAD_T)
-    for xy in P.STANDOFFS:
-        grip = grip - prism(disc(xy, 6.4), P.Z_TOP - 1, P.Z_TOP + 1.6)
-    return Accessory("battery_pad", "Battery pad", grip, bed=(0, 0, 1), material="TPU 95A", color="soft")
+    for xy in P.STANDOFFS:  # right through: the deck screws stay reachable with the pad glued down
+        grip = grip - prism(disc(xy, 6.6), P.Z_TOP - 1, P.Z_TOP + G.PAD_T + 1)
+    return Accessory(
+        "battery_pad",
+        "Battery pad",
+        grip,
+        bed=(0, 0, 1),
+        material="TPU 95A",
+        color="soft",
+        hardware="contact adhesive or 3M VHB to the top deck",
+        notes="glue to the top deck; its holes leave the deck screws reachable, the strap slots stay open",
+    )
 
 
 @lru_cache(maxsize=1)
@@ -103,79 +161,105 @@ def build_all() -> tuple[Accessory, ...]:
             "Upper fuselage",
             S.fuselage_top(),
             color="shell",
-            notes="prints standing on its bottom rim, the waist seam",
+            before=("camera",),
             bridges=2800.0,
-            overhang=520.0,
+            overhang=600.0,
             thin_share=0.09,
+            hardware="8x M3 heat-set inserts (six in its lugs, pressed in from the split; two in the nose wall)",
+            notes="lowered over the finished frame; it sits on the four clamp-plate ears, and the six hull screws "
+            "through the belly's lugs pull it down onto them. Two more inserts in the nose wall carry the "
+            "chin splitter",
         ),
         Accessory(
             "belly_tub",
             "Belly tub",
             S.belly_tub(),
             bed=(0, 0, -1),
-            notes="prints sole-down; wraps the bottom carbon plate",
+            mount=(0, 0, 1),
             color="dark",
             bridges=1500.0,
             overhang=180.0,
             thin_share=0.09,
+            hardware="6x M3 x 10 socket head up through its counterbored lugs into the top shell's inserts",
+            notes="goes on from below, last; it bears on the underside of the bottom plate's ears. Every other "
+            "screw under the bottom plate stays reachable through its window, except the four inner arm bolts",
         ),
         Accessory(
             "tail_unit",
             "Rear wing (SMA turret)",
             S.tail_unit(),
-            notes="the rear wing on twin pylons with end plates; the SMA turret in the middle, raked 35 deg",
             color="accent",
             holds=("lollipop",),
             bridges=1600.0,
             overhang=520.0,
             thin_share=0.08,
+            hardware="2x M3 x 10 button head through its lugs and the deck into the rear standoffs",
+            notes="twin-pylon GT rear wing with end plates and central SMA turret raked 35 deg; its two lugs sit "
+            "on the deck over the rear standoffs, well ahead of the pylons",
         ),
         Accessory(
             "arm_fairing",
             "Arm fairing",
             S.arm_fairing(FIRST),
+            bed=(0, 0, 1),
             qty=4,
             instances=tuple(S.arm_fairing(q) for q in REST),
+            tags=P.QUADS,
             color="accent",
-            notes="covers the 6 mm arm and hides the motor wires in its channel",
-            bridges=2200.0,
-            overhang=140.0,
+            bridges=40.0,
+            overhang=60.0,
             thin_share=0.08,
+            hardware="1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm",
+            notes="printed roof down. It drops over the 8 mm arm between the clamp ear and the motor collar and "
+            "sits on the arm's top face; the pin under the arm keeps it there. Motor wires run in its tunnel",
         ),
         Accessory(
             "motor_pod",
-            "Motor bumper",
+            "Motor bumper collar",
             S.motor_pod(FIRST),
             qty=4,
             instances=tuple(S.motor_pod(q) for q in REST),
+            tags=P.QUADS,
             material="TPU 95A",
             color="dark",
             bridges=260.0,
             overhang=60.0,
             thin_share=0.06,
+            hardware="2x M3 x 14 button head with washers, down through its ears and the pod's into nyloc nuts",
+            notes="goes over the motor pad from above; with the landing pod below it clamps the pad. Snug the "
+            "bolts, do not crush the TPU",
         ),
         Accessory(
             "landing_leg",
             "Landing pod",
             S.landing_leg(FIRST),
-            bed=(0, 0, -1),
-            notes="a turned TPU pod under each motor; holds the belly 12.4 mm off the ground",
+            bed=(0, 0, 1),
+            mount=(0, 0, 1),
             qty=4,
             instances=tuple(S.landing_leg(q) for q in REST),
+            tags=P.QUADS,
             material="TPU 95A",
             color="soft",
             bridges=180.0,
-            overhang=120.0,
+            overhang=240.0,
             thin_share=0.06,
+            hardware="2x M3 nyloc nuts in the hexagonal pockets under its ears",
+            notes="printed flange down; holds the belly 12.4 mm off the ground. Four blind pockets in the flange "
+            "clear the heads of the motor's M3 screws (16 x 16 and 19 x 19): the motor screws go in first, and "
+            "the pod comes off to reach them",
         ),
         Accessory(
             "front_splitter",
             "Front splitter",
             S.front_splitter(),
-            notes="the chin splitter ahead of the nose, clear of the shell and the belly",
+            bed=(0, 0, -1),
+            mount=(0, -1, 0),
             color="accent",
             bridges=120.0,
             overhang=120.0,
+            hardware="2x M3 x 8 button head with washers through its chin wall into the inserts in the nose wall",
+            notes="the pearl-silver GT chin splitter ahead of the nose, bolted straight into the top shell's nose "
+            "wall; clear of the belly and the carbon",
         ),
         *_camera_cradle(),
         _vtx_tray(),
@@ -191,13 +275,19 @@ def assembly() -> list[Accessory]:
     return [a for a in build_all() if a.in_assembly]
 
 
+def placed(everything: bool = False) -> dict:
+    """Every printed piece in its place, by name (see Accessory.placed)."""
+    out = {}
+    for a in build_all() if everything else assembly():
+        out.update(a.placed())
+    return out
+
+
 def clashes() -> list:
-    placed = []
-    for a in assembly():
-        placed += [(a.name if i == 0 else f"{a.name}#{i + 1}", p) for i, p in enumerate((a.part, *a.instances))]
+    pieces = list(placed().items())
     return [
         [na, nb, round(v, 2)]
-        for i, (na, pa) in enumerate(placed)
-        for nb, pb in placed[i + 1 :]
+        for i, (na, pa) in enumerate(pieces)
+        for nb, pb in pieces[i + 1 :]
         if (v := overlap(pa, pb)) > 1e-3
     ]

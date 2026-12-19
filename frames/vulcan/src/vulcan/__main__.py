@@ -5,9 +5,12 @@ import sys
 
 def check() -> bool:
     from vulcan import accessories as ACC
+    from vulcan import fastening as F
     from vulcan.checks import frame_checks, report, skin_checks
 
+    print("-- the carbon skeleton")
     ok = report(frame_checks())
+    print("-- the printed parts")
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)
@@ -18,8 +21,11 @@ def check() -> bool:
             print(f"    FAIL {r[0]}: {r[2]}")
     clashes = ACC.clashes()
     print("printed parts clash:", clashes or "none")
+    print("-- the fastening")
+    fast = report(F.fastening_checks())
+    print("-- the aircraft")
     skin = report(skin_checks())
-    return ok and not bad and not clashes and skin
+    return ok and not bad and not clashes and fast and skin
 
 
 def main() -> int:

@@ -1,10 +1,17 @@
 layout: deadcat, wheelbase: 304.6 mm, min prop tip gap: 29.6 mm
 body clearance (nearest prop disc to the fuselage): 3.5 mm
+target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
 
-arm, clamp to motor                          g   k up  k side   F up  F side  f1 Hz
------------------------------------------------------------------------------------
-uniform 14 mm, 6 mm                       13.6   39.5   214.9    481    1123    124
-uniform 18 mm, 6 mm                       17.5   50.7   456.6    619    1856    139
-uniform 25 mm, 6 mm                       24.4   70.5  1223.4    859    3580    162
-taper 25 -> 15 mm, 5 mm                   13.8   30.9   402.6    597    1793    109
-taper 25 -> 15 mm, 6 mm (Hawk)            16.6   53.4   483.1    859    2152    143
+on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.6 g, ski (TPU, solid) 9.3 g, screws, nuts, washers 7.1 g = 93.9 g; along the arm: fairing and pin 11.2 g
+
+arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
+-----------------------------------------------------------------------------------------------------------
+v1.1 as published: 6 mm, bare 62 g tip        16.6   62.0   53.4   483.1    859    3580    144   139    218
+v1.1 with what its pad carried                16.6   90.5   53.4   483.1    859    3580    119   137    197
+  + 8 mm thick                                22.1   93.9  126.5   644.1   1527    4773    178   209    276
+  + ears and a bolt at u = 67                 16.7   93.9  174.9   704.2   1288    2779    210   246    293
+  + straight taper 28 -> 17 mm (Hawk)         23.2   93.9  254.5  2069.2   1852    5741    252   295    361
+
+f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
+
+reached: 252 Hz with the 93.9 g the pad carries (295 Hz with a motor and a prop only), twisting 361 Hz; target 250 Hz, prop band 110-190 Hz

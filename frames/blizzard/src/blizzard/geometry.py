@@ -1,4 +1,4 @@
-"""Carbon skeleton of Blizzard 7-inch: bottom plate, four 6 mm replaceable arms, clamp plate, top deck and standoffs."""
+"""Carbon skeleton of Blizzard 7": bottom plate, four 8 mm replaceable arms, clamp plate, top deck and standoffs."""
 
 from dataclasses import dataclass
 from functools import lru_cache
@@ -72,14 +72,23 @@ def prism(face, z0: float, z1: float) -> Part:
     return Pos(0, 0, z0) * extrude(face, amount=z1 - z0)
 
 
+def ears() -> Sketch:
+    """The plates' reach along each arm, from inside the body out to the ears' tips: the arm's own planform."""
+    out = None
+    for q in P.QUADS:
+        ear = arm_strip(q, P.U_HULL - 14.0, P.U_CLAMP)
+        out = ear if out is None else out + ear
+    return out
+
+
 @lru_cache
 def body_outline() -> Sketch:
-    return soften(poly(whole(P.BODY_HALF)), P.BODY_ROUND)
+    return soften(poly(whole(P.BODY_HALF)) + ears(), P.BODY_ROUND)
 
 
 @lru_cache
 def clamp_outline() -> Sketch:
-    return soften(poly(whole(P.CLAMP_HALF)), P.BODY_ROUND)
+    return soften(poly(whole(P.CLAMP_HALF)) + ears(), P.BODY_ROUND)
 
 
 @lru_cache
@@ -88,7 +97,8 @@ def deck_outline() -> Sketch:
 
 
 def arm_strip(quad: str, u0: float, u1: float, grow: float = 0.0, steps: int = 16) -> Sketch:
-    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in (P.U_CLAMP,) if u0 < u < u1})
+    knees = (P.U_CLAMP, P.U_MOTOR - P.U_PAD)
+    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in knees if u0 < u < u1})
     left = [P.on_arm(quad, u, P.arm_width(u) / 2 + grow) for u in us]
     right = [P.on_arm(quad, u, -(P.arm_width(u) / 2 + grow)) for u in reversed(us)]
     return poly(left + right)
@@ -111,7 +121,8 @@ def stack_holes() -> list[tuple[float, float]]:
 
 
 def arm_bolts() -> list[tuple[float, float]]:
-    return [P.on_arm(q, P.U_BOLT) for q in P.QUADS]
+    """Two clamp bolts per arm besides its stack bolt: one inside the hull, one out in the ears."""
+    return [P.on_arm(q, u) for q in P.QUADS for u in (P.U_BOLT, P.U_BOLT2)]
 
 
 def clamp_bolts() -> list[tuple[float, float]]:
@@ -120,34 +131,55 @@ def clamp_bolts() -> list[tuple[float, float]]:
 
 def motor_holes(quad: str) -> list[tuple[float, float]]:
     out = []
+    u_m = P.arm_len(quad)
     for size in P.MOTOR_HOLES:
         h = size / 2
-        out += [P.on_arm(quad, P.U_MOTOR + a * h, b * h) for a in (1, -1) for b in (1, -1)]
+        out += [P.on_arm(quad, u_m + a * h, b * h) for a in (1, -1) for b in (1, -1)]
     return out
 
 
 def motor_slots(quad: str) -> list[Sketch]:
     a, b = (s / 2 for s in P.MOTOR_HOLES)
+    u_m = P.arm_len(quad)
     return [
-        slot(P.on_arm(quad, P.U_MOTOR + sa * a, sb * a), P.on_arm(quad, P.U_MOTOR + sa * b, sb * b), P.D_M3)
+        slot(P.on_arm(quad, u_m + sa * a, sb * a), P.on_arm(quad, u_m + sa * b, sb * b), P.D_M3)
         for sa in (1, -1)
         for sb in (1, -1)
     ]
 
 
+def standoff(h: float) -> Part:
+    return Cylinder(P.STANDOFF_D / 2, h, align=MIN_Z) - Cylinder(1.25, h, align=MIN_Z)
+
+
 @lru_cache
 def arm(quad: str) -> Plate:
     root = clamp_outline() & quadrant(quad)
-    face = root + (arm_strip(quad, 0.0, P.U_MOTOR) & quadrant(quad)) + disc(P.MOTORS[quad], P.PAD_D)
+    u_m = P.arm_len(quad)
+    face = root + (arm_strip(quad, 0.0, u_m) & quadrant(quad)) + disc(P.MOTORS[quad], P.PAD_D)
     face = soften(face, 1.8)
     for xy in clamp_bolts():
         if in_quad(quad, xy):
             face -= disc(xy, P.D_M3)
+    for xy in P.CAP_HOLES:
+        if in_quad(quad, xy):
+            face -= disc(xy, P.D_M2)
     face -= disc(P.MOTORS[quad], P.MOTOR_BORE)
     for sl in motor_slots(quad):
         face -= sl
-    # a front arm and a rear arm differ at the root (the clamp plate reaches 38.5 mm forward but only 35.5 mm
-    # back), so each is cut twice; the left-hand arms are the same plates turned over
+    # lightening where the root carries nothing: the wire well at the centre, and the corner beside the hull's
+    # flank, off the line of the three clamp bolts
+    sx, sy = P.sign(quad)
+    face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
+    face -= slot((sx * 21.0, sy * 7.5), (sx * 27.0, sy * 7.5), 8.0)
+    if not any(in_quad(quad, xy) for xy in P.CAP_HOLES):  # the other corner, where no cradle screw passes
+        face -= slot((sx * 7.5, sy * 21.0), (sx * 7.5, sy * 27.0), 8.0)
+    r, d = P.PAD_WINDOWS  # carbon the motor does not need, right where mass costs the most
+    for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        face -= disc(P.on_arm(quad, u_m + a * r, b * r), d)
+    # a front arm and a rear arm differ at the root (the clamp plate reaches 40.5 mm forward but only 35.5 mm
+    # back, and only the front roots carry the capacitor cradle's screw holes), so each is cut twice; the
+    # left-hand arms are the same plates turned over
     return Plate(f"arm_{quad}", face, P.T_ARM, P.Z_ARM, count=2)
 
 
@@ -156,7 +188,7 @@ def bottom_plate() -> Plate:
     face = body_outline()
     for xy in clamp_bolts() + list(P.REAR_STANDOFFS):
         face -= disc(xy, P.D_M3)
-    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.FIN_HOLES):
+    for xy in list(P.VTX_TRAY_HOLES) + list(P.CRADLE_HOLES) + list(P.CAP_HOLES):
         face -= disc(xy, P.D_M2)
     # lightening and VTX cooling slots (all >= 3 mm clear of every bolt)
     face -= soften(rect(-8.5, -8.5, 8.5, 8.5), 3.0)
@@ -190,10 +222,6 @@ def top_deck() -> Plate:
         )
     face -= slot((0.0, -34.0), (0.0, 12.0), 10.0)
     return Plate("top_deck", face, P.T_DECK, P.Z_DECK)
-
-
-def standoff(h: float) -> Part:
-    return Cylinder(P.STANDOFF_D / 2, h, align=MIN_Z) - Cylinder(1.25, h, align=MIN_Z)
 
 
 @lru_cache

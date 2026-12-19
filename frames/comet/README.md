@@ -1,77 +1,180 @@
 # Comet 7"
 
-**A 7-inch speedster that took "aerodynamic" personally: a cobalt teardrop monocoque, a cyan halo across the
-nose, a rocket nozzle on the tail, all on one slab of 6 mm carbon that is the body and the arms at once.**
+**A 7-inch speedster that took "aerodynamic" personally: a cobalt teardrop shell, a cyan halo visor across
+the nose, a rocket nozzle on the tail, all on an 8 mm unibody carbon plate stiffened by a bolted 2.5 mm
+root brace. In v1.2 every printed piece is screwed, pinned or trapped, and the arms stopped ringing in the
+props' band.**
 
 ![Comet 7", assembled, from the front](exports/renders/hero.png)
 
-Comet is the streamliner of the frameworx **Armor Line**: ten durable 7-inch frames that share one engine template and
-wear very different printed armor. Most of the line clamps replaceable arms in a carbon sandwich; Comet, with
-[Eagle 7"](../eagle/) and [Valkyrie 7"](../valkyrie/), is one of the three **unibody** members. Its arms are
-not bolted on. They are the plate. Every check passes: skeleton **29/29**, printed parts **12/12** (each
-**7/7**), no clashes between printed parts, stance **1/1**. Tests: **18 passed**.
+Comet is the streamliner of the frameworx **Armor Line**: a Cobalt Teardrop Speedster on a 306.9 mm
+stretched X. Unlike the sandwich frames of the line, Comet — along with [Eagle 7"](../eagle/) and
+[Valkyrie 7"](../valkyrie/) — keeps a **unibody** main plate whose four arms are cut from the same slab of
+8 mm carbon, backed over the centre and arm roots by a bolted 2.5 mm carbon brace plate. Every check passes:
+skeleton **32/32**, printed parts **12/12** (each **10/10**), fastening **11/11**, aircraft **2/2**, no
+clashes between printed parts. Tests: **42 passed**.
 
 ## At a glance
 
 | | |
 |---|---|
-| Class | 7" long range, teardrop monocoque, part of the Armor Line |
+| Class | 7" long range, Cobalt Teardrop Speedster, part of the Armor Line |
 | Layout | stretched X: motors at ±107 mm across, ±110 mm fore and aft |
 | Wheelbase | 306.9 mm, motor to motor across the diagonal |
 | Props | 7" (177.8 mm), 36.2 mm between tips, skeleton 2.5 mm outside every disc |
-| Motors | 2806.5 / 2807 (34 mm bell), one slot per bolt takes 16 × 16 and 19 × 19 M3 |
+| Motors | 2806.5 / 2807 (34 mm bell), one slot per corner takes 16 × 16 and 19 × 19 M3, on M3 × 12 |
 | Stack | 30.5 × 30.5 M3 (sized for a 42 × 40 FC over a 46 × 44.5 4-in-1 ESC) |
-| Skeleton | one 6 mm carbon plate (body, four tapered arms, 38 mm motor pads) + a 2 mm deck on six standoffs |
-| Arms | fully stressed taper, 25 mm at the body to 14 mm at the motor, 838 N up at the tip |
-| Carbon mass | 184.4 g carbon (plate 173.3 + deck 11.1) + 6.7 g aluminium standoffs |
-| Printed shell | 12 part designs, 22 pieces (20 in the assembly), ≤ 166.8 g if printed solid |
+| Skeleton | 8 mm unibody carbon main plate + 2.5 mm carbon root brace plate + 2 mm top deck on six M3 standoffs |
+| Arms | 28 mm under the brace ear, straight taper to 17 mm at the motor pad |
+| Arm first mode | **254 Hz** with all 92.1 g a pad carries (294 Hz with a motor and a prop only); target 250 Hz |
+| Carbon mass | 293.8 g carbon (main plate 248.03 + root brace 34.65 + deck 11.12) + 6.9 g aluminium standoffs |
+| Printed shell | 12 part designs, 22 pieces (20 in the assembly), ≤ 165.4 g if printed solid |
+| Hardware | 68 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 10 washers: 70.1 g |
 | Video | analog VTX in the tail bay (Rush Tank Max Solo class), **one** SMA, **one** lollipop antenna |
-| Camera | analog 19-22 mm in the nose, 20-45° tilt |
-| Battery | on the deck: 6S LiPo or 6S2P 21700 Li-ion (45 × 85 × 45 envelope) |
-| Stance | four TPU landing pods; the belly rides 12.2 mm above the ground |
-| Checks | skeleton 29/29, printed parts 12/12 (7/7 each), no clashes, stance 1/1, pytest 18 passed |
+| Camera | analog 19-22 mm in the nose, 20-45° tilt, above the cyan halo visor |
+| Battery | on the deck: 6S LiPo or 6S2P 21700 Li-ion (45 × 85 × 45 envelope), one strap |
+| Stance | four low teardrop TPU landing pods; the belly rides 12.2 mm above the ground |
+| Checks | skeleton 32/32, printed parts 12/12 (10/10 each), fastening 11/11, aircraft 2/2, pytest 42 passed |
+
+## What changed in v1.2, and why
+
+v1.1 was honest about its biggest gaps: no fasteners for the shell, fairings, visor or landing pods, two
+unused tail holes in the carbon, and a 6 mm arm that rang inside the props' cruise band. v1.2 fixes all of
+them in the model, not in the prose.
+
+**1. Every printed piece is fastened and checked.** Every screw, insert, nut, washer, trapped body and
+glued face is declared in `src/comet/fastening.py`, and `comet check` proves on the solids that each screw
+has its hole, thread, length, head seat, head room and straight driver path. The two spare tail holes are
+gone: every hole cut in carbon matches a declared screw.
+
+**2. The motor screws are full screws.** All 32 positions across the 16 × 16 and 19 × 19 slots are checked
+as M3 × 12 socket head screws (one 16-screw set is bought). Each low teardrop landing pod carries four
+blind screw-head pockets on top and unbolts cleanly to reach the motor screws.
+
+**3. The arms clear the props' cruise band.** v1.1 cut a 6 mm unibody plate with a 25 -> 14 mm taper:
+138 Hz with a bare 62 g tip, and 115 Hz once the landing pod, collar and pad carbon were counted — dead
+inside the 110-190 Hz once-per-revolution band of a 7" prop. Going to an 8 mm unibody plate, adding a
+bolted 2.5 mm root brace plate with ears out to u = 81 mm (outer bolt at u = 75 mm), widening to a 28 ->
+17 mm straight taper, and cutting four 8 mm lightening windows in each motor pad takes the first bending
+mode to **254 Hz** with all 92.1 g the pad carries (**294 Hz** bare, twisting **379 Hz**).
+
+**4. Unified strict checks.** Every printed part now passes 10/10 checks (including mounting direction,
+rotational identity across copies, and a proven load path to carbon), skeleton checks cover electronics
+against each other, and fastening adds 11 checks of its own.
 
 ## What it is
 
-- Layout **stretched X**, wheelbase **306.9 mm**, props **7"** (the tightest tip gap is **36.2 mm**, across the
-  front and across the rear), motors **2806.5 / 2807** on M3 slots for 16 × 16 and 19 × 19.
-- Skeleton: a monolithic **6 mm** plate (the body, four tapered arms and the motor pads in one piece) plus a
-  **2 mm** deck on **six M3 standoffs**: four through the 30.5 stack and two either side of the VTX,
-  28 mm tall.
-- Arm strength (Euler-Bernoulli beam, E = 60 GPa, 600 MPa): **838 N** up and **1958 N** sideways at the motor,
-  **48.6 N/mm** stiffness, a first bending mode at **137 Hz**, for **16.4 g** of free arm.
+- Layout **stretched X**, wheelbase **306.9 mm**, props **7"** (the tightest tip gap is **36.2 mm**, across
+  the front and across the rear), motors **2806.5 / 2807** on M3 slots for 16 × 16 and 19 × 19.
+- Skeleton: a monolithic **8 mm** unibody carbon plate (body, four tapered arms and lightened 38 mm motor
+  pads in one piece), a bolted **2.5 mm** carbon root brace plate covering the centre and extending out
+  along each arm in a clamp ear, and a **2 mm** top deck on **six M3 standoffs** (four on the 30.5 stack
+  atop the brace plate, 28 mm tall, and two rear standoffs on the main plate either side of the VTX,
+  30.5 mm tall).
 - Inside: a 30.5 stack (ESC 46 × 44.5 + FC 42 × 40), an ELRS receiver, a Rush Tank Max Solo class VTX in a
-  printed tray in the tail bay, a **19-22 mm** camera (20-45° tilt; TPU shims for a 19 mm camera are in the kit),
-  a Ø13 × 27 capacitor, a **SMA lollipop** that stays clear of every prop disc, and the battery on the deck.
-- The shell is printed. It parts on the plate's mid-plane (Z = 3 mm): the top shell comes down to it, the belly
-  tub comes up to it, and the carbon's edge disappears between them.
+  printed tray in the tail bay, a **19-22 mm** camera (20-45° tilt; TPU shims for a 19 mm camera are in the
+  kit), a Ø13 × 27 capacitor across the front of the stack, **one** SMA lollipop clear of every prop disc,
+  and the battery on the deck. No GPS and no action-camera mount: Comet keeps both off.
+- The printed shell parts on the main plate's mid-plane (Z = 4.0 mm): the cobalt top shell lowers over the
+  frame onto the brace ears, the dark belly tub comes up from below against the plate's underside, and six
+  M3 × 10 screws pinch the clamshell onto the carbon.
+
+## How it is held together
+
+Three kinds of joint, each checked on the solids:
+
+- **Screws.** 84 positions are declared (68 are fitted: both motor bolt patterns are checked and one set is
+  bought). Screws into plastic go into 4 mm M3 heat-set inserts with 1.5 mm of wall round the bore, or
+  self-tap (M2) into 1.8 mm pilots with at least 3 mm of thread. Screws into metal go into aluminium
+  standoffs or M3 nyloc nuts.
+- **Trapped parts.** Every trapped assembly is shaken ±0.6 mm along all three axes and must hit carbon (or
+  its stop) in all six directions (9 captures total).
+- **One glued face:** the TPU battery pad on the top deck, 2696 mm² of contact.
+
+| Part | What holds it | Load path to the carbon |
+|---|---|---|
+| `fuselage_top` | 8x M3 heat-set inserts (six in its lugs, pressed in from the split; two in the nose wall) | hull clamshell > main_plate |
+| `belly_tub` | 6x M3 x 10 socket head up through its counterbored lugs into the top shell's inserts | hull clamshell > main_plate |
+| `tail_unit` | 2x M3 x 10 button head through its lugs and the deck into the rear standoffs; SMA bulkhead through its raked 6.6 mm bore | tail/deck_0 > top_deck |
+| `arm_fairing` | 1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm | fairing seat front_right > main_plate |
+| `motor_pod` | 2x M3 x 14 button head with washers, down through its ears and the pod's into nyloc nuts | pad clamp front_right > main_plate |
+| `landing_leg` | 2x M3 nyloc nuts in the hexagonal pockets under its ears | pad clamp front_right > main_plate |
+| `halo_visor` | 2x M3 x 8 button head with washers, sunk in front counterbores, into the inserts in the nose wall | visor/0 > fuselage_top > hull clamshell > main_plate |
+| `camera_cradle` | 2x M2 x 12 from below through the main plate into its bosses; 2x M2 x 6 through the cheeks into the camera's pivot threads | cradle/base_0 > main_plate |
+| `camera_shim` | the camera's pivot screw passes through it | cradle/pivot_right > camera_cradle > cradle/base_0 > main_plate |
+| `vtx_tray` | 4x M2 x 12 from below through the main plate, self-tapping into its 4.2 mm floor | vtx/0 > main_plate |
+| `cap_cradle` | 4x M2 x 14 from below through the main plate and the brace plate; one zip tie through the tunnel under the capacitor | cap/0 > main_plate |
+| `battery_pad` | contact adhesive or 3M VHB to the top deck | pad glued to the deck > top_deck |
+
+How the joints work:
+
+- **Clamshell on the brace ears.** The top shell sits flush on the four brace-plate ears at Z = 10.5 mm; the
+  belly tub bears flush on the main plate's underside at Z = 0. Six M3 × 10 socket heads up through
+  counterbored lugs outside the belly's wall pull both halves tight onto the carbon.
+- **Bolted halo visor.** Two M3 × 8 button-head screws with washers sit recessed in front counterbores of
+  the cyan visor bar and thread into heat-set inserts in the top shell's 5.2 mm nose wall, cleanly above
+  the 8 mm plate and below the camera's field of view.
+- **Pinned arm fairings.** Each streamlined fairing prints roof-down, drops over the arm between the brace
+  ear tip and the motor collar, rests on the arm's top face either side of its wire tunnel, and is retained
+  by one M3 × 30 cross pin under the arm into an insert in its boss. Motor wires enter the hull through a
+  9 × 5 mm port above each brace ear.
+- **Clamped motor pads.** Each cyan TPU motor collar lips over the 38 mm pad from above; the low teardrop
+  TPU landing pod meets it from below; two M3 × 14 bolts with washers through ears either side of the pad
+  thread into M3 nyloc nuts in hexagonal pockets under the landing pod.
+- **Camera access with the shell on.** The camera loads last through the nose window; its two M2 × 6 pivot
+  screws go in through 5 mm ports in both flanks.
+
+![Every screw, in cyan, through the ghosted shell](exports/renders/fastening.png)
+
+### Hardware list (from `exports/manifest.json`)
+
+| Item | Qty | Mass, g | Where |
+|---|---:|---:|---|
+| M2 x 6 socket head screw | 2 | 0.5 | cradle |
+| M2 x 12 pan head screw | 6 | 2.2 | cradle, vtx |
+| M2 x 14 pan head screw | 4 | 1.6 | cap |
+| M3 x 6 button head screw | 4 | 2.1 | deck |
+| M3 x 8 button head screw | 2 | 1.2 | visor |
+| M3 x 10 button head screw | 2 | 1.4 | tail |
+| M3 x 10 socket head screw | 6 | 5.2 | hull |
+| M3 x 12 button head screw | 2 | 1.6 | frame |
+| M3 x 12 socket head screw | 16 | 15.5 | motor |
+| M3 x 14 button head screw | 12 | 10.6 | frame, pod |
+| M3 x 16 button head screw | 8 | 7.8 | frame |
+| M3 x 30 button head screw | 4 | 6.5 | fairing |
+| M3 heat-set insert, 4 mm long (4 mm bore) | 12 | 3.1 | hull, visor, fairing |
+| M3 nyloc nut | 16 | 9.6 | frame, pod |
+| M3 washer, 7 mm | 10 | 1.2 | visor, pod |
+| contact adhesive or 3M VHB | 1 | 0.0 | battery_pad |
+
+Total: 16 lines, 107 pieces, **70.1 g**. Of the 84 checked screw positions, 36 are reachable as built and
+48 sit behind a part that comes off first (32 motor screw positions behind the landing pods, 8 collar-to-pod
+bolts under the props, 4 deck stack screws under the battery, 4 inner brace bolts behind the belly).
 
 ## The idea behind the style
 
 Comet is what happens when you draw a quadcopter the way a land-speed record car gets drawn: one smooth
 teardrop, nothing sticking out that does not have to, and a single loud colour against the cobalt.
 
-- **A teardrop in plan.** The top shell is 166.4 mm long and 72.4 mm at its widest, right over the stack. It
-  narrows to 23 mm at the nose and 24 mm at the tail.
-- **A rounded section, not facets.** From a straight skirt over the plate's edge the side curves in over four
-  eased steps to a narrow crown (0.54-0.88 of the half width). That is the "monocoque" look: no chines, no
-  creases, one continuous skin.
-- **The halo visor.** A cyan bar wraps the nose under the camera window. It is its own part, cut 0.4 mm clear
-  of both shells, so it can be printed in clear or translucent PETG and lit from behind.
+- **A teardrop in plan.** The top shell is 166.4 mm long and narrows to 23 mm at the nose and 24 mm at the
+  tail, with a rounded four-step eased section rather than hard chines.
+- **The halo visor.** A cyan wrap-around bar across the nose under the camera window, bolted on with two
+  recessed M3 screws; print it in clear or translucent PETG to light it from behind.
 - **The rocket nozzle.** The tail unit on the deck's tail is a nozzle cowl (Ø17 mm, a blind Ø11.6 mm bore)
-  with the raked SMA pod behind it. Styling, honestly: the bore is not a duct to the VTX bay.
-- **Stretched X, on purpose.** The motors sit 220 mm apart fore and aft but only 214 mm side to side, which
-  leaves room for a long body between the props and gives the stretched-X its straight-line manners.
-- **Colour:** a cobalt top shell and arm fairings, a near-black belly tub, cyan for the tail, the visor and the
-  four TPU motor bumpers, near-black TPU for the landing pods and pads.
+  with the raked SMA pod behind it, bolted to the rear standoffs through two lugs.
+- **Stretched X, on purpose.** The motors sit 220 mm apart fore and aft and 214 mm side to side, leaving
+  room for a long body between the props and giving stretched-X straight-line tracking.
+- **Colour:** cobalt top shell and arm fairings, dark belly tub, cyan tail unit, halo visor and motor
+  bumpers, dark TPU for the low teardrop landing pods, battery pad and camera shims.
 
-![The shell without the electronics](exports/renders/skin.png)
+![Without the electronics: the cobalt teardrop speedster](exports/renders/skin.png)
 
 ![The nose: the camera window over the cyan halo visor](exports/renders/nose.png)
 
 ## The hardware it is sized for
 
-Every envelope below is modelled and clearance-checked against the skeleton and every printed part.
+Every envelope below is modelled and clearance-checked against the skeleton, every printed part and every
+screw.
 
 | What | Modelled, mm | Notes |
 |---|---|---|
@@ -80,191 +183,181 @@ Every envelope below is modelled and clearance-checked against the skeleton and 
 | ELRS receiver | 18 × 13 × 4 | on top of the FC |
 | VTX | 25 × 41 × 12 | Rush Tank Max Solo class, in a printed tray in the tail bay |
 | Camera | 22 × 22, lens Ø14 | the largest of 19-22 mm; TPU shims for a 19 mm camera |
-| Capacitor | Ø13 × 27 | lying across the frame in its own cradle |
-| VTX antenna | stem 30, head Ø26 × 12 | a lollipop on an SMA raked back 35° |
+| Capacitor | Ø13 × 27 | lying across the frame in front of the stack, in its own cradle |
+| VTX antenna | stem 30, head Ø26 × 12 | one lollipop on an SMA raked 35° back |
 | Battery | 45 × 85 × 45 | 6S LiPo or 6S2P 21700 Li-ion, on a 2.6 mm TPU pad |
-| Motor screws | M3 heads Ø5.5 × 3 | under the plate, swept along their slots (new in this run) |
 
-No GPS and no action-camera mount on this one: the template has switches for both, and Comet keeps them off.
-**Test-fit your own VTX before you print its tray**: the Rush Tank Max Solo envelope is a class, not a drawing.
+No GPS and no action-camera mount on this one. **Test-fit your own VTX before you print its tray**: the
+Rush Tank Max Solo envelope is a class size, not a manufacturer drawing.
+
+## The arm study
+
+The arm is a cantilever (Euler-Bernoulli, woven carbon, E 60 GPa, 600 MPa) carrying the motor, the prop and
+everything bolted to the pad. A 7" prop turns at 6 500 to 11 500 rpm from hover to a hard cruise: 110 to
+190 Hz once per revolution. The target is **250 Hz**, a third above the top of that band.
+
+What one motor pad carries: a 55 g motor, a 9.5 g prop, its 2 g nut, 6.4 g of the pad's own carbon beyond
+the arm's width, a 4.6 g collar and a 7.5 g teardrop landing pod (both counted solid), and 7.1 g of screws,
+nuts and washers: **92.1 g**. The fairing and its pin, 9.8 g, are spread along the arm.
+
+| Arm, free length to the motor | Free arm, g | Tip, g | k up, N/mm | k side, N/mm | F up, N | f1, Hz | f1 bare, Hz | Twist, Hz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| v1.1 as published: 6 mm, bare 62 g tip | 16.4 | 62.0 | 48.6 | 413.7 | 838 | 138 | 133 | 208 |
+| v1.1 with what its pad carried | 16.4 | 88.2 | 48.6 | 413.7 | 838 | 115 | 131 | 190 |
+| + 8 mm unibody plate | 21.3 | 92.1 | 120.1 | 563.2 | 1489 | 176 | 205 | 266 |
+| + brace ears and bolt at u = 75 | 14.1 | 92.1 | 166.6 | 611.2 | 1228 | 207 | 241 | 291 |
+| **+ straight taper 28 -> 17 mm (Comet)** | **21.2** | **92.1** | **253.2** | **2105.6** | **2023** | **254** | **294** | **379** |
+
+"f1" uses the tip mass in its row; "f1 bare" is the same arm with a motor, a prop and its nut only (66.5 g).
+From `exports/analysis/studies.txt`.
+
+The model is rigid inboard of the hull line (`u = 48 mm`); from there to the outer brace bolt (`u = 75 mm`)
+the 8 mm plate and 2.5 mm brace ear act as one bolted 10.5 mm section; from `u = 75 mm` to the motor the
+8 mm unibody arm bends alone. Expect the real first mode 10 to 15 % lower due to plate compliance inboard
+of the hull and joint damping; tap-test the first build.
 
 ## Design decisions and why
 
-- **One plate, arms included.** A unibody plate has no arm joints to work loose and no clamp to crack, and it
-  is the stiffest way to spend 6 mm of carbon. The bill comes due in a crash: a broken arm means a new
-  252 × 258 mm plate. That is the trade, and Comet takes it with its eyes open.
-- **The arm is a fully stressed taper.** Its width follows the bending moment from 25 mm at the body to 14 mm at
-  the motor. It is exactly as strong upward as a full-width 25 mm arm (838 N) at about two thirds of the mass
-  (16.4 g against 25.0 g, see the study below).
-- **Everything hangs off one parting line.** The top shell sits on the plate's mid-plane from above, the belly
-  tub from below, each cut round the carbon with a 0.35 mm gap and printed standing on that rim.
-- **The deck comes up through the roof.** The top shell is cut round the deck's outline, so the 2 mm deck is the
-  roof under the battery and the shell never carries the battery's load.
-- **TPU where it hits the ground.** Motor bumpers wrap the edge of each 38 mm pad; the landing pods are TPU 95A
-  and carry the quad 12.2 mm clear of the ground.
-- **The landing pods give the screw heads room.** Each pod's top flares to an 18.6 mm radius and carries four
-  slotted pockets over the motor's M3 heads, for either bolt pattern (see below for why).
+- **One unibody plate, braced at the root.** A one-piece 8 mm plate has no arm joints to develop play; the
+  bolted 2.5 mm carbon brace plate over the centre and arm roots brings the clamped root to 10.5 mm and
+  shortens the free arm span without splitting the arms into separate pieces. The crash trade remains
+  honest: a broken arm means a new 252 × 258 mm plate.
+- **Lightening where 8 mm carbon buys nothing.** Four 8 mm windows in each motor pad shave rotating-tip
+  mass right where it lowers the bending mode; flank and rear root slots in the 8 mm body recover carbon
+  mass away from the bolt paths while keeping every web >= 2.94 mm.
+- **Open belly window.** The belly tub leaves a 38.4 × 139 mm window under the main plate so ground hits
+  land on carbon and every under-plate screw except the four inner brace bolts stays reachable with the
+  belly installed.
+- **Low teardrop landing pods.** Comet keeps its low GT stance (Z = −16.0 mm, 12.2 mm belly clearance).
+  Hollow thin-walled TPU pods weigh 7.5 g each solid, clear all four motor screw heads in both bolt
+  patterns, and clamp the motor pad with the collar above.
 
-### The arm study
-
-A 6 mm arm as a cantilever from the body's edge (u = 46 mm from the centre) to the motor: Euler-Bernoulli,
-woven carbon, E 60 GPa, 600 MPa, 62 g of motor and prop at the tip. k is the tip stiffness, F the tip load at
-which the arm reaches its strength, f1 the first bending frequency (from `exports/analysis/studies.txt`):
-
-| Arm, body to motor | Mass, g | k up, N/mm | k side, N/mm | F up, N | F side, N | f1, Hz |
-|---|---:|---:|---:|---:|---:|---:|
-| uniform 14 mm, 6 mm | 14.0 | 36.6 | 199.0 | 469 | 1094 | 119 |
-| uniform 18 mm, 6 mm | 18.0 | 47.0 | 423.0 | 603 | 1809 | 134 |
-| uniform 25 mm, 6 mm | 25.0 | 65.3 | 1133.3 | 838 | 3490 | 156 |
-| taper 25 -> 14 mm, 5 mm | 13.7 | 28.1 | 344.8 | 582 | 1632 | 104 |
-| **taper 25 -> 14 mm, 6 mm (Comet)** | **16.4** | **48.6** | **413.7** | **838** | **1958** | **137** |
-
-## What the checks found and fixed
-
-The honest part. The frame arrived passing its own checks, and the checks were too polite. This run made
-them meaner and fixed what they then found:
-
-- **The landing pods sat on the motor screws.** Nothing modelled the heads of the four M3 screws that hold each
-  motor, and every pod's top filled exactly the space they need: **274 mm³** of TPU per corner against the heads
-  swept along their slots. The heads are now part of the gear (Ø5.5 × 3 mm, both bolt patterns), so every
-  printed part is checked against them; the pods got four head pockets and a wider top (radius 16.8 -> 18.6 mm)
-  to keep a wall round the pockets. 7/7 again, 0 % thin walls, 9.5 g each instead of 7.9 g.
-- **The FreeCAD document was never built.** The manifest said "skipped". The export now runs FreeCAD under Xvfb
-  with Qt's GL integration off, saves no thumbnail, replaces the old file instead of leaving a `.FCBak`, and
-  writes FreeCAD's exit code and last error line into the manifest if it ever fails again. Result:
-  `Comet-7inch.FCStd`, 51 objects in three groups (frame, accessories, gear).
-- **A latent file-name bug.** `Path.with_suffix` treated everything after the last dot of a plate's name as a
-  suffix: harmless for a 6 mm plate, fatal for a 6.5 mm one (Eagle's plate came out as `main_plate_6.dxf`). All
-  three unibody frames now build their file names explicitly.
-- **Template leftovers.** A colour switch keyed on another frame's name, a deprecated loft call, a "wheelbase
-  study" that was only ever a tip-gap figure: cleaned up. Same geometry.
-
-![From below: the belly tub and the four landing pods](exports/renders/belly.png)
+![From below: the belly window, the six hull screws and the four landing pods](exports/renders/belly.png)
 
 ## Check results (latest run)
 
 `uv run --frozen comet check`, everything passes:
 
-- **Skeleton 29/29:** every part is one valid solid; no two skeleton parts overlap; every bolt has its hole with
-  a wall round it (stack, standoffs, motors); the props clear each other (36.2 mm between tips) and the skeleton
-  stays 2.5 mm outside every disc; the lollipop is clear of every disc; the ESC, the FC, the receiver, the VTX
-  in the tail bay, the camera's 20-45° sweep, the battery and the capacitor all fit; the narrowest carbon web is
-  3.28 mm on the plate and 2.40 mm on the deck (limit 2.0); mass 184.4 g carbon + 6.7 g standoffs (limit 215 g).
-- **Printed parts 12/12**, each **7/7**: one valid solid; does not cut into the carbon; clear of the electronics,
-  the motors, the motor screws and the prop discs; lies on a flat face; fits a 220 mm bed; prints without
-  support within its declared limits; no more than the allowed share of walls under 0.9 mm.
+- **Skeleton 32/32:** every part is one valid solid; no two skeleton parts overlap; every bolt has its hole
+  with carbon all round it (stack, brace, standoffs, motors); the props clear each other (36.2 mm between
+  tips) and the skeleton stays 2.5 mm outside every disc; the lollipop is clear of every disc; the ESC, FC,
+  receiver, VTX, camera 20-45° sweep, battery and capacitor all fit and clear each other; the narrowest
+  carbon web is 2.94 mm on `main_plate`, 3.28 mm on `brace_plate` and 2.40 mm on `top_deck` (limit 2.0);
+  mass 293.8 g carbon + 6.9 g standoffs (limit 310 g).
+- **Printed parts 12/12**, each **10/10**: one valid solid; does not cut into the carbon; clear of the
+  electronics, motors and prop discs; lies on a flat face; fits a 220 mm bed; prints without supports within
+  declared limits; no more than the allowed share of walls under 0.9 mm; goes on along its mounting
+  direction; every copy is the same print; fastened with a load path to the carbon.
 - **No two printed parts clash.**
-- **Stance 1/1:** it stands level on its four landing pods (all at Z = −16.0), and everything else is at least
-  10 mm higher (the lowest is the belly tub, 12.2 mm up).
-- Tests: `xvfb-run -a uv run --frozen pytest -q`: **18 passed** in about 20 s.
+- **Fastening 11/11:** all 84 checked screw positions pass hole, thread, length, seat, head room and driver
+  path checks; all 9 captures trap their bodies in all six directions; the glued battery pad has 2696 mm² of
+  contact; all 21 printed pieces reach the carbon; all 32 motor screw positions clear every printed part;
+  the hardware list adds up (16 lines, 107 pieces, 70.1 g).
+- **Aircraft 2/2:** stands level on its four landing pods at Z = −16.0 mm with everything else >= 10 mm
+  higher (next lowest 10.6 mm up at the fairing pin ear, belly 12.2 mm up); arms' first bending mode is
+  **254 Hz** against the 250 Hz target.
+- Tests: `xvfb-run -a uv run --frozen pytest -q`: **42 passed**, including negative tests proving the screw,
+  capture and mirror-image checks catch real defects.
 - Lint: `ruff check` and `ruff format --check`: clean.
 
-The whole check takes about 20 s, the export about 20 s and the renders under a minute on a busy 16-core
-desktop. The Armor Line is light on purpose: simple lofts, few booleans.
+## Parts
 
-## Print limits, declared honestly
-
-Each printed part declares how much it may bridge and overhang; the check allows +5 mm² over the declared
-number. The measured values are well inside:
-
-| Part | Bridges, mm² (limit) | Overhang, mm² (limit) | Thin walls (limit) |
-|---|---:|---:|---:|
-| `fuselage_top` | 2110 (2800) | 424 (520) | 1.3 % (9 %) |
-| `belly_tub` | 0 (1500) | 27 (180) | 2.1 % (9 %) |
-| `tail_unit` | 9 (350) | 98 (520) | 1.3 % (8 %) |
-| `arm_fairing` | 1030 (2200) | 0 (140) | 0.0 % (8 %) |
-| `motor_pod` | 146 (260) | 0 (60) | 0.5 % (6 %) |
-| `landing_leg` | 0 (180) | 0 (120) | 0.0 % (6 %) |
-| `halo_visor` | 0 (80) | 0 (80) | 4.2 % (6 %) |
-| `camera_cradle` | 1 (15) | 6 (15) | 0.0 % (6 %) |
-| `camera_shim` | 0 (0) | 0 (0) | 0.9 % (6 %) |
-| `vtx_tray` | 0 (25) | 0 (15) | 2.5 % (6 %) |
-| `cap_cradle` | 29 (60) | 0 (60) | 2.0 % (6 %) |
-| `battery_pad` | 0 (0) | 0 (0) | 0.0 % (6 %) |
-
-The big bridges are ceilings: the top shell's roof inside, the arm fairing's wire channel (it prints open side
-down), the ring of the motor bumper over the pad. The thin-wall share is a ray test, and it reads the cut edges
-of holes as thin; the limits for the shells are looser for that reason.
-
-## Mass (from `exports/manifest.json`)
-
-| | g |
-|---|---:|
-| Carbon (plate 173.3 + deck 11.1) | 184.4 |
-| Standoffs (aluminium) | 6.7 |
-| Shell and TPU, if printed solid | ≤ 166.8 |
-
-Of that, PETG/ASA is ≤ 96.1 g and TPU ≤ 70.7 g (including the two camera shims, which are not in the assembly).
-At a real 20-40 % infill the printed mass will be lower.
-
-### Carbon parts (`exports/cnc/`)
+### Carbon (`exports/cnc/`)
 
 | Part | Thickness | Qty | Mass (each) |
 |---|---:|---:|---:|
-| `main_plate` | 6.0 mm | 1 | 173.3 g |
-| `top_deck` | 2.0 mm | 1 | 11.1 g |
+| `main_plate` | 8.0 mm | 1 | 248.03 g |
+| `brace_plate` | 2.5 mm | 1 | 34.65 g |
+| `top_deck` | 2.0 mm | 1 | 11.12 g |
 
-### Printed parts (`exports/print/`)
+Total **293.8 g** carbon + **6.9 g** aluminium standoffs.
+
+### Printed (`exports/print/`)
 
 | Part | What it is | Material | Qty | Mass (each, solid) |
 |---|---|---|---:|---:|
-| `fuselage_top` | Top fuselage shell | PETG/ASA, cobalt | 1 | 32.4 g |
-| `belly_tub` | Belly tub | PETG/ASA, near-black | 1 | 15.3 g |
-| `tail_unit` | Antenna tail unit (nozzle cowl + SMA pod) | PETG/ASA, cyan | 1 | 8.9 g |
-| `arm_fairing` | Arm fairing | PETG/ASA, cobalt | 4 | 8.4 g |
-| `motor_pod` | Motor bumper collar | TPU 95A, cyan | 4 | 5.5 g |
-| `landing_leg` | Landing leg (pod) | TPU 95A, near-black | 4 | 9.5 g |
-| `halo_visor` | Halo visor across the nose | PETG/ASA, cyan (or clear) | 1 | 0.6 g |
-| `camera_cradle` | Camera cradle | PETG/ASA | 1 | 1.5 g |
+| `fuselage_top` | Top fuselage shell | PETG/ASA, cobalt | 1 | 37.3 g |
+| `belly_tub` | Belly tub | PETG/ASA, dark | 1 | 15.4 g |
+| `tail_unit` | Antenna tail unit (nozzle cowl + SMA pod) | PETG/ASA, cyan | 1 | 9.4 g |
+| `arm_fairing` | Arm fairing | PETG/ASA, cobalt | 4 | 7.9 g |
+| `motor_pod` | Motor bumper collar | TPU 95A, cyan | 4 | 4.6 g |
+| `landing_leg` | Landing leg (teardrop pod) | TPU 95A, dark | 4 | 7.5 g |
+| `halo_visor` | Halo visor across the nose | PETG/ASA, cyan (or clear) | 1 | 2.6 g |
+| `camera_cradle` | Camera cradle | PETG/ASA | 1 | 2.2 g |
 | `camera_shim` | Shim for a 19 mm camera | TPU 95A | 2 | 0.2 g |
-| `vtx_tray` | VTX tray | PETG/ASA | 1 | 2.9 g |
-| `cap_cradle` | Capacitor cradle | PETG/ASA | 1 | 0.9 g |
-| `battery_pad` | Battery pad | TPU 95A | 1 | 10.3 g |
+| `vtx_tray` | VTX tray | PETG/ASA | 1 | 6.5 g |
+| `cap_cradle` | Capacitor cradle | PETG/ASA | 1 | 1.4 g |
+| `battery_pad` | Battery pad | TPU 95A | 1 | 10.2 g |
 
-Every part's hardware and notes are in `exports/manifest.json`, and each one is pictured on the bed in
-`exports/renders/parts/`. The four arm fairings, motor bumpers and landing pods are each one file printed four
-times: on a stretched X all four corners are the same piece.
+Solid, the printed parts weigh ≤ **165.4 g**: PETG/ASA ≤ 106.4 g and TPU ≤ 59.0 g (including the two camera
+shims, which are not in the assembly). At 20-40 % infill the printed mass will be lower.
 
-![Exploded: the shells lifted off the plate](exports/renders/frame_exploded.png)
+### Print limits, declared honestly
 
-## Printing and cutting notes
+Each printed part declares how much it may bridge and overhang; the check allows +5 mm² over the limit.
 
-- **Carbon:** cut the 6 mm plate and the 2 mm deck from `exports/cnc/*.dxf` (the STEP and STL files are the same
-  faces, extruded). The plate is 252 × 258 mm: check your sheet before you check your budget.
-- **Print files** in `exports/print/` are already turned to their print orientation: STL, 3MF and STEP per part.
-  Everything fits a 220 mm bed (the top shell is the biggest at 72 × 166 × 33 mm).
-- **Fits:** the shells keep a 0.35 mm gap to the carbon and have 1.8 mm walls. Screw holes for M2 are 1.8 mm
-  pilots in the printed part and 2.2 mm clearance holes in the carbon.
-- **No supports** anywhere: every bridge and overhang is in the table above. They were computed from the
-  geometry, not proven on a printer; print the top shell's roof and one arm fairing first and look at them.
-- **Materials:** PETG or ASA for the shells, the fairings and the brackets; TPU 95A for the motor bumpers, the
-  landing pods, the battery pad and the camera shims; clear or translucent PETG for the visor if you want to
-  light it.
+| Part | Bridges: limit / measured, mm² | Overhang: limit / measured, mm² | Thin walls: limit / measured | On the bed | Goes on |
+|---|---:|---:|---:|---|---|
+| `fuselage_top` | 2800 / 2295 | 600 / 307 | 9 % / 2.6 % | underside down | from above |
+| `belly_tub` | 1500 / 126 | 180 / 0 | 9 % / 3.7 % | underside down | from below |
+| `tail_unit` | 350 / 9 | 520 / 100 | 8 % / 0.9 % | underside down | from above |
+| `arm_fairing` | 40 / 6 | 60 / 13 | 8 % / 0.0 % | top down | from above |
+| `motor_pod` | 260 / 141 | 60 / 0 | 6 % / 0.1 % | underside down | from above |
+| `landing_leg` | 180 / 147 | 240 / 0 | 6 % / 1.0 % | top down | from below |
+| `halo_visor` | 80 / 12 | 80 / 50 | 8 % / 1.1 % | underside down | from the front |
+| `camera_cradle` | 15 / 7 | 15 / 6 | 6 % / 0.6 % | underside down | from above |
+| `camera_shim` | 0 / 0 | 0 / 0 | 6 % / 0.5 % | outer side down | from above |
+| `vtx_tray` | 25 / 0 | 15 / 0 | 6 % / 3.2 % | underside down | from above |
+| `cap_cradle` | 60 / 55 | 60 / 0 | 6 % / 3.7 % | underside down | from above |
+| `battery_pad` | 0 / 0 | 0 / 0 | 6 % / 0.0 % | top down | from above |
+
+The arm fairings now print roof down, dropping their bridge area from 1030 mm² to 6 mm². The top shell's
+roof remains a 2295 mm² ceiling bridge; test-print the roof section first.
+
+![Exploded: the shells lifted off the unibody plate and root brace](exports/renders/frame_exploded.png)
 
 ## Assembly
 
-1. Motors onto the pads: four M3 per motor from below, in the 16 × 16 or the 19 × 19 positions of the slots.
-2. On the plate, M2 from below into the printed pilot holes: the camera cradle (2 screws), the capacitor cradle
-   (4) and the VTX tray (4).
-3. The six standoffs; the ESC and the FC on the stack, the receiver on top. The capacitor into its cradle with a
-   zip tie through the tunnel; the VTX into its tray.
-4. The camera into its cradle with M2 side screws (a 19 mm camera with the two TPU shims).
-5. From below: the belly tub, then the four landing pods under the motor pads, their pockets over the screw heads.
-6. The arm fairings over the arms with the motor wires in their channels; the motor bumpers round the pads.
-7. From above: the top shell, the halo visor on the nose, the deck onto the standoffs through the shell's roof.
-   The tail unit on the deck's tail with the SMA through its raked bore; the lollipop on the SMA; the battery
-   pad on the deck; the strap through the deck's slots.
-
-> [!IMPORTANT]
-> The model has **no fasteners** for the shells, the fairings, the visor or the landing pods: no screw bosses,
-> no clips. They locate on the carbon and need fixing in your build (tape, a bead of flexible adhesive, or a
-> clip you design). It is the first open question below.
+1. **Inserts first.** Press the twelve M3 heat-set inserts: six into the top shell's lugs from the split,
+   two into its nose wall from the front, one into each arm fairing's boss from outside.
+2. **On the main plate:** bolt the VTX tray (4× M2 × 12 from below) and the camera cradle (2× M2 × 12 from
+   below). Fit the two rear standoffs on the main plate (2× M3 × 12 from below).
+3. **The root brace:** place the 2.5 mm brace plate on the 8 mm main plate and bolt them together from below
+   with four M3 × 14 into the stack standoffs and eight M3 × 16 into M3 nyloc nuts on top (four inner bolts
+   at u = 36 mm, four outer ear bolts at u = 75 mm).
+4. **Capacitor cradle:** bolt on top of the brace plate with 4× M2 × 14 from below through both plates; fit
+   the capacitor with a zip tie through the tunnel.
+5. **Stack and motors:** mount the ESC, FC and receiver on the stack standoffs and the VTX in its tray.
+   Bolt the four motors to the pads from below (4× M3 × 12 socket head each) and route their wires along the
+   arms.
+6. **Fairings and collars:** drop the four arm fairings over the arms and wires, lock each with its M3 × 30
+   cross pin under the arm, and slip the four cyan motor collars over the pads.
+7. **Top deck:** bolt the 2 mm deck to the four stack standoffs (4× M3 × 6 button head).
+8. **Shell, tail and visor:** lower the cobalt top shell over the frame, feeding the motor wires through the
+   four ear ports. Seat the tail unit over the rear standoffs with the SMA bulkhead through its raked bore
+   and bolt through its lugs and deck (2× M3 × 10). Bring the dark belly tub up from below and tighten the
+   six M3 × 10 hull screws. Bolt the cyan halo visor onto the nose (2× M3 × 8 with washers).
+9. **Camera:** insert through the nose window into the cradle (with the two TPU shims for a 19 mm camera)
+   and fit the two M2 × 6 pivot screws through the flank ports.
+10. **Landing pods and battery pad:** clamp the four teardrop landing pods under the motor pads with
+    2× M3 × 14 + washers per corner into nyloc nuts in the pods' hexagonal pockets (snug, not tight). Glue
+    the TPU battery pad to the deck, thread the strap, and fit the battery.
 
 > [!WARNING]
-> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo packs (and Li-ion
-> packs) in a fire-safe bag, never leave them charging unattended, and retire puffy ones. The VTX lives in a
+> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo and Li-ion
+> packs in a fire-safe bag, never leave them charging unattended, and retire puffy ones. The VTX lives in a
 > closed tail: do not run it at full power on the ground. Check your local rules for long-range flying before
 > you go looking for the horizon.
+
+## Printing and cutting notes
+
+- **Carbon:** cut the 8 mm main plate, 2.5 mm root brace plate and 2 mm top deck from `exports/cnc/*.dxf`
+  (STEP and STL are the same extruded faces). The main plate is 252 × 258 mm.
+- **Print files** in `exports/print/` are already oriented for the build plate: STL, 3MF and STEP per part.
+  Everything fits a 220 mm bed. No supports anywhere.
+- **Inserts:** M3, 4 mm long, 4.6 mm knurl, into 4.0 mm bores. Test-fit one insert before printing the shell.
+- **Materials:** PETG or ASA for the shells, fairings, tail unit, halo visor (or clear/translucent PETG) and
+  cradles; TPU 95A for the motor collars, teardrop landing pods, battery pad and camera shims.
 
 ## Rebuild it
 
@@ -272,52 +365,50 @@ Everything is generated from the Python in `src/comet/`. From this directory:
 
 ```sh
 uv sync --frozen
-uv run --frozen comet check          # skeleton, printed parts, stance: about 20 seconds
-uv run --frozen comet analyse        # the arm study
+uv run --frozen comet check        # skeleton, printed parts, fastening, aircraft
+uv run --frozen comet analyse      # the arm study
 FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen comet export   # cut, print, assembly files
 xvfb-run -a uv run --frozen comet render                                          # renders + GALLERY.md
 xvfb-run -a uv run --frozen pytest -q
 ```
 
-`comet all` runs check, analyse, export and render in one process. Without `FREECAD_APPRUN` the export still
-writes everything except the `.FCStd` document.
+`comet all` runs check, analyse, export and render in one process. Without `FREECAD_APPRUN` the export
+still writes everything except the `.FCStd` document.
 
 ## Exports
 
 ```
 exports/
-  cnc/          main_plate_6mm_x1 and top_deck_2mm_x1: DXF + STEP + STL
-  print/        stl/, 3mf/, step/: every printed part, in its print orientation
-  assembly/     comet_frame.step/.stl, comet_complete.step/.stl, Comet-7inch.FCStd (frame, accessories, gear)
-  analysis/     studies.json, studies.txt
-  renders/      hero and detail shots, cut sheet, parts/ (every printed part on the bed)
+  cnc/          main_plate_8mm_x1, brace_plate_2.5mm_x1, top_deck_2mm_x1: DXF + STEP + STL each
+  print/        stl/, 3mf/, step/: all 12 printed parts, in their print orientation
+  assembly/     comet_frame.step/.stl, comet_complete.step/.stl (shell and screws), Comet-7inch.FCStd
+  analysis/     studies.json, studies.txt (the arm study)
+  renders/      hero and detail shots, fastening.png, cut_sheet.png, accessories.png, parts/
   GALLERY.md    every render with a caption
-  manifest.json the numbers: motors, heights, arm, carbon and printed parts with mass, size, hardware, notes
+  manifest.json the numbers: motors, heights, arm, carbon and printed parts with mass, size, print face,
+                hardware and load path; the hardware list; every screw, trapped part and glued face
 ```
 
-See [the gallery](exports/GALLERY.md) for every picture.
+The FreeCAD document has 117 objects in four groups: Frame, Accessories, Hardware and Gear. See
+[the gallery](exports/GALLERY.md) for every picture.
 
 ## Open questions
 
-- **Fastening the shell:** no screw bosses or clips are modelled for the top shell, the belly tub, the arm
-  fairings, the visor or the landing pods. This is the biggest gap in the design.
-- **Rush Tank Max Solo:** the envelope is a class, not a manufacturer drawing. Test-fit it.
-- **VTX cooling:** there is no thermal analysis. The rearmost roof slot over the tail bay sits about a
-  millimetre under the tail unit's base, and the nozzle's bore is blind.
-- **The halo visor:** no LED is modelled behind it, nor its wiring.
-- **Two spare holes:** the plate carries two M2 holes at the tail (±7.5, −80.5) that no printed part uses; they
-  sit under the VTX tray's floor.
+- **The arm study is a beam model**, not a tap test. Check the first build; if the real first mode sits
+  below ~215 Hz, check the brace plate's flatness and bolt torque first.
+- **Screws clamping TPU** (collar-to-pod bolts) rely on nyloc nuts and washers rather than preload; inspect
+  them after the first flights.
+- **Rush Tank Max Solo:** a class envelope, not a manufacturer drawing. Test-fit yours before printing the
+  tray.
+- **VTX cooling:** there is no thermal analysis, and the rocket nozzle's bore is blind.
+- **The halo visor:** no LED or wiring is modelled behind it.
 - **Bridges** are computed from the geometry, not yet proven on a printer.
-- **The arms** are statics (an Euler-Bernoulli beam), not a test to destruction; the TPU pods and bumpers have no
-  impact analysis.
 
 ## The family
 
-Comet runs on the Armor Line engine, shared with [Griffin 7"](../griffin/), [Badger 7"](../badger/),
-[Mirage 7"](../mirage/), [Vulcan 7"](../vulcan/), [Blizzard 7"](../blizzard/), [Hawk 7"](../hawk/),
-[Fastback 7"](../fastback/), [Eagle 7"](../eagle/) and [Valkyrie 7"](../valkyrie/). That engine's module set
-(params, geometry, shell, accessories, print checks, exports) descends from the Shell Line code of
-[Swift 7"](../swift/). Comet is the only stretched X of the line.
+Comet runs on the Armor Line engine, sharing its unibody lineage with [Eagle 7"](../eagle/) and
+[Valkyrie 7"](../valkyrie/), and descending from the Shell Line code of [Swift 7"](../swift/). Comet is the
+only stretched X of the line.
 
 ## Licence
 

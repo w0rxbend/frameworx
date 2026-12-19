@@ -1,15 +1,24 @@
+layout: true_x, wheelbase: 300.0 mm, min prop tip gap: 34.3 mm
 wheelbase  tip gap  body clearance (mm; props need >= 25 and >= 2.5)
---------------------------------------------------------------------
-    284.0     23.0           -4.3
-    290.0     27.3           -1.6
-    300.0     34.3            2.9
-    304.0     37.2            4.8
-    312.0     42.8            8.4
+--------------------------------------------------------------------------
+    284.0     23.0           -4.2
+    290.0     27.3           -1.5
+    300.0     34.3            3.1
+    304.0     37.2            4.9
+    312.0     42.8            8.5
 
-arm, clamp to motor                          g   k up  k side   F up  F side  f1 Hz
------------------------------------------------------------------------------------
-uniform 14 mm, 6 mm                       13.3   42.7   232.7    494    1153    129
-uniform 18 mm, 6 mm                       17.1   55.0   494.6    635    1906    145
-uniform 25 mm, 6 mm                       23.7   76.3  1325.1    882    3676    169
-taper 25 -> 15 mm, 5 mm                   13.4   33.5   436.1    613    1841    114
-taper 25 -> 15 mm, 6 mm (Blizzard)        16.1   57.8   523.3    882    2210    149
+target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
+
+on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.6 g, skid (TPU, solid) 11.2 g, screws, nuts, washers 7.1 g = 95.8 g; along the arm: fairing and pin 11.2 g
+
+arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
+-----------------------------------------------------------------------------------------------------------
+v1.1 as published: 6 mm, bare 62 g tip        16.1   62.0   57.8   523.3    882    3676    150   145    221
+v1.1 with what its pad carried                16.1   89.6   57.8   523.3    882    3676    124   143    200
+  + 8 mm thick                                21.5   95.8  137.1   697.7   1569    4902    184   218    277
+  + ears and a bolt at u = 67                 16.1   95.8  191.3   765.0   1322    2830    218   258    296
+  + straight taper 28 -> 17 mm (Blizzard)     22.5   95.8  278.8  2254.8   1914    5932    262   309    364
+
+f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
+
+reached: 262 Hz with the 95.8 g the pad carries (309 Hz with a motor and a prop only), twisting 364 Hz; target 250 Hz, prop band 110-190 Hz

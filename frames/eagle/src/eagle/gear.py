@@ -16,19 +16,20 @@ RX = (18.0, 13.0, 4.0)
 RX_Y = -4.0
 RX_Z = FC_Z + FC[2] + 0.5
 VTX = (25.0, 41.0, 12.0)
-VTX_Z = P.T_PLATE + 1.5
+VTX_TRAY_BASE = 4.1  # the tray's floor: thick enough for its four M2 x 12 screws (4.0 mm engagement)
+VTX_Z = P.Z_CLAMP + VTX_TRAY_BASE
 CAP = (13.0, 27.0, 30.5)
-CAP_Z = P.Z_FLOOR + 1.5
+CAP_Z = P.Z_FLOOR + 2.0
 GPS = (25.0, 25.0, 8.0)
 GPS_POS = (0.0, -68.0, P.Z_TOP + 7.5)
-GOPRO = (38.0, 26.0, 30.0)
-GOPRO_POS = (0.0, 45.0, P.Z_TOP + 5.0)
+ACTION_CAM = (38.0, 26.0, 30.0)
+ACTION_CAM_POS = (0.0, 45.0, P.Z_TOP + 5.0)
 BATTERY = (45.0, 85.0, 45.0)
 BATTERY_Y = P.STRAP_Y
 PAD_T = 2.6
 
 CAMERA = (22.0, 5.0, 9.0, 14.0, 12.0)
-CAM_PIVOT = (0.0, 56.0, P.T_PLATE + 15.5)
+CAM_PIVOT = (0.0, 56.0, P.Z_FLOOR + 14.5)
 TILT = (20.0, 45.0)
 EYE = (13.0, 14.5, 4.5, -4.0, 36.0)
 LOLLIPOP = (30.0, 26.0, 12.0)
@@ -51,9 +52,9 @@ def gps() -> Part:
     return box(x - gx / 2, y - gy / 2, z, x + gx / 2, y + gy / 2, z + gz)
 
 
-def gopro() -> Part:
-    gx, gy, gz = GOPRO
-    x, y, z = GOPRO_POS
+def action_cam() -> Part:
+    gx, gy, gz = ACTION_CAM
+    x, y, z = ACTION_CAM_POS
     return box(x - gx / 2, y - gy / 2, z, x + gx / 2, y + gy / 2, z + gz)
 
 
@@ -143,8 +144,8 @@ def build() -> dict[str, tuple[Part, str, float]]:
     }
     if P.HAS_GPS:
         out["gps"] = (gps(), "pcb", 1.0)
-    if P.HAS_GOPRO:
-        out["gopro"] = (gopro(), "camera", 1.0)
+    if P.HAS_ACTION_CAM:
+        out["action_cam"] = (action_cam(), "camera", 1.0)
     for q, xy in P.MOTORS.items():
         out[f"motor_{q}"] = (motor(xy), "motor", 1.0)
         out[f"motor_screws_{q}"] = (screw_heads(q), "motor", 1.0)

@@ -1,8 +1,10 @@
-"""What every printed part of Eagle 7" shares: the print rules, bed placement and the seven checks."""
+"""Shared print rules, bed placement, and the ten checks every printed part of Eagle 7" must pass: seven
+on the print itself, then that it can be put on, that its copies are one print, and that it is fastened."""
 
 from dataclasses import dataclass, field
+from math import atan2, degrees
 
-from build123d import Axis, Part, Pos, Vector, extrude
+from build123d import Axis, CenterOf, Part, Pos, Vector, extrude
 
 from eagle import gear as G
 from eagle import geometry as GEO
@@ -11,6 +13,9 @@ from eagle.checks import overlap
 
 BED = 220.0
 THIN = 0.9
+N_CHECKS = 10
+LATER = ("prop_", "battery", "lollipop", "gps", "action_cam", "motor_screws")  # gear that goes on after the shell
+BACK_OUT = (1.0, 3.0, 6.0, 12.0, 24.0, 48.0)  # mm a part is drawn back along its mounting direction
 
 
 @dataclass
@@ -21,9 +26,12 @@ class Accessory:
     bed: tuple = (0, 0, -1)
     qty: int = 1
     instances: tuple = ()
+    tags: tuple = ()  # one name per placed copy (the first is `part`): "front_right", "left"...
     material: str = "PETG/ASA"
     color: str = "shell"
     holds: tuple = ()
+    mount: tuple = (0, 0, -1)  # the direction it travels to reach its seat
+    before: tuple = ()  # name prefixes of frame parts and gear that go on after it, so are not in its way
     bridges: float = 0.0
     overhang: float = 0.0
     hardware: str = ""
@@ -31,6 +39,14 @@ class Accessory:
     in_assembly: bool = True
     thin_share: float = 0.06
     checks: list = field(default_factory=list)
+
+    def placed(self) -> dict[str, Part]:
+        """Every copy in its place, by name: "side_accent:left", "landing_leg:rear_right", or just "tail_unit"."""
+        solids = (self.part, *self.instances)
+        if len(solids) == 1:
+            return {self.name: self.part}
+        tags = self.tags or tuple(str(i + 1) for i in range(len(solids)))
+        return {f"{self.name}:{t}": p for t, p in zip(tags, solids, strict=True)}
 
 
 def prism(face, z0: float, z1: float) -> Part:
@@ -64,7 +80,52 @@ def obstacles() -> dict:
     return out
 
 
+def goes_on(acc: Accessory) -> tuple[bool, str]:
+    """Drawn back along its mounting direction, a part must clear the carbon, the standoffs and the gear that
+    is on the frame before it, all the way out."""
+    in_way = {**GEO.parts(), **{n: p for n, (p, _c, _o) in G.build().items()}}
+    in_way = {n: p for n, p in in_way.items() if not n.startswith((*LATER, *acc.holds, *acc.before))}
+    d = Vector(*acc.mount).normalized()
+    hits = {}
+    for part in acc.placed().values():
+        for back in BACK_OUT:
+            moved = part.translate(d * -back)
+            for n, p in in_way.items():
+                if (v := overlap(moved, p)) > 1e-3:
+                    hits[n] = max(hits.get(n, 0.0), round(v, 2))
+    way = "from above" if d.Z < -0.9 else "from below" if d.Z > 0.9 else f"along {tuple(round(c, 2) for c in d)}"
+    return not hits, f"{way}: {hits or 'clear'}"
+
+
+def same_print(acc: Accessory) -> tuple[bool, str]:
+    """Every copy of a part must be the one print turned about Z, never its mirror image."""
+    copies = acc.placed()
+    if len(copies) == 1:
+        return True, "one piece"
+    names = list(copies)
+    first = copies[names[0]]
+    c0 = first.center(CenterOf.MASS)
+    worst = 0.0
+    for n in names[1:]:
+        other = copies[n]
+        c1 = other.center(CenterOf.MASS)
+        turns = [0.0, 180.0, 90.0, -90.0, degrees(atan2(c1.Y, c1.X) - atan2(c0.Y, c0.X))]
+        best = 1.0
+        for t in turns:
+            turned = first.rotate(Axis.Z, t)
+            turned = turned.translate(c1 - turned.center(CenterOf.MASS))
+            try:
+                best = min(best, 1.0 - (turned & other).volume / other.volume)
+            except Exception:  # noqa: BLE001
+                continue
+            if best < 0.01:
+                break
+        worst = max(worst, best)
+    return worst < 0.01, f"{len(copies)} copies, the least alike differs by {100 * worst:.2f}% of its volume"
+
+
 def check(acc: Accessory) -> list:
+    from eagle import fastening as F
     from eagle import printcheck as PC
 
     global _OBST
@@ -83,7 +144,7 @@ def check(acc: Accessory) -> list:
         for k, o in _OBST.items()
         if not k.startswith(acc.holds) and (v := overlap(p, o)) > 1e-3
     }
-    rows.append(("clear of electronics, motors, motor screws and prop discs", not hits, str(hits or "clear")))
+    rows.append(("clear of electronics, motors and prop discs", not hits, str(hits or "clear")))
     bedded = lay_on_bed(part, acc.bed)
     bb = bedded.bounding_box()
     contact = sum(
@@ -109,5 +170,8 @@ def check(acc: Accessory) -> list:
     )
     thin = PC.thinnest(bedded, THIN)
     rows.append((f"walls at least {THIN:g} mm", thin <= acc.thin_share, f"{100 * thin:.1f}% under {THIN:g} mm"))
+    rows.append(("goes on along its mounting direction", *goes_on(acc)))
+    rows.append(("every copy is the same print", *same_print(acc)))
+    rows.append(("fastened, with a load path to the carbon", *F.held(acc)))
     rows.extend(acc.checks)
     return rows

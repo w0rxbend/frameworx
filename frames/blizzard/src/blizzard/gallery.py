@@ -7,6 +7,7 @@ from build123d import Pos
 from blizzard import accessories as ACC
 from blizzard import gear as G
 from blizzard import geometry as GEO
+from blizzard.export import screw_solids
 from blizzard.render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
@@ -30,7 +31,7 @@ ACC_LIFT = {
 def _frame(explode: float = 0.0) -> list[Item]:
     items = []
     for name, (part, mat) in GEO.build().items():
-        k = next(v for key, v in FRAME_LIFT.items() if name.startswith(key))
+        k = next((v for key, v in FRAME_LIFT.items() if name.startswith(key)), 0)
         p = part.translate((0, 0, k * explode)) if explode else part
         items.append(Item(p, "carbon" if mat == "carbon" else "aluminium"))
     return items
@@ -45,25 +46,33 @@ def _accessories(explode: float = 0.0) -> list[Item]:
     return items
 
 
+def _hardware(color: str = "hardware") -> list[Item]:
+    """Every screw that is fitted, head and shank (and nut)."""
+    return [Item(part, color, edges=False) for part in screw_solids().values()]
+
+
 def _gear(props: bool = True) -> list[Item]:
     items = []
     for name, (part, color, opacity) in G.build().items():
-        if name.startswith("prop") and not props:
+        if (name.startswith("prop") and not props) or name.startswith("motor_screws"):
             continue
         items.append(Item(part, color, opacity, edges=not name.startswith("prop")))
     return items
 
 
 def frame_renders() -> list[Path]:
-    full = _frame() + _accessories() + _gear()
+    full = _frame() + _accessories() + _gear() + _hardware()
+    ghost = [Item(i.part, i.color, 0.22, False) for i in _accessories()]
     shots = [
         (full, "hero.png", "front_iso", 1.05),
         (full, "complete_rear.png", "rear_iso", 1.05),
         (full, "complete_top.png", "top", 1.0),
         (full, "complete_side.png", "side", 1.05),
         (full, "low.png", "low", 1.05),
-        (_frame() + _accessories() + _gear(False), "belly.png", "under", 1.05),
-        (_frame() + _accessories(), "skin.png", "front_iso", 1.05),
+        (_frame() + _accessories() + _gear(False) + _hardware(), "belly.png", "under", 1.05),
+        (_frame() + _accessories() + _hardware(), "skin.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening_under.png", "under", 1.05),
         (_frame(), "frame.png", "iso", 1.05),
         (_frame(), "frame_top.png", "top", 1.0),
         (_frame(13.0) + _accessories(13.0), "frame_exploded.png", "iso", 1.0),
@@ -132,16 +141,21 @@ def gallery_md() -> Path:
         img("complete_top.png", "From above"),
         img("complete_side.png", "From the side"),
         img("low.png", "A low angle"),
-        img("belly.png", "From below: the thermal belly tub and the four landing skids"),
+        img("belly.png", "From below: the thermal belly tub and the four orbiter skids"),
         img("skin.png", "Without the electronics: the orbiter shell"),
-        img("xray.png", "Through the shell: the 6 mm sandwich skeleton"),
-        img("tail.png", "The tail: the fin with the GPS, the SMA and the RX channels"),
+        img("xray.png", "Through the shell: the 8 mm sandwich skeleton"),
+        img("fastening.png", "Every screw, in vermilion, through the ghosted orbiter shell"),
+        img("fastening_under.png", "The same from below: the hull screws, the cradle screws, the motor screws"),
+        img("tail.png", "The tail: the dorsal fin with the GPS, the SMA and the RX channels"),
         img("frame.png", "The carbon skeleton"),
         img("frame_top.png", "The skeleton from above"),
-        img("frame_exploded.png", "Exploded"),
+        img("frame_exploded.png", "Exploded: carbon sandwich and orbiter shell lifted apart"),
         img("cut_sheet.png", "The carbon cut sheet"),
         img("accessories.png", "Every printed part"),
+        "## Every printed part, on the bed\n",
     ]
+    for a in ACC.build_all():
+        parts.append(img(f"parts/{a.name}.png", f"{a.title} (`{a.name}`, {a.material}, x{a.qty})"))
     path = OUT.parent / "GALLERY.md"
     path.write_text("\n".join(parts), encoding="utf-8")
     return path

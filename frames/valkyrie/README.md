@@ -1,334 +1,325 @@
 # Valkyrie 7"
 
-**A 7-inch deadcat drawn like a starfighter: a pearl-white canopy with gull-wing flanks, twin swept winglets on
-the tail, amethyst trim, and under it all one 6 mm slab of carbon that is the body and the arms at once.**
+**A 7-inch deadcat winged interceptor: a pearl-white gull-wing canopy, twin swept winglets round the 35° SMA
+spire, amethyst four-gill strakes and motor bumpers, canted octagonal TPU landing claws, and underneath it all
+an 8 mm unibody carbon plate stiffened at the arm roots by a bolted 2.5 mm carbon brace plate — every printed
+part fastened, every screw checked in 3D, and the arms ringing at 253 Hz.**
 
 ![Valkyrie 7", assembled, from the front](exports/renders/hero.png)
 
-Valkyrie is the interceptor of the frameworx **Armor Line**: ten durable 7-inch frames that share one engine template and
-wear very different printed armor. Most of the line clamps replaceable arms in a carbon sandwich; Valkyrie, with
-[Comet 7"](../comet/) and [Eagle 7"](../eagle/), is one of the three **unibody** members. It shares Eagle's
-deadcat front and the designs of its arm covers, landing claws and strakes, and dresses them for a different
-film. Every check passes:
-skeleton **29/29**, printed parts **13/13** (each **7/7**), no clashes between printed parts, stance **1/1**.
-Tests: **18 passed**.
+Valkyrie is the sci-fi interceptor of the frameworx **Armor Line**: ten 7-inch frames that share one engineering
+standard and wear distinct printed shells. Most of the line clamps replaceable arms in a carbon sandwich;
+Valkyrie, with [Comet 7"](../comet/) and [Eagle 7"](../eagle/), is a **unibody** member. In v1.2, every
+printed part is mechanically fastened (or glued, for the battery pad) and verified by geometry checks for hole
+walls, thread engagement, head seat, head room, straight driver access, six-direction capture and load path
+back to carbon. Every check passes:
+skeleton **32/32**, printed parts **13/13** (each **10/10**), fastening **11/11**, aircraft **2/2** (stance
+and arm first bending mode), no clashes between printed parts. Tests: **44 passed**.
 
 ## At a glance
 
 | | |
 |---|---|
-| Class | 7" long range, winged interceptor, part of the Armor Line |
+| Class | 7" long range, sci-fi winged interceptor, part of the Armor Line |
 | Layout | deadcat: front motors at ±118 / +96 mm, rear motors at ±107 / −110 mm |
 | Wheelbase | 305.1 mm, motor to motor across the diagonal |
 | Props | 7" (177.8 mm), 28.5 mm between tips, skeleton 2.5 mm outside every disc |
-| Motors | 2806.5 / 2807 (34 mm bell), one slot per bolt takes 16 × 16 and 19 × 19 M3 |
+| Motors | 2806.5 / 2807 (34 mm bell), one slot per bolt takes 16 × 16 and 19 × 19 M3 (M3 × 12 socket head) |
 | Stack | 30.5 × 30.5 M3 (sized for a 42 × 40 FC over a 46 × 44.5 4-in-1 ESC) |
-| Skeleton | one 6 mm carbon plate (body, four tapered arms, 38 mm motor pads) + a 2 mm deck on six standoffs |
-| Arms | fully stressed taper, 26 mm at the body to 14.5 mm at the motor, 871 N up at the tip |
-| Carbon mass | 187.9 g carbon (plate 176.8 + deck 11.1) + 6.9 g aluminium standoffs |
-| Printed shell | 13 part designs, 23 pieces (21 in the assembly), ≤ 162.9 g if printed solid |
-| Video | analog VTX in the tail bay (Rush Tank Max Solo class), **one** SMA, **one** lollipop antenna |
-| Camera | analog 19-22 mm in the nose, 20-45° tilt |
+| Skeleton | 8 mm unibody carbon plate (body, tapered arms, lightened 38 mm pads) + 2.5 mm carbon root brace plate + 2 mm deck on six aluminium standoffs |
+| Arms | 8 mm thick, braced by 2.5 mm ears out to u = 75 mm, straight taper 28 → 17 mm to the pad; **253 Hz** first bending mode with all **92.7 g** carried (**294 Hz** bare), **378 Hz** twisting |
+| Carbon mass | 296.0 g carbon (main plate 249.9 + brace plate 35.0 + deck 11.1) + 6.9 g aluminium standoffs |
+| Printed shell | 13 part designs, 23 pieces (21 in the assembly), ≤ 170.8 g if printed solid |
+| Hardware | 70 fitted screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 M3 washers, 69.2 g |
+| Video | analog VTX in the tail bay (Rush Tank Max Solo class), **one** 35° SMA, **one** lollipop antenna |
+| Camera | analog 19-22 mm in the nose, 20-45° tilt (pivot screws accessible through hull flank ports) |
 | Battery | on the deck: 6S LiPo or 6S2P 21700 Li-ion (45 × 85 × 45 envelope) |
-| Stance | four raked TPU landing claws; the belly rides 16.2 mm above the ground |
-| Checks | skeleton 29/29, printed parts 13/13 (7/7 each), no clashes, stance 1/1, pytest 18 passed |
+| Stance | four canted octagonal TPU landing claws; the belly rides 16.2 mm above the ground |
+| Checks | skeleton 32/32, printed parts 13/13 (10/10 each), fastening 11/11, aircraft 2/2, no clashes, pytest 44 passed |
 
 ## What it is
 
-- Layout **deadcat**, wheelbase **305.1 mm**, props **7"** (the tightest tip gap is **28.5 mm**, between the
-  front and rear prop on each side), motors **2806.5 / 2807** on M3 slots for 16 × 16 and 19 × 19.
-- Skeleton: a monolithic **6 mm** plate (the body, four tapered arms and the motor pads in one piece) plus a
-  **2 mm** deck on **six M3 standoffs**: four through the 30.5 stack and two either side of the VTX, 29 mm tall.
-- Arm strength (Euler-Bernoulli beam, E = 60 GPa, 600 MPa): **871 N** up and **2110 N** sideways at the motor,
-  **50.5 N/mm** stiffness, a first bending mode at **139 Hz**, for **17.0 g** of free arm.
+- Layout **deadcat**, wheelbase **305.1 mm**, props **7"** (tightest tip gap **28.5 mm**, between the front and
+  rear prop on each side), motors **2806.5 / 2807** on M3 slots for both 16 × 16 and 19 × 19 patterns.
+- Skeleton: a monolithic **8 mm** unibody carbon `main_plate` (body, four tapered arms, four 8 mm lightening
+  windows per 38 mm pad, zero unused holes), a bolted **2.5 mm** carbon `brace_plate` with root ears extending
+  along each arm to u = 81 mm (clamped by the 4 stack bolts, 4 inner arm bolts at u = 36 mm, and 4 outer ear
+  bolts at u = 75 mm), and a **2 mm** `top_deck` on **six M3 aluminium standoffs** (4 × 28 mm stack standoffs
+  on the brace plate, 2 × 30.5 mm rear standoffs directly on the main plate).
+- Arm dynamics (Euler-Bernoulli beam + Rayleigh quotient, woven carbon E = 60 GPa, 600 MPa, governed by the
+  longer 153.5 mm rear arm): **253 Hz** first bending mode with all **92.7 g** carried on the pad (**294 Hz**
+  with motor, prop and nut only), **378 Hz** twisting, **253.2 N/mm** vertical stiffness, **2023 N** up and
+  **6272 N** sideways static load at the motor, for **21.2 g** of free arm.
 - Inside: a 30.5 stack (ESC 46 × 44.5 + FC 42 × 40), an ELRS receiver, a Rush Tank Max Solo class VTX in a
-  printed tray in the tail bay, a **19-22 mm** camera (20-45° tilt; TPU shims for a 19 mm camera are in the kit),
-  a Ø13 × 27 capacitor, a **SMA lollipop** that stays clear of every prop disc, and the battery on the deck.
-- The shell is printed. It parts on the plate's mid-plane (Z = 3 mm): the top shell comes down to it, the belly
-  tub comes up to it, and the carbon's edge disappears between them.
+  bolted tray (4.2 mm floor, 4 × M2 × 12 from below), a **19-22 mm** camera in a bolted cradle (2 × M2 × 12 from
+  below, 2 × M2 × 6 pivot screws through hull flank ports, TPU shims for 19 mm), a Ø13 × 27 capacitor in a
+  bolted cradle (4 × M2 × 14 through both main plate and brace plate), a **35° SMA lollipop** clear of every
+  prop disc, and the battery on a glued TPU pad on the deck.
+- Every printed part is mechanically fixed or glued: top canopy and belly tub clamp onto the carbon ears with
+  6 × M3 × 10 socket screws into M3 heat-set inserts; amethyst strakes bolt horizontally from inside the canopy
+  with 2 × M2 × 6 each; twin-winglet tail bolts through two lugs with the rear deck screws (2 × M3 × 10);
+  front and rear gable-ridge arm fairings drop over the arms between brace ear and collar and lock with an
+  M3 × 30 cross-pin under each arm; amethyst motor bumper collars and dark canted octagonal landing claws clamp
+  each motor pad with 2 × M3 × 14 bolts, washers and nyloc nuts in hexagonal pockets.
 
 ## The idea behind the style
 
-Valkyrie is the one that wants to be in a hangar scene: a clean white canopy, a crease along each flank where a
-wing would grow, and tail fins that look like they fold out for landing.
+Valkyrie is drawn like a hangar interceptor: pearl-white gull-wing canopy, twin swept tail winglets flanking
+the raked SMA spire, faceted gable-ridge arm covers, and amethyst four-gill trim.
 
-- **Gull-wing flanks.** Every section of the top shell starts tucked in (0.95 of the half width at the parting
-  line), swells to **1.06** at 52 % of the height, tucks back to 0.94 at 74 % and then rises to the crown. That
-  outward kink, front to back, is the gull wing; the shell is 76.7 mm wide across it.
+- **Gull-wing flanks.** Every section of the top canopy tucks in at the parting line (0.96 of half-width),
+  flares out to a crisp **1.04** vertical gull-wing chine belt along the waist, tucks back in to 0.94 above the
+  chine, and rises to the crown. The vertical belt keeps the gull-wing silhouette while giving the amethyst
+  strakes a dead-flat seating plane and flat interior screw seats.
 - **Twin winglets.** Two swept fins on the deck's tail cant outward by 14.5 mm over their 24 mm height, with a
-  spire between them that carries the SMA, raked 35° back.
-- **Faceted arm covers.** Each arm wears a gable-ridge cover: two roof facets rising to a narrow flat ridge, a
-  quarter of the cover's width (the same design as Eagle's, in white).
-- **Amethyst trim.** A strake with four gills on each flank and the four TPU motor bumpers. The strakes stand
-  0.35 mm off the shell, so they print on their own and come in a mirrored pair.
-- **Deadcat.** The front motors sit 236 mm apart and the rear ones 214 mm, and the front pair sits 14 mm closer
-  to the centre than the rear pair. Spreading the front props wide is the usual way to push them toward the edge
-  of the camera's view; there is no field-of-view check in the code, so call that intent, not proof.
-- **Colour:** pearl white for the canopy, the tail and the arm covers, a slate belly tub, amethyst for the
-  strakes and the motor bumpers, dark TPU for the landing claws and pads.
+  35° SMA spire between them and two mounting lugs over the rear standoffs clear of the winglet roots.
+- **Faceted gable-ridge arm fairings.** Each arm wears a roof-down printed gable-ridge cover with a 4 mm wire
+  tunnel, throat cheeks that stop against the brace-plate ear tip, and a single M3 × 30 cross-pin under the arm.
+  Because the deadcat rear arms are 1.4 mm longer than the front ones, front and rear fairings come as separate
+  pairs (`arm_fairing_front` × 2 and `arm_fairing_rear` × 2), each pair using one print rotated about Z.
+- **Amethyst trim.** A four-gill strake bolted flush along each flank (fore-aft symmetric, so one file prints
+  both sides without mirroring) and four low TPU motor bumper collars.
+- **Canted octagonal landing claws.** Four thin-walled octagonal TPU cups raked 4.5 mm outward along each arm
+  axis (aligned to the arm's own frame so all four corners print from one file), pocketed for 16 × 16 and
+  19 × 19 M3 motor screw heads, holding the belly 16.2 mm off the ground.
+- **Colour:** pearl white for the canopy, tail and arm fairings; slate for the belly tub; amethyst for the
+  flank strakes and motor bumpers; dark TPU for the landing claws, battery pad and camera shims.
 
-![The canopy without the electronics](exports/renders/skin.png)
+![Without the electronics: the pearl-white canopy and its amethyst trim](exports/renders/skin.png)
 
-![From behind: the swept twin winglets round the SMA spire](exports/renders/complete_rear.png)
+![Every screw, in amethyst, through the ghosted canopy](exports/renders/fastening.png)
 
 ## The hardware it is sized for
 
-Every envelope below is modelled and clearance-checked against the skeleton and every printed part.
+Every envelope below is modelled and clearance-checked against the skeleton, every printed part and every screw.
 
 | What | Modelled, mm | Notes |
 |---|---|---|
 | FC | 42 × 40 × 8 | 30.5 mounting, on the stack standoffs |
 | 4-in-1 ESC | 46 × 44.5 × 8.5 | 30.5 mounting, under the FC |
 | ELRS receiver | 18 × 13 × 4 | on top of the FC |
-| VTX | 25 × 41 × 12 | Rush Tank Max Solo class, in a printed tray in the tail bay |
-| Camera | 22 × 22, lens Ø14 | the largest of 19-22 mm; TPU shims for a 19 mm camera |
-| Capacitor | Ø13 × 27 | lying across the frame in its own cradle |
-| VTX antenna | stem 30, head Ø26 × 12 | a lollipop on an SMA raked back 35° |
-| Battery | 45 × 85 × 45 | 6S LiPo or 6S2P 21700 Li-ion, on a 2.6 mm TPU pad |
-| Motor screws | M3 heads Ø5.5 × 3 | under the plate, swept along their slots (new in this run) |
+| VTX | 25 × 41 × 12 | Rush Tank Max Solo class, in a bolted tray (4.2 mm floor) in the tail bay |
+| Camera | 22 × 22, lens Ø14 | 19-22 mm analog; TPU shims for 19 mm; pivot screws through hull flank ports |
+| Capacitor | Ø13 × 27 | lying across the frame in a bolted cradle on the brace plate |
+| VTX antenna | stem 30, head Ø26 × 12 | lollipop on an SMA raked back 35° |
+| Battery | 45 × 85 × 45 | 6S LiPo or 6S2P 21700 Li-ion, on a 2.6 mm glued TPU pad |
+| Motor screws | 16 × M3 × 12 socket head | 4 mm engagement in motor, both 16 × 16 and 19 × 19 positions checked |
 
-No GPS and no action-camera mount on this one: the template has switches for both, and Valkyrie keeps them off.
-**Test-fit your own VTX before you print its tray**: the Rush Tank Max Solo envelope is a class, not a drawing.
+No GPS and no action-camera mount on Valkyrie (`HAS_GPS = False`, `HAS_ACTION_CAM = False`).
+**Test-fit your own VTX before printing its tray**: the Rush Tank Max Solo envelope is a class, not a drawing.
 
 ## Design decisions and why
 
-- **One plate, arms included.** A unibody plate has no arm joints to work loose and no clamp to crack, and it is
-  the stiffest way to spend 6 mm of carbon. The bill comes due in a crash: a broken arm means a new
-  274 × 244 mm plate.
-- **The arm is a fully stressed taper.** Its width follows the bending moment from 26 mm at the body to 14.5 mm
-  at the motor. It is exactly as strong upward as a full-width 26 mm arm (871 N) at about two thirds of the mass
-  (17.0 g against 26.0 g, see the study below).
-- **Everything hangs off one parting line.** The top shell sits on the plate's mid-plane from above, the belly
-  tub from below, each cut round the carbon with a 0.35 mm gap and printed standing on that rim.
-- **The deck comes up through the roof.** The top shell is cut round the deck's outline, so the deck is the roof
-  under the battery and the shell never carries the battery's load.
-- **TPU feet with room for the screws.** The landing claws are eight-sided TPU cups, raked 4.5 mm outward at the
-  foot, and carry the belly 16.2 mm clear of the ground. Their tops flare to 22.5 mm and pocket the motor's M3
-  heads (see below for why).
-- **Front and rear arm covers.** The deadcat's front arms reach 152.1 mm and the rear ones 153.5 mm, so the arm
-  covers come as a front pair and a rear pair, each its own print file.
+- **8 mm unibody + 2.5 mm bolted root brace.** v1.1's 6 mm unibody arm rang at 119 Hz once its real pad mass
+  (motor, prop, nut, claw, collar and pad carbon) was counted — right inside a 7" prop's 110-190 Hz cruise
+  band. Thickening the unibody plate to 8 mm, adding a 2.5 mm carbon root brace plate bolted out to u = 75 mm
+  (cutting the free arm length to 78.5 mm), using a 28 → 17 mm straight taper, and lightening the motor pads
+  with four 8 mm windows lifts the first bending mode to **253 Hz** with all **92.7 g** on the pad (**294 Hz**
+  bare) and **378 Hz** in torsion.
+- **No orphan holes.** v1.1's two unused tail M2 holes are gone; every hole cut in `main_plate`, `brace_plate`
+  and `top_deck` carries a declared, verified fastener with ≥ 2.40 mm of carbon web.
+- **Mechanical fastening everywhere.** Every shell, strake, fairing, collar, claw and internal bracket is
+  screwed, pinned, trapped in all six directions, or glued with verified contact area. Every multi-copy part
+  (`arm_fairing_front`, `arm_fairing_rear`, `motor_pod`, `landing_leg`, `side_accent`) is proven identical
+  under Z rotation (`same_print` < 1% diff) — no slicer mirroring required.
+- **Printability without supports.** Arm fairings print roof-down (7 mm² bridge vs 1051-1073 mm² in v1.1),
+  landing claws print flange-down (0 mm² overhang), and strakes print flat on their inner mounting face.
 
 ### The arm study
 
-A 6 mm arm as a cantilever from the body's edge (u = 46 mm from the centre) to the motor: Euler-Bernoulli,
-woven carbon, E 60 GPa, 600 MPa, 62 g of motor and prop at the tip. k is the tip stiffness, F the tip load at
-which the arm reaches its strength, f1 the first bending frequency (from `exports/analysis/studies.txt`):
+Euler-Bernoulli cantilever on the governing longer rear arm (153.5 mm), woven carbon (E = 60 GPa, 600 MPa),
+Rayleigh quotient on the static deflected shape with the full carried tip mass (**92.7 g**: 55 g motor, 9.5 g
+prop, 2 g nut, 6.4 g pad carbon, 4.5 g collar, 8.2 g landing claw, 7.1 g screws/nuts/washers) and **10.1 g**
+of fairing and pin spread along the free arm (from `exports/analysis/studies.txt`):
 
-| Arm, body to motor | Mass, g | k up, N/mm | k side, N/mm | F up, N | F side, N | f1, Hz |
-|---|---:|---:|---:|---:|---:|---:|
-| uniform 14 mm, 6 mm | 14.0 | 36.6 | 199.0 | 469 | 1094 | 119 |
-| uniform 18 mm, 6 mm | 18.0 | 47.0 | 423.0 | 603 | 1809 | 134 |
-| uniform 26 mm, 6 mm | 26.0 | 67.9 | 1274.8 | 871 | 3775 | 159 |
-| taper 26 -> 14.5 mm, 5 mm | 14.2 | 29.2 | 386.1 | 605 | 1758 | 106 |
-| **taper 26 -> 14.5 mm, 6 mm (Valkyrie)** | **17.0** | **50.5** | **463.3** | **871** | **2110** | **139** |
+| Arm, free length to the motor | Mass, g | Tip, g | k up, N/mm | k side, N/mm | F up, N | F side, N | f1, Hz | Bare, Hz | Twist, Hz |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| v1.1 as published: 6 mm, bare 62 g tip | 17.0 | 62.0 | 50.5 | 463.3 | 871 | 3775 | 140 | 135 | 214 |
+| v1.1 with what its pad carried | 17.0 | 86.0 | 50.5 | 463.3 | 871 | 3775 | 119 | 134 | 196 |
+| + 8 mm unibody plate | 22.1 | 92.7 | 124.8 | 630.6 | 1549 | 4939 | 179 | 208 | 272 |
+| + brace ears and bolt at u = 75 | 14.6 | 92.7 | 173.1 | 684.1 | 1287 | 2540 | 210 | 245 | 298 |
+| **+ straight taper 28 → 17 mm (Valkyrie)** | **21.2** | **92.7** | **253.2** | **2105.6** | **2023** | **6272** | **253** | **294** | **378** |
 
-## What the checks found and fixed
-
-The honest part. The frame arrived passing its own checks, and the checks were too polite. This run made them
-meaner and fixed what they then found:
-
-- **The landing claws sat on the motor screws.** Nothing modelled the heads of the four M3 screws that hold each
-  motor, and every claw's rim filled the space they need: **182-185 mm³** of TPU per corner against the heads
-  swept along their slots. The heads are now part of the gear (Ø5.5 × 3 mm, both bolt patterns), so every
-  printed part is checked against them; the claws got four head pockets and a wider top (octagon radius
-  15.5 -> 22.5 mm) to keep a wall round the pockets. 7/7 again, 7.3 g each instead of 4.9 g.
-- **One arm cover printed four times, for arms of two lengths.** The rear arms are 1.4 mm longer than the front
-  ones, so a rear cover made from the front file came up 2 % short. There is now a front file and a rear file,
-  two of each, and a test that fails if a "print it four times" part is not really the same part at every corner.
-- **The FreeCAD document was never built.** The manifest said "skipped". The export now runs FreeCAD under Xvfb
-  with Qt's GL integration off, saves no thumbnail, replaces the old file instead of leaving a `.FCBak`, and
-  writes FreeCAD's exit code and last error line into the manifest if it ever fails again. Result:
-  `Valkyrie-7inch.FCStd`, 52 objects in three groups (frame, accessories, gear).
-- **A latent file-name bug.** `Path.with_suffix` treated everything after the last dot of a plate's name as a
-  suffix: harmless for a 6 mm plate, fatal for a 6.5 mm one (Eagle's plate came out as `main_plate_6.dxf`). All
-  three unibody frames now build their file names explicitly.
-- **Template leftovers.** A colour switch keyed on another frame's name, a deprecated loft call, a "wheelbase
-  study" that was only ever a tip-gap figure: cleaned up. Same geometry.
-
-![From below: the belly tub and the four raked landing claws](exports/renders/belly.png)
+Target: ≥ 250 Hz first bending mode and twisting mode (prop once-per-rev cruise band: 110-190 Hz). Expect the
+real built arm within 10-15% below the beam model; tap-test the first build.
 
 ## Check results (latest run)
 
-`uv run --frozen valkyrie check`, everything passes:
+`just check valkyrie` — everything passes:
 
-- **Skeleton 29/29:** every part is one valid solid; no two skeleton parts overlap; every bolt has its hole with
-  a wall round it (stack, standoffs, motors); the props clear each other (28.5 mm between tips) and the skeleton
-  stays 2.5 mm outside every disc; the lollipop is clear of every disc; the ESC, the FC, the receiver, the VTX
-  in the tail bay, the camera's 20-45° sweep, the battery and the capacitor all fit; the narrowest carbon web is
-  3.28 mm on the plate and 2.40 mm on the deck (limit 2.0); mass 187.9 g carbon + 6.9 g standoffs (limit 215 g).
-- **Printed parts 13/13**, each **7/7**: one valid solid; does not cut into the carbon; clear of the electronics,
-  the motors, the motor screws and the prop discs; lies on a flat face; fits a 220 mm bed; prints without
-  support within its declared limits; no more than the allowed share of walls under 0.9 mm.
+- **Skeleton 32/32:** every carbon plate and standoff is one valid solid; zero overlap; every bolt has its
+  walled hole (stack, brace, standoffs, 16 × 16 and 19 × 19 motors); props clear each other (28.5 mm tip gap)
+  and skeleton stays 2.5 mm outside every disc; lollipop clears every prop disc; ESC, FC, receiver, VTX,
+  camera 20-45° sweep, battery and capacitor all fit and clear each other; narrowest carbon webs are 2.94 mm
+  (`main_plate`), 3.28 mm (`brace_plate`) and 2.40 mm (`top_deck`, limit 2.0 mm); mass 296.0 g carbon + 6.9 g
+  standoffs (limit 310 g).
+- **Printed parts 13/13**, each **10/10**: one valid solid; clear of frame; clear of electronics, motors and
+  prop discs; flat bed contact ≥ 20 mm²; fits 220 mm bed; prints without supports within declared limits; thin
+  walls within limit; mounts cleanly along its mounting direction; every copy is one identical Z-rotated print;
+  fastened with a load path to the carbon.
 - **No two printed parts clash.**
-- **Stance 1/1:** it stands level on its four landing claws (all at Z = −20.0), and everything else is at least
-  10 mm higher (the lowest is the belly tub, 16.2 mm up).
-- Tests: `xvfb-run -a uv run --frozen pytest -q`: **18 passed** in about 20 s.
-- Lint: `ruff check` and `ruff format --check`: clean.
+- **Fastening 11/11:** all 86 screw declarations (70 fitted + 16 alternative 16 × 16 motor positions) pass hole,
+  thread, length, seat, head room and driver-path checks (34 reachable as built, 48 behind a removable part,
+  4 bench); 9 captures trapped in all 6 directions; 1 glued bond (2696 mm²); all 22 printed pieces have a load
+  path to carbon; all 32 motor screw positions clear every printed part; hardware BOM adds up (16 lines, 105
+  pieces, 69.2 g).
+- **Aircraft 2/2:** stands level on 4 landing claws at Z = −20.0 (belly 16.2 mm up, fairing pin boss 14.6 mm up);
+  arms reach 253 Hz bending (294 Hz bare) and 378 Hz torsion.
+- **Tests:** `just test valkyrie`: **44 passed**.
+- **Lint & guard:** `just lint valkyrie` and `just guard frames/valkyrie`: clean.
 
-The whole check takes about 20 s, the export about 20 s and the renders under a minute on a busy 16-core
-desktop. The Armor Line is light on purpose: simple lofts, few booleans.
+![From below: the belly window, the six hull screws and the four raked landing claws](exports/renders/belly.png)
 
 ## Print limits, declared honestly
 
 Each printed part declares how much it may bridge and overhang; the check allows +5 mm² over the declared
-number. The measured values are well inside:
+number. Measured values:
 
-| Part | Bridges, mm² (limit) | Overhang, mm² (limit) | Thin walls (limit) |
-|---|---:|---:|---:|
-| `fuselage_top` | 2135 (2800) | 460 (520) | 2.4 % (9 %) |
-| `belly_tub` | 0 (1500) | 27 (180) | 2.1 % (9 %) |
-| `tail_unit` | 0 (350) | 24 (520) | 0.5 % (8 %) |
-| `arm_fairing_front` | 1051 (2200) | 0 (140) | 3.7 % (8 %) |
-| `arm_fairing_rear` | 1073 (2200) | 0 (140) | 4.0 % (8 %) |
-| `motor_pod` | 146 (260) | 0 (60) | 0.5 % (6 %) |
-| `landing_leg` | 0 (180) | 0 (240) | 2.0 % (6 %) |
-| `side_accent` | 0 (80) | 0 (80) | 0.0 % (6 %) |
-| `camera_cradle` | 1 (15) | 6 (15) | 0.0 % (6 %) |
-| `camera_shim` | 0 (0) | 0 (0) | 0.9 % (6 %) |
-| `vtx_tray` | 0 (25) | 0 (15) | 2.5 % (6 %) |
-| `cap_cradle` | 29 (60) | 0 (60) | 2.0 % (6 %) |
-| `battery_pad` | 0 (0) | 0 (0) | 0.0 % (6 %) |
+| Part | Print face | Bridges, mm² (limit) | Overhang, mm² (limit) | Thin walls (limit) |
+|---|---|---:|---:|---:|
+| `fuselage_top` | underside down | 2134 (2800) | 331 (600) | 1.8 % (9 %) |
+| `belly_tub` | underside down | 126 (1500) | 0 (180) | 4.1 % (9 %) |
+| `tail_unit` | underside down | 0 (350) | 23 (520) | 0.5 % (8 %) |
+| `arm_fairing_front` | top down | 7 (40) | 13 (60) | 1.5 % (8 %) |
+| `arm_fairing_rear` | top down | 7 (40) | 13 (60) | 1.0 % (8 %) |
+| `motor_pod` | underside down | 137 (260) | 0 (60) | 0.8 % (6 %) |
+| `landing_leg` | top down | 173 (180) | 0 (240) | 0.4 % (6 %) |
+| `side_accent` | outer side down | 5 (10) | 0 (10) | 1.0 % (6 %) |
+| `camera_cradle` | underside down | 7 (15) | 6 (15) | 0.6 % (6 %) |
+| `camera_shim` | outer side down | 0 (0) | 0 (0) | 0.5 % (6 %) |
+| `vtx_tray` | underside down | 0 (25) | 0 (15) | 3.2 % (6 %) |
+| `cap_cradle` | underside down | 55 (60) | 0 (60) | 3.7 % (6 %) |
+| `battery_pad` | top down | 0 (0) | 0 (0) | 0.0 % (6 %) |
 
-The big bridges are ceilings: the top shell's roof inside, the arm cover's wire tunnel (it prints open side down),
-the ring of the motor bumper over the pad. The top shell's 460 mm² of overhang is the closest any part comes to
-its limit (520). The thin-wall share is a ray test, and it
-reads the cut edges of holes as thin; the limits for the shells are looser for that reason.
-
-## Mass (from `exports/manifest.json`)
+## Mass and BOM (from `exports/manifest.json`)
 
 | | g |
 |---|---:|
-| Carbon (plate 176.8 + deck 11.1) | 187.9 |
-| Standoffs (aluminium) | 6.9 |
-| Shell and TPU, if printed solid | ≤ 162.9 |
-
-Of that, PETG/ASA is ≤ 101.0 g and TPU ≤ 61.9 g (including the two camera shims, which are not in the assembly).
-At a real 20-40 % infill the printed mass will be lower.
+| Carbon (main plate 249.9 + brace plate 35.0 + deck 11.1) | 296.0 |
+| Standoffs (aluminium, 4 × 28 mm + 2 × 30.5 mm) | 6.9 |
+| Fastening hardware (70 screws, 10 inserts, 16 nyloc nuts, 8 washers) | 69.2 |
+| Printed shell and TPU, if printed solid (≤ 109.4 g PETG/ASA + ≤ 61.4 g TPU) | ≤ 170.8 |
 
 ### Carbon parts (`exports/cnc/`)
 
-| Part | Thickness | Qty | Mass (each) |
-|---|---:|---:|---:|
-| `main_plate` | 6.0 mm | 1 | 176.8 g |
-| `top_deck` | 2.0 mm | 1 | 11.1 g |
+| Part | Thickness | Qty | Size, mm | Mass (each) |
+|---|---:|---:|---|---:|
+| `main_plate` | 8.0 mm | 1 | 274.0 × 244.0 | 249.9 g |
+| `brace_plate` | 2.5 mm | 1 | 140.9 × 127.3 | 35.0 g |
+| `top_deck` | 2.0 mm | 1 | 47.0 × 98.0 | 11.1 g |
 
 ### Printed parts (`exports/print/`)
 
-| Part | What it is | Material | Qty | Mass (each, solid) |
-|---|---|---|---:|---:|
-| `fuselage_top` | Top fuselage shell (the gull-wing canopy) | PETG/ASA, pearl white | 1 | 33.8 g |
-| `belly_tub` | Belly tub | PETG/ASA, slate | 1 | 15.3 g |
-| `tail_unit` | Antenna tail unit (winglets + SMA spire) | PETG/ASA, pearl white | 1 | 10.4 g |
-| `arm_fairing_front` | Arm fairing, front | PETG/ASA, pearl white | 2 | 7.9 g |
-| `arm_fairing_rear` | Arm fairing, rear | PETG/ASA, pearl white | 2 | 8.1 g |
-| `motor_pod` | Motor bumper collar | TPU 95A, amethyst | 4 | 5.5 g |
-| `landing_leg` | Landing leg (claw) | TPU 95A, dark | 4 | 7.3 g |
-| `side_accent` | Side accent strake (right; mirror it for the left) | PETG/ASA, amethyst | 2 | 2.1 g |
-| `camera_cradle` | Camera cradle | PETG/ASA | 1 | 1.5 g |
-| `camera_shim` | Shim for a 19 mm camera | TPU 95A | 2 | 0.2 g |
-| `vtx_tray` | VTX tray | PETG/ASA | 1 | 2.9 g |
-| `cap_cradle` | Capacitor cradle | PETG/ASA | 1 | 0.9 g |
-| `battery_pad` | Battery pad | TPU 95A | 1 | 10.3 g |
+| Part | What it is | Material | Qty | Mass (each, solid) | Fastening |
+|---|---|---|---:|---:|---|
+| `fuselage_top` | Top fuselage shell (gull-wing canopy) | PETG/ASA, pearl white | 1 | 36.6 g | 6 × M3 heat-set inserts in lugs |
+| `belly_tub` | Belly tub | PETG/ASA, slate | 1 | 15.4 g | 6 × M3 × 10 socket head into canopy inserts |
+| `tail_unit` | Antenna tail unit (winglets + SMA spire) | PETG/ASA, pearl white | 1 | 10.5 g | 2 × M3 × 10 button head into rear standoffs |
+| `arm_fairing_front` | Arm fairing, front | PETG/ASA, pearl white | 2 | 8.1 g | 1 × M3 insert + 1 × M3 × 30 cross-pin each |
+| `arm_fairing_rear` | Arm fairing, rear | PETG/ASA, pearl white | 2 | 8.3 g | 1 × M3 insert + 1 × M3 × 30 cross-pin each |
+| `motor_pod` | Motor bumper collar | TPU 95A, amethyst | 4 | 4.5 g | 2 × M3 × 14 button head + washers each |
+| `landing_leg` | Landing claw (canted octagon) | TPU 95A, dark | 4 | 8.2 g | 2 × M3 nyloc nuts in hex pockets each |
+| `side_accent` | Side accent strake (4 gills) | PETG/ASA, amethyst | 2 | 2.0 g | 2 × M2 × 6 pan head from inside canopy each |
+| `camera_cradle` | Camera cradle | PETG/ASA | 1 | 2.2 g | 2 × M2 × 12 from below + 2 × M2 × 6 pivot |
+| `camera_shim` | Shim for a 19 mm camera (optional) | TPU 95A | 2 | 0.2 g | trapped on camera pivot screws |
+| `vtx_tray` | VTX tray | PETG/ASA | 1 | 6.5 g | 4 × M2 × 12 from below into 4.2 mm floor |
+| `cap_cradle` | Capacitor cradle | PETG/ASA | 1 | 1.4 g | 4 × M2 × 14 through main + brace plates; zip tie |
+| `battery_pad` | Battery pad | TPU 95A | 1 | 10.2 g | contact adhesive or 3M VHB to top deck |
 
-Every part's hardware and notes are in `exports/manifest.json`, and each one is pictured on the bed in
-`exports/renders/parts/`. The motor bumpers and the landing claws are one file each, printed four times: turn
-each to its arm and it fits every corner.
+### Hardware list
 
-![Exploded: the shells lifted off the plate](exports/renders/frame_exploded.png)
+| Item | Qty | Mass, g | Where |
+|---|---:|---:|---|
+| M2 × 6 pan head screw | 4 | 1.0 | side strakes (bench) |
+| M2 × 6 socket head screw | 2 | 0.5 | camera pivot |
+| M2 × 12 pan head screw | 6 | 2.2 | camera cradle (2), VTX tray (4) |
+| M2 × 14 pan head screw | 4 | 1.6 | capacitor cradle |
+| M3 × 6 button head screw | 4 | 2.1 | deck to stack standoffs |
+| M3 × 10 button head screw | 2 | 1.4 | tail lugs + deck to rear standoffs |
+| M3 × 10 socket head screw | 6 | 5.2 | hull clamshell lugs |
+| M3 × 12 button head screw | 2 | 1.6 | main plate to rear standoffs |
+| M3 × 12 socket head screw | 16 | 15.5 | motors (4 per motor; check motor thread depth) |
+| M3 × 14 button head screw | 12 | 10.6 | stack standoffs (4), motor collar/claw ears (8) |
+| M3 × 16 button head screw | 8 | 7.8 | inner & outer brace bolts into nyloc nuts |
+| M3 × 30 button head screw | 4 | 6.5 | arm fairing cross-pins |
+| M3 heat-set insert, 4 mm long (4 mm bore) | 10 | 2.6 | canopy lugs (6), arm fairing bosses (4) |
+| M3 nyloc nut | 16 | 9.6 | brace bolts (8), landing claw ear pockets (8) |
+| M3 washer, 7 mm | 8 | 1.0 | motor collar ears |
+| Contact adhesive or 3M VHB | 1 | 0.0 | battery pad to top deck |
 
-## Printing and cutting notes
-
-- **Carbon:** cut the 6 mm plate and the 2 mm deck from `exports/cnc/*.dxf` (the STEP and STL files are the same
-  faces, extruded). The plate is 274 × 244 mm: check your sheet before you check your budget.
-- **Print files** in `exports/print/` are already turned to their print orientation: STL, 3MF and STEP per part.
-  Everything fits a 220 mm bed (the top shell is the biggest at 77 × 166 × 34 mm).
-- **The strakes:** the file is the right-hand one. Print one as it is and one mirrored in the slicer.
-- **Fits:** the shells keep a 0.35 mm gap to the carbon and have 1.8 mm walls. Screw holes for M2 are 1.8 mm
-  pilots in the printed part and 2.2 mm clearance holes in the carbon.
-- **No supports** anywhere: every bridge and overhang is in the table above. They were computed from the
-  geometry, not proven on a printer; print the canopy's roof and one arm cover first and look at them.
-- **Materials:** PETG or ASA for the shells, the covers, the strakes and the brackets; TPU 95A for the motor bumpers, the landing claws, the battery pad and the camera shims.
+![Exploded: the shells lifted off the unibody plate and root brace](exports/renders/frame_exploded.png)
 
 ## Assembly
 
-1. Motors onto the pads: four M3 per motor from below, in the 16 × 16 or the 19 × 19 positions of the slots.
-2. On the plate, M2 from below into the printed pilot holes: the camera cradle (2 screws), the capacitor cradle
-   (4) and the VTX tray (4).
-3. The six standoffs; the ESC and the FC on the stack, the receiver on top. The capacitor into its cradle with a
-   zip tie through the tunnel; the VTX into its tray.
-4. The camera into its cradle with M2 side screws (a 19 mm camera with the two TPU shims).
-5. From below: the belly tub, then the four landing claws under the motor pads, their pockets over the screw
-   heads, each raked outward along its arm.
-6. The arm covers over the arms (front pair forward, rear pair aft) with the motor wires in their tunnels; the
-   motor bumpers round the pads.
-7. From above: the canopy, a strake on each flank, the deck onto the standoffs through the canopy's roof. The
-   tail unit on the deck's tail with the SMA through the spire; the lollipop on the SMA; the battery pad on the
-   deck; the strap through the deck's slots.
-
-> [!IMPORTANT]
-> The model has **no fasteners** for the shells, the covers, the strakes or the landing claws: no screw bosses,
-> no clips. They locate on the carbon and need fixing in your build (tape, a bead of flexible adhesive, or a clip
-> you design). It is the first open question below.
+1. **Bench prep:** press 10 × M3 heat-set inserts (6 into `fuselage_top` lugs from the split, 1 into each of the
+   4 arm fairing bosses). Bolt both `side_accent` strakes onto `fuselage_top` from inside (4 × M2 × 6 pan head).
+2. **Skeleton:** lay `brace_plate` onto `main_plate`; fit the 4 × 28 mm stack standoffs (4 × M3 × 14 from below),
+   the 8 brace bolts (4 inner at u = 36 mm, 4 outer at u = 75 mm, M3 × 16 into M3 nyloc nuts), and the
+   2 × 30.5 mm rear standoffs (2 × M3 × 12 from below).
+3. **Internal brackets & electronics:** bolt `camera_cradle` (2 × M2 × 12), `vtx_tray` (4 × M2 × 12) and
+   `cap_cradle` (4 × M2 × 14 through both plates) from below. Install ESC, FC, RX, capacitor (zip tie), VTX
+   and `top_deck` (4 × M3 × 6 at the stack); wait on the rear deck screws until step 6.
+4. **Motors & arm armor:** bolt the four motors onto the 8 mm pads (16 × M3 × 12 socket head; check motor
+   winding clearance for 4 mm engagement). Drop `motor_pod` collars over the pads, seat `landing_leg` claws
+   underneath (pockets over motor screw heads, raked outward along each arm), and snug 8 × M3 × 14 + washers
+   into the M3 nyloc nuts in the claw hex pockets. Drop `arm_fairing_front` and `arm_fairing_rear` over the
+   arms with motor wires in their tunnels, and lock each with an M3 × 30 cross-pin under the arm.
+5. **Hull clamshell:** lower `fuselage_top` onto the four brace-plate ears (routing motor wires through the four
+   wire ports), bring `belly_tub` up from below, and pull them together with 6 × M3 × 10 socket screws. Insert
+   the camera through the nose window and drive its 2 × M2 × 6 pivot screws through the flank ports.
+6. **Tail & battery pad:** seat `tail_unit` on `top_deck`, bolt through its lugs and deck into the rear
+   standoffs (2 × M3 × 10 button head), fit the 35° SMA bulkhead and lollipop, glue `battery_pad` to `top_deck`,
+   and thread the battery strap through the deck slots.
 
 > [!WARNING]
-> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo packs (and Li-ion
-> packs) in a fire-safe bag, never leave them charging unattended, and retire puffy ones. The VTX lives in a
-> closed tail: do not run it at full power on the ground. Check your local rules for long-range flying before you
-> go looking for the horizon.
+> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo and Li-ion packs
+> in a fire-safe bag, never leave them charging unattended, and retire puffy cells. The VTX sits in a closed
+> tail bay: do not run full power on the ground. Check motor screw thread depth (4 mm enters the motor base)
+> before powering up.
 
 ## Rebuild it
 
-Everything is generated from the Python in `src/valkyrie/`. From this directory:
+Everything is generated from `src/valkyrie/`. From the repository root:
 
 ```sh
-uv sync --frozen
-uv run --frozen valkyrie check          # skeleton, printed parts, stance: about 20 seconds
-uv run --frozen valkyrie analyse        # the arm study
-FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen valkyrie export   # cut, print, assembly files
-xvfb-run -a uv run --frozen valkyrie render                                          # renders + GALLERY.md
-xvfb-run -a uv run --frozen pytest -q
+just check valkyrie     # 32 skeleton, 13x10 printed, 11 fastening, 2 aircraft checks
+just analyse valkyrie   # Euler-Bernoulli arm bending and torsion study
+just export valkyrie    # CNC DXF/STEP/STL, print STL/3MF/STEP, assemblies + FCStd, manifest
+just render valkyrie    # 30 renders + GALLERY.md
+just test valkyrie      # 44 pytest invariants
+just lint valkyrie      # ruff check & format
 ```
-
-`valkyrie all` runs check, analyse, export and render in one process. Without `FREECAD_APPRUN` the export still
-writes everything except the `.FCStd` document.
 
 ## Exports
 
 ```
 exports/
-  cnc/          main_plate_6mm_x1 and top_deck_2mm_x1: DXF + STEP + STL
-  print/        stl/, 3mf/, step/: every printed part, in its print orientation
-  assembly/     valkyrie_frame.step/.stl, valkyrie_complete.step/.stl, Valkyrie-7inch.FCStd (frame, accessories, gear)
+  cnc/          main_plate_8mm_x1, brace_plate_2.5mm_x1, top_deck_2mm_x1: DXF + STEP + STL
+  print/        stl/, 3mf/, step/: all 13 printed parts, in print orientation
+  assembly/     valkyrie_frame.step/.stl, valkyrie_complete.step/.stl, Valkyrie-7inch.FCStd (120 objects)
   analysis/     studies.json, studies.txt
-  renders/      hero and detail shots, cut sheet, parts/ (every printed part on the bed)
+  renders/      hero, fastening, belly, xray, exploded, cut sheet, parts/ (every printed part on the bed)
   GALLERY.md    every render with a caption
-  manifest.json the numbers: motors, heights, arm, carbon and printed parts with mass, size, hardware, notes
+  manifest.json motors, heights, arm study, carbon & printed parts, hardware BOM, every joint
 ```
 
 See [the gallery](exports/GALLERY.md) for every picture.
 
 ## Open questions
 
-- **Fastening the shell:** no screw bosses or clips are modelled for the canopy, the belly tub, the arm covers,
-  the strakes or the landing claws. This is the biggest gap in the design.
-- **Props in view:** the deadcat spreads the front props, but nothing checks the camera's field of view.
-- **Rush Tank Max Solo:** the envelope is a class, not a manufacturer drawing. Test-fit it.
-- **VTX cooling:** there is no thermal analysis. The rearmost roof slot over the tail bay sits about a millimetre
-  under the tail unit's base.
-- **Two spare holes:** the plate carries two M2 holes at the tail (±7.5, −80.5) that no printed part uses; they
-  sit under the VTX tray.
-- **Bridges** are computed from the geometry, not yet proven on a printer.
-- **The arms** are statics (an Euler-Bernoulli beam), not a test to destruction; the TPU claws and bumpers have no
-  impact analysis.
+- **Props in view:** the deadcat spreads the front props 22 mm wider than the rear pair, but nothing models a
+  camera field-of-view cone.
+- **Rush Tank Max Solo:** the VTX envelope is a class, not a manufacturer drawing. Test-fit yours.
+- **Arm tap test:** the 253 Hz figure is an Euler-Bernoulli + Rayleigh beam model; expect 10-15% lower on a
+  built frame due to plate compliance inboard of the hull line and joint damping.
+- **Bridges and overhangs** are computed from the geometry, not yet proven on a printer.
 
 ## The family
 
-Valkyrie runs on the Armor Line engine, shared with [Griffin 7"](../griffin/), [Badger 7"](../badger/),
-[Mirage 7"](../mirage/), [Vulcan 7"](../vulcan/), [Blizzard 7"](../blizzard/), [Hawk 7"](../hawk/),
-[Fastback 7"](../fastback/), [Comet 7"](../comet/) and [Eagle 7"](../eagle/). That engine's module set (params,
-geometry, shell, accessories, print checks, exports) descends from the Shell Line code of [Swift 7"](../swift/).
-Valkyrie and Eagle share their front motor positions and the designs of their arm covers, landing claws and strakes;
-Hawk is the line's other deadcat, on replaceable sandwich arms.
+Valkyrie shares the Armor Line engineering standard with [Comet 7"](../comet/) (its stretched-X unibody
+sibling on the same 8 mm plate + 2.5 mm root brace architecture), [Eagle 7"](../eagle/) (deadcat unibody
+sibling), and [Hawk 7"](../hawk/) (deadcat on replaceable sandwich arms), all descending from the Shell Line
+engine of [Swift 7"](../swift/).
 
 ## Licence
 

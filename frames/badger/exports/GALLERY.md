@@ -24,9 +24,9 @@
 
 ![Low angle](renders/low.png)
 
-### From below: the belly tub and the four landing skis
+### From below: the belly tub and the four landing legs
 
-![From below: the belly tub and the four landing skis](renders/belly.png)
+![From below: the belly tub and the four landing legs](renders/belly.png)
 
 ### Without the electronics: the armor on its own
 
@@ -35,6 +35,14 @@
 ### Through the armor: the carbon skeleton inside
 
 ![Through the armor: the carbon skeleton inside](renders/xray.png)
+
+### Every screw, in orange, through the ghosted armor
+
+![Every screw, in orange, through the ghosted armor](renders/fastening.png)
+
+### The same from below: the hull screws, the cradle screws, the motor screws
+
+![The same from below: the hull screws, the cradle screws, the motor screws](renders/fastening_under.png)
 
 ### The tail: GPS, SMA antenna and the VTX bay
 
@@ -82,9 +90,9 @@
 
 ![Motor bumper collar (`motor_pod`, TPU 95A, x4)](renders/parts/motor_pod.png)
 
-### Landing ski (`landing_leg`, TPU 95A, x4)
+### Landing leg (`landing_leg`, TPU 95A, x4)
 
-![Landing ski (`landing_leg`, TPU 95A, x4)](renders/parts/landing_leg.png)
+![Landing leg (`landing_leg`, TPU 95A, x4)](renders/parts/landing_leg.png)
 
 ### Heavy nose bumper (`nose_bumper`, TPU 95A, x1)
 

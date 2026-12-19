@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "mirage"
 version = "0.1.0"
-description = "Mirage 7-inch (Armor Line): pearl-ivory long-range cruiser on a wide X, sky-blue side panniers, gold dorsal tail bridge, 6.5 mm carbon arms"
+description = "Mirage 7-inch (Armor Line): pearl-ivory long-range cruiser on a wide X, sky-blue side panniers, gold dorsal tail bridge, 8 mm carbon arms"
 requires-python = ">=3.12,<3.13"
 dependencies = ["build123d>=0.9", "numpy>=1.26", "ezdxf>=1.3"]
 

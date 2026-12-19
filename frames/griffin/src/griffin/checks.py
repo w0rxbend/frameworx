@@ -1,4 +1,6 @@
-"""Geometric, structural, clearance, and ground checks for Griffin 7"."""
+"""Griffin's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold, the arm cut
+files), then the whole aircraft (its stance and the arms' first bending mode). The printed parts' own checks
+are in accessories/base.py, the screws' in fastening.py."""
 
 from itertools import combinations
 from math import hypot
@@ -6,6 +8,7 @@ from math import hypot
 from griffin import gear as G
 from griffin import geometry as GEO
 from griffin import params as P
+from griffin.hardware import overlap
 
 Row = tuple[str, bool, str]
 EPS = 1e-3
@@ -14,24 +17,6 @@ ALUMINIUM = 2.7e-3
 PETG = 1.27e-3
 TPU = 1.21e-3
 MIN_WEB = 2.0
-
-
-def overlap(a, b) -> float:
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
-        return 0.0
-    try:
-        r = a & b
-        return float(r.volume) if r is not None else 0.0
-    except Exception:  # noqa: BLE001
-        return 0.0
 
 
 def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
@@ -51,6 +36,28 @@ def plate_web(face) -> float:
             continue
         best = min(best, a.distance_to(b))
     return best
+
+
+def arm_cut_files() -> tuple[bool, str]:
+    """Every arm on the quad is one of the arm cut files, or that plate turned over, and the counts add up."""
+    from build123d import Plane, mirror
+
+    cut = {k: make() for k, make in GEO.PLATES.items() if k.startswith("arm")}
+    used = dict.fromkeys(cut, 0)
+    bad = []
+    for q in P.QUADS:
+        face = GEO.arm(q).face
+        if P.sign(q)[0] < 0:
+            face = mirror(face, Plane.YZ)  # a left-hand arm is a right-hand plate turned over
+        match = [k for k, plate in cut.items() if (face - plate.face).area + (plate.face - face).area < 0.5]
+        if match:
+            used[match[0]] += 1
+        else:
+            bad.append(q)
+    short = [f"{k} cut x{cut[k].count}, used x{n}" for k, n in used.items() if n != cut[k].count]
+    ok = not bad and not short
+    detail = ", ".join(f"{k} x{n}" for k, n in used.items()) if ok else "; ".join(bad + short)
+    return ok, detail
 
 
 def carbon_mass() -> tuple[float, float]:
@@ -87,7 +94,7 @@ def frame_checks() -> list[Row]:
             if not ok:
                 bad.append(f"motor {q} {xy}: {det}")
 
-    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, standoffs, motors"))
+    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, clamp, standoffs, motors"))
 
     gaps = [hypot(a[0] - b[0], a[1] - b[1]) - P.PROP_D for a, b in combinations(P.MOTORS.values(), 2)]
     rows.append(("props clear each other", min(gaps) >= P.TIP_GAP_MIN, f"{min(gaps):.1f} mm between tips"))
@@ -111,12 +118,18 @@ def frame_checks() -> list[Row]:
     }
     if P.HAS_GPS:
         probes["GPS module"] = gear["gps"][0]
-    if P.HAS_GOPRO:
-        probes["action camera"] = gear["gopro"][0]
+    if P.HAS_ACTION_CAM:
+        probes["action camera"] = gear["action_cam"][0]
     for label, probe in probes.items():
         inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
         rows.append((f"{label} fits the skeleton", not inside, str(inside or "clear")))
 
+    kit = {n: p for n, (p, _c, _o) in gear.items() if not n.startswith(("prop", "camera"))}
+    kit["camera sweep"] = probes[f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg"]
+    hits = [(a, b, round(v, 1)) for (a, pa), (b, pb) in combinations(kit.items(), 2) if (v := overlap(pa, pb)) > EPS]
+    rows.append(("electronics, battery and motors clear each other", not hits, str(hits or "none")))
+    ok, detail = arm_cut_files()
+    rows.append(("each arm is one of the cut files (left arms turned over)", ok, detail))
     for name, make in GEO.PLATES.items():
         web = plate_web(make().face)
         rows.append((f"{name}: narrowest carbon web", web >= MIN_WEB - 1e-6, f"{web:.2f} mm"))
@@ -127,14 +140,19 @@ def frame_checks() -> list[Row]:
     return rows
 
 
+LEGS = "landing_leg"  # the printed part the aircraft stands on
+
+
 def skin_checks() -> list[Row]:
+    """The whole aircraft: how it stands, and how its arms ring."""
     from griffin import accessories as ACC
+    from griffin import analysis as AN
 
     rows: list[Row] = []
-    legs = [a for a in ACC.assembly() if a.name == "landing_leg"]
+    legs = [a for a in ACC.assembly() if a.name == LEGS]
     lows = [p.bounding_box().min.Z for a in legs for p in (a.part, *a.instances)]
     ground = min(lows)
-    rest = [p for a in ACC.assembly() if a.name != "landing_leg" for p in (a.part, *a.instances)]
+    rest = [p for a in ACC.assembly() if a.name != LEGS for p in (a.part, *a.instances)]
     rest += [p for n, (p, _c, _o) in G.build().items() if not n.startswith("prop")]
     rest += list(GEO.parts().values())
     lowest_else = min(p.bounding_box().min.Z for p in rest)
@@ -146,6 +164,8 @@ def skin_checks() -> list[Row]:
             f"legs at z {ground:.1f}; next lowest {lowest_else - ground:.1f} mm up",
         )
     )
+    ok, detail = AN.verdict()
+    rows.append((f"arms' first bending mode at least {AN.TARGET_HZ:g} Hz with all the pad carries", ok, detail))
     return rows
 
 

@@ -7,11 +7,20 @@ from build123d import Pos
 from comet import accessories as ACC
 from comet import gear as G
 from comet import geometry as GEO
+from comet.export import screw_solids
 from comet.render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
 
-FRAME_LIFT = {"bottom_plate": -1, "main_plate": 0, "arm_": 0, "clamp_plate": 1, "standoff": 2, "top_deck": 3}
+FRAME_LIFT = {
+    "bottom_plate": -1,
+    "main_plate": 0,
+    "arm_": 0,
+    "brace_plate": 1,
+    "clamp_plate": 1,
+    "standoff": 2,
+    "top_deck": 3,
+}
 ACC_LIFT = {
     "landing_leg": -3.2,
     "belly_tub": -2.2,
@@ -38,13 +47,15 @@ CAPTIONS = [
     ("complete_top.png", "From above: the stretched X under the teardrop body"),
     ("complete_side.png", "From the side"),
     ("low.png", "Low angle"),
-    ("belly.png", "From below: the belly tub and the four landing pods"),
-    ("skin.png", "Without the electronics: the cobalt monocoque"),
-    ("xray.png", "Through the shell: the 6 mm carbon plate inside"),
+    ("belly.png", "From below: the belly window, the six hull screws and the four landing pods"),
+    ("skin.png", "Without the electronics: the cobalt teardrop speedster"),
+    ("xray.png", "Through the shell: the 8 mm unibody plate and 2.5 mm root brace inside"),
+    ("fastening.png", "Every screw, in cyan, through the ghosted shell"),
+    ("fastening_under.png", "The same from below: the hull screws, the cradle screws, the motor screws"),
     ("tail.png", "The tail: the nozzle cowl and the SMA pod"),
-    ("frame.png", "The carbon skeleton: one 6 mm plate, one 2 mm deck"),
+    ("frame.png", "The carbon skeleton: 8 mm unibody plate, 2.5 mm root brace, 2 mm deck"),
     ("frame_top.png", "The skeleton from above"),
-    ("frame_exploded.png", "Exploded: the shells lifted off the plate"),
+    ("frame_exploded.png", "Exploded: the shells lifted off the unibody plate and root brace"),
     ("cut_sheet.png", "The carbon cut sheet"),
     ("accessories.png", "Every printed part"),
 ]
@@ -68,25 +79,33 @@ def _accessories(explode: float = 0.0) -> list[Item]:
     return items
 
 
+def _hardware(color: str = "hardware") -> list[Item]:
+    """Every screw that is fitted, head and shank (and nut)."""
+    return [Item(part, color, edges=False) for part in screw_solids().values()]
+
+
 def _gear(props: bool = True) -> list[Item]:
     items = []
     for name, (part, color, opacity) in G.build().items():
-        if name.startswith("prop") and not props:
+        if (name.startswith("prop") and not props) or name.startswith("motor_screws"):
             continue
         items.append(Item(part, color, opacity, edges=not name.startswith("prop")))
     return items
 
 
 def frame_renders() -> list[Path]:
-    full = _frame() + _accessories() + _gear()
+    full = _frame() + _accessories() + _gear() + _hardware()
+    ghost = [Item(i.part, i.color, 0.22, False) for i in _accessories()]
     shots = [
         (full, "hero.png", "front_iso", 1.05),
         (full, "complete_rear.png", "rear_iso", 1.05),
         (full, "complete_top.png", "top", 1.0),
         (full, "complete_side.png", "side", 1.05),
         (full, "low.png", "low", 1.05),
-        (_frame() + _accessories() + _gear(False), "belly.png", "under", 1.05),
-        (_frame() + _accessories(), "skin.png", "front_iso", 1.05),
+        (_frame() + _accessories() + _gear(False) + _hardware(), "belly.png", "under", 1.05),
+        (_frame() + _accessories() + _hardware(), "skin.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening.png", "front_iso", 1.05),
+        (ghost + _frame() + _hardware("accent"), "fastening_under.png", "under", 1.05),
         (_frame(), "frame.png", "iso", 1.05),
         (_frame(), "frame_top.png", "top", 1.0),
         (_frame(13.0) + _accessories(13.0), "frame_exploded.png", "iso", 1.0),
@@ -148,9 +167,9 @@ def gallery_md() -> Path:
         return f"### {title}\n\n![{title}](renders/{rel})\n"
 
     parts = ['# Comet 7" gallery\n', *(img(f, c) for f, c in CAPTIONS)]
-    parts.append("## Every printed part, as it lies on the bed\n")
+    parts.append("## Every printed part, on the bed\n")
     for a in ACC.build_all():
-        parts.append(img(f"parts/{a.name}.png", f"{a.title}: {a.material}, x{a.qty}"))
+        parts.append(img(f"parts/{a.name}.png", f"{a.title} (`{a.name}`, {a.material}, x{a.qty})"))
     path = OUT.parent / "GALLERY.md"
     path.write_text("\n".join(parts), encoding="utf-8")
     return path

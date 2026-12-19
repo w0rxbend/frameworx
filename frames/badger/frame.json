@@ -11,37 +11,38 @@
   "package": "badger",
   "cli": "badger",
   "role": "7-inch rally-raid armor",
-  "summary": "Desert-sand rally-raid armor with flared fenders, a black TPU bull-bar and tall orange motor collars over four 8 mm carbon arms on a 3 mm floor; lands on TPU skis.",
+  "summary": "Desert-sand rally-raid armor with flared fenders, orange roll-cage rails and a black TPU bull-bar over four replaceable 8 mm carbon arms on a 3 mm floor; every printed part is screwed, pinned or trapped, and the arms ring at 255 Hz.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Rally-raid armor on 8 mm arms. The gravel can try.",
+  "tagline": "Rally-raid armor on 8 mm carbon. The gravel can try.",
   "highlights": [
-    "The thickest arms in the Armor Line: replaceable 8 mm carbon on a 3 mm floor, 306 mm true X",
-    "Sand PETG/ASA shell with flared lower flanks, orange roll-cage rails, a black TPU bull-bar",
-    "Lands on four TPU skis that run fore and aft; the belly rides 17 mm off the ground",
-    "Each arm takes 1341 N at the tip before it reaches its strength; first bending mode 206 Hz",
-    "38/38 skeleton checks, 13/13 printed parts at 7/7, no clashes, 32 tests"
+    "Four replaceable 8 mm carbon arms on a 3 mm floor and 2 mm clamp plate, 306 mm true X, each clamped by three M3 bolts with clamp ears carrying the outer one",
+    "First bending mode 255 Hz with all 92.5 g a motor pad carries (296 Hz with a motor and a prop only), twisting 362 Hz, against 164 Hz for v1.1 counted the same way",
+    "Every printed part is fastened and checked: 72 fitted screws, 12 M3 heat-set inserts, 16 M3 nyloc nuts and 10 washers, each with its hole, thread, seat, head room and driver path proven on the model",
+    "Desert-sand PETG/ASA flared-fender hull clamped onto the carbon ears with six hull screws, orange roll-cage rails, a black TPU bull-bar on nose inserts; four low-stance TPU cone legs bolted to the orange motor collars (17 mm belly clearance)",
+    "40/40 skeleton checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
   ],
   "specs": {
     "Wheelbase": "306 mm, true X",
     "Props": "7\", 38.6 mm tip gap",
-    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "8 mm carbon, 22 -> 14 mm taper, x4",
-    "Plates": "3 mm bottom, 2 mm clamp, 2.5 mm deck",
-    "Stack": "30.5 x 30.5 M3",
+    "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3, on M3 x 12",
+    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
+    "Arm first mode": "255 Hz with all the pad carries (296 Hz bare), target 250 Hz",
+    "Plates + stack": "3 mm bottom, 2 mm clamp, 2.5 mm deck; 30.5 x 30.5 M3 stack",
     "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
     "Camera": "19-22 mm analog, 20-45 deg",
     "Battery": "6S LiPo or 6S2P 21700, on the deck",
-    "Carbon mass": "248.7 g + 7.5 g standoffs",
-    "Printed shell": "13 parts, 24 pieces, <= 239.2 g solid",
-    "Belly clearance": "17 mm (TPU skis)"
+    "Carbon mass": "293.2 g + 7.5 g standoffs",
+    "Printed shell": "13 parts, 24 pieces, <= 195.1 g solid",
+    "Hardware": "72 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 72.1 g"
   },
   "accent": "#E65C1A",
   "materials": [
     "Carbon fibre 8 mm arms (2 front + 2 rear)",
     "Carbon fibre 3 mm bottom plate, 2 mm clamp plate, 2.5 mm top deck",
     "Aluminium M3 standoffs (6)",
-    "PETG/ASA armor: sand shell, fairings and tail; orange roll-cage rails",
-    "TPU 95A motor collars, skis, black bull-bar, battery pad and camera shims"
+    "PETG/ASA armor: sand flared shell, fairings and tail; near-black belly tub; orange roll-cage rails",
+    "TPU 95A orange motor collars, low-stance cone legs, black bull-bar, battery pad and camera shims",
+    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
   ],
   "gallery": [
     {
@@ -54,7 +55,7 @@
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window"
+      "caption": "The nose: the black bull-bar and camera window"
     },
     {
       "file": "exports/renders/complete_top.png",
@@ -65,12 +66,8 @@
       "caption": "From the side"
     },
     {
-      "file": "exports/renders/low.png",
-      "caption": "Low angle"
-    },
-    {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the open belly skirt and the four TPU skis"
+      "caption": "From below: the belly's window, the six hull screws and the four low-stance cone legs"
     },
     {
       "file": "exports/renders/skin.png",
@@ -81,12 +78,16 @@
       "caption": "Through the armor: the carbon sandwich inside"
     },
     {
+      "file": "exports/renders/fastening.png",
+      "caption": "Every screw, in orange, through the ghosted armor"
+    },
+    {
       "file": "exports/renders/frame_exploded.png",
       "caption": "Exploded: carbon sandwich and armor lifted apart"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: floor, four arms, clamp plate, deck"
+      "caption": "The carbon skeleton: 3 mm floor, four 8 mm arms, 2 mm clamp plate, 2.5 mm deck"
     },
     {
       "file": "exports/renders/cut_sheet.png",
@@ -129,12 +130,12 @@
   },
   "lineage": [
     {
-      "slug": "griffin",
-      "relation": "Armor Line sibling: same skeleton outline, nose bumper and roof rails"
+      "slug": "vulcan",
+      "relation": "Armor Line sibling: same 306 mm true X and 3 mm carbon floor"
     },
     {
-      "slug": "vulcan",
-      "relation": "Armor Line sibling: same 3 mm floor and TPU landing skis"
+      "slug": "mirage",
+      "relation": "Armor Line sibling: same body, clamp and deck outlines"
     },
     {
       "slug": "swift",
@@ -142,8 +143,8 @@
     }
   ],
   "verified": {
-    "checks": "38/38 frame checks, 13/13 printed parts (7/7 each), 1/1 stance check, no clashes",
-    "tests": 32,
+    "checks": "40/40 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
+    "tests": 43,
     "date": "2026-12-19"
   },
   "tags": [
@@ -154,6 +155,6 @@
     "6s",
     "analog",
     "gps",
-    "skis"
+    "landing-legs"
   ]
 }

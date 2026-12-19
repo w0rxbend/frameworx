@@ -8,6 +8,7 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.14, 0.145, 0.16),
     "aluminium": (0.74, 0.76, 0.79),
+    "hardware": (0.80, 0.82, 0.85),
     "shell": (0.19, 0.2, 0.23),
     "dark": (0.12, 0.125, 0.14),
     "accent": (0.88, 0.68, 0.18),
