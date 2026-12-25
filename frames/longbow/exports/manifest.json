@@ -51,7 +51,8 @@
   "stiffness_N_per_mm": 361.0,
   "allowable_load_N": 1100,
   "first_mode_Hz": 368,
-  "carbon_g": 22.8
+  "carbon_g": 22.8,
+  "web_joint_load_N": 1809
  },
  "carbon": [
   {
@@ -59,16 +60,16 @@
    "file": "skin_lower_2mm_x1",
    "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 19141.5,
-   "mass_g": 59.3
+   "area_mm2": 18662.5,
+   "mass_g": 57.9
   },
   {
    "part": "skin_upper",
    "file": "skin_upper_2mm_x1",
    "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 21773.8,
-   "mass_g": 67.5
+   "area_mm2": 21096.9,
+   "mass_g": 65.4
   },
   {
    "part": "plate_top",
@@ -83,11 +84,11 @@
    "file": "web_2mm_x8",
    "thickness": 2.0,
    "qty": 8,
-   "area_mm2": 1602.5,
-   "mass_g": 5.0
+   "area_mm2": 1680.8,
+   "mass_g": 5.2
   }
  ],
- "carbon_mass_g": 192.1,
+ "carbon_mass_g": 190.2,
  "printed": [
   {
    "part": "tail_trident",
@@ -195,6 +196,21 @@
    "in_assembly": true
   },
   {
+   "part": "li_ion_tray",
+   "title": "Li-ion tray",
+   "qty": 1,
+   "material": "PA-CF",
+   "volume_cm3": 15.43,
+   "size_mm": [
+    71.4,
+    77.4,
+    9.6
+   ],
+   "hardware": "2x M3x8 button head, instead of the roof's two middle screws",
+   "notes": "Only for the 6S1P 21700 block, instead of battery_pad. PA-CF or PETG-CF; TPU is too soft.",
+   "in_assembly": false
+  },
+  {
    "part": "gps_mount",
    "title": "GPS tray",
    "qty": 1,
@@ -227,7 +243,7 @@
   {
    "part": "wire_grommet",
    "title": "Wire grommet",
-   "qty": 4,
+   "qty": 8,
    "material": "TPU 95A",
    "volume_cm3": 0.28,
    "size_mm": [
@@ -242,7 +258,7 @@
  ],
  "accessory_clashes": [],
  "freecad": {
-  "objects": 60,
+  "objects": 65,
   "gui": 1
  }
 }

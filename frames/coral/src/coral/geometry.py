@@ -333,6 +333,39 @@ def shin_half(z: float) -> tuple[float, float]:
     )
 
 
+def shin_section(z: float) -> Sketch:
+    hl, hw = shin_half(z)
+    return Pos(shin_r(z), 0, z) * SlotOverall(2 * hl, 2 * hw)
+
+
+def octagon_points(length: float, width: float, c: float) -> list:
+    """A rectangle with its corners cut at 45 deg, about the origin."""
+    a, b = length / 2, width / 2
+    return [(a, b - c), (a - c, b), (-a + c, b), (-a, b - c), (-a, -b + c), (-a + c, -b), (a - c, -b), (a, -b + c)]
+
+
+def leg_prism(points, z0: float, z1: float) -> Part:
+    """A flat outline (along, across) carried down the shin's leaning axis from z0 to z1, in the arm's frame."""
+    lean = Vector(shin_r(z1) - shin_r(z0), 0, z1 - z0)
+    return extrude(Pos(shin_r(z0), 0, z0) * poly(points), amount=lean.length, dir=lean.normalized())
+
+
+def socket_points() -> list:
+    length, width, c = P.SPIGOT
+    return octagon_points(length + 2 * P.SOCKET_FIT, width + 2 * P.SOCKET_FIT, c)
+
+
+def socket_local() -> Part:
+    """What the replaceable foot takes out of the shin: its socket, open downward, and the cross screw's hole,
+    clear on the head's side and a pilot on the far one. Both are droplets, so they print without a bridge."""
+    room = leg_prism(socket_points(), P.Z_SPLIT + P.SPIGOT_L + P.SOCKET_FIT, P.Z_SPLIT - 1.0)
+    across = Plane(origin=(0, 0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))  # drawn as (r, z), extruded towards -a
+    c = (shin_r(P.Z_PIN), P.Z_PIN)
+    clear = extrude(across * poly(droplet(c, P.D_M2 / 2)), amount=-12.0)
+    pilot = extrude(across * poly(droplet(c, P.D_PILOT_M2 / 2)), amount=shin_half(P.Z_PIN)[1] - 1.0)
+    return room + clear + pilot
+
+
 def window_top(r: float) -> float:
     on_pad = abs(r - P.R_M) <= P.PAD_R + 0.5
     return (-P.T_PAD if on_pad else -P.T_DECK) - 0.9
@@ -426,13 +459,8 @@ def arm_local() -> Part:
     p0, t0 = e.position_at(0), e.tangent_at(0)
     # a teardrop section, its point up into the web: printed upside down its flanks are 55 deg, no ledge
     bead = sweep(Plane(origin=p0, x_dir=(0, 1, 0), z_dir=t0) * Polygon(*bead_section(), align=None), path=Wire([e]))
-    shin = loft(
-        [
-            Pos(shin_r(-0.4), 0, -0.4) * SlotOverall(P.SHIN_TOP[0], P.SHIN_TOP[1]),
-            Pos(shin_r(P.Z_FOOT), 0, P.Z_FOOT) * SlotOverall(P.SHIN_FOOT[0], P.SHIN_FOOT[1]),
-        ]
-    )
-    return web + bead + shin - shin_core_local()
+    shin = loft([shin_section(-0.4), shin_section(P.Z_SPLIT)])
+    return web + bead + shin - socket_local()
 
 
 def place(part: Part, quad: str) -> Part:
@@ -573,20 +601,6 @@ def pilaster(xy) -> Part:
     col = cyl(*xy, P.Z_KEEL, z1, P.PILASTER_D)
     cone = Pos(xy[0], xy[1], z1) * Cone(r, 0.01, r, align=MIN_Z)
     return col + cone
-
-
-def shin_core_local() -> Part:
-    """The hollow inside a shin, open at the foot (the TPU tip covers it), in the arm's frame."""
-    w = P.SHIN_WALL
-    top = (P.SHIN_TOP[0] + (P.SHIN_FOOT[0] - P.SHIN_TOP[0]) * P.Z_SHIN_CORE / P.Z_FOOT,
-           P.SHIN_TOP[1] + (P.SHIN_FOOT[1] - P.SHIN_TOP[1]) * P.Z_SHIN_CORE / P.Z_FOOT)  # fmt: skip
-    return loft(
-        [
-            Pos(shin_r(P.Z_SHIN_CORE), 0, P.Z_SHIN_CORE) * SlotOverall(top[0] - 2 * w, top[1] - 2 * w),
-            Pos(shin_r(P.Z_FOOT - 1.0), 0, P.Z_FOOT - 1.0)
-            * SlotOverall(P.SHIN_FOOT[0] - 2 * w + 0.1, P.SHIN_FOOT[1] - 2 * w + 0.1),
-        ]
-    )
 
 
 def eye() -> Part:

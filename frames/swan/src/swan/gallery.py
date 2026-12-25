@@ -15,7 +15,13 @@ def _frame(explode: float = 0.0) -> list[Item]:
     return [Item(uni, "pacf"), Item(can.translate((0, 0, 2.5 * explode)) if explode else can, "canopy")]
 
 
-LIFT = {"battery_pad": -14.0, "antenna_boot": 2.5 * 14.0 + 12.0, "motor_bumper": 3.0}  # mm, exploded view
+LIFT = {
+    "battery_pad": -14.0,
+    "landing_leg": -12.0,
+    "leg_clamp": -20.0,
+    "antenna_boot": 2.5 * 14.0 + 12.0,
+    "motor_bumper": 3.0,
+}  # mm, exploded view
 
 
 def _accessories(explode: float = 0.0, faded: bool = False) -> list[Item]:
@@ -127,7 +133,7 @@ def gallery_md() -> Path:
         img("complete_top.png", "From above"),
         img("complete_side.png", "From the side"),
         img("low.png", "Low angle"),
-        img("belly.png", "Underneath: the battery slung below the floor"),
+        img("belly.png", "Underneath: the battery slung between four landing legs"),
         img("frame.png", "Bare frame: unibody and canopy"),
         img("frame_top.png", "Bare frame from above"),
         img("unibody.png", "Unibody: fully stressed truss arms, motor collars"),

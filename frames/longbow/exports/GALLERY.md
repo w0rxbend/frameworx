@@ -24,6 +24,10 @@
 
 ![From the side](renders/complete_side.png)
 
+### With the 6S1P 21700 block in its tray
+
+![With the 6S1P 21700 block in its tray](renders/li_ion.png)
+
 ### Low angle
 
 ![Low angle](renders/low.png)

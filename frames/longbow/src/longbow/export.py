@@ -10,6 +10,7 @@ from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, expo
 
 from longbow import accessories as ACC
 from longbow import arm_fe as FE
+from longbow import balance as BAL
 from longbow import gear as G
 from longbow import geometry as GEO
 from longbow import params as P
@@ -114,6 +115,8 @@ def _color(group: str, name: str):
     if group == "accessories":
         a = next((x for x in ACC.build_all() if name.startswith(x.name)), None)
         return PALETTE[a.color] if a else PALETTE["tpu"]
+    if name.startswith("stack_bolts"):
+        return PALETTE["aluminium"]
     for key in ("motor", "prop", "battery", "camera"):
         if name.startswith(key):
             return PALETTE[key]
@@ -203,6 +206,7 @@ def manifest(cut: list, prints: list) -> dict:
             "allowable_load_N": round(arm.load),
             "first_mode_Hz": round(arm.freq),
             "carbon_g": round(arm.mass, 1),
+            "web_joint_load_N": round(FE.joint().load),
         },
         "carbon": cut,
         "carbon_mass_g": round(sum(r["mass_g"] * r["qty"] for r in cut), 1),
@@ -221,10 +225,13 @@ def analysis() -> dict:
         "tip_mass_g": FE.TIP_MASS,
         "rows": [r.__dict__ for r in rows],
         "chosen": FE.chosen().__dict__,
+        "web_joint": [FE.joint(n).__dict__ for n in FE.TAB_CHOICES],
     }
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "arm_study.json").write_text(json.dumps(data, indent=1))
-    (OUT / "analysis" / "arm_study.txt").write_text(FE.table(rows) + "\n")
+    (OUT / "analysis" / "arm_study.txt").write_text(FE.tables() + "\n")
+    (OUT / "analysis" / "balance.json").write_text(json.dumps([b.__dict__ for b in BAL.study()], indent=1))
+    (OUT / "analysis" / "balance.txt").write_text(BAL.tables() + "\n")
     return data
 
 

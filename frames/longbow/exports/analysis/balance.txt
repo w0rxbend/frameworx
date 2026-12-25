@@ -1,0 +1,6 @@
+Balance, ready to fly (assumed masses for what is bought; printed parts as if solid)
+pack                      pack g  all g      x      y      z  shift the pack   straps at 10 g
+6S LiPo, 2600 mAh            385   1018   -0.0   -4.8   42.1        +12.6 mm             38 N
+6S1P 21700 block             440   1084   -0.0   -3.8   44.3         +9.2 mm             43 N
+x, y from the motors' centre (+y is the nose), z above the lower skin; the props turn at about Z 44
+shift: how far to slide the pack along y so that it balances on the motors' centre

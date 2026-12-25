@@ -4,7 +4,8 @@
 Two printed structural parts, nothing cut from sheet:
   unibody  floor 2.0 | tub wall to Z_RIM | four swept truss arms | motor pads with collars
   canopy   a pod lofted on the tub rim, printed standing on that rim
-The battery hangs under the floor, so nothing breaks the canopy's line.
+The battery hangs under the floor, so nothing breaks the canopy's line; four TPU legs under the motors
+keep it off the ground.
 """
 
 from math import hypot
@@ -98,3 +99,15 @@ ANTENNA = (
     30.0,
     6.2,
 )  # the antenna boot's socket: y of its mouth on the crest, rake back from vertical, slot length (the slot is 3.5 wide)
+
+# --- landing legs --------------------------------------------------------------------------------
+PACK_CLEAR = 5.0  # the battery's underside to the ground
+LEG_OUT = 12.5  # the leg's root, straight outboard of the motor's centre (along X), between two motor screws
+LEG_RAKE = 12.0  # deg: the leg leans outboard going down
+LEG_D = (12.0, 10.0)  # outside, at the flange and at the foot
+LEG_WALL = 1.6
+LEG_SOLE = 2.4  # the foot's closed end
+T_FLANGE = 2.0  # TPU under the motor pad
+T_CLAMP = 2.0  # the rigid plate under the flange
+MOTOR_SCREW = 10.0  # M2x10: pad + clamp posts + clamp plate + thread
+MOTOR_THREAD = (2.0, 3.0)  # how deep an M2 may go into the motor's base

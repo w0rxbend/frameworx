@@ -8,7 +8,7 @@ import pytest
 from coral import analysis as AN
 from coral import geometry as GEO
 from coral import params as P
-from coral.checks import MASS_LIMIT, PRINT, frame_checks, mass, overlap
+from coral.checks import MASS_LIMIT, PRINT, frame_checks, leg_checks, mass, overlap
 
 
 def test_true_x_tip_gap_in_the_preferred_range():
@@ -169,25 +169,34 @@ def test_the_key_clearances_are_all_still_checked(rows):
         "nothing else touches the ground",
         "camera clears the ground",
         "props ride high",
+        SIDEWAYS,
+        STRAIGHT,
+        "a broken foot slides out once its screw is out",
+        "one M2x10 across the shin holds the foot",
+        "motor screws: head and driver clear the legs",
     }
     must |= {f"prop {q}: frame {P.PROP_MARGIN} mm outside its disc" for q in P.QUADS}
     must |= {f"motor {q}: the bell spins free" for q in P.QUADS}
     assert must <= names, must - names
-    assert len(rows) == 34
+    assert len(rows) == 39
 
 
 def test_unibody_is_mirror_symmetric_left_to_right():
     bb = GEO.parts()["unibody"].bounding_box()
     assert bb.min.X == pytest.approx(-bb.max.X, abs=0.05)
     assert bb.max.Z == pytest.approx(0.0, abs=1e-3)  # the flat top is the deck
-    assert bb.min.Z == pytest.approx(P.Z_FOOT, abs=1e-3)  # the feet are the lowest printed points
+    assert bb.min.Z == pytest.approx(min(P.Z_KEEL, P.Z_SPLIT), abs=1e-3)  # keel or shins: the feet are separate
+    from coral import accessories as ACC
+
+    foot = next(a for a in ACC.build_all() if a.name == "leg_foot").part.bounding_box()
+    assert foot.min.Z == pytest.approx(P.Z_FOOT, abs=1e-3)  # and they still reach where the printed ones did
 
 
 def test_unibody_prints_upside_down_on_its_flat_top():
     bedded = GEO.bedded("unibody", GEO.parts()["unibody"])
     bb = bedded.bounding_box()
     assert bb.min.Z == pytest.approx(0.0, abs=1e-6)
-    assert bb.size.Z == pytest.approx(-P.Z_FOOT, abs=1e-3)
+    assert bb.size.Z == pytest.approx(-min(P.Z_KEEL, P.Z_SPLIT), abs=1e-3)
     on_bed = sum(
         f.area
         for f in bedded.faces()
@@ -217,3 +226,80 @@ def test_accessories_pass_their_checks():
     bad = [(a.name, r[0], r[2]) for a in ACC.build_all() for r in ACC.check(a) if not r[1]]
     assert not bad, bad
     assert not ACC.clashes()
+
+
+def test_the_foot_breaks_well_before_the_shin_and_its_socket():
+    fuse, shin, mouth = AN.fuse_load(), AN.shin_capacity(), AN.socket_capacity()
+    for f, holds, splits in zip(fuse, shin, mouth, strict=True):
+        assert 60.0 <= f <= 80.0  # strong enough for a normal landing, weak enough to go first
+        assert holds >= P.FUSE_MARGIN * f and splits >= P.FUSE_MARGIN * f
+
+
+def test_a_straight_landing_breaks_the_foot_before_the_arm():
+    """The leg leans, so an upward push bends the neck as well as pressing on it."""
+    lay = AN.layer_checks()
+    middle, edge = AN.landing_loads()
+    x = GEO.shin_r(P.Z_GROUND) - GEO.shin_r(P.Z_SPLIT) + P.NECK_IN  # the sole's middle, outboard of the neck
+    a, b = P.NECK
+    combined = middle / (a * b) + middle * x / (b * a * a / 6)
+    assert combined == pytest.approx(P.STRENGTH)
+    assert middle < 0.3 * P.STRENGTH * a * b  # pressure alone would say more than three times as much
+    assert P.LANDING_MARGIN * middle <= lay.f_foot_up
+    assert edge < middle / 2
+
+
+def test_a_slanting_blow_breaks_the_square_neck_sooner():
+    lay = AN.layer_checks()
+    assert lay.f_fuse_diagonal == pytest.approx(lay.f_fuse_side / 2**0.5)
+
+
+def test_the_spigots_grip_balances_the_blow():
+    push, top, reach = AN.spigot_grip()
+    assert push - top == pytest.approx(1.0)
+    # both pressures are triangles: the first ends at reach, the second grows from there to the spigot's top
+    arm = (P.SPIGOT_L - (P.SPIGOT_L - reach) / 3) * top - reach / 3 * push
+    assert arm == pytest.approx(P.Z_SPLIT - P.Z_GROUND)
+    assert P.Z_PIN == pytest.approx(P.Z_SPLIT + reach, abs=0.2)  # the screw's hole sits where neither wall is pushed
+
+
+SIDEWAYS = "a sideways landing breaks the foot, not the leg (2 times over)"
+STRAIGHT = "a straight landing breaks the foot, not the arm (1.3 times over)"
+
+
+def test_a_neck_too_thick_to_be_a_fuse_is_caught():
+    bad = [r[0] for r in leg_checks(neck=(6.0, 6.0)) if not r[1]]
+    assert bad == [SIDEWAYS, STRAIGHT]
+
+
+def test_a_neck_right_above_the_sole_would_let_the_arm_go_first(monkeypatch):
+    """Where the neck first stood, on the leg's axis, with the sole centred under the foot's end."""
+    monkeypatch.setattr(P, "NECK_IN", GEO.shin_r(P.Z_FOOT) - GEO.shin_r(P.Z_GROUND))
+    bad = [r[0] for r in leg_checks() if not r[1]]
+    assert bad == [STRAIGHT]
+
+
+def test_the_old_narrow_shin_is_caught(monkeypatch):
+    monkeypatch.setattr(P, "SHIN_TOP", (15.0, 9.0))
+    monkeypatch.setattr(P, "SHIN_FOOT", (10.0, 7.0))
+    assert min(AN.shin_capacity()) < P.FUSE_MARGIN * min(AN.fuse_load())
+
+
+def test_a_thin_walled_socket_is_caught(monkeypatch):
+    """The first socket: short, in a shin that narrowed towards it. The shin held; the mouth would have split."""
+    monkeypatch.setattr(P, "SHIN_TOP", (15.0, 12.0))
+    monkeypatch.setattr(P, "SHIN_FOOT", (10.0, 9.5))
+    monkeypatch.setattr(P, "SPIGOT", (6.5, 6.0, 1.6))
+    monkeypatch.setattr(P, "SPIGOT_L", 7.8)
+    monkeypatch.setattr(P, "Z_PIN", -26.5)
+    assert min(AN.shin_capacity()) >= P.FUSE_MARGIN * max(AN.fuse_load())
+    assert AN.socket_capacity() == pytest.approx((33.0, 33.0), abs=0.6)  # against 71 N for the neck
+    assert SIDEWAYS in [r[0] for r in leg_checks() if not r[1]]
+
+
+def test_a_foot_without_its_screw_hole_is_caught():
+    from coral.accessories import leg_foot
+
+    one = leg_foot.local()
+    plug = GEO.Pos(GEO.shin_r(P.Z_PIN), 0, P.Z_PIN) * GEO.Cylinder(1.0, P.SPIGOT[1], rotation=(90, 0, 0))
+    bad = [r[0] for r in leg_checks(foot=GEO.place(one + plug, "front_right")) if not r[1]]
+    assert "one M2x10 across the shin holds the foot" in bad

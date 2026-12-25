@@ -16,3 +16,9 @@ box 12 mm + 2 mm webs                 21.5    291.3     1100     331
 box 14 mm + 1 mm webs                 18.2    297.8     1100     337
 box 14 mm + 1.5 mm webs               20.5    334.5     1100     356
 box 14 mm + 2 mm webs                 22.8    361.0     1100     368
+
+web tabs, load at the motor in N (glue 15 MPa, bearing 300 MPa, tab shear 60 MPa: assumed, not measured)
+ tabs per edge   glue  bearing  tab shear  joint  carbon gives up at 1100
+             3    651     1085       1085   1085
+             4    868     1447       1447   1447
+             5   1085     1809       1809   1809

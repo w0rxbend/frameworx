@@ -25,7 +25,7 @@ PRINT = {
         "bridges": 5.0,
         "overhang": 20.0,
         "why": "the tops of the horizontal camera-screw holes, the rounded tips of the droplet windows,"
-        " the shins' hollow ends and the slanted antenna-tube hole",
+        " the legs' cross-screw holes and the slanted antenna-tube hole",
     },
     "belly": {"bridges": 0.0, "overhang": 0.0, "why": "a flat plate: every hole is vertical"},
 }
@@ -179,6 +179,7 @@ def frame_checks() -> list[Row]:
                 f"{share:.1%} of the surface (allowed {THIN_SHARE[name]:.0%})",
             )
         )
+    rows += leg_checks()
     rows += stance_checks()
     m = mass()
     rows.append(
@@ -191,6 +192,66 @@ def frame_checks() -> list[Row]:
     return rows
 
 
+M3_HEAD = (5.5, 3.0)  # socket head: diameter, height
+
+
+def leg_checks(foot=None, neck: tuple[float, float] = P.NECK) -> list[Row]:
+    """The replaceable foot: it breaks first, it is held, and it comes out."""
+    from coral import accessories as ACC
+    from coral import analysis as AN
+
+    q = P.QUADS[0]
+    uni = GEO.parts()["unibody"]
+    foot = foot or next(a for a in ACC.build_all() if a.name == "leg_foot").part
+    fuse, shin, mouth = AN.fuse_load(neck), AN.shin_capacity(), AN.socket_capacity()
+    middle, edge = AN.landing_loads(neck)
+    arm = AN.layer_checks().f_foot_up
+    # way by way, across and along the arm; a slanting blow adds the two up alike in all three (analysis.fuse_load)
+    margin = min(min(s, m) / f for f, s, m in zip(fuse, shin, mouth, strict=True))
+    rows: list[Row] = [
+        (
+            f"a sideways landing breaks the foot, not the leg ({P.FUSE_MARGIN:g} times over)",
+            margin >= P.FUSE_MARGIN,
+            f"at the ground, across / along the arm: the foot's neck {fuse[0]:.0f} / {fuse[1]:.0f} N, the shin"
+            f" {shin[0]:.0f} / {shin[1]:.0f} N, its socket's mouth"
+            f" {mouth[0]:.0f} / {mouth[1]:.0f} N: {margin:.1f} times",
+        ),
+        (
+            f"a straight landing breaks the foot, not the arm ({P.LANDING_MARGIN:g} times over)",
+            arm >= P.LANDING_MARGIN * middle,
+            f"up under one sole: the neck {middle:.0f} N at its middle, {edge:.0f} N at the worst spot on its edge;"
+            f" the arm {arm:.0f} N",
+        ),
+    ]
+    # the way out: down along the leaning shin, in steps, the cross screw removed
+    (x0, y0), (x1, y1) = (GEO.to_global(GEO.shin_r(z), 0, q) for z in (0.0, -1.0))
+    step = (x1 - x0, y1 - y0, -1.0)
+    stuck = max(overlap(foot.translate(tuple(k * c for c in step)), uni) for k in range(int(P.SPIGOT_L) + 2))
+    rows.append(("a broken foot slides out once its screw is out", stuck < EPS, f"{stuck:.3f} mm3 in the way"))
+    screw = GEO.place(
+        GEO.Pos(GEO.shin_r(P.Z_PIN), GEO.shin_half(P.Z_PIN)[1], P.Z_PIN)
+        * GEO.Cylinder(0.85, P.PIN_L, rotation=(90, 0, 0), align=GEO.MIN_Z),
+        q,
+    )
+    dropped = foot.translate(tuple(0.6 * c for c in step))
+    held = min(overlap(dropped, screw), overlap(screw.translate((0, 0, -0.6)), uni))
+    free = overlap(foot, screw) + overlap(uni, screw)
+    rows.append(
+        (
+            f"one M2x{P.PIN_L:g} across the shin holds the foot",
+            free < EPS and held > 0.1,
+            f"its hole is clear; 0.6 mm down, it bears on the foot and the shin ({held:.1f} mm3)",
+        )
+    )
+    hits = 0.0
+    for q in P.QUADS:
+        for xy in GEO.motor_holes(q):
+            head = GEO.cyl(*xy, -P.T_PAD - M3_HEAD[1], -P.T_PAD - 0.01, M3_HEAD[0])
+            hits += overlap(head + GEO.cyl(*xy, -P.T_PAD - 45.0, -P.T_PAD - 1.0, 3.0), uni)
+    rows.append(("motor screws: head and driver clear the legs", hits < EPS, f"{hits:.3f} mm3 in the way"))
+    return rows
+
+
 def stance_checks() -> list[Row]:
     """On flat ground the quad stands on its four TPU tips, level, and nothing else touches."""
     from coral import accessories as ACC
@@ -199,16 +260,12 @@ def stance_checks() -> list[Row]:
     feet = [p.bounding_box().min.Z for p in (tips.part, *tips.instances)]
     level = max(feet) - min(feet)
     ground = min(feet)
-    uni = GEO.parts()["unibody"]
-    for q in P.QUADS:  # the unibody without its feet: they sit in the tips
-        with SkipClean():
-            uni = uni - GEO.cyl(*GEO.to_global(GEO.shin_r(P.Z_FOOT), 0, q), P.Z_FOOT - 1, P.Z_FOOT + 8, 16.0)
-    others = {"unibody (apart from its feet)": uni, "belly": GEO.parts()["belly"]}
+    others = dict(GEO.parts())  # the replaceable feet sit in the tips: they are the legs' ends, not "others"
     for n, (p, _c, _o) in G.build().items():
         if not n.startswith("prop"):
             others[n] = p
     for a in ACC.assembly():
-        if a.name != "leg_tip":
+        if a.name not in ("leg_tip", "leg_foot"):
             for i, p in enumerate((a.part, *a.instances)):
                 others[f"{a.name}{i or ''}"] = p
     low = min(((p.bounding_box().min.Z - ground, n) for n, p in others.items()))

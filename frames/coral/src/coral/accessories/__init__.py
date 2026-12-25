@@ -1,4 +1,4 @@
-"""Coral's TPU parts. Every module exposes build() -> list[Accessory]."""
+"""Coral's small printed parts. Every module exposes build() -> list[Accessory]."""
 
 import importlib
 from functools import lru_cache
@@ -6,7 +6,7 @@ from functools import lru_cache
 from coral.accessories.base import Accessory, check  # noqa: F401
 from coral.checks import overlap
 
-MODULES = ("leg_tip", "battery_pad", "camera_plate", "antenna_tube")
+MODULES = ("leg_foot", "leg_tip", "battery_pad", "camera_plate", "antenna_tube")
 
 
 @lru_cache(maxsize=1)

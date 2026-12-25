@@ -15,7 +15,13 @@ def _frame(explode: float = 0.0) -> list[Item]:
     return [Item(uni, "pacf"), Item(bel.translate((0, 0, -explode)) if explode else bel, "pacf")]
 
 
-LIFT = {"battery_pad": 3.0, "antenna_tube": 1.5, "leg_tip": -1.0, "camera_plate": 0.0}  # x explode, mm
+LIFT = {
+    "battery_pad": 3.0,
+    "antenna_tube": 1.5,
+    "leg_foot": -0.8,
+    "leg_tip": -1.8,
+    "camera_plate": 0.0,
+}  # x explode, mm
 
 
 def _accessories(explode: float = 0.0, faded: bool = False) -> list[Item]:
@@ -54,7 +60,7 @@ def frame_renders() -> list[Path]:
         (bare, "frame_low.png", LOW_SIDE, 1.25),
         (bare, "frame_top.png", "top", 1.0),
         ([_frame()[0]], "unibody.png", "iso", 1.0),
-        (_frame(14.0) + _accessories(6.0), "frame_exploded.png", "iso", 1.0),
+        (_frame(14.0) + _accessories(6.0), "frame_exploded.png", "iso", 0.88),
     ]
     out = [render(items, OUT / name, view, zoom=zoom) for items, name, view, zoom in shots]
     uni = GEO.parts()["unibody"]
@@ -137,9 +143,9 @@ def gallery_md() -> Path:
         img("leg.png", "An arm from the side: flange, droplet-windowed web, arched chord, shin"),
         img("frame_top.png", "Bare frame from above: the leaf-shaped windows"),
         img("unibody.png", "The unibody"),
-        img("frame_exploded.png", "Exploded: unibody, belly plate, TPU parts"),
+        img("frame_exploded.png", "Exploded: unibody, belly plate, replaceable feet, TPU parts"),
         img("print_plate.png", "On the bed: the unibody upside down on its flat top, the belly plate flat"),
-        img("accessories.png", "The TPU parts"),
+        img("accessories.png", "The small parts: feet and TPU"),
         "## Every part in place\n",
     ]
     for a in ACC.build_all():

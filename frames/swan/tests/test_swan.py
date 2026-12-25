@@ -6,7 +6,9 @@ import pytest
 
 from swan import analysis as AN
 from swan import geometry as GEO
+from swan import landing as LAND
 from swan import params as P
+from swan.accessories import landing_leg as LEG
 from swan.checks import PRINT, frame_checks, overlap
 
 
@@ -69,7 +71,7 @@ def test_motors_are_symmetric():
 
 @pytest.fixture(scope="session")
 def rows():
-    return frame_checks()
+    return frame_checks() + LAND.landing_checks()
 
 
 def test_every_frame_check_passes(rows):
@@ -92,3 +94,37 @@ def test_accessories_pass_their_checks():
     bad = [(a.name, r[0], r[2]) for a in ACC.build_all() for r in ACC.check(a) if not r[1]]
     assert not bad, bad
     assert not ACC.clashes()
+
+
+def failing(rows) -> list[str]:
+    return [r[0] for r in rows if not r[1]]
+
+
+def test_legs_too_short_put_the_battery_on_the_ground():
+    short = [p.translate((0, 0, P.PACK_CLEAR)) for p in LEG.placed(LEG.leg_local())]
+    assert any("battery stays" in n for n in failing(LAND.landing_checks(legs=short)))
+
+
+def test_a_missing_leg_is_caught():
+    three = LEG.placed(LEG.leg_local())[:3]
+    assert any("four feet" in n for n in failing(LAND.landing_checks(legs=three)))
+
+
+def test_wrong_motor_screws_are_caught():
+    for screw in (P.MOTOR_SCREW - 2.0, P.MOTOR_SCREW + 2.0):
+        assert any("mm of thread" in n for n in failing(LAND.landing_checks(screw=screw)))
+
+
+def postless_clamp():
+    return LEG.clamp_local() - GEO.box(-200, -200, -P.T_FLANGE, 200, 200, 1.0)
+
+
+def test_a_clamp_without_posts_would_squeeze_tpu():
+    bad = failing(LAND.landing_checks(clamps=LEG.placed(postless_clamp())))
+    assert any("posts bear" in n for n in bad)
+
+
+def test_a_clamp_that_lets_the_leg_slide_is_caught():
+    slack = postless_clamp() - GEO.cyl(P.LEG_OUT, 0, -P.T_FLANGE - P.T_CLAMP - 1, 0.0, P.LEG_D[0] + 4.0)
+    bad = failing(LAND.landing_checks(clamps=LEG.placed(slack)))
+    assert any("holds the leg" in n for n in bad)

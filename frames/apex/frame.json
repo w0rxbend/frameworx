@@ -39,6 +39,7 @@
     "Woven carbon fibre: 6 mm arms, 2 mm plates",
     "Aluminium standoffs",
     "TPU 95A body shell and printed parts",
+    "PA-CF or PETG-CF motor skid plates",
     "Clear PETG or clear TPU tail light"
   ],
   "gallery": [
@@ -72,7 +73,7 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "Underneath: arm covers hide the motor wires, skids take the landings"
+      "caption": "Underneath: arm covers hide the motor wires, the four skids stand below everything else"
     },
     {
       "file": "exports/renders/frame.png",
@@ -118,6 +119,7 @@
       "exports/print/3mf/gopro_mount.3mf",
       "exports/print/3mf/motor_skid.3mf",
       "exports/print/3mf/rear_wing.3mf",
+      "exports/print/3mf/skid_tread.3mf",
       "exports/print/3mf/tail_light.3mf",
       "exports/print/step/arm_cover.step",
       "exports/print/step/battery_pad.step",
@@ -127,6 +129,7 @@
       "exports/print/step/gopro_mount.step",
       "exports/print/step/motor_skid.step",
       "exports/print/step/rear_wing.step",
+      "exports/print/step/skid_tread.step",
       "exports/print/step/tail_light.step",
       "exports/print/stl/arm_cover.stl",
       "exports/print/stl/battery_pad.stl",
@@ -136,6 +139,7 @@
       "exports/print/stl/gopro_mount.stl",
       "exports/print/stl/motor_skid.stl",
       "exports/print/stl/rear_wing.stl",
+      "exports/print/stl/skid_tread.stl",
       "exports/print/stl/tail_light.stl"
     ],
     "assembly": [
@@ -153,9 +157,9 @@
     }
   ],
   "verified": {
-    "checks": "35/35 frame checks, 9/9 printed parts, no clashes",
-    "tests": 50,
-    "date": "2026-12-18"
+    "checks": "42/42 frame checks, 10/10 printed parts, no clashes",
+    "tests": 63,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

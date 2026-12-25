@@ -14,10 +14,16 @@ Swan-style plan truss 15 -> 8 mm, same strength       13.6   63.0  1025.0    404
 Coral, web without windows                             9.8  204.7   304.0    429     601   350
 Coral as built: flange + web + chord, windows          8.4  191.8   291.2    404     601   340
 
+First mode 340 Hz = 20406 rpm: a 2207 on 6S passes it at high throttle, once per turn
+
 Printed layers (the unibody prints upside down: every horizontal plane is a layer bond)
   web, layer-bond shear: 3.30 MPa per 100 N at the motor; reaches 18 MPa at 545 N
   chord: steepest 25 deg before the pad; its lines resolved across the layers reach 25 MPa at 1164 N at the motor
-  foot, sideways (across the arm), shin across its layers: 97 N
-  foot, fore-aft (along the arm), shin alone: 130 N
-  foot, straight up (landing), the arm at 60 MPa: 322 N
+  leg, sideways at the ground (across the arm), shin across its layers: 154 N
+  leg, fore-aft at the ground (along the arm), shin alone: 165 N
+  leg, its socket's mouth (2.47 mm of wall at the thinnest) prised open by the spigot: 166 N across the arm, 165 N along it
+  replaceable foot, its neck breaks at 71 N across, 71 N along, 50 N at 45 deg between
+    the shin holds 2.2 times that, the socket's mouth 2.3 times; as the neck breaks, the spigot pushes 171 N on the mouth and 100 N at its top
+  landing straight up on one foot: its neck breaks at 213 N under the middle of the sole, 63 N at the worst spot on its edge
+    the arm reaches 60 MPa at 288 N, 1.4 times the neck under the middle of the sole
   motor screw pulling through the 5 mm pad: 1555 N per screw

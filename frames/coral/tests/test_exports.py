@@ -39,7 +39,13 @@ def test_manifest_agrees_with_params(manifest):
     assert manifest["motors"] == {q: [round(v, 3) for v in xy] for q, xy in P.MOTORS.items()}
     assert manifest["diagonal"] == round(P.DIAGONAL, 1)
     assert manifest["prop"] == {"diameter": P.PROP_D, "margin": P.PROP_MARGIN, "tip_gap": P.TIP_GAP}
-    assert manifest["heights_z"] == {"deck_top": 0.0, "keel_bottom": P.Z_KEEL, "foot": P.Z_FOOT, "ground": P.Z_GROUND}
+    assert manifest["heights_z"] == {
+        "deck_top": 0.0,
+        "keel_bottom": P.Z_KEEL,
+        "shin_end": P.Z_SPLIT,
+        "foot": P.Z_FOOT,
+        "ground": P.Z_GROUND,
+    }
 
 
 def test_manifest_frame_mass_adds_up_and_stays_in_budget(manifest):
@@ -67,7 +73,8 @@ def test_every_printed_part_has_its_print_files(manifest):
 
 def test_printed_parts_are_described_in_english(manifest):
     for r in manifest["printed"]:
-        assert r["title"] and r["notes"] and r["material"] == "TPU 95A"
+        assert r["title"] and r["notes"]
+        assert r["material"] == ("PA-CF" if r["part"] == "leg_foot" else "TPU 95A")  # the foot is rigid, or no fuse
         assert not cyrillic(r["title"] + r["notes"]), r["part"]
     assert not cyrillic((EXPORTS / "GALLERY.md").read_text())
 
@@ -83,7 +90,7 @@ def test_assembly_files_and_the_freecad_document(manifest):
         doc = z.read("Document.xml").decode()
     assert "Document.xml" in names and not any(n.startswith("thumbnails/") for n in names)
     assert 'value="Coral-5inch"' in doc  # the document's label
-    for obj in ("unibody", "belly", "leg_tip", "battery_pad", "camera_plate", "antenna_tube"):
+    for obj in ("unibody", "belly", "leg_foot", "leg_tip", "battery_pad", "camera_plate", "antenna_tube"):
         assert f'value="{obj}"' in doc
     assert not list((EXPORTS / "assembly").glob("*.FCBak"))
 

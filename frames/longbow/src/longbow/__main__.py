@@ -26,9 +26,9 @@ def main() -> int:
     if cmd in ("check", "all") and not check():
         return 1
     if cmd in ("analyse", "all"):
-        from longbow import arm_fe
+        from longbow import arm_fe, balance
 
-        print(arm_fe.table(arm_fe.study()))
+        print(arm_fe.tables() + "\n\n" + balance.tables())
     if cmd in ("export", "all"):
         from longbow.export import export_all
 

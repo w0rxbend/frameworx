@@ -145,8 +145,23 @@ def _skin_outline(lower: bool) -> Sketch:
     return soften(shape, P.BODY_ROUND)
 
 
-def _bolt_holes() -> list[Sketch]:
-    return [disc(p, P.D_M3) for p in body_posts() + stack_holes()]
+def _bolt_holes(lower: bool) -> list[Sketch]:
+    """The stack hangs on the deck alone: under it the lower skin only lets the screws and the driver through."""
+    return [disc(p, P.D_M3) for p in body_posts()] + [
+        disc(p, P.STACK_ACCESS if lower else P.D_M3) for p in stack_holes()
+    ]
+
+
+def wire_slots() -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    """(start, end) of every slot in the deck that motor wires pass: by each motor, then by the ESC."""
+    r, length, _w = P.WIRE_SLOT
+    out = [(P.on_arm(q, r - length / 2), P.on_arm(q, r + length / 2)) for q in P.QUADS]
+    x, y, dx, dy = P.LEAD_SLOT
+    k = length / 2 / hypot(dx, dy)
+    for q in P.QUADS:
+        sx, sy = (1 if c > 0 else -1 for c in P.arm_dir(q))
+        out.append(((sx * (x - k * dx), sy * (y - k * dy)), (sx * (x + k * dx), sy * (y + k * dy))))
+    return out
 
 
 # --- the webs ------------------------------------------------------------------------------------
@@ -221,20 +236,22 @@ def skin(lower: bool) -> Plate:
             shape -= w
         for h in motor_holes(q, lower):
             shape -= h
-        if not lower:  # the motor wires come up out of the cavity next to the motor
-            r, length, w = P.WIRE_SLOT
-            shape -= slot(P.on_arm(q, r - length / 2), P.on_arm(q, r + length / 2), w)
-    for h in _bolt_holes():
+    if not lower:  # the motor wires go down into the box by the motor and come up again by the ESC
+        for a, b in wire_slots():
+            shape -= slot(a, b, P.WIRE_SLOT[2])
+    for h in _bolt_holes(lower):
         shape -= h
     if lower:
-        # the keel: hexagonal windows round the ESC, and under the VTX and receiver bays
+        # the keel: a window to fish the motor wires through, and hexagons under the VTX and receiver bays
         shape -= soften(poly([(-9, -9), (9, -9), (9, 9), (-9, 9)]), 3.0)
         for y in (-52.0, 52.0):
             shape -= hexagon((0.0, y), 18.0)
         for y in (-84.0, 84.0):
             shape -= hexagon((0.0, y), 10.0)
     else:
-        shape -= soften(poly([(-11, -6), (11, -6), (11, 6), (-11, 6)]), 3.0)  # FC to ESC wiring
+        shape -= soften(
+            poly([(-11, -6), (11, -6), (11, 6), (-11, 6)]), 3.0
+        )  # air under the ESC, and a hand on the wires
         for p in square((0.0, P.VTX_Y), 20.0) + square((0.0, P.VTX_Y), 30.5):
             shape -= disc(p, P.D_M3)
         for p in square((0.0, P.RX_Y), 20.0):

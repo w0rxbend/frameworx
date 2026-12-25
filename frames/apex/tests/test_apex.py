@@ -6,11 +6,14 @@ import pytest
 
 from apex import accessories as ACC
 from apex import analysis as AN
+from apex import gear as G
 from apex import geometry as GEO
+from apex import landing as LAND
 from apex import params as P
+from apex.accessories import motor_skid as SK
 from apex.checks import frame_checks
 
-FRAME = frame_checks()
+FRAME = frame_checks() + LAND.landing_checks()
 
 
 @pytest.mark.parametrize("row", FRAME, ids=[r[0] for r in FRAME])
@@ -59,3 +62,38 @@ def test_arms_are_two_shapes_mirrored():
     fr, fl = GEO.arm("front_right").face, GEO.arm("front_left").face
     rr, rl = GEO.arm("rear_right").face, GEO.arm("rear_left").face
     assert abs(fr.area - fl.area) < 1e-6 and abs(rr.area - rl.area) < 1e-6
+
+
+def failing(rows) -> list[str]:
+    return [r[0] for r in rows if not r[1]]
+
+
+def test_a_motor_screw_3_mm_longer_is_caught():
+    bad = failing(LAND.landing_checks(screw=P.MOTOR_SCREW_BARE + 6.0))
+    assert len(bad) == 1 and "mm of thread" in bad[0]
+    # what the old puck asked for: heads on the carbon and a screw 3 mm longer
+    assert LAND.thread_depth(P.MOTOR_SCREW_BARE + 3.0, skid=False) > P.MOTOR_THREAD[1]
+
+
+def test_a_skid_with_wells_right_through_is_caught():
+    """The old puck: 5.6 mm wells through the whole plate, so the heads pass and nothing clamps it."""
+    plate = SK.plate(P.QUADS[0])
+    for xy in SK.screw_xy(P.QUADS[0]):
+        plate -= G.cyl(*xy, -10, 10, 5.6)
+    assert "motor screws clamp the skid plate to the arm" in failing(LAND.landing_checks(plate=plate))
+
+
+def test_a_tread_without_its_flare_is_caught():
+    q = P.QUADS[0]
+    plain = SK.tread(q) - (G.cyl(*P.MOTORS[q], SK.Z_PLATE, P.Z_ARM, 30) - G.cyl(*P.MOTORS[q], -10, 10, SK.HUB))
+    assert any("cannot leave" in n for n in failing(LAND.landing_checks(tread=plain)))
+
+
+def test_a_3_mm_skid_does_not_reach_the_ground():
+    bad = failing(LAND.landing_checks(ground=P.Z_ARM - 3.0))
+    assert "the quad stands on its four skids" in bad
+
+
+def test_skid_weight_costs_little_stiffness_in_time():
+    assert LAND.skid_mass() < 0.12 * AN.TIP_MASS
+    assert AN.with_skid().freq > 0.93 * AN.chosen().freq

@@ -37,7 +37,8 @@ job:
 - the **rear wing** is the antenna mast;
 - the **engine cover** has louvres over the VTX heat sink and a slot for a **tail light**;
 - the **front splitter** puts a lip ahead of the lens that takes frontal hits;
-- **arm covers** hide the motor wires, and **motor skids** take the landings.
+- **arm covers** hide the motor wires, and **motor skids** take the landings: they are the lowest thing
+  on the quad, screw heads included.
 
 No screw shows: the body slides down the standoffs and is held by the top plate; the engine cover and
 the wing are screwed in from below, through the bottom plate.
@@ -108,6 +109,8 @@ Trade-offs and limits:
 - **Sideways**, the taper is weaker than a full 20 mm arm (2445 N against 4068 N). It would break
   not at the plates but where the taper ends (u = 72 mm).
 - 5 mm thick saves 1.3 g per arm but is 31 % weaker. I kept 6 mm.
+- The table's 40 g on the tip is the motor and the prop. A `motor_skid` with its tread and washers adds
+  4.6 g, which takes the first mode from 381 to 361 Hz.
 - The model is an Euler-Bernoulli beam, E = 60 GPa, strength 600 MPa. **Not verified by a physical
   test.**
 
@@ -134,7 +137,8 @@ The arms come in two shapes (front and rear), each cut twice, with the second co
 | `rear_wing` | 1 | the rear wing doubles as the antenna mast: 2 VTX antennas 90° apart, the RX antenna in the middle |
 | `front_splitter` | 1 | splitter under the nose; the lip ahead of the lens takes frontal hits |
 | `arm_cover` | 4 | a channel under each arm with the motor wires inside |
-| `motor_skid` | 4 | a puck under each motor: the quad lands on it, not on the screw heads |
+| `motor_skid` | 4 | a rigid 2 mm plate (PA-CF or PETG-CF) under each motor, clamped by the motor screws |
+| `skid_tread` | 4 | the TPU under that plate: the quad stands on these four, 1.1 mm clear of the next lowest thing |
 | `battery_pad` | 1 | grip mat |
 | `gopro_mount` | 1 | action-camera mount on the nose of the roof |
 
@@ -152,19 +156,30 @@ engine cover and the wing are screwed in from below, through the bottom plate.
 - **The wheelbase is a result, not a guess.** The wheelbase study finds the smallest one that keeps a
   20 mm tip gap (211.4 mm), and a test keeps the chosen 214 mm within 5 mm of it.
 
+- **The first motor skid was wrong twice.** It was a 3 mm TPU puck with wells right through it, so the
+  screw heads passed the wells and sat on the carbon: nothing held the puck, and the "3 mm longer" motor
+  screws the notes asked for would have gone 3 mm deeper into the motor, towards the windings. It was not
+  even the lowest part: it ended at Z -1.0, above the arm covers (Z -2.0) and the splitter (Z -2.4). Now a
+  rigid plate is clamped under the screws, a TPU tread is shut in under it, and the ground is at Z -5.5.
+- **A check that could not fail is gone.** The old puck carried the row "screw heads sit inside it", always
+  true. It is replaced by seven landing rows that measure the thread in the motor (3 to 4.5 mm), the plate
+  under each washer, the clear shank, the tread's retention, the heads' recess and the lowest point of the
+  whole quad. Tests feed them the old puck, a longer screw and a tread with no flare, and see them fail.
+
 Current status:
 
-- Frame: **35/35** (`uv run apex check`). The checks cover bolts through every plate they clamp; the
+- Frame: **42/42** (`uv run apex check`): 35 frame rows and 7 landing rows. The checks cover bolts through every plate they clamp; the
   roots bearing on each other; the props (≥ 2.5 mm from the frame); a tip gap ≥ 20 mm; all the
   electronics; a camera tilt of 20 to 50°; a minimum carbon web of 2.1 mm; the mass.
-- Accessories: **9/9**, every check passed (no cutting into the frame, clear of the electronics and
+- Accessories: **10/10**, every check passed (no cutting into the frame, clear of the electronics and
   prop discs, support-free printing, walls ≥ 0.9 mm), 0 clashes between them.
-- Tests: **50 passed** (`uv run pytest`). Lint: `ruff` is clean.
+- Tests: **63 passed** (`uv run pytest`). Lint: `ruff` is clean.
 
 ## Printing and cutting
 
 - **Carbon:** everything in `exports/cnc/` is woven carbon plate; the thickness and the quantity are
   in each file name (`arm_front_6mm_x2` means 6 mm, cut two). Send the DXFs to the CNC shop.
+- **Skid plates:** PA-CF or PETG-CF, printed solid. Not TPU: the motor screws clamp this part.
 - **Body parts:** TPU 95A by default, for crash resistance. PETG gives you the gloss, but it will
   crack in a crash. The `tail_light` wants clear PETG or clear TPU.
 - **Orientation:** the files in `exports/print/` are already laid on the bed. The body shell prints
@@ -176,7 +191,10 @@ Current status:
 1. Bottom plate → 4 arms (front and rear; the second of each pair flipped) → press plate. Clamp with
    the stack, standoff and arm screws.
 2. Motor wires into the `arm_cover`; slide the cover onto the arm up to the motor. A `motor_skid`
-   goes under each motor (motor screws 3 mm longer).
+   goes under each motor: push the `skid_tread`'s hub up through the plate until its flare opens, hold the
+   plate against the arm with the countersink up, and drive **M3x12** motor screws up the wells, each with a
+   small M3 washer (ISO 7092, 6 mm across). That puts 3.5 mm of thread in the motor. **Flying without the
+   skids? Use M3x10** and no washers (4.0 mm of thread). Check both against your motor's own thread depth.
 3. The VTX onto the tail (2 mm nylon spacers), the `tail_light` into the engine cover, then the cover
    with one M2 screw from below.
 4. The rear wing through the roof of the engine cover, 2× M3 from below. VTX antennas into the tubes
@@ -221,6 +239,8 @@ exports/
 - The calculations are a model, not a test rig. The model's weakest point is real crashes: those are
   dynamic, and the forces here are static.
 - Electronics and battery masses are typical values.
+- The motor thread limits (3 to 4.5 mm) are typical for a 2207, not your motor's drawing. Turn a screw in
+  by hand and check that it stops short of the windings.
 - Printing is checked geometrically, not on a real printer. TPU 95A for the body is chosen for crash
   resistance; PETG would give gloss but cracks on impact.
 

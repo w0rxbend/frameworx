@@ -74,7 +74,7 @@ class Arm:
     freq: float  # Hz, first bending mode with the motor on the tip
 
 
-def beam(name: str, height, chord=None, scale: float = 1.0, n: int = 400) -> Arm:
+def beam(name: str, height, chord=None, scale: float = 1.0, n: int = 400, tip: float = TIP_MASS) -> Arm:
     """chord None: a solid arm; else a function of u giving each chord's width where the windows are."""
     _s, _d, _n, length = GEO.arm_axes(QUAD)
     u = np.linspace(P.U_ROOT, GEO.u_collar(QUAD), n)
@@ -101,7 +101,7 @@ def beam(name: str, height, chord=None, scale: float = 1.0, n: int = 400) -> Arm
             for k in range(bays)
         ]
         mass += RHO * P.RIB * sum(hypot(bay, g) for g in gap) * float(np.mean(h[open_]))
-    freq = sqrt(k_v * 1000 / ((TIP_MASS + 0.24 * mass) / 1000)) / (2 * pi)
+    freq = sqrt(k_v * 1000 / ((tip + 0.24 * mass) / 1000)) / (2 * pi)
     return Arm(name, mass, k_v, k_s, float(fv.min()), float(fs.min()), freq)
 
 
@@ -130,6 +130,18 @@ def chosen() -> Arm:
     return arm_study()[-1]
 
 
+def with_leg() -> Arm:
+    """Swan's arm with a landing leg and its clamp on the tip as well."""
+    from swan.landing import leg_mass
+
+    return beam(
+        "Swan + landing leg",
+        lambda x: GEO.arm_top(QUAD, x),
+        lambda x: GEO.chord_width(QUAD, x),
+        tip=TIP_MASS + leg_mass(),
+    )
+
+
 def tables() -> str:
     out = [f"Layout (prop keepout radius {P.PROP_KEEPOUT:.1f} mm)"]
     head = (("X", 6), ("Y", 6), ("diag", 6), ("nose", 6), ("gap F-R", 8), ("gap L-R", 8), ("roll I", 7), ("pitch I", 7))
@@ -147,4 +159,11 @@ def tables() -> str:
             f"{r.name:40s} {r.mass:5.1f} {r.k_vertical:6.1f} {r.k_side:7.1f} {r.f_vertical:6.0f}"
             f" {r.f_side:7.0f} {r.freq:5.0f}"
         )
+    from swan.landing import leg_mass
+
+    out.append("")
+    out.append(
+        f"a landing leg and its clamp add {leg_mass():.1f} g on the tip ({TIP_MASS:g} g of motor and prop in"
+        f" the table): first mode {chosen().freq:.0f} -> {with_leg().freq:.0f} Hz"
+    )
     return "\n".join(out)

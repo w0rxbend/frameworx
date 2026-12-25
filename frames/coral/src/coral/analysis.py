@@ -5,7 +5,9 @@ arm_study()     each arm as a cantilever from the keel wall to the motor: a flat
                 a plank thick enough to match Coral's vertical strength, a Swan-style plan truss sized
                 for the same strength, Coral's T-beam with a solid web, and Coral as built.
 layer_checks()  the printed layers: interlayer shear in the web, the chord's lines where it slopes,
-                the shin bent across its layers by a sideways or fore-aft blow on the foot.
+                the shin bent across its layers by a sideways or fore-aft blow at the ground, the mouth of
+                its socket prised open by the foot's spigot, and the neck of the replaceable foot, which has
+                to break before either.
 
 Beam theory (Euler-Bernoulli) on the gross sections, windows included (where a window cuts the web the
 section is flange + bead only); the shear flexibility of the struts between windows is not modelled,
@@ -306,9 +308,16 @@ class Layers:
     f_web_shear: float  # N at the motor that brings the layer bonds in the web to SHEAR_Z
     chord_slope: float  # deg, steepest the chord gets before the shin
     f_chord_cross: float  # N at the motor that brings the chord's lines, resolved across layers, to STRENGTH_Z
-    f_foot_side: float  # N sideways on one foot (across the arm) that brings the shin to STRENGTH_Z
-    f_foot_fore_aft: float  # N along the arm on one foot, shin alone (the chord's support ignored)
+    f_foot_side: float  # N at the ground, across the arm, that brings the shin to STRENGTH_Z
+    f_foot_fore_aft: float  # N at the ground, along the arm, shin alone (the chord's support ignored)
+    f_mouth_side: float  # N at the ground, across the arm, that splits the socket's mouth (STRENGTH)
+    f_mouth_fore_aft: float  # the same along the arm
+    f_fuse_side: float  # N at the ground, across the arm, that brings the replaceable foot's neck to STRENGTH
+    f_fuse_fore_aft: float  # the same along the arm
+    f_fuse_diagonal: float  # the same at 45 deg between the two, along the neck's diagonal
     f_foot_up: float  # N up on one foot (landing) that brings the arm to STRENGTH
+    f_neck_up: float  # N up at the middle of one sole that brings the foot's neck to STRENGTH
+    f_neck_up_edge: float  # N up at the worst spot on the sole's edge that does
     pad_pull_through: float  # N per motor screw: head (5.5 mm) shearing out of the 5 mm pad, at SHEAR_Z
 
 
@@ -321,22 +330,107 @@ def _stadium(length: float, width: float) -> tuple[float, float]:
     return i_long, i_short
 
 
+def neck_stress(side=0.0, fore=0.0, up=0.0, at=(0.0, 0.0), neck: tuple[float, float] = P.NECK) -> float:
+    """MPa at the worst corner of the foot's neck, at its top, from a force at the ground: `side` across the arm,
+    `fore` along it, `up`, applied at `at` (along, across) from the neck's own axis. Compression counts like tension;
+    the twist from pushing the sole, which stands outboard, is left out: it would only break the neck a bit sooner."""
+    a, b = neck
+    lever = P.Z_SPLIT - P.Z_GROUND
+    along, across = abs(fore * lever) + abs(up * at[0]), abs(side * lever) + abs(up * at[1])
+    return up / (a * b) + 6 * along / (b * a * a) + 6 * across / (a * b * b)
+
+
+def fuse_load(neck: tuple[float, float] = P.NECK) -> tuple[float, float]:
+    """N at the ground (across the arm, along it) that break the foot's neck, at STRENGTH. The foot prints on its
+    side, so its lines run along the leg. A slanting blow adds the two stresses at the neck's corner, so a square
+    neck breaks down to sqrt(2) earlier; the shin's and the socket's add up no faster, so a margin that holds both
+    ways holds in every direction between."""
+    return P.STRENGTH / neck_stress(side=1.0, neck=neck), P.STRENGTH / neck_stress(fore=1.0, neck=neck)
+
+
+def landing_loads(neck: tuple[float, float] = P.NECK) -> tuple[float, float]:
+    """N straight up under one foot that break its neck: at the middle of the sole, which the leg's lean and the
+    neck's own offset put outboard of the neck, and at the worst spot on the sole's edge, as on a stone."""
+    from coral.accessories import leg_tip
+
+    x = GEO.shin_r(P.Z_GROUND) - (GEO.shin_r(P.Z_SPLIT) - P.NECK_IN)
+    length, width = (d - 2 * leg_tip.CHAMFER for d in leg_tip.OUTER)
+    r, s = width / 2, (length - width) / 2  # the sole is a slot: two half discs of radius r, s from its middle
+    edge = [(x + s + r * cos(t), r * sin(t)) for t in np.linspace(0, pi / 2, 91)]
+    worst = max(neck_stress(up=1.0, at=p, neck=neck) for p in edge)
+    return P.STRENGTH / neck_stress(up=1.0, at=(x, 0.0), neck=neck), P.STRENGTH / worst
+
+
 def shin_capacity() -> tuple[float, float]:
+    """N at the ground (across the arm, along it) that bring the unibody's shin to STRENGTH_Z."""
+    _a, _c, sock_side, sock_fore = _poly_props(GEO.socket_points())
+    z_socket = P.Z_SPLIT + P.SPIGOT_L + P.SOCKET_FIT
     best_side, best_fore = float("inf"), float("inf")
     for k in range(60):
-        z = -P.T_PAD + (P.Z_FOOT + P.T_PAD) * k / 60  # from under the pad down to the foot
-        lever = z - P.Z_FOOT
-        if lever <= 0.5:
-            continue
+        z = -P.T_PAD + (P.Z_SPLIT + P.T_PAD) * k / 59  # from under the pad down to the shin's end
+        lever = z - P.Z_GROUND
         hl, hw = GEO.shin_half(z)
         il, is_ = _stadium(2 * hl, 2 * hw)
-        if z < P.Z_SHIN_CORE:
-            w = P.SHIN_WALL
-            jl, js = _stadium(2 * hl - 2 * w, 2 * hw - 2 * w)
-            il, is_ = il - jl, is_ - js
+        if z < z_socket:
+            il, is_ = il - sock_side, is_ - sock_fore
+        if abs(z - P.Z_PIN) < P.D_M2 / 2:  # the cross screw's hole
+            wide = P.SPIGOT[1] + 2 * P.SOCKET_FIT  # through the walls only: the socket is already out
+            il -= P.D_M2 * ((2 * hw) ** 3 - wide**3) / 12
+            is_ -= (2 * hw - wide) * P.D_M2**3 / 12
         best_side = min(best_side, P.STRENGTH_Z * il / (hw * lever))
         best_fore = min(best_fore, P.STRENGTH_Z * is_ / (hl * lever))
     return best_side, best_fore
+
+
+def spigot_grip() -> tuple[float, float, float]:
+    """How the spigot prises the socket when the ground pushes sideways with 1 N: N on the wall at the mouth, N on the
+    opposite wall at the spigot's top, and how far up from the mouth the first one reaches (mm). The spigot is
+    rigid and its pressure on the walls linear along its length: the only line that balances force and moment."""
+    lever, length = P.Z_SPLIT - P.Z_GROUND, P.SPIGOT_L
+    at_mouth = (4 * length + 6 * lever) / length**2  # N per mm of height
+    reach = at_mouth * length**3 / (12 * lever + 6 * length)
+    mouth = at_mouth * reach / 2
+    return mouth, mouth - 1.0, reach
+
+
+def socket_wall() -> float:
+    """The least wall round the socket at its mouth, mm."""
+    hl, hw = GEO.shin_half(P.Z_SPLIT)
+    r = min(hl, hw)
+    pts = GEO.socket_points()
+    best = float("inf")
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1], strict=True):
+        for k in range(21):
+            x, y = x0 + (x1 - x0) * k / 20, y0 + (y1 - y0) * k / 20
+            best = min(best, r - hypot(max(abs(x) - (hl - r), 0.0), max(abs(y) - (hw - r), 0.0)))
+    return best
+
+
+def _ring_stress(load: float, span: float, other: float, patch: float, t: float) -> float:
+    """MPa in a closed rectangular ring, 1 mm high and t thick all round, pushed outward on one side of `span`
+    (centre lines) by `load` N spread over its middle `patch` mm: bending at the corner plus the pull in the two
+    sides of length `other`, or bending at the middle of the pushed side, whichever is more."""
+    fixed = load * (3 * span**2 - patch**2) / (24 * span)  # its end moment, were the corners held
+    near, far = 1 / span, 1 / other
+    turn = fixed / (2 * near + 4 * far - 2 * far**2 / (near + 2 * far))  # how far the corners do turn
+    corner = fixed - 2 * near * turn
+    middle = load / 2 * (span / 2 - patch / 4) - corner
+    return max(6 * corner / t**2 + load / 2 / t, 6 * middle / t**2)
+
+
+def socket_capacity() -> tuple[float, float]:
+    """N at the ground (across the arm, along it) that split the socket's mouth, at STRENGTH along its lines.
+    The spigot's push at the mouth is carried by the ring of wall it bears on and by nothing else, taken as thick as
+    the wall's thinnest spot: the help from the shin above is left out, so are the corners' stress peaks."""
+    t = socket_wall()
+    if t <= 0:
+        return 0.0, 0.0
+    push, _top, reach = spigot_grip()
+    length, width, c = P.SPIGOT
+    along, across = length + 2 * P.SOCKET_FIT + t, width + 2 * P.SOCKET_FIT + t
+    side = _ring_stress(push / reach, along, across, length - 2 * c, t)
+    fore = _ring_stress(push / reach, across, along, width - 2 * c, t)
+    return P.STRENGTH / side, P.STRENGTH / fore
 
 
 def layer_checks() -> Layers:
@@ -359,11 +453,16 @@ def layer_checks() -> Layers:
         if cross > 0:
             worst = min(worst, P.STRENGTH_Z / cross)
     side, fore = shin_capacity()
-    # landing: a vertical load on the foot bends the arm like a load at R_SHIN
+    # landing: a vertical load under the sole, which the leaning leg puts outboard of R_SHIN
+    r_sole = GEO.shin_r(P.Z_GROUND)
     secs = [(x, coral_section(x)) for x in r]
-    f_up = min(STRENGTH * s.i_v / (s.c_v * (P.R_SHIN - x)) for x, s in secs)
+    f_up = min(STRENGTH * s.i_v / (s.c_v * (r_sole - x)) for x, s in secs)
     pull = pi * 5.5 * P.T_PAD * P.SHEAR_Z
-    return Layers(peak, P.SHEAR_Z / peak, slope, worst, side, fore, f_up, pull)
+    diagonal = STRENGTH / neck_stress(side=sqrt(0.5), fore=sqrt(0.5))
+    return Layers(
+        peak, P.SHEAR_Z / peak, slope, worst, side, fore, *socket_capacity(), *fuse_load(), diagonal, f_up,
+        *landing_loads(), pull,
+    )  # fmt: skip
 
 
 def tables() -> str:
@@ -387,6 +486,9 @@ def tables() -> str:
             f"{a.name:52s} {a.mass:5.1f} {a.k_vertical:6.1f} {a.k_side:7.1f} {a.f_vertical:6.0f}"
             f" {a.f_side:7.0f} {a.freq:5.0f}"
         )
+    f1 = chosen().freq
+    out.append("")
+    out.append(f"First mode {f1:.0f} Hz = {60 * f1:.0f} rpm: a 2207 on 6S passes it at high throttle, once per turn")
     lay = layer_checks()
     out.append("")
     out.append("Printed layers (the unibody prints upside down: every horizontal plane is a layer bond)")
@@ -394,8 +496,31 @@ def tables() -> str:
                f" reaches {P.SHEAR_Z:g} MPa at {lay.f_web_shear:.0f} N")  # fmt: skip
     out.append(f"  chord: steepest {lay.chord_slope:.0f} deg before the pad; its lines resolved across the layers"
                f" reach {P.STRENGTH_Z:g} MPa at {lay.f_chord_cross:.0f} N at the motor")  # fmt: skip
-    out.append(f"  foot, sideways (across the arm), shin across its layers: {lay.f_foot_side:.0f} N")
-    out.append(f"  foot, fore-aft (along the arm), shin alone: {lay.f_foot_fore_aft:.0f} N")
-    out.append(f"  foot, straight up (landing), the arm at {STRENGTH:g} MPa: {lay.f_foot_up:.0f} N")
+    out.append(f"  leg, sideways at the ground (across the arm), shin across its layers: {lay.f_foot_side:.0f} N")
+    out.append(f"  leg, fore-aft at the ground (along the arm), shin alone: {lay.f_foot_fore_aft:.0f} N")
+    push, top, _reach = spigot_grip()
+    out.append(
+        f"  leg, its socket's mouth ({socket_wall():.2f} mm of wall at the thinnest) prised open by the spigot:"
+        f" {lay.f_mouth_side:.0f} N across the arm, {lay.f_mouth_fore_aft:.0f} N along it"
+    )
+    out.append(
+        f"  replaceable foot, its neck breaks at {lay.f_fuse_side:.0f} N across, {lay.f_fuse_fore_aft:.0f} N along,"
+        f" {lay.f_fuse_diagonal:.0f} N at 45 deg between"
+    )
+    out.append(
+        f"    the shin holds {min(lay.f_foot_side / lay.f_fuse_side, lay.f_foot_fore_aft / lay.f_fuse_fore_aft):.1f}"
+        f" times that, the socket's mouth"
+        f" {min(lay.f_mouth_side / lay.f_fuse_side, lay.f_mouth_fore_aft / lay.f_fuse_fore_aft):.1f} times; as the neck"
+        f" breaks, the spigot pushes {push * lay.f_fuse_side:.0f} N on the mouth and {top * lay.f_fuse_side:.0f} N at"
+        f" its top"
+    )
+    out.append(
+        f"  landing straight up on one foot: its neck breaks at {lay.f_neck_up:.0f} N under the middle of the sole,"
+        f" {lay.f_neck_up_edge:.0f} N at the worst spot on its edge"
+    )
+    out.append(
+        f"    the arm reaches {STRENGTH:g} MPa at {lay.f_foot_up:.0f} N,"
+        f" {lay.f_foot_up / lay.f_neck_up:.1f} times the neck under the middle of the sole"
+    )
     out.append(f"  motor screw pulling through the 5 mm pad: {lay.pad_pull_through:.0f} N per screw")
     return "\n".join(out)

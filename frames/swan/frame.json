@@ -15,11 +15,11 @@
   "hero": "exports/renders/hero.png",
   "tagline": "Fully printed. Zero carbon. Zero supports.",
   "highlights": [
-    "All printed: a PA-CF unibody and canopy plus three TPU parts, nothing cut from sheet",
+    "All printed: a PA-CF unibody and canopy, TPU soft parts and legs, nothing cut from sheet",
     "Wide-X layout keeps a +-15 mm nose channel clear of every prop disc",
     "Fully stressed truss arms: 6.2 g each, sized for a 220 N hit",
     "The canopy prints standing on its rim with no supports: terraced ceilings are bridges",
-    "Battery slung under the floor, so not one screw shows from above"
+    "Battery slung under the floor; four TPU legs under the motors keep it 5 mm off the ground"
   ],
   "specs": {
     "Wheelbase": "161.8 mm, wide X",
@@ -29,6 +29,7 @@
     "Stack": "20 x 20 M2",
     "Camera": "19 mm, 20-40 deg",
     "Battery": "4S 650-850 mAh, under the floor",
+    "Stance": "four TPU legs under the motors",
     "Frame mass": "<= 71.5 g printed solid",
     "Arms": "truss, 13 -> 7 mm tall",
     "Print bed": "180 x 180 mm, no supports",
@@ -62,7 +63,7 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "Underneath: the battery slung below the floor"
+      "caption": "Underneath: the battery slung between four landing legs"
     },
     {
       "file": "exports/renders/unibody.png",
@@ -90,16 +91,22 @@
       "exports/print/3mf/antenna_boot.3mf",
       "exports/print/3mf/battery_pad.3mf",
       "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/landing_leg.3mf",
+      "exports/print/3mf/leg_clamp.3mf",
       "exports/print/3mf/motor_bumper.3mf",
       "exports/print/3mf/unibody.3mf",
       "exports/print/step/antenna_boot.step",
       "exports/print/step/battery_pad.step",
       "exports/print/step/canopy.step",
+      "exports/print/step/landing_leg.step",
+      "exports/print/step/leg_clamp.step",
       "exports/print/step/motor_bumper.step",
       "exports/print/step/unibody.step",
       "exports/print/stl/antenna_boot.stl",
       "exports/print/stl/battery_pad.stl",
       "exports/print/stl/canopy.stl",
+      "exports/print/stl/landing_leg.stl",
+      "exports/print/stl/leg_clamp.stl",
       "exports/print/stl/motor_bumper.stl",
       "exports/print/stl/unibody.stl"
     ],
@@ -122,9 +129,9 @@
     }
   ],
   "verified": {
-    "checks": "29/29 frame checks, 3/3 printed parts, no clashes",
-    "tests": 13,
-    "date": "2026-12-18"
+    "checks": "35/35 frame checks, 5/5 printed parts, no clashes",
+    "tests": 18,
+    "date": "2026-12-25"
   },
   "tags": [
     "3.5-inch",

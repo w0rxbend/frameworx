@@ -6,7 +6,9 @@ from the bed in the printer:
   deck + arm flanges + motor pads   one flat plate, Z -3..0 (pads -5..0)
   keel                              the stack bay's walls, down to Z_KEEL, closed by the belly plate
   web + bead + shin                 under each arm: a perforated web, a round chord that arches from the
-                                    keel to the leg, and a tapered shin that ends in a foot under the motor
+                                    keel to the leg, and a tapered shin under the motor
+The shin ends at Z_SPLIT in a socket. The last few millimetres are a separate, replaceable foot with a neck
+sized to break first, so a sideways landing costs a foot and not the unibody.
 """
 
 from math import hypot, sqrt
@@ -45,7 +47,7 @@ T_DECK_BAY = 2.0  # the deck over the stack bay, pocketed from below
 T_PAD = 5.0  # motor pads
 Z_KEEL = -31.0  # bottom of the keel walls = top of the belly plate
 T_BELLY = 2.0
-Z_FOOT = -36.0  # the printed foot; the TPU tip adds T_TIP under it
+Z_FOOT = -36.0  # the end of the replaceable foot; the TPU tip adds T_TIP under it
 T_TIP = 2.5
 Z_GROUND = Z_FOOT - T_TIP
 
@@ -109,8 +111,9 @@ CHORD = [  # (r along the arm, z of the bead's centre); r_start is set by the ke
 ]  # r offsets from the keel wall; the last point lands in the shin
 R_SHIN = R_M + 12.0  # the shin hangs from the pad's outer rim, clear of the motor screws
 SPLAY = 10.0  # deg: the shins lean out, so the feet stand wider than the pads
-SHIN_TOP = (15.0, 9.0)  # along, across the arm, at Z = 0
-SHIN_FOOT = (10.0, 7.0)  # at Z_FOOT
+SHIN_TOP = (13.5, 12.2)  # along, across the arm, at Z = 0
+SHIN_FOOT = (12.5, 12.0)  # the taper at Z_FOOT, though the shin stops at Z_SPLIT; wide, for the socket's wall
+Z_SPLIT = -29.5  # the shin's end, just under the chord's junction: below it the foot is a part of its own
 STRUT = 3.6  # narrowest strut between web windows (9 lines)
 TIP_DROP = 40.0  # deg: half angle of each window's pointed lower end; sides 50 deg from horizontal
 
@@ -130,8 +133,18 @@ PILASTER_H = 9.0  # up from the keel's bottom, then a 45 deg cone into the wall
 KEEL_FLAT = (-46.0, 42.0)
 Z_NOSE_TIP = -21.0
 Z_TAIL_TIP = -19.0
-SHIN_WALL = 1.8  # the shins are hollow from the foot up to Z_SHIN_CORE
-Z_SHIN_CORE = -9.0
+# the replaceable foot: a spigot in the shin's socket, a neck, and the body the TPU tip is pulled over
+SPIGOT = (5.6, 6.0, 1.0)  # along, across the arm, corner chamfer
+SPIGOT_L = 12.0  # long, so a sideways blow prises the socket's mouth less: analysis.socket_capacity()
+SOCKET_FIT = 0.15  # all round, and at the spigot's top
+NECK = (4.0, 4.0)  # along, across: the fuse, sized in analysis.fuse_load()
+NECK_IN = 0.75  # the neck sits this far inboard of the leg's axis, so a straight landing bends it too
+NECK_L = 1.5  # the gap between shin and foot: the neck breaks before they meet
+FOOT_BODY = (10.0, 6.0, 2.0)  # along, across, corner chamfer
+Z_PIN = -22.7  # one M2 across shin and spigot, where the spigot's pressure on the socket changes sides: no load
+PIN_L = 10.0  # its length
+FUSE_MARGIN = 2.0  # the shin and its socket each hold at least this many times what breaks the neck
+LANDING_MARGIN = 1.3  # straight up under the middle of a sole, the arm holds at least this many times the neck
 WIRE_SLOT = (26.4, 31.4, 4.0)  # motor wires drop into the bay at each arm's root: from r, to r, width
 
 CAM_PIVOT = (0.0, 40.0, -17.5)

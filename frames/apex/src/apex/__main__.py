@@ -6,8 +6,9 @@ import sys
 def check() -> bool:
     from apex import accessories as ACC
     from apex.checks import frame_checks, report
+    from apex.landing import landing_checks
 
-    ok = report(frame_checks())
+    ok = report(frame_checks() + landing_checks())
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)

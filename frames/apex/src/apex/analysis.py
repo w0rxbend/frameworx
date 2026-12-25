@@ -37,7 +37,7 @@ class Arm:
     weakest_u: float  # mm from the centre, where it breaks first under a side hit
 
 
-def beam(name: str, width, t: float = P.T_ARM, n: int = 400) -> Arm:
+def beam(name: str, width, t: float = P.T_ARM, n: int = 400, tip: float = TIP_MASS) -> Arm:
     L = P.U_MOTOR
     u = np.linspace(P.U_CLAMP, L, n)
     b = np.array([width(x) for x in u])
@@ -50,7 +50,7 @@ def beam(name: str, width, t: float = P.T_ARM, n: int = 400) -> Arm:
         fv = STRENGTH * b * t**2 / (6 * m)
         fs = STRENGTH * t * b**2 / (6 * m)
     mass = RHO * t * np.trapezoid(b, dx=du)
-    freq = sqrt(k_v * 1000 / ((TIP_MASS + 0.24 * mass) / 1000)) / (2 * pi)  # N/m over kg
+    freq = sqrt(k_v * 1000 / ((tip + 0.24 * mass) / 1000)) / (2 * pi)  # N/m over kg
     i = int(np.argmin(fs[:-1]))
     return Arm(name, mass, k_v, k_s, float(fv[:-1].min()), float(fs[:-1].min()), freq, float(u[i]))
 
@@ -60,6 +60,13 @@ def arm_study() -> list[Arm]:
     rows.append(beam(f"taper {P.W_CLAMP:g} -> {P.W_MIN:g} mm (Apex)", P.arm_width))
     rows.append(beam(f"taper {P.W_CLAMP:g} -> {P.W_MIN:g} mm, 5 mm thick", P.arm_width, t=5.0))
     return rows
+
+
+def with_skid() -> Arm:
+    """The chosen arm with a landing skid and its washers on the tip as well."""
+    from apex.landing import skid_mass
+
+    return beam("Apex + motor skid", P.arm_width, tip=TIP_MASS + skid_mass())
 
 
 def chosen() -> Arm:
@@ -109,6 +116,13 @@ def tables() -> str:
             f"{a.name:34s} {a.mass:5.1f} {a.k_vertical:6.1f} {a.k_side:7.1f} {a.f_vertical:6.0f} {a.f_side:7.0f}"
             f" {a.freq:6.0f}  breaks first at u {a.weakest_u:.0f}"
         )
+    from apex.landing import skid_mass
+
+    out += [
+        "",
+        f"a motor skid adds {skid_mass():.1f} g on the tip ({TIP_MASS:g} g of motor and prop in the table):"
+        f" first mode {chosen().freq:.0f} -> {with_skid().freq:.0f} Hz",
+    ]
     return "\n".join(out)
 
 

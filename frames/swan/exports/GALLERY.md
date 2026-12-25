@@ -28,9 +28,9 @@
 
 ![Low angle](renders/low.png)
 
-### Underneath: the battery slung below the floor
+### Underneath: the battery slung between four landing legs
 
-![Underneath: the battery slung below the floor](renders/belly.png)
+![Underneath: the battery slung between four landing legs](renders/belly.png)
 
 ### Bare frame: unibody and canopy
 
@@ -61,6 +61,14 @@
 ### Motor bumper
 
 ![Motor bumper](renders/installed/motor_bumper.png)
+
+### Landing leg
+
+![Landing leg](renders/installed/landing_leg.png)
+
+### Leg clamp plate
+
+![Leg clamp plate](renders/installed/leg_clamp.png)
 
 ### Battery grip mat
 

@@ -5,7 +5,7 @@
 ![Swan 3.5": the PA-CF unibody, the pale cocoon canopy and the orange TPU fin, assembled with motors and props](exports/renders/hero.png)
 
 Swan is a 3.5" frame that is **printed, all of it**: not a gram of carbon, not a gram of aluminium.
-Two structural parts in PA-CF, three soft parts in TPU. Seen from above, the arms curve like wings and
+Two structural parts in PA-CF, four soft parts in TPU, and a small PA-CF clamp under each motor. Seen from above, the arms curve like wings and
 flow out of the body through 6 mm fillets; on top sits a streamlined cocoon of a canopy. The
 inspiration: one-piece printed frames with a rounded body and windowed arms.
 
@@ -25,6 +25,7 @@ print checker and the exporter came from two earlier frames of mine, [Longbow 7.
 | Stack | 20×20 M2: ESC, FC, analog VTX |
 | Camera | 19 mm, tilt 20 to 40° |
 | Battery | 4S 650 to 850 mAh (30×68×28 mm), **under the floor** |
+| Stance | on four TPU legs under the motors, 5.0 mm of air under the battery |
 | Print bed | everything fits 180×180 (Bambu A1 mini); the unibody is 154×134 mm |
 | Supports | **none**, for any part (see [Printing](#printing)) |
 
@@ -154,8 +155,23 @@ in the floor, between the stack bosses.
 - **Why:** the top stays one clean cocoon line. The canopy needs no flat pad for a battery, so it can
   print standing up. The centre of mass drops, so the quad flies calmer, which suits a cinematic
   style.
-- **The cost:** it is less flickable in freestyle than a top-mounted pack. The quad lands on the
-  battery, so a `battery_pad` goes between the two.
+- **The cost:** it is less flickable in freestyle than a top-mounted pack, and the quad needs legs. The
+  `battery_pad` between the floor and the pack is there for grip only; it keeps nothing off the ground.
+
+### Legs, so it does not land on its LiPo
+
+**Bottom line:** four TPU legs under the motors put the ground at Z −34.6, 5.0 mm below the battery (the
+strap uses some of that).
+
+The mental model: the motors are already the widest points of the quad, and their screws are already
+there. So each `landing_leg` is a TPU flange under the motor pad with one hollow leg on its outboard side,
+raked out by 12°. A rigid `leg_clamp` goes under the flange. Four posts on it pass through the flange and
+bear straight on the pad, so the motor screws clamp plastic to plastic, and the soft TPU is only pinched.
+
+- The feet stand at ±81 × ±52 mm, far outside the battery's footprint, so it no longer rocks on the pack.
+- **The cost:** 4.0 g under each motor (leg and clamp), which takes the arm's first mode from 219 to 208 Hz.
+- The legs bend in a hard landing: that is their job. They are not a crash structure, and a rock between
+  the feet can still reach the battery.
 
 ## The parts
 
@@ -166,7 +182,9 @@ in the floor, between the stack bosses.
 | `unibody` | PA-CF | 1 | 2 mm floor, tub up to Z 9, four truss arms, motor collars, stack bosses, camera cheeks, strap slots |
 | `canopy` | PA-CF | 1 | the cocoon: camera window, gills over the ESC, fin socket; 4 posts pulled down by M2 screws from below |
 | `motor_bumper` | TPU 95A | 4 | a soft ring round each motor collar |
-| `battery_pad` | TPU 95A | 1 | grip mat under the battery, with holes for the screw heads |
+| `landing_leg` | TPU 95A | 4 | a flange under each motor pad and a hollow raked leg: what the quad stands on |
+| `leg_clamp` | PA-CF or PETG-CF | 4 | a rigid plate that holds the flange; the motor screws bear on it |
+| `battery_pad` | TPU 95A | 1 | grip mat between the floor and the battery, with holes for the screw heads |
 | `antenna_boot` | TPU 95A | 1 | the tail fin: VTX antenna zip-tied along its edge, RX leads out of a "T" at the top |
 
 The four M2 canopy screws go in from below, through the unibody posts into the canopy's columns. The
@@ -187,13 +205,19 @@ The checks are code, and they run before anything gets exported. Some of them ch
   surface. On the canopy, 4.2 % of the hits under 1 mm land on the edges of the camera window, the
   gills and the fin slot rather than on the walls. So the canopy gets a looser share in the ray test
   plus a second, exact test that slices straight across its side walls: 1.60 mm.
+- **The first Swan landed on its battery.** The pack hung 29.6 mm below the floor and nothing else reached
+  that far, so the bare LiPo took every landing, on a base 30 mm wide. Now there are
+  legs, and six landing checks: the air under the pack, four level feet outside its footprint, the thread in
+  the motors, the clamp's posts on the pad, the clamp's hold on the leg, and room for the screws and the
+  driver. Tests feed them short legs, a missing leg, wrong screws, a clamp without posts and one with a slack
+  leg hole, and see them fail.
 - **The inside of the canopy is derived, not drawn.** The cavity comes out of the 45° rule and the
   bridge limit, and the check then measures the result: the widest bridge is 23.3 mm against a
   25 mm limit.
 
 Current status:
 
-- Frame: **29/29** (`uv run swan check`). The checks cover:
+- Frame: **35/35** (`uv run swan check`): 29 frame rows and 6 landing rows. The checks cover:
   - the unibody and the canopy do not intersect;
   - every screw has its hole with wall all round it;
   - prop tips 15.1 mm apart, a clear nose of ±15 mm;
@@ -203,10 +227,10 @@ Current status:
   - walls: unibody ≥ 1.2 mm, canopy ≥ 1.0 mm, and the canopy's sides in exact slices 1.60 mm;
   - the widest bridge under 25 mm;
   - frame mass under 75 g.
-- Accessories: **3/3**, with 7 checks each: one solid, does not cut into the frame, clears the
+- Accessories: **5/5**, with at least 7 checks each: one solid, does not cut into the frame, clears the
   electronics and the prop discs, lies on a flat face, fits the bed, prints without support, walls
   ≥ 0.9 mm. They do not intersect each other either.
-- Tests: **13 passed** (`uv run pytest`). Lint: `ruff` is clean.
+- Tests: **18 passed** (`uv run pytest`). Lint: `ruff` is clean.
 
 ## Printing
 
@@ -218,13 +242,18 @@ Current status:
   they come out almost solid anyway). Its only bridges and overhangs are the tops of the camera pivot
   holes: 1 mm² and 4 mm².
 - **Canopy:** standing on its rim, as exported. Part cooling fan at full for the bridges.
+- **Legs:** the leg prints upside down on its flange, foot in the air (its closed end bridges 7 mm). The
+  clamp is PA-CF or PETG-CF, solid, posts up. Do not print it in TPU: the motor screws bear on it.
 - **TPU:** the bumpers and the mat print flat, the fin on its side. Every hole in the fin is vertical.
 - Dry PA-CF before printing (8 h at 80 °C), or it loses strength.
 
 ## Assembly
 
-1. Motors: M2 screws from below through the pads (length: 3.5 mm of pad plus 2 to 3 mm into the
-   motor). Run the wires through the collar's slot towards the body, over the arm; stretch a
+1. Motors and legs together: hold a `landing_leg` under the pad, its leg outboard, slide a `leg_clamp` up
+   over the leg until its posts sit in the flange, and drive four **M2×10** from below. They cross 2 mm of
+   clamp, 1.9 mm of post and 3.5 mm of pad, which leaves 2.6 mm in the motor; check that against your motor.
+   Without the legs the same motor takes M2×6. Run the wires through the collar's slot towards the body,
+   over the arm; stretch a
    `motor_bumper` over each collar.
 2. The 20×20 stack onto the unibody bosses: ESC, FC, VTX, on rubber grommets.
 3. The camera between the cheeks: M2 screws from the sides through the canopy and the cheeks; the
@@ -259,7 +288,7 @@ The numbers live in [`src/swan/params.py`](src/swan/params.py).
 
 ```
 exports/
-  print/      stl/, 3mf/, step/: all 5 parts, already in their print orientation
+  print/      stl/, 3mf/, step/: all 7 parts, already in their print orientation
   assembly/   swan_frame.*, swan_complete.*, Swan-3.5inch.FCStd (FreeCAD 1.1)
   analysis/   studies.json / .txt
   renders/    every picture; GALLERY.md lists them
@@ -274,6 +303,8 @@ There are no CNC files: nothing on Swan is cut from sheet.
   depend heavily on the printer, the drying and the settings.
 - 71.5 g is an upper bound (100 % material). A typical carbon 3.5" frame is lighter, around 40 to
   55 g. That is the price of a fully printed frame.
+- The legs are sized with a typical TPU modulus (40 MPa) and an assumed 0.40 kg all-up weight. How they take
+  a real landing is untested.
 - The analysis is static. Real crashes are dynamic, and the weakest spot of the model is layer
   delamination when a hit lands at an angle to the layers.
 - The thin-wall test fires rays from random points on the surface. On the canopy, 4.2 % of the hits

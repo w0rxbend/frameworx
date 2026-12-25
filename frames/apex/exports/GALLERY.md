@@ -28,9 +28,9 @@
 
 ![Low angle](renders/low.png)
 
-### Underneath: arm covers and motor skids
+### Underneath: arm covers and motor skids, the screw heads up inside the treads
 
-![Underneath: arm covers and motor skids](renders/belly.png)
+![Underneath: arm covers and motor skids, the screw heads up inside the treads](renders/belly.png)
 
 ### Bare carbon
 
@@ -78,9 +78,13 @@
 
 ![Arm cover (wire channel)](renders/installed/arm_cover.png)
 
-### Motor skid
+### Motor skid plate
 
-![Motor skid](renders/installed/motor_skid.png)
+![Motor skid plate](renders/installed/motor_skid.png)
+
+### Motor skid tread
+
+![Motor skid tread](renders/installed/skid_tread.png)
 
 ### Battery pad
 

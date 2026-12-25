@@ -7,14 +7,14 @@ not a gram of carbon.**
 
 Coral is a printed 5" unibody in a "bone" style. Every arm is a T-beam: a flat flange on top, a thin web
 under it and a round chord along the web's lower edge. The chord arches from the body out to the motor
-and there dives down into a raked leg. The whole thing prints upside down on its flat top, **without
+and there dives down into a raked leg with a replaceable foot. The whole thing prints upside down on its flat top, **without
 supports**. There is no carbon on it anywhere: PA-CF for the structure, TPU for the soft parts.
 
-- Every check passes: frame **34/34**, TPU parts **4 × 7/7**, no clashes between them.
+- Every check passes: frame **39/39**, small printed parts **5 × 7/7**, no clashes between them.
 - An arm weighs **8.4 g**, and upward it is **16 times stiffer** than a flat 5 mm plank of the same
   outline (191.8 against 11.8 N/mm) and **2.5 times stronger** (404 against 160 N).
-- The frame (unibody + belly plate) is **108.9 g** if printed solid (PA-CF, 1.2 g/cm³).
-- The unibody is 193 × 193 × 36 mm: it fits a 220 × 220 bed too.
+- The frame (unibody + belly plate) is **113.2 g** if printed solid (PA-CF, 1.2 g/cm³).
+- The unibody is 194 × 194 × 31 mm: it fits a 220 × 220 bed too.
 
 Coral is [Swan 3.5"](../swan/)'s all-printed sibling in the Specials: a size up, and a lot more organic.
 The name fits the look. It reads grown, not drawn.
@@ -34,12 +34,13 @@ The name fits the look. It reads grown, not drawn.
 | Battery | 6S 1100-1300 mAh (35 × 75 × 35) on top, on a TPU mat, 20 mm strap |
 | XT60 | in a pocket under the tail |
 | SMA | vertical, through the deck's tail |
-| Heights | deck Z = 0, keel −31, foot −36, ground −38.5 (with the TPU tip) |
+| Heights | deck Z = 0, keel −31, end of the shins −29.5, foot −36, ground −38.5 (with the TPU tip) |
 | Props above the ground | 59.0 mm |
 | Material | PA-CF (frame), TPU 95A (soft parts) |
-| Frame mass | unibody 100.2 g + belly 8.7 g = **108.9 g** (printed solid) |
-| TPU parts | ≈ 9.9 g in all (8.15 cm³ × 1.21 g/cm³) |
-| Checks | frame 34/34, TPU parts 4/4 (7/7 each), no clashes, pytest 32 passed |
+| Frame mass | unibody 104.5 g + belly 8.7 g = **113.2 g** (printed solid) |
+| TPU parts | ≈ 9.7 g in all (7.99 cm³ × 1.21 g/cm³) |
+| Replaceable feet | ≈ 3.1 g the four (2.60 cm³ × 1.2 g/cm³), not in the frame mass |
+| Checks | frame 39/39, small parts 5/5 (7/7 each), no clashes, 41 tests |
 
 ## The idea behind the style
 
@@ -59,8 +60,8 @@ Coral takes its form language from the second kind, but every form is derived fr
 - **The chord** along the bottom has a teardrop section (R 2.7 mm, point up, 55° flanks). It arches: lowest
   at the body, where the moment is largest and depth is needed, highest mid-arm, then it dives into the
   leg.
-- **The leg** under each motor is hollow, tapers towards the ground and leans out by 10°. It ends in a
-  soft TPU tip.
+- **The leg** under each motor is solid, tapers towards the ground and leans out by 10°. Its last few
+  millimetres are a separate foot with a thin neck, made to break first, inside a soft TPU tip.
 - **The keel** (the body) is a smooth outline with 2 mm walls from nose to tail, closed underneath by a
   flat belly plate.
 
@@ -158,7 +159,8 @@ What it says:
 - **Sideways**, Coral is weaker than the plank, on purpose. The flange keeps solid edge strips sized for
   600 N sideways at the motor. The model gives 601 N.
 - **The web windows** cost 6 % of the stiffness and take 1.4 g off.
-- The first mode at 340 Hz is well above the prop's rotation in a hover (~250-300 Hz for a 2207 on 6S).
+- The first mode at 340 Hz is 20 400 rpm: above a normal hover, but a 2207 on 6S passes it at high throttle.
+  The arm may ring there once per turn of the prop. Balance the props and check the log's spectrum.
 
 ### The printed layers
 
@@ -168,12 +170,24 @@ The unibody prints upside down, so **every horizontal plane is a seam between la
 |---|---|
 | Web, shear between layers | 3.30 MPa per 100 N at the motor → 18 MPa at **545 N** (above the 404 N where the beam itself breaks) |
 | Chord, at its steepest (25°) | its lines, resolved across the layers, reach 25 MPa at **1164 N** |
-| Leg, sideways (across the arm) | **97 N**: the weakest spot, see the open questions |
-| Leg, fore and aft (along the arm) | 130 N |
-| Landing on a foot (straight up) | 322 N before the beam reaches 60 MPa |
+| Foot, pushed sideways at the ground: its neck breaks | **71 N** across or along the arm, 50 N at 45° between, on purpose: a new foot, not a new frame |
+| Leg, pushed sideways: the shin bends across its layers | 154 N across the arm, 165 N along it: 2.2 times the foot |
+| Leg, pushed sideways: the foot's spigot splits the socket's mouth | 166 N across, 165 N along: 2.3 times the foot |
+| Straight-up landing on one foot: the neck breaks | **213 N** under the middle of the sole, 63 N at the worst spot on its edge |
+| Straight-up landing on one foot: the arm reaches 60 MPa | 288 N, 1.4 times the foot |
 | Motor screw pulling through the 5 mm pad | 1555 N per screw |
 
-So the layers are not the weak link of the arm: the beam itself goes first.
+So the layers are not the weak link of the arm: the beam itself goes first. And on the ground the foot goes
+before either, sideways or straight up.
+
+**The socket.** A sideways blow makes the spigot a lever: as the neck breaks at 71 N, the spigot pushes 171 N on
+the wall at the socket's mouth and 100 N on the opposite wall at its top. The model lets the ring of wall at the
+mouth carry that push alone, as thick as its thinnest spot (2.47 mm). It leaves out the help of the shin above, and
+it leaves out the stress peaks in the socket's corners.
+
+**A straight landing.** The leg leans, so the ground pushes up outboard of the neck and bends it as well as
+pressing on it. The neck stands 0.75 mm inboard of the leg's axis to make more of that: with the neck on the axis
+and the sole under the foot's end, a touchdown on the middle of the sole would have overloaded the arm first.
 
 ### Smaller decisions
 
@@ -205,10 +219,31 @@ So the layers are not the weak link of the arm: the beam itself goes first.
   GLX" under Xvfb; the export now runs it without GL integration, saves no thumbnail and replaces the old
   `.FCStd` instead of leaving a backup behind.
 
+- **The leg was the weakest spot, and it was part of the frame.** It broke at 97 N sideways, and a snapped leg
+  meant a new unibody. Now the shin is solid and 12 mm wide at the top instead of 9, and the end of it is a
+  foot of its own that breaks first. Five checks cover it, and tests feed them a neck too thick to be a fuse, a
+  neck right above the sole, the old narrow shin, a thin-walled socket and a foot without its screw hole, and see
+  them fail.
+- **The foot's first socket would have split before the foot broke.** It was 7.8 mm deep with 1.56 mm of wall at its
+  thinnest, and the study looked only at the shin bending, not at the spigot prising the mouth open. By the model
+  above that mouth gives at 33 N, less than half of what the neck takes. The spigot is now 12 mm long and slimmer
+  along the arm, the shin is wider at its end and slimmer at its top, and the cross screw moved up to where
+  the spigot pushes on neither wall. It costs 0.7 g on the unibody.
+
+Five checks changed with that:
+
+| Before | After | Why |
+|---|---|---|
+| the unibody's lowest point is the feet, Z −36 | its lowest point is the keel or the shins, and the separate foot reaches Z −36 | the feet left the unibody |
+| "nothing else touches the ground" cut the feet off the unibody first | it takes the whole unibody | nothing is left to cut off |
+| leg strength was taken at the end of the foot, Z −36 | it is taken at the ground, Z −38.5 | that is where the load arrives |
+| the foot's neck against the shin | the neck against the shin and the socket's mouth, across and along the arm separately, still 2 times over | the mouth was the weaker of the two |
+| a test compared the arm's straight-up load with the neck's area only | a check of its own: the arm holds 1.3 times what breaks the neck, bending included, with both loads taken at the sole | the leg leans, so the neck bends; the arm's load was taken at the leg's top, 6.8 mm too far in |
+
 ### Tolerances, declared honestly
 
 - **Bridges 1 mm² and overhangs 6 mm²** on the unibody: the tops of the horizontal camera-screw holes, the
-  rounded tips of the droplets, the hollow ends of the legs and the slanted hole for the antenna tube.
+  rounded tips of the droplets, the cross-screw holes in the legs and the slanted hole for the antenna tube.
   All of it is small stuff a printer prints without support. The limits (5 and 20 mm²) are set a little
   above what was measured.
 - **The 115 g mass budget** is my own, not a requirement. A bare carbon 5" X with its standoffs weighs
@@ -216,12 +251,12 @@ So the layers are not the weak link of the arm: the beam itself goes first.
 
 ## Check results (latest run)
 
-`uv run --frozen coral check`: **34/34** pass. TPU parts: foot tip, battery mat, camera washer, antenna
-tube, each **7/7**. No clashes between them.
+`uv run --frozen coral check`: **39/39** pass. Small parts: foot, foot tip, battery mat, camera washer,
+antenna tube, each **7/7**. No clashes between them.
 
 | Check | Result |
 |---|---|
-| Unibody and belly: one valid solid each | yes (83 490 and 7 258 mm³) |
+| Unibody and belly: one valid solid each | yes (87 069 and 7 258 mm³) |
 | Unibody and belly do not overlap | 0.000 mm³ |
 | Every screw has its hole and ≥ 1.6 mm of wall round it | motors (2.0 mm), stack inserts (1.8), VTX, belly pilasters, belly, SMA |
 | Struts between web windows | narrowest 3.57 mm (target 3.6; outlines sampled as polygons) |
@@ -229,43 +264,49 @@ tube, each **7/7**. No clashes between them.
 | Each prop ≥ 2.5 mm from every printed part | yes, all 4 |
 | Motor bells spin free | 0.000 mm³, all 4 |
 | ESC, FC, stack bolts, VTX, receiver, camera 20-45°, battery, XT60, SMA | they fit, nothing touches |
-| 256 mm bed | unibody 193 × 193 × 36 (fits 220 too), belly 54 × 88 × 2 |
+| 256 mm bed | unibody 194 × 194 × 31 (fits 220 too), belly 54 × 88 × 2 |
 | Prints without supports | unibody: 1 mm² bridged (5 allowed), 6 mm² overhanging (20 allowed); belly: 0 / 0 |
-| Walls under 1.6 mm | unibody 0.5 % of the surface (3 % allowed), belly 0.1 % (2 %) |
+| Walls under 1.6 mm | unibody 1.0 % of the surface (3 % allowed), belly 0.1 % (2 %) |
+| A sideways landing breaks the foot, not the leg | the neck at 71 N, the shin at 154 N, the socket's mouth at 165 N: 2.2 times (at least 2) |
+| A straight landing breaks the foot, not the arm | the neck at 213 N, the arm at 288 N: 1.4 times (at least 1.3) |
+| A broken foot comes out | yes, straight down along the leg once its screw is out |
+| One M2×10 holds the foot | yes: its hole is clear, and the foot bears on it |
+| Motor screws, head and driver | clear of the legs, all 16 |
 | Stands level on its 4 feet | spread 0.000 mm, round the centre |
 | Nothing else touches the ground | the lowest is the belly, 5.5 mm up |
 | Camera above the ground | 8.6 mm at any tilt |
 | Props above the ground | 59.0 mm |
-| Frame mass < 115 g | 100.2 + 8.7 = 108.9 g |
+| Frame mass < 115 g | 104.5 + 8.7 = 113.2 g |
 
-Each TPU part passes the same seven: one valid solid; does not cut into the frame; clear of the
+Each small part passes the same seven: one valid solid; does not cut into the frame; clear of the
 electronics, the motors and the prop discs; lies on a flat face; fits the bed; prints without support;
 no more than 2 % of its walls under 0.9 mm.
 
-Tests: `xvfb-run -a uv run --frozen pytest -q`: **32 passed** (layout and arm studies, symmetry, the
-arm's shape, the stance, every frame and TPU-part check, and the manifest, `frame.json` and the FreeCAD
-document against the code). Lint: `ruff check` and `ruff format --check` are clean. The full check takes
-about two minutes, and so does the test suite: it runs the whole check once, in one session.
+Tests: `xvfb-run -a uv run --frozen pytest -q`: **41 passed** (layout and arm studies, symmetry, the arm's
+shape, the stance, the breakaway foot, every frame and small-part check, and the manifest, `frame.json` and
+the FreeCAD document against the code). Lint: `ruff check` and `ruff format --check` are clean. The full
+check takes about two minutes, and the test suite up to five: it runs the whole check once, in one session.
 
 ## Parts
 
-![Exploded: the unibody, the belly plate and the TPU parts](exports/renders/frame_exploded.png)
+![Exploded: the unibody, the belly plate, the replaceable feet and the TPU parts](exports/renders/frame_exploded.png)
 
 | Part | Material | Qty | Size, mm | Mass | On the bed |
 |---|---|---:|---|---|---|
-| `unibody` (deck, arms, keel, legs) | PA-CF | 1 | 193 × 193 × 36 | 100.2 g | upside down, flat top on the bed |
+| `unibody` (deck, arms, keel, legs) | PA-CF | 1 | 194 × 194 × 31 | 104.5 g | upside down, flat top on the bed |
 | `belly` | PA-CF | 1 | 54 × 88 × 2 | 8.7 g | flat |
-| `leg_tip` | TPU 95A | 4 | 13.3 × 13.3 × 8 | 0.55 cm³ | sole down |
+| `leg_foot` | PA-CF | 4 + spares | 20.9 × 16.3 × 6 | 0.65 cm³ | on its side, solid |
+| `leg_tip` | TPU 95A | 4 | 13.1 × 13.1 × 7.3 | 0.51 cm³ | sole down |
 | `battery_pad` | TPU 95A | 1 | 33 × 72 × 2 | 4.4 cm³ | flat, grooves up |
 | `camera_plate` | TPU 95A | 2 | Ø17 × 1.4 | 0.31 cm³ | flat |
 | `antenna_tube` | TPU 95A | 1 | 9 × 25 × 51 | 0.93 cm³ | as exported |
 
 PA-CF masses come from `exports/manifest.json`: the solid volume × 1.2 g/cm³. A real print with 4
 perimeters and infill will be a little lighter: almost every wall is 2-2.4 mm and comes out solid anyway.
-Each TPU part is pictured on its own in `exports/renders/parts/` and in place in
+Each small part is pictured on its own in `exports/renders/parts/` and in place in
 `exports/renders/installed/`.
 
-![The TPU parts](exports/renders/accessories.png)
+![The small parts: feet and TPU](exports/renders/accessories.png)
 
 ## Printing notes
 
@@ -276,6 +317,8 @@ proven on a printer.
 
 - **PA-CF:** hardened 0.4 mm nozzle, 0.2 mm layers, 4 perimeters, 40 % gyroid infill, no or minimal part
   cooling, an enclosed chamber. Dry the filament before printing.
+- **Feet:** PA-CF, solid, lying on the side as exported, so the lines run along the leg. Print a few spares.
+  Standing up they would break between layers, well below the 71 N.
 - **PETG-CF works too**, but it is roughly 30 % softer: expect less stiffness.
 - **Unibody:** a 5 mm brim under the legs if they lift. Supports **off**.
 - **TPU 95A:** 2-3 perimeters, slow (20-25 mm/s).
@@ -299,7 +342,10 @@ proven on a printer.
 8. **XT60:** into the pocket under the tail, a zip tie through the two slots.
 9. **Receiver** onto the belly plate. **Belly plate** on with six M2 self-tappers into the keel's
    pilasters.
-10. **Legs:** pull the TPU tips over the ends of the legs, a drop of CA.
+10. **Legs:** push a `leg_foot` up into each shin and drive one M2×10 self-tapper across it, from the side with
+    the wider hole. The thin neck goes nearer the body, so the foot leans outward in line with the leg. No glue:
+    a broken foot has to come out again. Pull a TPU tip over each foot, a drop of CA; it must stop short of the
+    thin neck.
 11. **Battery:** mat on the deck, battery on top, a 20 mm strap through the slots beside the keel.
 
 > [!WARNING]
@@ -314,7 +360,7 @@ Everything above is generated from the Python in `src/coral/`; the numbers live 
 
 ```sh
 uv sync --frozen
-uv run --frozen coral check          # frame and TPU-part checks
+uv run --frozen coral check          # frame and small-part checks
 uv run --frozen coral analyse        # layout, arm and layer studies
 FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen coral export   # STEP, STL, 3MF, FCStd, manifest
 xvfb-run -a uv run --frozen coral render                                          # renders + GALLERY.md
@@ -329,12 +375,12 @@ still writes everything except the `.FCStd` document.
 
 ```
 exports/
-  print/        stl/, 3mf/, step/: the unibody, the belly and the four TPU parts, in print orientation
+  print/        stl/, 3mf/, step/: the unibody, the belly and the five small parts, in print orientation
   assembly/     coral_frame.step/.stl, coral_complete.step/.stl, Coral-5inch.FCStd (FreeCAD 1.1)
   analysis/     studies.json, studies.txt (layout, arm and layer studies)
-  renders/      hero and detail shots, parts/ (each TPU part on the bed), installed/ (each in place)
+  renders/      hero and detail shots, parts/ (each small part on the bed), installed/ (each in place)
   GALLERY.md    every render with a caption
-  manifest.json motors, heights, the chosen arm, both PA-CF parts and every TPU part with size and notes
+  manifest.json motors, heights, the chosen arm, the unibody, the belly and every small part with size and notes
 ```
 
 There is no `cnc/`: nothing on Coral is cut from sheet. See [the gallery](exports/GALLERY.md) for every
@@ -344,9 +390,13 @@ picture.
 
 - **Strength is a calculation, not a test.** A beam model with data-sheet PA-CF properties. Real strength
   between layers depends heavily on the printer, the drying and the temperature.
-- **The leg sideways: 97 N.** That is the weakest spot: a sideways blow on a leg breaks it before the arm.
-  The TPU tip softens the hit, but a hard sideways landing can snap a leg. It prints with the frame, so it
-  cannot be replaced on its own.
+- **The foot is a fuse on paper.** The model breaks its neck at 71 N, the shin at 154 N and the socket's mouth
+  at 165 N, all at the ground. The margin of 2 is there because layer strength varies from print to print; nobody
+  has snapped one yet. In a straight-up landing the margin over the arm is thinner, 1.4.
+- **The socket's mouth is a hand model.** A stiff spigot, an even ring of wall, printed lines that run round
+  the socket. Cracks starting in its corners, and a loose or tight fit, are not in it. Print a leg's end and
+  break a foot in it before you trust it.
+  A hit higher up, on the leg itself, still loads the unibody, and a leg broken there means a new unibody.
 - **Bridges and overhangs** are measured on the model's mesh. A printer may behave a little differently at
   the droplets' tips.
 - **Mass** is for a solid print. The real number depends on perimeters and infill.

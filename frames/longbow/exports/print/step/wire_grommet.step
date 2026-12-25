@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Open CASCADE Model'),'2;1');
-FILE_NAME('wire_grommet','2026-12-18T19:59:49',('Author'),(
+FILE_NAME('wire_grommet','2026-12-25T05:29:08',('Author'),(
     'Open CASCADE'),'Open CASCADE STEP processor 8.0','build123d',
   'Unknown');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
@@ -1596,7 +1596,7 @@ SHAPE_REPRESENTATION_RELATIONSHIP() );
 #1354 = ITEM_DEFINED_TRANSFORMATION('','',#11,#15);
 #1355 = PRODUCT_DEFINITION_SHAPE('Placement','Placement of an item',
   #1356);
-#1356 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('10','wire_grommet','',#5,#27,$);
+#1356 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('11','wire_grommet','',#5,#27,$);
 #1357 = PRODUCT_RELATED_PRODUCT_CATEGORY('part',$,(#29));
 ENDSEC;
 END-ISO-10303-21;

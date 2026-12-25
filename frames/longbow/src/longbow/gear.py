@@ -18,16 +18,23 @@ def cyl(x, y, z0, z1, d) -> Part:
     return Pos(x, y, z0) * Cylinder(d / 2, z1 - z0, align=MIN_Z)
 
 
-ESC = (46.0, 46.0, 7.0)  # 4-in-1, in the cavity on grommets
-ESC_Z = P.Z_LOWER + P.T_SKIN + 2.5
+ESC = (46.0, 46.0, 7.0)  # 4-in-1, on the deck, on grommets
+ESC_Z = P.Z_DECK + 4.0
 FC = (38.0, 38.0, 8.0)
-FC_Z = P.Z_DECK + 6.0
+FC_Z = ESC_Z + ESC[2] + 3.0
 VTX = (36.0, 36.0, 9.0)  # analog, 30.5 or 20 holes, with its heat sink
 VTX_Z = P.Z_DECK + 4.0
 RX = (18.0, 24.0, 7.0)  # a diversity receiver (ELRS / Crossfire class), lying flat
-BATTERY = (46.0, 110.0, 46.0)  # 6S 3000-4500 mAh LiPo or 6S1P/6S2P 21700 Li-ion
+BATTERY = (46.0, 110.0, 46.0)  # a 6S LiPo
 BATTERY_Y = -2.0
+LIPO_MAH = 2600  # the most BATTERY can hold in 6S at LIPO_WH_PER_L: see lipo_mah()
+LIPO_WH_PER_L = 250.0  # a typical 6S pack, wrap and leads included (an assumption, not a measurement)
+LI_ION = (66.0, 72.0, 45.0)  # 6S1P 21700: 3 cells wide, 2 high, 1 long, lying along Y
+LI_ION_Y = 0.0
+CELL = (21.5, 70.5)  # a 21700 in its sleeve: diameter, length
 PAD_T = 1.6
+TRAY_T = 3.6  # the floor of the Li-ion block's own tray, which takes the pad's place
+ROOF_HEAD = (5.7, 3.0)  # the roof's M3 screws: head diameter, and height (a socket head, the tallest)
 CAMERA = (19.0, 5.0, 7.0, 14.0, 11.0)  # width, body ahead of / behind the side screws, lens diameter, lens length
 CAM_PIVOT = (0.0, 86.0, P.Z_DECK + P.BAY / 2 + 1.0)
 TILT = (10.0, 40.0)
@@ -64,10 +71,40 @@ def keepout(xy) -> Part:
     return cyl(*xy, P.PROP_Z[0], P.PROP_Z[1], 2 * P.PROP_KEEPOUT)
 
 
+def _pack(size, y: float, seat: float) -> Part:
+    w, l, h = size
+    z = P.Z_ROOF + seat
+    return box(-w / 2, y - l / 2, z, w / 2, y + l / 2, z + h)
+
+
 def battery() -> Part:
-    w, l, h = BATTERY
-    z = P.Z_ROOF + PAD_T
-    return box(-w / 2, BATTERY_Y - l / 2, z, w / 2, BATTERY_Y + l / 2, z + h)
+    return _pack(BATTERY, BATTERY_Y, PAD_T)
+
+
+def li_ion() -> Part:
+    return _pack(LI_ION, LI_ION_Y, TRAY_T)
+
+
+def cells_in(size) -> int:
+    """The most 21700 cells that stack in a box, all lying the same way."""
+    d, l = CELL
+    return max(int(size[k] // l) * int(size[k - 1] // d) * int(size[k - 2] // d) for k in range(3))
+
+
+def lipo_mah(size) -> float:
+    """What a 6S LiPo of this outer size holds at LIPO_WH_PER_L."""
+    return size[0] * size[1] * size[2] * 1e-6 * LIPO_WH_PER_L / (6 * 3.7) * 1000
+
+
+def stack_bolts() -> Part:
+    """The four stack screws, heads against the underside of the deck."""
+    from longbow.geometry import stack_holes
+
+    out = None
+    for xy in stack_holes():
+        b = cyl(*xy, P.Z_UPPER, P.Z_UPPER + P.STACK_SCREW, 3.0) + cyl(*xy, P.Z_UPPER - 3.0, P.Z_UPPER, 5.5)
+        out = b if out is None else out + b
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -86,6 +123,7 @@ def build() -> dict[str, tuple[Part, str, float]]:
             "pcb",
             1.0,
         ),
+        "stack_bolts": (stack_bolts(), "aluminium", 1.0),
         "camera": (camera(), "camera", 1.0),
         "battery": (battery(), "battery", 1.0),
     }

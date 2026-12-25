@@ -6,8 +6,9 @@ Datum: origin on the frame's centre line at the middle of the stack, +X right, +
 The frame is two carbon skins, each one piece from motor to motor, held CAVITY (14 mm) apart: the
 lower skin (the keel) and the upper skin (the deck). Between them, along every arm, two carbon webs
 whose tabs are glued into slots through both skins, and aluminium spacers at the six body bolts; each
-arm is therefore a box beam (two flanges, two webs) instead of a solid bar. Above the deck, a 26 mm
-bay for the flight controller, the VTX and the receiver; on top, the battery plate.
+arm is therefore a box beam (two flanges, two webs) instead of a solid bar. The box is glued shut for
+good, so nothing that can fail lives in it: only the motor wires. Above the deck, a 26 mm bay for the
+4-in-1 ESC, the flight controller, the VTX and the receiver; on top, the battery plate.
 """
 
 from math import cos, radians, sin, sqrt
@@ -21,8 +22,8 @@ MOTOR_D, MOTOR_H = 34.0, 21.0  # 2807 class
 
 # --- stack-up ---------------------------------------------------------------------------------------
 T_SKIN = 2.0  # both skins
-CAVITY = 14.0  # between the skins: the height of the arms' webs, and room for a 4-in-1 ESC
-BAY = 26.0  # above the deck: flight controller, VTX, receiver, camera
+CAVITY = 14.0  # between the skins: the height of the arms' webs; the motor wires run in it
+BAY = 26.0  # above the deck: ESC, flight controller, VTX, receiver, camera
 T_TOP = 2.0
 Z_LOWER = 0.0
 Z_UPPER = Z_LOWER + T_SKIN + CAVITY  # 16: underside of the upper skin
@@ -52,7 +53,7 @@ WIRE_SLOT = (132.0, 11.0, 5.0)  # where the motor wires come up out of the cavit
 T_WEB = 2.0  # carbon, two per arm, standing between the skins along the arm's edges (a 2 mm cutter cuts its slot)
 WEB_INSET = 3.2  # the web's middle plane sits this far inside the arm's edge: 2.1 mm of carbon outside its slot
 WEB_R = (40.0, 146.0)  # from where the body holds the arm to under the motor ring
-TABS = 3  # tabs on each long edge of a web, into slots through the skin
+TABS = 5  # tabs on each long edge of a web, into slots through the skin: arm_fe.joint() says why not 3
 TAB_L = 10.0
 SLOT_W = T_WEB + 0.15  # the slots through the skins: a glue fit
 
@@ -67,6 +68,11 @@ BODY = [
 ]  # right half, nose to tail
 BODY_ROUND = 5.0
 STACK = 30.5
+STACK_ACCESS = 6.5  # holes in the lower skin under the stack screws: the head and its driver go up through them
+STACK_SCREW = 25.0  # M3x25, its head against the underside of the deck
+# where each arm's three motor wires come up beside the ESC, on the line of the standoffs, clear of the board's
+# edge and of the side fairing: middle (x, y) in the front-right quarter and direction; as long as WIRE_SLOT
+LEAD_SLOT = (25.43, 16.2, -13.0, 76.0)
 SPACER_D = 6.0  # round aluminium spacer between the skins
 D_M3 = 3.2
 STANDOFF_D = 5.0

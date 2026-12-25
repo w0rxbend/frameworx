@@ -52,6 +52,53 @@ def plate_web(face) -> float:
     return best
 
 
+def ways_out(probe) -> list[str]:
+    """The straight ways a board can leave its place with the battery plate off: up, or out through a side."""
+    bb = probe.bounding_box()
+    far = 200.0
+    reach = {
+        "up": (0, 0, 0, 0, far),
+        "right": (0, far, 0, 0, 0),
+        "left": (-far, 0, 0, 0, 0),
+        "front": (0, 0, 0, far, 0),
+        "back": (0, 0, -far, 0, 0),
+    }
+    fixed = [p for n, p in GEO.parts().items() if n != "plate_top"]
+    free = []
+    for way, (x0, x1, y0, y1, z1) in reach.items():
+        swept = G.box(
+            bb.min.X + x0, bb.min.Y + y0, bb.min.Z, bb.max.X + x1, bb.max.Y + y1, bb.max.Z + z1
+        )  # fmt: skip
+        if all(overlap(p, swept) <= EPS for p in fixed):
+            free.append(way)
+    return free
+
+
+def lead_way(a, b):
+    """The bore of a wire slot's grommet, from inside the box to above the ESC's edge."""
+    return GEO.extrude(GEO.slot(a, b, 2.4), amount=G.ESC_Z + G.ESC[2] - 10.0).translate((0, 0, 10.0))
+
+
+def pack_rows() -> list[Row]:
+    n, mah = G.cells_in(G.LI_ION), G.lipo_mah(G.BATTERY)
+    rows = [
+        ("Li-ion envelope holds a 6S1P 21700 pack", n >= 6, f"{n} cells in {G.LI_ION[0]:g} x {G.LI_ION[1]:g} mm"),
+        (
+            f"LiPo envelope holds 6S {G.LIPO_MAH} mAh",
+            mah >= G.LIPO_MAH,
+            f"{mah:.0f} mAh at {G.LIPO_WH_PER_L:g} Wh/l, an assumed density",
+        ),
+    ]
+    slots = [abs(y) + 1.8 for y in (14.0, 34.0)]  # the strap slots' far ends, along y
+    for name, size, y in (("LiPo", G.BATTERY, G.BATTERY_Y), ("Li-ion", G.LI_ION, G.LI_ION_Y)):
+        over = size[1] / 2 - abs(y) - max(slots)
+        rows.append((f"{name}: both straps cross the pack", over >= 0, f"{over:.1f} mm of pack past the straps"))
+    heads = [G.cyl(*p, P.Z_ROOF, P.Z_ROOF + G.ROOF_HEAD[1], G.ROOF_HEAD[0]) for p in GEO.body_posts()]
+    hit = sum(overlap(G.battery(), h) for h in heads)
+    rows.append(("LiPo clears the roof's screw heads", hit <= EPS, f"{hit:.2f} mm3 in the way"))
+    return rows
+
+
 def frame_checks() -> list[Row]:
     rows: list[Row] = []
     parts = GEO.parts()
@@ -70,8 +117,8 @@ def frame_checks() -> list[Row]:
             if not ok:
                 bad.append(f"post {xy} in {nm}: {d}")
     for xy in GEO.stack_holes():
-        for nm, part, (z0, z1) in (("lower", lower, zl), ("upper", upper, zu)):
-            ok, d = bore(part, xy, 3.0, z0 + 0.01, z1 - 0.01)
+        for nm, part, dia, (z0, z1) in (("lower", lower, P.STACK_ACCESS - 0.4, zl), ("upper", upper, 3.0, zu)):
+            ok, d = bore(part, xy, dia, z0 + 0.01, z1 - 0.01)
             if not ok:
                 bad.append(f"stack {xy} in {nm}: {d}")
         webs = sum(overlap(p, G.cyl(*xy, 0, P.Z_DECK, 3.0)) for n, p in parts.items() if n.startswith("web"))
@@ -106,20 +153,38 @@ def frame_checks() -> list[Row]:
 
     gear = G.build()
     probes = {
-        "4-in-1 ESC in the cavity": gear["esc"][0],
+        "4-in-1 ESC on the deck": gear["esc"][0],
         "flight controller": gear["fc"][0],
         "analog VTX": gear["vtx"][0],
         "receiver": gear["rx"][0],
         f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg": G.camera_sweep(),
+        "stack bolts": gear["stack_bolts"][0],
         "battery": gear["battery"][0],
+        "Li-ion battery": G.li_ion(),
     }
     for label, probe in probes.items():
         inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
         rows.append((f"{label} fits", not inside, str(inside or "clear")))
+    # the box is glued for good: whatever can fail has to come out without opening it
+    for label, name in (("4-in-1 ESC", "esc"), ("flight controller", "fc"), ("analog VTX", "vtx"), ("receiver", "rx")):
+        ways = ways_out(gear[name][0])
+        rows.append((f"{label} goes in and out of the finished frame", bool(ways), ", ".join(ways) or "no way out"))
+    blocked = []
+    for xy in GEO.stack_holes():
+        tool = G.cyl(*xy, P.Z_LOWER - 45.0, P.Z_UPPER - 0.01, 6.0)
+        blocked += [n for n, p in parts.items() if overlap(p, tool) > EPS]
+    rows.append(("stack screws: head and driver reach the deck from below", not blocked, str(blocked or "clear")))
+    ways = [lead_way(a, b) for a, b in GEO.wire_slots()[len(P.QUADS) :]]
+    hits = [
+        n for w in ways for n, p in {**parts, "esc": gear["esc"][0], "fc": gear["fc"][0]}.items() if overlap(w, p) > EPS
+    ]
+    rows.append(("motor wires come up out of the box beside the ESC", not hits, str(hits or f"{len(ways)} ways clear")))
+    rows += pack_rows()
+    loads = {n: gear[n][0] for n in ("battery", "camera")} | {"Li-ion battery": G.li_ion()}
     for q, xy in P.MOTORS.items():
         k = G.keepout(xy)
-        hit = {n: round(v, 1) for n in ("battery", "camera") if (v := overlap(gear[n][0], k)) > EPS}
-        rows.append((f"prop {q}: clear of the battery and camera", not hit, str(hit or "clear")))
+        hit = {n: round(v, 1) for n, p in loads.items() if (v := overlap(p, k)) > EPS}
+        rows.append((f"prop {q}: clear of the batteries and camera", not hit, str(hit or "clear")))
 
     for name, make in GEO.PLATES.items():
         web = plate_web(make().face)

@@ -6,7 +6,7 @@ from functools import lru_cache
 from swan.accessories.base import Accessory, check  # noqa: F401
 from swan.checks import overlap
 
-MODULES = ("motor_bumper", "battery_pad", "antenna_boot")
+MODULES = ("motor_bumper", "landing_leg", "battery_pad", "antenna_boot")
 
 
 @lru_cache(maxsize=1)

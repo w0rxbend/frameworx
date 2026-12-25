@@ -15,11 +15,11 @@
   "hero": "exports/renders/hero.png",
   "tagline": "Printed bones: a 5\" unibody, no carbon, no supports",
   "highlights": [
-    "All printed: a PA-CF unibody and belly plate plus four TPU part designs, nothing cut from sheet",
+    "All printed: a PA-CF unibody, belly plate and feet plus four TPU part designs, nothing cut from sheet",
     "T-beam arms, 8.4 g each: 16x stiffer upward than a flat 5 mm printed plank (191.8 vs 11.8 N/mm)",
     "Droplet windows and a teardrop chord let the unibody print upside down on its flat top, no supports",
-    "Stands on four splayed hollow legs with TPU tips; the props ride 59 mm above the ground",
-    "108.9 g of frame printed solid, true X at 222 mm with 27.5 mm between prop tips"
+    "Four splayed legs with replaceable feet sized to break first (71 N sideways against the leg's 154 N), in TPU tips",
+    "113.2 g of frame printed solid, true X at 222 mm with 27.5 mm between prop tips"
   ],
   "specs": {
     "Wheelbase": "222 mm, true X",
@@ -29,14 +29,14 @@
     "VTX": "20 x 20, in the tail",
     "Camera": "19 mm, 20-45 deg",
     "Battery": "6S 1100-1300 mAh, on top",
-    "Frame mass": "108.9 g printed solid",
+    "Frame mass": "113.2 g printed solid",
     "Arm": "T-beam, 8.4 g, 404 N up",
-    "Print bed": "193 x 193 mm unibody, no supports",
+    "Print bed": "194 x 194 mm unibody, no supports",
     "Material": "PA-CF (PETG-CF works) + TPU 95A"
   },
   "accent": "#ED6B1A",
   "materials": [
-    "PA-CF unibody and belly plate (PETG-CF works, about 30 % softer)",
+    "PA-CF unibody, belly plate and replaceable feet (PETG-CF works, about 30 % softer)",
     "TPU 95A foot tips, battery mat, camera washers and antenna tube",
     "Brass M3 heat-set inserts for the stack"
   ],
@@ -79,7 +79,7 @@
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: unibody, belly plate and the TPU parts"
+      "caption": "Exploded: unibody, belly plate, replaceable feet and TPU parts"
     },
     {
       "file": "exports/renders/print_plate.png",
@@ -87,7 +87,7 @@
     },
     {
       "file": "exports/renders/accessories.png",
-      "caption": "The TPU parts"
+      "caption": "The small parts: feet and TPU"
     }
   ],
   "downloads": {
@@ -96,18 +96,21 @@
       "exports/print/3mf/battery_pad.3mf",
       "exports/print/3mf/belly.3mf",
       "exports/print/3mf/camera_plate.3mf",
+      "exports/print/3mf/leg_foot.3mf",
       "exports/print/3mf/leg_tip.3mf",
       "exports/print/3mf/unibody.3mf",
       "exports/print/step/antenna_tube.step",
       "exports/print/step/battery_pad.step",
       "exports/print/step/belly.step",
       "exports/print/step/camera_plate.step",
+      "exports/print/step/leg_foot.step",
       "exports/print/step/leg_tip.step",
       "exports/print/step/unibody.step",
       "exports/print/stl/antenna_tube.stl",
       "exports/print/stl/battery_pad.stl",
       "exports/print/stl/belly.stl",
       "exports/print/stl/camera_plate.stl",
+      "exports/print/stl/leg_foot.stl",
       "exports/print/stl/leg_tip.stl",
       "exports/print/stl/unibody.stl"
     ],
@@ -126,9 +129,9 @@
     }
   ],
   "verified": {
-    "checks": "34/34 frame checks, 4/4 TPU parts (7/7 each), no clashes",
-    "tests": 32,
-    "date": "2026-12-19"
+    "checks": "39/39 frame checks, 5/5 small printed parts (7/7 each), no clashes",
+    "tests": 41,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

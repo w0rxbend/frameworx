@@ -129,7 +129,7 @@ def gallery_md() -> Path:
         img("complete_top.png", "From above"),
         img("complete_side.png", "From the side"),
         img("low.png", "Low angle"),
-        img("belly.png", "Underneath: arm covers and motor skids"),
+        img("belly.png", "Underneath: arm covers and motor skids, the screw heads up inside the treads"),
         img("frame.png", "Bare carbon"),
         img("frame_top.png", "Bare carbon from above"),
         img("frame_exploded.png", "Exploded: bottom plate, four arms, press plate, standoffs, top plate"),

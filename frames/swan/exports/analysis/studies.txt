@@ -12,3 +12,5 @@ solid, 13 -> 7 mm tall                     9.2  140.1   471.9    407     866   3
 truss, chords 2.4 mm, 13 -> 7 mm           5.5   43.4   306.2    121     558   179
 solid, as tall, narrowed to Swan's mass    6.2   94.8   146.1    275     396   264
 truss, fully stressed chords (Swan)        6.2   65.4   384.2    220     767   219
+
+a landing leg and its clamp add 4.0 g on the tip (33 g of motor and prop in the table): first mode 219 -> 208 Hz

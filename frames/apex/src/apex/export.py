@@ -215,6 +215,7 @@ def analysis() -> dict:
         "arms": [r.__dict__ for r in AN.arm_study()],
         "wheelbase": [r.__dict__ for r in AN.wheelbase_study()],
         "chosen_arm": AN.chosen().__dict__,
+        "chosen_arm_with_skid": AN.with_skid().__dict__,
     }
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "studies.json").write_text(json.dumps(data, indent=1))

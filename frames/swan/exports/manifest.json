@@ -86,6 +86,36 @@
    "in_assembly": true
   },
   {
+   "part": "landing_leg",
+   "title": "Landing leg",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 2.35,
+   "size_mm": [
+    36.8,
+    24.8,
+    34.6
+   ],
+   "hardware": "",
+   "notes": "TPU 95A, 4 off; prints upside down on its flange, foot in the air; 3 walls, no infill needed",
+   "in_assembly": true
+  },
+  {
+   "part": "leg_clamp",
+   "title": "Leg clamp plate",
+   "qty": 4,
+   "material": "PA-CF or PETG-CF",
+   "volume_cm3": 0.94,
+   "size_mm": [
+    32.9,
+    24.8,
+    3.9
+   ],
+   "hardware": "16x M2x10 motor screws",
+   "notes": "Rigid on purpose: the motor screws bear on it. Slide it up over the leg, posts up.",
+   "in_assembly": true
+  },
+  {
    "part": "battery_pad",
    "title": "Battery grip mat",
    "qty": 1,
@@ -118,7 +148,7 @@
  ],
  "accessory_clashes": [],
  "freecad": {
-  "objects": 25,
+  "objects": 33,
   "gui": 1
  }
 }

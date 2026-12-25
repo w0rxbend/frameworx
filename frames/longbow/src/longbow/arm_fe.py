@@ -257,6 +257,54 @@ def box_webbed(
     return Result(name, float(k), float(STRENGTH / sig.max()), float(f1), mass)
 
 
+# --- the glued tabs ----------------------------------------------------------------------------------
+GLUE_SHEAR = 15.0  # MPa, a 30-minute epoxy on sanded carbon
+BEARING = 300.0  # MPa, a tab's edge on the end of its slot, woven 0/90 plate
+TAB_SHEAR = 60.0  # MPa, a tab shearing off the web, in the plate's plane
+TAB_CHOICES = (3, 4, 5)
+
+
+@dataclass
+class Joint:
+    """One web edge in its skin. Each figure is the load at the motor, N, at which that part alone gives up."""
+
+    tabs: int
+    glue: float  # every tab's four glued faces
+    bearing: float  # every tab on the end of its slot, no glue
+    tab_shear: float  # every tab at its root, no glue
+    load: float  # glue, or, once it has cracked, the bare tabs: whichever is the greater
+
+
+def joint(tabs: int = P.TABS) -> Joint:
+    """The shear flow V / (2 d) between a web and a skin, summed over the web's length and shared evenly by its
+    tabs. The butt glue along the web's edge is ignored; so is any crowding of the load at the web's ends."""
+    r0, r1 = P.WEB_R
+    slope = (P.half_width(P.NECK_R) - P.half_width(P.ROOT_R)) / (P.NECK_R - P.ROOT_R)
+    length = (r1 - r0) * (1 + slope**2) ** 0.5
+    per_tab = length / (2 * (P.CAVITY + P.T_SKIN)) / tabs  # N on one tab per newton at the motor
+    glue = GLUE_SHEAR * 2 * (P.TAB_L + P.T_WEB) * P.T_SKIN / per_tab
+    bearing = BEARING * P.T_WEB * P.T_SKIN / per_tab
+    shear = TAB_SHEAR * P.TAB_L * P.T_WEB / per_tab
+    return Joint(tabs, glue, bearing, shear, max(glue, min(bearing, shear)))
+
+
+def joint_table() -> str:
+    lines = [
+        f"web tabs, load at the motor in N (glue {GLUE_SHEAR:g} MPa, bearing {BEARING:g} MPa, tab shear"
+        f" {TAB_SHEAR:g} MPa: assumed, not measured)",
+        f"{'tabs per edge':>14s} {'glue':>6s} {'bearing':>8s} {'tab shear':>10s} {'joint':>6s}  carbon gives up at"
+        f" {chosen().load:.0f}",
+    ]
+    for n in TAB_CHOICES:
+        j = joint(n)
+        lines.append(f"{n:14d} {j.glue:6.0f} {j.bearing:8.0f} {j.tab_shear:10.0f} {j.load:6.0f}")
+    return "\n".join(lines)
+
+
+def tables() -> str:
+    return table(study()) + "\n\n" + joint_table()
+
+
 def study() -> list[Result]:
     rows = [solid_arm(6.0), solid_arm(8.0), box_arm(12.0, "pinned"), box_arm(12.0, "rigid")]
     for cav in (8.0, 10.0, 12.0, 14.0):
@@ -270,4 +318,4 @@ def chosen() -> Result:
 
 
 if __name__ == "__main__":
-    print(table(study()))
+    print(tables())

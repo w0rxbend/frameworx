@@ -58,8 +58,17 @@ def frame_renders() -> list[Path]:
     out.append(render(full, OUT / "tail.png", "tail", zoom=1.0, focus=[tail.part]))
     cam = [a for a in ACC.assembly() if a.name == "camera_pod"][0]
     out.append(render(full, OUT / "nose.png", "front_iso", zoom=1.0, focus=[cam.part]))
-    # why the arm is a box: the frame cut open along one arm
+    out.append(render(*li_ion_shot()))
     return out
+
+
+def li_ion_shot() -> tuple:
+    """The quad with the Li-ion block in its tray, in place of the LiPo and its pad."""
+    tray = next(a for a in ACC.build_all() if a.name == "li_ion_tray")
+    items = _frame() + [Item(tray.part, "accent")]
+    items += [Item(p, a.color) for a in ACC.assembly() if a.name not in tray.replaces for p in (a.part, *a.instances)]
+    items += [Item(p, c, o, not n.startswith("prop")) for n, (p, c, o) in G.build().items() if n != "battery"]
+    return items + [Item(G.li_ion(), "battery")], OUT / "li_ion.png", "front_iso"
 
 
 def cut_sheet() -> Path:
@@ -129,6 +138,7 @@ def gallery_md() -> Path:
         img("nose.png", "Nose: the 19 mm camera"),
         img("complete_top.png", "From above"),
         img("complete_side.png", "From the side"),
+        img("li_ion.png", "With the 6S1P 21700 block in its tray"),
         img("low.png", "Low angle"),
         img("belly.png", "Underneath"),
         img("frame.png", "Bare carbon"),

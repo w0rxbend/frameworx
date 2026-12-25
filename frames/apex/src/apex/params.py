@@ -105,3 +105,12 @@ RX_Y = -30.0
 COVER_BOLTS = [(0.0, -45.2)]  # engine cover, M2 from below; the wing's pylon holds its tail
 WING_FEET = [(3.0, -80.7), (-3.0, -80.7)]  # the wing's pylon, 2x M3 from below
 SPLITTER_HOLES = [(6.0, 46.0), (-6.0, 46.0)]
+
+# --- motor screws and the skid they clamp ----------------------------------------------------------
+M3_HEAD = (5.5, 3.0)  # socket head: diameter, height
+M3_WASHER = (6.0, 0.5)  # ISO 7092, the small series: outer diameter, thickness
+MOTOR_THREAD = (3.0, 4.5)  # how deep an M3 may go into a 2207's base: enough thread, short of the windings
+MOTOR_SCREW = 12.0  # M3x12 with the skid fitted ...
+MOTOR_SCREW_BARE = 10.0  # ... and M3x10 without it (no skid, no washer)
+SKID_PLATE = 2.0  # the rigid plate between the arm and the screw heads: what the screws clamp
+SKID_H = 7.5  # the arm's underside to the ground, the soft tread included

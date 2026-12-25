@@ -13,6 +13,7 @@ MODULES = (
     "motor_guard",
     "foot",
     "battery_pad",
+    "li_ion_tray",
     "gps_mount",
     "gopro_mount",
     "wire_grommet",
@@ -37,9 +38,9 @@ def clashes() -> list:
     placed = []
     for a in assembly():
         placed += [(a.name if i == 0 else f"{a.name}#{i + 1}", p) for i, p in enumerate((a.part, *a.instances))]
-    return [
-        [na, nb, round(v, 2)]
-        for i, (na, pa) in enumerate(placed)
-        for nb, pb in placed[i + 1 :]
-        if (v := overlap(pa, pb)) > 1e-3
-    ]
+    pairs = [(a, b) for i, a in enumerate(placed) for b in placed[i + 1 :]]
+    # a part fitted instead of another is checked against everything that stays on
+    for a in build_all():
+        if not a.in_assembly:
+            pairs += [((a.name, a.part), b) for b in placed if b[0].split("#")[0] not in a.replaces]
+    return [[na, nb, round(v, 2)] for (na, pa), (nb, pb) in pairs if (v := overlap(pa, pb)) > 1e-3]

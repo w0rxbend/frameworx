@@ -1,4 +1,5 @@
-"""The grip mat between the floor and the battery: grooved underneath, holes over the canopy screws' heads."""
+"""The grip mat between the floor and the battery: grooved underneath, holes over the canopy screws' heads.
+It stops the pack sliding; keeping the pack off the ground is the landing legs' job."""
 
 from swan import gear as G
 from swan import params as P

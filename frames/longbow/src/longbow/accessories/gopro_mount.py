@@ -46,6 +46,7 @@ def build() -> list[Accessory]:
             part,
             color="dark",
             in_assembly=False,
+            replaces=("gps_mount",),
             bridges=45.0,
             overhang=30.0,
             hardware="4x M3x10 + nyloc, M5 thumbscrew",

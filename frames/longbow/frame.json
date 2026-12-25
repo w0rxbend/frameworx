@@ -17,9 +17,9 @@
   "highlights": [
     "Every arm is a true box beam: two 2 mm skins 14 mm apart, joined by glued carbon webs",
     "361 N/mm arm stiffness and a 368 Hz first mode, far above a 7-inch filter band",
-    "The 4-in-1 ESC and every motor wire live inside the box, away from the props",
+    "Motor wires run inside the box; the ESC sits above it and lifts out with the roof off",
     "Tail trident: SMA video antenna and two RX antennas 90 deg apart, all above the props",
-    "Takes 6S LiPo or 6S 21700 Li-ion packs up to 46 x 110 x 46 mm"
+    "Takes a 6S LiPo up to 46 x 110 x 46 mm or, in its own screwed-down tray, a 6S1P 21700 block, 66 x 72 x 45 mm"
   ],
   "specs": {
     "Wheelbase": "320 mm, true X",
@@ -28,18 +28,19 @@
     "Motors": "2806.5-2808, 16 x 16 and 19 x 19 M3",
     "Arms": "box beam: 2 x 2 mm skins, 14 mm cavity, 2 mm webs",
     "Arm stiffness": "361 N/mm, first mode 368 Hz",
-    "Carbon mass": "192 g + 11.5 g aluminium",
-    "Stack": "30.5 x 30.5 FC, 4-in-1 ESC inside the cavity",
+    "Carbon mass": "190 g + 11.5 g aluminium",
+    "Stack": "30.5 x 30.5: 4-in-1 ESC under the FC, above the deck",
     "Camera": "19 mm, 10-40 deg",
     "Video": "Analog VTX, SMA antenna on the tail",
-    "Battery": "6S, up to 46 x 110 x 46 mm, on the roof"
+    "Battery": "6S LiPo up to 46 x 110 x 46 mm, or 6S1P 21700 at 66 x 72 x 45 mm, on the roof"
   },
   "accent": "#00C7F2",
   "materials": [
     "Woven carbon fibre, 2 mm: skins, webs, battery plate",
     "Aluminium spacers and standoffs",
     "Epoxy for the web tabs",
-    "TPU 95A printed parts"
+    "TPU 95A printed parts",
+    "PA-CF or PETG-CF for the Li-ion tray"
   ],
   "gallery": [
     {
@@ -67,6 +68,10 @@
       "caption": "Side profile: keel, deck, a 26 mm bay and the battery plate"
     },
     {
+      "file": "exports/renders/li_ion.png",
+      "caption": "With the 6S1P 21700 block in its tray"
+    },
+    {
       "file": "exports/renders/belly.png",
       "caption": "Underneath: the keel with its motor rings and feet"
     },
@@ -84,7 +89,7 @@
     },
     {
       "file": "exports/renders/accessories.png",
-      "caption": "Every printed TPU part"
+      "caption": "Every printed part"
     }
   ],
   "downloads": {
@@ -108,6 +113,7 @@
       "exports/print/3mf/foot.3mf",
       "exports/print/3mf/gopro_mount.3mf",
       "exports/print/3mf/gps_mount.3mf",
+      "exports/print/3mf/li_ion_tray.3mf",
       "exports/print/3mf/motor_guard.3mf",
       "exports/print/3mf/side_fairing_left.3mf",
       "exports/print/3mf/side_fairing_right.3mf",
@@ -118,6 +124,7 @@
       "exports/print/step/foot.step",
       "exports/print/step/gopro_mount.step",
       "exports/print/step/gps_mount.step",
+      "exports/print/step/li_ion_tray.step",
       "exports/print/step/motor_guard.step",
       "exports/print/step/side_fairing_left.step",
       "exports/print/step/side_fairing_right.step",
@@ -128,6 +135,7 @@
       "exports/print/stl/foot.stl",
       "exports/print/stl/gopro_mount.stl",
       "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/li_ion_tray.stl",
       "exports/print/stl/motor_guard.stl",
       "exports/print/stl/side_fairing_left.stl",
       "exports/print/stl/side_fairing_right.stl",
@@ -144,9 +152,9 @@
   },
   "lineage": [],
   "verified": {
-    "checks": "46/46 frame checks, 10/10 printed parts, no clashes",
-    "tests": 62,
-    "date": "2026-12-18"
+    "checks": "59/59 frame checks, 11/11 printed parts, no clashes",
+    "tests": 83,
+    "date": "2026-12-25"
   },
   "tags": [
     "7.5-inch",

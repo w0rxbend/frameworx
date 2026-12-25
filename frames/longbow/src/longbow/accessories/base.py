@@ -42,6 +42,7 @@ class Accessory:
     hardware: str = ""
     notes: str = ""
     in_assembly: bool = True
+    replaces: tuple = ()  # for a part outside the assembly: what it is fitted instead of
     checks: list = field(default_factory=list)
 
 

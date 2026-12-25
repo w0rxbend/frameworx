@@ -194,17 +194,32 @@
   },
   {
    "part": "motor_skid",
-   "title": "Motor skid",
+   "title": "Motor skid plate",
    "qty": 4,
-   "material": "TPU 95A",
-   "volume_cm3": 1.78,
+   "material": "PA-CF or PETG-CF",
+   "volume_cm3": 1.07,
    "size_mm": [
     31.0,
     31.0,
-    3.0
+    2.0
    ],
-   "hardware": "motor screws 3 mm longer",
-   "notes": "",
+   "hardware": "M3x12 motor screws, an M3 small washer (ISO 7092, 6 mm) under each head",
+   "notes": "Rigid on purpose: the motor screws clamp it. Countersink towards the arm. Never print it in TPU.",
+   "in_assembly": true
+  },
+  {
+   "part": "skid_tread",
+   "title": "Motor skid tread",
+   "qty": 4,
+   "material": "TPU 95A",
+   "volume_cm3": 2.48,
+   "size_mm": [
+    31.0,
+    31.0,
+    7.5
+   ],
+   "hardware": "",
+   "notes": "Push its hub up through the skid plate until the flare opens, then bolt the plate to the arm.",
    "in_assembly": true
   },
   {
@@ -240,7 +255,7 @@
  ],
  "accessory_clashes": [],
  "freecad": {
-  "objects": 43,
+  "objects": 47,
   "gui": 1
  }
 }

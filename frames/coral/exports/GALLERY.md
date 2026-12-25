@@ -52,19 +52,23 @@
 
 ![The unibody](renders/unibody.png)
 
-### Exploded: unibody, belly plate, TPU parts
+### Exploded: unibody, belly plate, replaceable feet, TPU parts
 
-![Exploded: unibody, belly plate, TPU parts](renders/frame_exploded.png)
+![Exploded: unibody, belly plate, replaceable feet, TPU parts](renders/frame_exploded.png)
 
 ### On the bed: the unibody upside down on its flat top, the belly plate flat
 
 ![On the bed: the unibody upside down on its flat top, the belly plate flat](renders/print_plate.png)
 
-### The TPU parts
+### The small parts: feet and TPU
 
-![The TPU parts](renders/accessories.png)
+![The small parts: feet and TPU](renders/accessories.png)
 
 ## Every part in place
+
+### Replaceable foot
+
+![Replaceable foot](renders/installed/leg_foot.png)
 
 ### Soft foot tip
 
