@@ -1,0 +1,43 @@
+{
+  "what": "both lips of a side pushed outward by their reach; see shroud_clip.py",
+  "input": {
+    "wall_mm": 1.25,
+    "lip_mm": 0.7,
+    "e_mpa": 2000.0,
+    "poisson": 0.36
+  },
+  "solver": {
+    "gmsh": "5.0.0",
+    "scikit-fem": "12.0.2"
+  },
+  "mesh": {
+    "1.6 mm": {
+      "elements": 8788,
+      "strain_pct": 0.57,
+      "force_n": {
+        "90-100": 5.0,
+        "119-129": 5.7
+      }
+    },
+    "1.1 mm": {
+      "elements": 16849,
+      "strain_pct": 0.67,
+      "force_n": {
+        "90-100": 4.5,
+        "119-129": 4.9
+      }
+    }
+  },
+  "hand": {
+    "90-100": {
+      "strain": 1.1,
+      "force": 5.24,
+      "pull": 9.72
+    },
+    "119-129": {
+      "strain": 1.31,
+      "force": 6.81,
+      "pull": 12.65
+    }
+  }
+}

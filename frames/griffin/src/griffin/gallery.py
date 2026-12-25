@@ -1,54 +1,51 @@
-"""Every render of Griffin 7" and the GALLERY.md that captions them."""
+"""Every render of the frame and the GALLERY.md that captions them. Shared: the names come from params.py."""
 
+import shutil
 from pathlib import Path
 
 from build123d import Pos
 
-from griffin import accessories as ACC
-from griffin import gear as G
-from griffin import geometry as GEO
-from griffin.export import screw_solids
-from griffin.render import Item, render
+from . import accessories as ACC
+from . import bay as B
+from . import carbon as C
+from . import gear as G
+from .export import NAME, screw_solids
+from .render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
 
-FRAME_LIFT = {"bottom_plate": -1, "main_plate": 0, "arm_": 0, "clamp_plate": 1, "standoff": 2, "top_deck": 3}
-ACC_LIFT = {
-    "landing_leg": -3.2,
-    "belly_tub": -2.2,
-    "front_splitter": -1.2,
-    "motor_pod": 0.6,
-    "arm_fairing": 1.2,
-    "camera_cradle": 0.8,
-    "vtx_tray": 0.8,
-    "cap_cradle": 1.4,
-    "fuselage_top": 2.4,
-    "side_accent": 2.4,
-    "halo_visor": 2.4,
-    "nose_bumper": 2.4,
-    "battery_pad": 3.8,
-    "roof_rail": 4.2,
-    "action_shoe": 4.2,
-    "tail_unit": 4.4,
+PROP_HAZE = 0.08  # opacity of the props' discs: they show where the blades turn, and hide nothing
+STEP = 13.0  # mm, one step of the exploded view
+LIFT = {  # steps up from its place, by the start of the name
+    "floor": -1.5,
+    "core": 0.0,
+    "arm_": 0.0,
+    "clamp": 1.5,
+    "post_": 3.0,
+    "deck": 5.0,
+    "boot": -1.5,
+    "shroud": 1.5,
+    "vtx_tray": 0.0,
+    "tray": 3.0,
+    "saddle": 6.0,
+    "canopy": 11.0,
+    "tail_pod": 11.0,
+    "front_stop": 12.5,
 }
 
 
+def _lifted(name: str, part, explode: float):
+    if not explode:
+        return part
+    return part.translate((0, 0, explode * next(v for k, v in LIFT.items() if name.startswith(k))))
+
+
 def _frame(explode: float = 0.0) -> list[Item]:
-    items = []
-    for name, (part, mat) in GEO.build().items():
-        k = next((v for key, v in FRAME_LIFT.items() if name.startswith(key)), 0)
-        p = part.translate((0, 0, k * explode)) if explode else part
-        items.append(Item(p, "carbon" if mat == "carbon" else "aluminium"))
-    return items
+    return [Item(_lifted(n, p, explode), mat) for n, (p, mat) in C.build().items()]
 
 
 def _accessories(explode: float = 0.0) -> list[Item]:
-    items = []
-    for a in ACC.assembly():
-        dz = ACC_LIFT.get(a.name, 1.5) * explode
-        for p in (a.part, *a.instances):
-            items.append(Item(p.translate((0, 0, dz)) if explode else p, a.color))
-    return items
+    return [Item(_lifted(a.name, p, explode), a.color) for a in ACC.assembly() for p in a.placed().values()]
 
 
 def _hardware(color: str = "hardware") -> list[Item]:
@@ -57,12 +54,9 @@ def _hardware(color: str = "hardware") -> list[Item]:
 
 
 def _gear(props: bool = True) -> list[Item]:
-    items = []
-    for name, (part, color, opacity) in G.build().items():
-        if (name.startswith("prop") and not props) or name.startswith("motor_screws"):
-            continue
-        items.append(Item(part, color, opacity, edges=not name.startswith("prop")))
-    return items
+    out = [Item(part, color, opacity) for part, color, opacity in G.build().values()]
+    out += [Item(p, "soft") for p in (G.straps() | B.ties()).values()]
+    return out + [Item(p, "prop", PROP_HAZE, False) for p in G.props().values() if props]
 
 
 def frame_renders() -> list[Path]:
@@ -71,29 +65,35 @@ def frame_renders() -> list[Path]:
     shots = [
         (full, "hero.png", "front_iso", 1.05),
         (full, "complete_rear.png", "rear_iso", 1.05),
-        (full, "complete_top.png", "top", 1.0),
-        (full, "complete_side.png", "side", 1.05),
-        (full, "low.png", "low", 1.05),
+        (full, "complete_front.png", "front", 1.3),
+        (full, "complete_back.png", "rear", 1.3),
+        (full, "complete_top.png", "top", 1.1),
+        (full, "complete_side.png", "side", 1.3),
+        (full, "low.png", "low", 1.15),
         (_frame() + _accessories() + _gear(False) + _hardware(), "belly.png", "under", 1.05),
         (_frame() + _accessories() + _hardware(), "skin.png", "front_iso", 1.05),
         (ghost + _frame() + _hardware("accent"), "fastening.png", "front_iso", 1.05),
         (ghost + _frame() + _hardware("accent"), "fastening_under.png", "under", 1.05),
         (_frame(), "frame.png", "iso", 1.05),
         (_frame(), "frame_top.png", "top", 1.0),
-        (_frame(13.0) + _accessories(13.0), "frame_exploded.png", "iso", 1.0),
+        (_frame(STEP) + _accessories(STEP), "frame_exploded.png", "iso", 0.76),
         ([Item(i.part, i.color, 0.30, False) for i in _accessories()] + _frame(), "xray.png", "iso", 1.05),
     ]
-    out = [render(items, OUT / name, view, zoom=zoom) for items, name, view, zoom in shots]
-    tail = [a.part for a in ACC.assembly() if a.name == "tail_unit"]
-    out.append(render(full, OUT / "tail.png", "tail", zoom=1.1, focus=tail))
-    body = [a.part for a in ACC.assembly() if a.name == "fuselage_top"]
+    haze = {id(p) for p in G.props().values()}  # the camera frames the aircraft, not the discs round it
+    out = []
+    for items, name, view, zoom in shots:
+        focus = [i.part for i in items if id(i.part) not in haze]
+        out.append(render(items, OUT / name, view, zoom=zoom, focus=focus))
+    tail = [a.part for a in ACC.assembly() if a.name == "tail_pod"]
+    out.append(render(full, OUT / "tail.png", "tail", zoom=0.8, focus=tail))
+    body = [a.part for a in ACC.assembly() if a.name == "canopy"]
     out.append(render(full, OUT / "nose.png", "low", zoom=1.15, focus=body))
     return out
 
 
 def cut_sheet() -> Path:
     items, x = [], 0.0
-    for make in GEO.PLATES.values():
+    for make in C.PLATES.values():
         plate = make()
         solid = plate.solid()
         bb = solid.bounding_box()
@@ -106,16 +106,14 @@ def cut_sheet() -> Path:
 
 
 def accessory_renders() -> list[Path]:
+    shutil.rmtree(OUT / "parts", ignore_errors=True)
     out = []
     for a in ACC.build_all():
-        out.append(
-            render(
-                [Item(ACC.base.lay_on_bed(a.part, a.bed), a.color)],
-                OUT / "parts" / f"{a.name}.png",
-                "iso",
-                size=(700, 525),
-            )
-        )
+        part = a.design.part
+        size = part.bounding_box().size
+        zoom = 0.7 if size.Z > max(size.X, size.Y) else 0.9  # a tall part must fit a wide picture
+        png = OUT / "parts" / f"{a.name}.png"
+        out.append(render([Item(part, a.color)], png, "iso", size=(700, 525), zoom=zoom))
     return out
 
 
@@ -139,22 +137,24 @@ def gallery_md() -> Path:
         return f"### {title}\n\n![{title}](renders/{rel})\n"
 
     parts = [
-        '# Griffin 7" gallery\n',
+        f"# {NAME} gallery\n",
         img("hero.png", "Assembled, from the front"),
         img("complete_rear.png", "From behind"),
-        img("nose.png", "The nose and the camera window"),
+        img("complete_front.png", "Straight from the front"),
+        img("complete_back.png", "Straight from behind"),
+        img("nose.png", "The nose and the camera's window"),
         img("complete_top.png", "From above"),
         img("complete_side.png", "From the side"),
         img("low.png", "Low angle"),
-        img("belly.png", "From below: the belly tub and the four landing legs"),
-        img("skin.png", "Without the electronics: the armor on its own"),
-        img("xray.png", "Through the armor: the carbon skeleton inside"),
-        img("fastening.png", "Every screw, in orange, through the ghosted armor"),
-        img("fastening_under.png", "The same from below: the hull screws, the cradle screws, the motor screws"),
-        img("tail.png", "The tail: GPS, SMA antenna and the VTX bay"),
+        img("belly.png", "From below: the bare floor plate and the four boots it stands on"),
+        img("skin.png", "Without the electronics: the frame on its own"),
+        img("xray.png", "Through the skin: the carbon skeleton inside"),
+        img("fastening.png", "Every screw, in the accent colour, through the ghosted skin"),
+        img("fastening_under.png", "The same from below: the bare floor, and the screws that come up through it"),
+        img("tail.png", "The tail pod: the XT60, the receiver's antennas and the raked video antenna"),
         img("frame.png", "The carbon skeleton"),
         img("frame_top.png", "The skeleton from above"),
-        img("frame_exploded.png", "Exploded: carbon sandwich and armor lifted apart"),
+        img("frame_exploded.png", "Exploded: the carbon and the prints lifted apart"),
         img("cut_sheet.png", "Carbon cut sheet"),
         img("accessories.png", "Every printed part"),
         "## Every printed part, on the bed\n",

@@ -11,38 +11,38 @@
   "package": "griffin",
   "cli": "griffin",
   "role": "7-inch tactical exo-armor",
-  "summary": "Olive exo-armor shell, orange roll-cage rails and a TPU bull-bar over four replaceable 8 mm carbon arms on a 306 mm true X; every printed part is screwed, pinned or trapped, and the arms ring at 253 Hz.",
+  "summary": "One-piece olive canopy, tail pod and clip-on arm shrouds over four identical 8 mm carbon arms on a 306 mm true X; 448 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 178 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Olive exo-armor bolted over 8 mm carbon. Bring the rocks.",
+  "tagline": "Two screws and the arm is off. Bring the rocks.",
   "highlights": [
-    "Four replaceable 8 mm carbon arms on a 306 mm true X, each clamped by three M3 bolts: the plates reach out along every arm in an ear that carries the outer one",
-    "First bending mode 253 Hz with all 93.7 g a motor pad carries (296 Hz with a motor and a prop only), against 143 Hz for v1.1 counted the same way",
-    "Every printed part is fastened and checked: 72 fitted screws, 12 heat-set inserts and 16 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
-    "Olive PETG/ASA armor that clamps onto the carbon ears with six hull screws, orange roll-cage rails, a TPU bull-bar on two inserts in the nose; four TPU cone legs bolted to the motor collars round the pads",
-    "40/40 skeleton checks, 13/13 printed parts at 10/10, 11/11 fastening checks, no clashes"
+    "Four identical 8 mm carbon arms from one cut file, fibres along the arm: an arm comes off with its motor after 2 screws, and the stack stays closed",
+    "Lowest arm mode 178 Hz on a root fitted to a 3D study, 21 % above the 125-147 Hz hover band. A beam with a rigid root would have promised 274 Hz",
+    "448 g for the whole frame, prints solid: 258 g carbon, 36 bought screws, 4 heat-set inserts",
+    "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model",
+    "No part of the frame or its gear stands in the camera's view at 20, 30 and 45 degrees (the props' discs cross 16, 14 and 6 % of the picture), and nothing printed is clamped in a structural joint"
   ],
   "specs": {
     "Wheelbase": "306 mm, true X",
     "Props": "7\", 38.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
-    "Arm first mode": "253 Hz with all the pad carries (296 Hz bare), target 250 Hz",
-    "Plates + stack": "2.5 mm bottom, clamp and deck; 30.5 x 30.5 M3 stack",
-    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS",
-    "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, on the deck",
-    "Carbon mass": "290.5 g + 7.5 g standoffs",
-    "Printed shell": "13 parts, 24 pieces, <= 197.9 g solid",
-    "Hardware": "72 screws (M3 and M2), 12 M3 heat-set inserts, 16 M3 nyloc nuts, 71.9 g"
+    "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
+    "Arm first mode": "178 Hz, layers slipping; hover 125-147 Hz, limit 175 Hz",
+    "Plates + stack": "2.5 mm floor, clamp and deck, 8 mm core; 30.5 x 30.5 M3 stack",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), 22 mm camera at 20-45 deg, M10 GPS",
+    "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 20 mm straps",
+    "Frame mass": "448 g with prints solid and hardware, limit 450 g",
+    "Carbon mass": "257.5 g + 5.7 g posts",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 143.3 g solid",
+    "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#F29E14",
   "materials": [
-    "Carbon fibre 8 mm arms (2 front + 2 rear)",
-    "Carbon fibre 2.5 mm bottom plate, clamp plate and top deck",
-    "Aluminium M3 standoffs (6)",
-    "PETG/ASA armor: olive shell, fairings and tail; orange roll-cage rails",
-    "TPU 95A motor collars, cone legs, bull-bar, battery pad and camera shims",
-    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
+    "Carbon fibre 8 mm arms (4, all the same) and core",
+    "Carbon fibre 2.5 mm floor, clamp plate and deck",
+    "Aluminium M3 x 25 hex posts (4)",
+    "PETG/ASA canopy, tail pod, arm shrouds and stack tray",
+    "TPU 95A motor boots, battery saddle, front stops and VTX tray",
+    "Black steel M3 and M4 screws, nyloc nuts, brass M3 heat-set inserts"
   ],
   "gallery": [
     {
@@ -51,11 +51,15 @@
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the tail unit, GPS and raked SMA"
+      "caption": "From behind: the tail pod with the XT60 and the raked SMA"
+    },
+    {
+      "file": "exports/renders/complete_front.png",
+      "caption": "Straight from the front"
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window"
+      "caption": "The nose: no part of the frame in front of the camera"
     },
     {
       "file": "exports/renders/complete_top.png",
@@ -67,60 +71,53 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly's window, the six hull screws and the four cone legs"
+      "caption": "From below: the bare carbon floor and the four TPU boots"
     },
     {
       "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the armor on its own"
+      "caption": "Without the electronics: the frame on its own"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the armor: the carbon sandwich inside"
+      "caption": "Through the skin: the carbon skeleton inside"
     },
     {
       "file": "exports/renders/fastening.png",
-      "caption": "Every screw, in orange, through the ghosted armor"
+      "caption": "Every screw, in orange, through the ghosted skin"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: carbon sandwich and armor lifted apart"
+      "caption": "Exploded: the carbon and the prints lifted apart"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: floor, four arms, clamp plate, deck"
-    },
-    {
-      "file": "exports/renders/cut_sheet.png",
-      "caption": "Cut sheet: every carbon part"
+      "caption": "The carbon skeleton: floor, core, four arms, clamp plate, deck"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
-      "exports/cnc/clamp_plate_2.5mm_x1.dxf",
-      "exports/cnc/top_deck_2.5mm_x1.dxf",
-      "exports/cnc/arm_front_8mm_x2.dxf",
-      "exports/cnc/arm_rear_8mm_x2.dxf",
-      "exports/cnc/bottom_plate_2.5mm_x1.step",
-      "exports/cnc/clamp_plate_2.5mm_x1.step",
-      "exports/cnc/top_deck_2.5mm_x1.step",
-      "exports/cnc/arm_front_8mm_x2.step",
-      "exports/cnc/arm_rear_8mm_x2.step"
+      "exports/cnc/arm_8mm_x4_weave0.dxf",
+      "exports/cnc/core_8mm_x1_weave0.dxf",
+      "exports/cnc/floor_2.5mm_x1_weave0.dxf",
+      "exports/cnc/clamp_2.5mm_x1_weave0.dxf",
+      "exports/cnc/deck_2.5mm_x1_weave0.dxf",
+      "exports/cnc/arm_8mm_x4_weave0.step",
+      "exports/cnc/core_8mm_x1_weave0.step",
+      "exports/cnc/floor_2.5mm_x1_weave0.step",
+      "exports/cnc/clamp_2.5mm_x1_weave0.step",
+      "exports/cnc/deck_2.5mm_x1_weave0.step"
     ],
     "print": [
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/belly_tub.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/arm_fairing.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/nose_bumper.3mf",
-      "exports/print/3mf/roof_rail.3mf",
-      "exports/print/3mf/camera_cradle.3mf",
-      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/shroud.3mf",
+      "exports/print/3mf/boot.3mf",
+      "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/tail_pod.3mf",
+      "exports/print/3mf/tray.3mf",
       "exports/print/3mf/vtx_tray.3mf",
-      "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/battery_pad.3mf"
+      "exports/print/3mf/saddle.3mf",
+      "exports/print/3mf/front_stop.3mf",
+      "exports/print/3mf/front_stop_long.3mf",
+      "exports/print/3mf/front_shim.3mf"
     ],
     "assembly": [
       "exports/assembly/Griffin-7inch.FCStd",
@@ -131,7 +128,7 @@
   "lineage": [
     {
       "slug": "badger",
-      "relation": "Armor Line sibling: same skeleton outline, nose bumper and roof rails"
+      "relation": "Armor Line sibling: same 306 mm true X"
     },
     {
       "slug": "vulcan",
@@ -139,7 +136,7 @@
     },
     {
       "slug": "mirage",
-      "relation": "Armor Line sibling: same body, clamp and deck outlines and cone legs"
+      "relation": "Armor Line sibling: a wide X"
     },
     {
       "slug": "swift",
@@ -147,9 +144,9 @@
     }
   ],
   "verified": {
-    "checks": "40/40 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
-    "tests": 43,
-    "date": "2026-12-19"
+    "checks": "144/144 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
+    "tests": 198,
+    "date": "2026-12-25"
   },
   "tags": [
     "armor-line",
@@ -159,6 +156,6 @@
     "6s",
     "analog",
     "gps",
-    "landing-legs"
+    "one-arm-file"
   ]
 }
