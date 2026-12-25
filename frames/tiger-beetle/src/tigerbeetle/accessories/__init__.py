@@ -10,8 +10,10 @@ import importlib
 from functools import lru_cache
 
 from stinger import meshcheck
+from stinger.accessories import held_row
 from stinger.accessories.kit import BED, Accessory, Row, lay_on_bed
 from stinger.checks import overlap
+from stinger.joints import describe
 
 from tigerbeetle import equipment as E
 from tigerbeetle import frame as F
@@ -40,6 +42,7 @@ def build_all() -> tuple[Accessory, ...]:
         module = importlib.import_module(f"tigerbeetle.accessories.{name}")
         for acc in module.build():
             acc.module = name
+            acc.hardware = "; ".join(t for t in (describe(acc.joints), acc.hardware) if t)
             acc.part.label = acc.name
             out.append(acc)
     names = [a.name for a in out]
@@ -70,6 +73,8 @@ def check(acc: Accessory) -> list[Row]:
         if not name.startswith(acc.holds) and (v := overlap(p, o)) > EPS
     }
     rows.append(("clear of electronics, motors and prop discs", not hits, str(hits or "clear")))
+    if acc.holds:
+        rows.append(held_row(acc, {n: p for n, (p, _c, _o) in E.build().items()}))
     printed = lay_on_bed(part, acc.bed)
     bb = printed.bounding_box()
     contact = sum(

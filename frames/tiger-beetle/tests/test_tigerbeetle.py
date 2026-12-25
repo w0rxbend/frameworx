@@ -4,12 +4,16 @@ from math import hypot
 
 import numpy as np
 import pytest
+from build123d import Face, extrude, offset
+from stinger import fastening as T
+from stinger.accessories import held_row
+from stinger.export import file_faults
 
 from tigerbeetle import accessories as A
 from tigerbeetle import checks as C
+from tigerbeetle import fastening, overlay
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
-from tigerbeetle import overlay
 
 ACCESSORIES = {a.name: a for a in A.build_all()}
 
@@ -79,3 +83,56 @@ def test_accessory_checks(name):
 
 def test_installed_accessories_do_not_overlap():
     assert A.clashes() == []
+
+
+def test_the_kits_screws_are_right():
+    failed = [r for r in fastening.checks() if not r[1]]
+    assert not failed, failed
+
+
+def test_a_foot_must_not_be_in_the_clamp_of_an_arm_bolt():
+    """The foot this one replaced had 2 mm of TPU under the head: without its sleeve this one is the same."""
+    joint = next(j for j in fastening.joints() if j.arm)
+    joint = joint.under(joint.at[0])
+    world, plastic = fastening.world([joint]), T.polymers(A.assembly())
+    _j, screw = T.fit([joint], world)[0]
+    assert not T.arm_clamp_faults(joint, screw, world, plastic)
+    bare = {n: p for n, p in world.items() if not n.startswith("foot_sleeve")}
+    assert T.arm_clamp_faults(joint, screw, bare, plastic)
+
+
+def test_the_kits_other_screws_are_joints_too():
+    """The crown's, the action-camera mount's and the camera's screws used to be typed text that nothing measured."""
+    names = {j.name for j in fastening.joints()}
+    assert {"crown", "gopro_mount", "camera_mount_right", "camera_mount_left"} <= names
+    joint = next(j for j in fastening.joints() if j.name == "crown")
+    joint = joint.under(joint.at[0])
+    world, plastic = fastening.world([joint]), T.polymers(A.assembly())
+    assert T.joint_rows([joint], world, plastic)[0][1]
+    gone = {n: p for n, p in world.items() if not n.startswith("standoff_rear")}
+    assert not T.joint_rows([joint], gone, plastic)[0][1]  # no thread under it
+
+
+def test_a_camera_that_does_not_fit_its_mount_is_a_fault():
+    from tigerbeetle import equipment as E
+
+    acc = ACCESSORIES["camera_mount"]
+    gear = {n: p for n, (p, _c, _o) in E.build().items()}
+    assert held_row(acc, gear)[1]
+    assert not held_row(acc, {**gear, "camera": gear["camera"].translate((2.0, 0, 0))})[1]
+
+
+@pytest.mark.parametrize("name", list(ACCESSORIES))
+def test_the_print_files_hold_the_whole_part(name, tmp_path):
+    """The STEP opens as the same solid and the STL is closed."""
+    assert not file_faults(ACCESSORIES[name].part, tmp_path)
+
+
+def test_an_offset_spline_does_not_survive_the_step_file(tmp_path):
+    """Why the printed parts follow the plates with short straight edges: the smooth way loses the solid."""
+    windows = M.plates()["top_plate"].windows
+    pad = Face.make_rect(40.0, 110.0).translate((0, A.E.BATTERY_Y, 0))
+    smooth = pad - [offset(Face(F.spline(w)), 0.5) for w in windows]
+    straight = pad - [F.grown(w, 0.5) for w in windows]
+    assert file_faults(extrude(smooth, amount=1.6), tmp_path)
+    assert not file_faults(extrude(straight, amount=1.6), tmp_path)

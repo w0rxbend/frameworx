@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -4209,7 +4209,7 @@ AcDbCircle
  10
 15.5
  20
-112.0
+109.0
  30
 0.0
  40
@@ -4235,7 +4235,7 @@ AcDbCircle
  10
 15.5
  20
-112.0
+109.0
  30
 0.0
  40
@@ -4261,7 +4261,7 @@ AcDbCircle
  10
 -15.5
  20
-112.0
+109.0
  30
 0.0
  40
@@ -4287,7 +4287,7 @@ AcDbCircle
  10
 -15.5
  20
-112.0
+109.0
  30
 0.0
  40
@@ -4729,7 +4729,7 @@ AcDbCircle
  10
 1.6653345369377348e-16
  20
-116.0
+113.0
  30
 0.0
  40
@@ -4755,7 +4755,7 @@ AcDbCircle
  10
 0.0
  20
-116.0
+113.0
  30
 0.0
  40

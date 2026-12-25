@@ -1,6 +1,7 @@
 """Cargo deck and release: what the load is fastened to.
 
-  cargo_plate  a PETG disc under the base, bolted up into the four stack standoffs. It carries a
+  cargo_plate  a PETG disc under the base, on the four inner arm bolts. The bolts clamp the arms through
+               metal sleeves; the wide washers under their heads only hold the plate. It carries a
                15 mm grid of captive M3 nuts (the middle four make a 30.5 mm square) and four
                slots for two straps at right angles. A load is bolted to it, strapped to it, or
                hung from the release.
@@ -11,7 +12,7 @@
 Everything hangs inside the 88 mm circle no propeller reaches, under the centre of thrust.
 """
 
-from math import hypot, radians, sin
+from math import hypot, pi, radians, sin
 
 from build123d import Axis, Vector
 from stinger import checks as C
@@ -29,6 +30,14 @@ from stinger.accessories.kit import (
     prism_x,
     prism_y,
 )
+from stinger.joints import (
+    TRAPPED_BORE,
+    TRAPPED_RECESS,
+    WASHER_T,
+    Joint,
+    seats,
+    sleeve_and_washer,
+)
 from stinger.outline import circle, face, slot
 
 from orb import payload as L
@@ -37,8 +46,9 @@ PETG = "PETG"
 PLATE_R = 48.0
 PLATE_T = 4.0
 GAP = 2.0  # the plate hangs this far under the base, clear of the stack bolts' heads
-BOSS_D = 11.0
-HEAD_RECESS = 2.2
+BOSS_D = 16.0
+SLEEVE_L = 3.0  # PETG between the washer and the base: the sleeve is as long
+HEAD_H = 1.65
 PITCH = 15.0
 NUT_DEPTH = 2.6
 STRAP = (40.0, 24.0, 4.0)  # each strap slot: distance from the centre, length, width
@@ -66,8 +76,8 @@ def _plate():
     for xy in P.quad(P.B):
         part += cylinder(*xy, Z_TOP - 0.01, 0.0, BOSS_D)
     for xy in P.quad(P.B):
-        part -= cylinder(*xy, L.CARGO_Z - 1, 1, D_M3_FREE)
-        part -= cylinder(*xy, L.CARGO_Z - 1, L.CARGO_Z + HEAD_RECESS, D_M3_HEAD)
+        part -= cylinder(*xy, L.CARGO_Z - 1, 1, TRAPPED_BORE)
+        part -= cylinder(*xy, L.CARGO_Z - 1, -SLEEVE_L, TRAPPED_RECESS)
     for xy in grid():
         part -= cylinder(*xy, L.CARGO_Z - 1, Z_TOP + 1, D_M3_FREE)
         part -= hex_pocket(xy, Z_TOP - NUT_DEPTH, Z_TOP + 1, M3_NUT_AF)
@@ -134,17 +144,49 @@ def _hook():
     return part
 
 
+def plate_joint() -> Joint:
+    stack = SLEEVE_L + WASHER_T
+    return Joint(
+        "cargo_plate",
+        seats(P.quad(P.B), -stack),
+        stack + P.Z_DECK - P.Z_BOTTOM,
+        "arm_standoff",
+        into="standoff_stack",
+        arm=True,
+        first=("cargo_plate_washer", "cargo_plate_sleeve"),
+        bushes=sleeve_and_washer("cargo_plate", 0.0, SLEEVE_L),
+        traps="cargo_plate",
+        replaces=("arm_inner",),
+        where="inner arm bolts, from below through the cargo plate into the stack standoffs",
+    )
+
+
+def hook_joint() -> Joint:
+    seat = L.CARGO_Z - FLANGE_T + 1.6
+    return Joint(
+        "cargo_hook",
+        seats(MOUNTS, seat),
+        Z_TOP - NUT_DEPTH - seat,
+        "plain_nut",
+        first=("cargo_hook", "cargo_plate"),
+        size="M3 plain",
+        where="cargo release into two of the cargo plate's nuts",
+    )
+
+
 def build() -> list[Accessory]:
     plate, hook, servo = _plate(), _hook(), _servo()
     nuts = grid()
     reach = max(hypot(*xy) for xy in nuts)
     under = PLATE_T - NUT_DEPTH
+    sunk = -(SLEEVE_L + WASHER_T + HEAD_H) - L.CARGO_Z
     plate_checks = [
         (
             "captive nuts",
             len(nuts) >= 20,
             f"{len(nuts)} M3 nuts on a {PITCH:g} mm grid, a 30.5 mm square in the middle",
         ),
+        ("a load lies flat over the screw heads", sunk >= 0.4, f"heads {sunk:.2f} mm inside the plate"),
         ("PETG under every nut", under >= 1.2, f"{under:.1f} mm"),
         (
             "the load hangs where no propeller blows",
@@ -185,13 +227,15 @@ def build() -> list[Accessory]:
             color="petg",
             holds=("cargo",),
             checks=plate_checks,
-            ceilings=4 * 32.0,
+            ceilings=4 * pi / 4 * (TRAPPED_RECESS**2 - TRAPPED_BORE**2) + 1.0,  # the shelf each washer bears on
             overhang=8.0,
-            hardware=f"4x M3x20 (replace the inner arm bolts), {len(nuts)}x M3 nut",
+            joints=(plate_joint(),),
+            hardware=f"{len(nuts)}x M3 nut in the grid",
             notes=(
                 "PETG or ASA, 4 perimeters, 40 % infill. Press an M3 nut into every pocket before the plate goes on: "
-                "they are then held between the plate and the base. Bolt a load on from below, or strap it "
-                "through the four slots."
+                "they are then held between the plate and the base. Each of the plate's own bolts takes a washer and a "
+                "sleeve: the bolts also hold the arms, so they must clamp metal on carbon. Bolt a load on "
+                "from below, or strap it through the four slots."
             ),
         ),
         Accessory(
@@ -202,11 +246,14 @@ def build() -> list[Accessory]:
             material=PETG,
             color="petg",
             holds=("cargo",),
+            wears={"cargo": servo},  # it takes the bolted load's place: what it carries itself is the servo
             in_assembly=False,
             checks=hook_checks,
             ceilings=8.0,
             overhang=18.0,
-            hardware="2x M3x8 into the plate's nuts, 9 g servo with its screws, 3 mm x 30 mm steel pin, 1 mm wire link",
+            joints=(hook_joint(),),
+            needs=("cargo_plate",),
+            hardware="9 g servo with its screws, 3 mm x 30 mm steel pin, 1 mm wire link",
             notes=(
                 "PETG or ASA, flange on the bed. The servo drops in between the two legs, shaft outwards. Link the "
                 "horn's outer hole to the pin with a Z-bend of 1 mm wire. Hang the load's ring between the jaws "

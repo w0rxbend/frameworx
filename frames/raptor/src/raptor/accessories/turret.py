@@ -10,11 +10,11 @@ Three rigid prints (PETG, not TPU: a camera on a soft mount cannot be calibrated
   spacer   a C-clip on the pivot screw. It takes up the slack the cradle needs to slide
            onto the horn, so it goes in last.
 
-The tilt axis is 21.5 mm under the floor and 4 mm behind the nose edge: looking down, the
-lens is ahead of everything on the quad except the talons, and those are outside its view.
+The tilt axis is 22.5 mm under the floor and 16 mm behind the nose edge. In a crash the chin bar
+(see chin_bar) and the top plate's fork arrive first; the lens and its cradle are behind them.
 """
 
-from math import cos, radians, sin
+from math import cos, radians, sin, tan
 
 from stinger import checks as C
 from stinger import equipment as E
@@ -33,6 +33,7 @@ from stinger.accessories.kit import (
     prism_x,
     prism_y,
 )
+from stinger.joints import Joint, seats
 
 from raptor import payload as T
 from raptor import profiles, sizing
@@ -42,10 +43,12 @@ FLOOR_T = 5.0
 HEAD_RECESS = 2.2  # the three bolt heads sit flush: the cradle swings 2 mm under this floor
 WALL_T = 4.0
 BRACKET_Y = (100.0, profiles.NOSE_Y - 0.4)
+BRACKET_REAR = (86.0, 12.0)  # behind that only a strip this wide goes on, over the servo wall
 BRACKET_X1 = 21.0  # right edge of the floor behind the pivot cheek's tongue
-TONGUE_Y = 115.0  # the tongue starts ahead of the right front talon
-WALL_Y = (97.5, 133.5)  # the servo wall: long enough for both ear screws
+TONGUE_Y = 117.0  # the tongue starts ahead of the right front talon and the chin bar's ear
+WALL_Y = (85.5, 121.5)  # the servo wall: long enough for both ear screws
 CHEEK_HALF = 6.0
+CHEEK_LEAN = 41.0  # deg from upright: the cheek reaches back to the axis under the talon's flange
 SIDE = [(-3.0, -13.5), (6.0, -13.5), (15.0, -4.5), (15.0, 4.5), (5.0, 13.5), (-3.0, 13.5)]  # cradle wall, (f, h)
 BACK = (-3.0, -1.0)  # the cradle's back plate, behind the tilt axis
 BACK_H = (-6.0, 11.5)  # open below: the ribbon socket and the ribbon
@@ -61,7 +64,20 @@ def _bracket():
     wx0, wx1 = T.SERVO_EAR_X - WALL_T, T.SERVO_EAR_X
     cx0, cx1 = T.CHEEK_X
     y0, y1 = BRACKET_Y
-    plan = poly([(wx0, y0), (BRACKET_X1, y0), (BRACKET_X1, TONGUE_Y), (cx1, TONGUE_Y), (cx1, y1), (wx0, y1)], 1.5)
+    yr, strip = BRACKET_REAR
+    plan = poly(
+        [
+            (wx0, yr),
+            (wx0 + strip, yr),
+            (wx0 + strip, y0),
+            (BRACKET_X1, y0),
+            (BRACKET_X1, TONGUE_Y),
+            (cx1, TONGUE_Y),
+            (cx1, y1),
+            (wx0, y1),
+        ],
+        1.5,
+    )
     part = prism(plan, -FLOOR_T, 0.0)
     # servo wall: a slab hanging from the floor with a slot, open downwards, that the servo case drops into
     l, w, _h = T.SERVO_BODY
@@ -75,12 +91,17 @@ def _bracket():
     for sy in (1, -1):
         part -= prism_x(disc((yc + sy * T.SERVO_HOLES / 2, T.TILT_Z), PILOT_M2), wx0 - 1, wx1 + 1)
     # pivot cheek on the other side
+    a = radians(CHEEK_LEAN)
+    back = (T.TILT_Y - CHEEK_HALF * cos(a), T.TILT_Z + CHEEK_HALF * sin(a))  # its rear edge is tangent to the boss
     cheek = poly(
         [
-            (T.TILT_Y - CHEEK_HALF, T.TILT_Z),
+            back,
+            (T.TILT_Y, T.TILT_Z),
             (T.TILT_Y + CHEEK_HALF, T.TILT_Z),
-            (T.TILT_Y + CHEEK_HALF, 0.0),
-            (T.TILT_Y - CHEEK_HALF, 0.0),
+            (y1 - 1.0, -FLOOR_T - 3.0),
+            (y1 - 1.0, 0.0),
+            (TONGUE_Y, 0.0),
+            (TONGUE_Y, back[1] + (TONGUE_Y - back[0]) / tan(a)),
         ]
     ) + disc(AXIS, 2 * CHEEK_HALF)
     part += prism_x(cheek, cx0, cx1)
@@ -91,7 +112,34 @@ def _bracket():
     return part
 
 
-def _cradle_local():
+def joints() -> tuple[Joint, ...]:
+    under = FLOOR_T - HEAD_RECESS
+    grip = under + P.Z_DECK - P.Z_BOTTOM
+    off = ("battery", "servo", "cv_camera", "turret_cradle", "turret_spacer")
+    front = Joint(
+        "turret_bracket",
+        seats(P.pair(P.F), -under),
+        grip,
+        "standoff",
+        into="standoff_front",
+        first=("turret_bracket",),
+        replaces=("front_standoff",),
+        covered_by=off,
+        where="front standoffs, from below through the turret bracket, before the servo goes in",
+    )
+    nose = Joint(
+        "turret_nose",
+        seats([sizing.NOSE_BOLT], -under),
+        grip,
+        "nut",
+        first=("turret_bracket",),
+        covered_by=off,
+        where="turret bracket, nut on the deck",
+    )
+    return front, nose
+
+
+def cradle_local():
     """The cradle about the tilt axis: lens along +Y ("f"), board upright ("h" = Z), X as on the frame."""
     (x0, x1), xl, xr = T.X_IN, T.X_L, T.X_R
     side = poly(SIDE, 2.0)
@@ -169,7 +217,7 @@ def _view(cradle, bracket, spacer) -> dict:
 
 
 def build() -> list[Accessory]:
-    bracket, cradle, spacer = _bracket(), _cradle_local(), _spacer()
+    bracket, cradle, spacer = _bracket(), cradle_local(), _spacer()
     hits, gap = _sweep(cradle, bracket)
     seen = _view(cradle, bracket, spacer)
     lo, hi = T.TILT_RANGE
@@ -214,8 +262,8 @@ def build() -> list[Accessory]:
             checks=bracket_checks,
             ceilings=6.0,
             overhang=14.0,
-            hardware="3x M3x20 (two replace the front-standoff bolts, the third takes a nyloc on the deck), "
-            "the servo's own two screws, M3x10 pivot screw",
+            joints=joints(),
+            hardware="the servo's own two screws, M3x10 pivot screw",
             notes=(
                 "PETG or ASA, 4 perimeters. Print it upside down, the face that meets the carbon on the bed. "
                 "Bolt it on before the servo goes in: the servo covers the left bolt. The servo case drops into "

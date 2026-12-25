@@ -9,7 +9,23 @@ plate_top      2 mm   on eight standoffs; the battery deck
 from functools import lru_cache
 
 import numpy as np
-from build123d import Align, Axis, Cylinder, Edge, Face, Part, Plane, Pos, Vector, Wire, extrude
+from build123d import (
+    Align,
+    Axis,
+    Cylinder,
+    Edge,
+    Face,
+    Kind,
+    Part,
+    Plane,
+    Polyline,
+    Pos,
+    Vector,
+    Wire,
+    extrude,
+    make_face,
+    offset,
+)
 
 from tigerbeetle import model as M
 
@@ -21,6 +37,21 @@ def spline(pts: np.ndarray) -> Wire:
     """A closed smooth curve through the contour, resampled every RESAMPLE mm."""
     p = M.resample(np.asarray(pts))
     return Wire([Edge.make_spline([Vector(float(x), float(y), 0.0) for x, y in p], periodic=True)])
+
+
+def grown(pts: np.ndarray, by: float = 0.0, step: float = 0.4) -> Face:
+    """The contour as a face of short straight edges, moved outwards by `by`, for the printed parts that follow it.
+
+    An offset spline becomes a surface that a STEP file cannot carry, and rounding the joints between the
+    short edges makes arcs of a micron that open the mesh: so straight edges, and mitred joints.
+    """
+    p = [(float(x), float(y)) for x, y in M.resample(np.asarray(pts), step)]
+    flat = make_face(Polyline(*p, close=True))
+    return mitred(flat, by) if by else flat
+
+
+def mitred(flat, by: float):
+    return offset(flat, by, kind=Kind.INTERSECTION)
 
 
 def circle(x: float, y: float, d: float) -> Wire:

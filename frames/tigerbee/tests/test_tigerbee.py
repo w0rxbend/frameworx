@@ -3,9 +3,9 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
+from stinger import dressed, structure, tiger
 from stinger import frame as F
 from stinger import params as P
-from stinger import structure, tiger
 from stinger.export import accessory_clashes
 
 import tigerbee
@@ -62,3 +62,9 @@ def test_accessory_checks(name):
 
 def test_installed_accessories_do_not_overlap():
     assert accessory_clashes() == []
+
+
+def test_every_check_of_the_dressed_quad_passes():
+    """Joints, screws, drivers, arm removal, the front line and the power parts, with everything fitted."""
+    failed = [row for row in dressed.checks() if not row[1]]
+    assert not failed, failed

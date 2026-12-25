@@ -15,10 +15,10 @@
   "hero": "exports/renders/hero.png",
   "tagline": "The Tiger Beetle's face, none of its bad habits.",
   "highlights": [
-    "Wide X at 225 mm with one arm angle front and rear, to keep the props out of the camera's view",
+    "Wide X at 225 mm with one arm angle front and rear, to keep the props far off the camera's axis",
     "6 mm arms shaped by the bending moment: 1195 N vertical to 600 MPa, 457 Hz first mode (FEA)",
     "Full-length sandwich floor and eight identical M3×28 standoffs on one deck",
-    "19-part TPU kit with six side-panel variants, carbon composite and LED among them"
+    "21-part printed kit with six side-panel variants, carbon composite and LED among them"
   ],
   "specs": {
     "Wheelbase": "225 mm",
@@ -30,9 +30,9 @@
     "Stack": "30.5 × 30.5",
     "Motors": "2207 class",
     "Camera": "19 mm (22 mm variant)",
-    "Carbon": "145.4 g",
+    "Carbon": "145.8 g",
     "Arm FEA": "1195 N vertical, 457 Hz",
-    "Printed kit": "19 parts, ≈ 62 g installed"
+    "Printed kit": "21 parts, ≈ 79 g installed"
   },
   "accent": "#FA8C0D",
   "materials": [
@@ -40,7 +40,8 @@
     "Carbon fibre 6 mm arms and core rims",
     "TPU 95A printed kit",
     "Aluminium M3 standoffs, Ø5",
-    "Carbon or polycarbonate 1.5 mm panel inserts"
+    "Carbon or polycarbonate 1.5 mm panel inserts",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -93,10 +94,12 @@
       "exports/print/3mf/battery_pad.3mf",
       "exports/print/3mf/camera_mount_19.3mf",
       "exports/print/3mf/camera_mount_22.3mf",
+      "exports/print/3mf/cap_saddle.3mf",
       "exports/print/3mf/foot.3mf",
       "exports/print/3mf/gopro_mount.3mf",
-      "exports/print/3mf/gps_mount.3mf",
+      "exports/print/3mf/gps_mast.3mf",
       "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/nut_keeper.3mf",
       "exports/print/3mf/panel_armor.3mf",
       "exports/print/3mf/panel_frame.3mf",
       "exports/print/3mf/panel_honeycomb.3mf",
@@ -129,9 +132,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 19/19 printed parts",
-    "tests": 26,
-    "date": "2026-12-18"
+    "checks": "59/59 frame checks, 21/21 printed parts, 26/26 dressed-quad checks",
+    "tests": 29,
+    "date": "2026-12-25"
   },
   "tags": [
     "freestyle",

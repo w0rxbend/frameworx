@@ -1,19 +1,20 @@
 """Capacitor saddle: keeps the low-ESR capacitor off the carbon and under one zip tie.
 
-Sized for the 10 mm can that ships with the stack (1000 uF 35 V); CAP_D is the only number
-to change for a 12.5 or 13 mm can. Shown in the front bay, where a tie passed through the
+Sized for the 10 mm can that ships with the stack (1000 uF 35 V); equipment.CAP_D is the only
+number to change for a 12.5 or 13 mm can. Shown in the front bay, where a tie passed through the
 two chevron windows goes round the plate, the saddle and the can.
 """
 
+from stinger import equipment as E
 from stinger.accessories.kit import FIT, Accessory, P, box, disc, poly, prism_x
 
-CAP_D = 10.0
+CAP_D = E.CAP_D
 FLOOR_T = 1.6
 LENGTH = 14.0  # along the can
 TIE_W = 3.2  # groove for a 2.5-3 mm zip tie
 CHEEK_Z = 0.42  # the cheeks rise to this share of the can diameter
 CHEVRONS = (27.5, 38.5)  # the two chevron windows of the bottom plate's front bay
-Y_C = sum(CHEVRONS) / 2 + 2.5  # midway between their points
+Y_C = E.CAP_AT[1]  # midway between their points
 TIE_DEPTH = 0.8
 Z0 = P.Z_ARM
 
@@ -32,6 +33,7 @@ def build() -> list[Accessory]:
     flanks = (Y_C - half + TIE_DEPTH, Y_C + half - TIE_DEPTH)
     over = all(any(lo <= f <= hi for lo, hi in windows) for f in flanks)
     own = [
+        ("short leads to the ESC", E.cap_to_esc() <= 25.0, f"{E.cap_to_esc():.1f} mm from the can to the ESC"),
         ("a full wall under the can", FLOOR_T >= 1.6, f"{FLOOR_T} mm"),
         (
             "zip tie runs straight up through the chevron windows",
@@ -45,6 +47,7 @@ def build() -> list[Accessory]:
             "cap_holder",
             f"Capacitor saddle ({CAP_D:.0f} mm can)",
             part,
+            holds=("capacitor",),
             checks=own,
             hardware="1x 2.5 mm zip tie",
             notes="Lay the can in the saddle and tie it down through the two chevron windows under it.",

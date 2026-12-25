@@ -1,84 +1,74 @@
-"""Crown: GPS tray and antenna holder on the tail of the top plate.
+"""Crown: GPS mast, XT60 socket and antenna holder on the two tail screws of the top plate.
 
-Three spikes over the two tail screws: an upright tab in the middle for the VTX antenna's SMA
-socket, and a tube leaning out on each side for the receiver's two antenna ends. Ahead of
-them, a pocket for the GPS module.
+The mast and the socket behind its foot are the engine's (see its gps_mast): the GPS module stands high
+enough to look over the pack. The crown adds its spikes: an upright tab on the left for the VTX antenna's
+SMA socket, and a tube leaning out on each side for the receiver's two antenna ends.
 """
 
 from build123d import Axis, Vector
-from stinger import equipment as E
-from stinger.accessories.kit import D_M3_FREE, FIT, WALL, Accessory, P, box, cylinder, disc, hull, poly, prism, prism_y
+from stinger.accessories.gps_mast import antenna, finish, mast, mast_checks
+from stinger.accessories.kit import Accessory, P, box, cylinder, disc, poly, prism_y
+from stinger.accessories.xt60_mount import EAR_T, HEAD_FREE, SOCKET_NOTE, TIE_ITEM, tail_joint
 
-GPS = (22.0, 20.0, 6.0)  # module width (X), length (Y), height: BN-220 class
-FLOOR_T = 1.2
-BAR_T = 3.0
-EAR_R = 5.0
-LIP, LIP_LEN = 0.8, 8.0
-LEAD_W = 9.0  # opening in the pocket's front wall for the lead
 TAB = (14.0, 3.0, 17.0)  # width, thickness, height of the SMA tab
+TAB_X = -20.0
 SMA_D, SMA_H = 6.5, 9.0
-TUBE_X, TUBE_LEAN, TUBE_LEN = 15.0, 30.0, 17.0
+TUBE_X, TUBE_LEAN, TUBE_LEN = 19.0, 30.0, 17.0
 TUBE_OD, TUBE_BORE = 6.4, 3.2
+PAD = (24.0, 14.0)  # the ears grow a pad ahead of the screws for the tubes: half-width, how far ahead
 Z0 = P.Z_ROOF
 
 
 def build() -> list[Accessory]:
     rx, ry = P.R
-    part = prism(hull([((-rx, ry), EAR_R), ((rx, ry), EAR_R)]), Z0, Z0 + BAR_T)
-    # GPS pocket ahead of the bar
-    w, l, h = GPS[0] + 2 * FIT, GPS[1] + 2 * FIT, GPS[2]
-    y0 = ry + EAR_R - WALL
-    y1 = y0 + WALL + l + WALL
-    yc, x_out, top = (y0 + y1) / 2, w / 2 + WALL, Z0 + FLOOR_T + h
-    part += box(-x_out, y0, Z0, x_out, y1, top + LIP)
-    part -= box(-w / 2, y0 + WALL, Z0 + FLOOR_T, w / 2, y1 - WALL, top + LIP + 1)
-    for sx in (1, -1):
-        x_in, x_w = (w / 2 - LIP, w / 2) if sx > 0 else (-w / 2, -w / 2 + LIP)
-        part += box(x_in, yc - LIP_LEN / 2, top, x_w, yc + LIP_LEN / 2, top + LIP)
-    part -= box(-LEAD_W / 2, y1 - WALL - 1, Z0 + FLOOR_T, LEAD_W / 2, y1 + 1, top + LIP + 1)
-    # the middle spike: SMA tab with a pointed top
+    raw, cut, front = mast()
+    y_tube = ry + PAD[1] - TUBE_OD / 2 - 1.2
+    part = raw + box(-PAD[0], ry, Z0, PAD[0], ry + PAD[1], Z0 + EAR_T)
     tw, tt, th = TAB
-    y_tab = ry - EAR_R + 0.5
-    tab = poly(
-        [
-            (-tw / 2, Z0 + BAR_T - 0.01),
-            (tw / 2, Z0 + BAR_T - 0.01),
-            (tw / 2, Z0 + th - 5),
-            (0.0, Z0 + th),
-            (-tw / 2, Z0 + th - 5),
-        ]
-    )
-    tab -= disc((0.0, Z0 + SMA_H), SMA_D)
-    part += prism_y(tab, y_tab, y_tab + tt)
-    # the side spikes: tubes for the receiver antenna, leaning outwards
+    y_tab = ry - 5.0 + 0.2
+    spike = [
+        (TAB_X - tw / 2, Z0 + 0.01),
+        (TAB_X + tw / 2, Z0 + 0.01),
+        (TAB_X + tw / 2, Z0 + th - 5),
+        (TAB_X, Z0 + th),
+        (TAB_X - tw / 2, Z0 + th - 5),
+    ]
+    part += prism_y(poly(spike) - disc((TAB_X, Z0 + SMA_H), SMA_D), y_tab, y_tab + tt)
+    bores = None
     for sx in (1, -1):
-        tube = cylinder(0.0, 0.0, -4.0, TUBE_LEN, TUBE_OD).rotate(Axis.Y, sx * TUBE_LEAN)
-        part += tube.translate(Vector(sx * TUBE_X, ry, Z0 + BAR_T - 0.5))
-    part &= box(-80.0, ry - 40.0, Z0, 80.0, ry + 60.0, Z0 + 60.0)
-    for sx in (1, -1):
-        bore = cylinder(0.0, 0.0, -8.0, TUBE_LEN + 2.0, TUBE_BORE).rotate(Axis.Y, sx * TUBE_LEAN)
-        part -= bore.translate(Vector(sx * TUBE_X, ry, Z0 + BAR_T - 0.5))
-        part -= cylinder(sx * rx, ry, Z0 - 1, Z0 + BAR_T + 1, D_M3_FREE)
-    battery_rear = E.BATTERY_Y - E.BATTERY_SIZE[1] / 2
-    head = rx - 2.9 - (TUBE_X + (TUBE_LEN - 4) * 0.5 + TUBE_OD / 2)
+        at = Vector(sx * TUBE_X, y_tube, Z0 + EAR_T - 0.5)
+        tube = cylinder(0.0, 0.0, -4.0, TUBE_LEN, TUBE_OD).rotate(Axis.Y, sx * TUBE_LEAN).translate(at)
+        part += tube & box(-80.0, ry - 40.0, Z0, 80.0, ry + 60.0, Z0 + 60.0)
+        bore = cylinder(0.0, 0.0, -8.0, TUBE_LEN + 2.0, TUBE_BORE).rotate(Axis.Y, sx * TUBE_LEAN).translate(at)
+        bores = bore if bores is None else bores + bore
+    part = finish(part, cut) - bores
+    head = PAD[1] - 1.2 - TUBE_OD - HEAD_FREE / 2
     own = [
-        ("sits behind the battery", y1 <= battery_rear, f"pocket to Y {y1:.1f}, battery from Y {battery_rear:.1f}"),
-        ("GPS pocket", True, f"{w:.1f} x {l:.1f} x {h:.1f} mm for a {GPS[0]:.0f} x {GPS[1]:.0f} mm module"),
-        ("a driver reaches both screws past the tubes", head >= 0.5, f"{head:.1f} mm between a tube and a screw head"),
+        *mast_checks(part, front),
+        (
+            "a driver reaches both screws past the tubes",
+            head >= 0.5,
+            f"{head:.1f} mm from a tube to the key's path",
+        ),
     ]
     return [
         Accessory(
             "crown",
-            "Crown (GPS tray and antenna holder)",
+            "Crown (GPS mast, XT60 socket and antenna holder)",
             part,
+            holds=("xt60", "power_lead"),
             checks=own,
             color="accent",
-            ceilings=2 * LIP * LIP_LEN + 10.0,
+            ceilings=24.0,
             overhang=30.0,
-            hardware="2x M3x12 (replace the tail top-plate screws); the SMA socket's own nut",
+            joints=(tail_joint("crown"),),
+            gps=antenna(),
+            hardware=f"{TIE_ITEM}, the SMA socket's own nut, foam tape under the module",
             notes=(
-                "VTX pigtail through the tab, antenna pointing back; the receiver's antenna ends push into the two "
-                "tubes. The GPS module presses under the two lips, lead to the front."
+                SOCKET_NOTE
+                + "Print it standing. The VTX pigtail goes through the tab on the left, antenna pointing back; the "
+                "receiver's antenna ends push into the two tubes. The GPS module sits in the tray on foam tape, its "
+                "lead runs down inside the column and out at the foot."
             ),
         )
     ]

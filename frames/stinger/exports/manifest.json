@@ -71,10 +71,10 @@
    "qty": 1,
    "thickness": 2.5,
    "size": [
-    88.81,
+    106.38,
     165.8
    ],
-   "mass_g_each": 29.2,
+   "mass_g_each": 31.6,
    "files": [
     "cnc/plate_bottom_2.5mm.dxf",
     "cnc/plate_bottom_2.5mm.step",
@@ -140,29 +140,29 @@
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": 39.206,
-     "y": 33.308,
+     "x": 47.192,
+     "y": 39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": -39.206,
-     "y": 33.308,
+     "x": -47.192,
+     "y": 39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": 39.206,
-     "y": -33.308,
+     "x": 47.192,
+     "y": -39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": -39.206,
-     "y": -33.308,
+     "x": -47.192,
+     "y": -39.327,
      "d": 3.2
     },
     {
@@ -277,10 +277,10 @@
    "qty": 1,
    "thickness": 2.0,
    "size": [
-    88.81,
-    77.02
+    106.38,
+    90.65
    ],
-   "mass_g_each": 8.7,
+   "mass_g_each": 9.6,
    "files": [
     "cnc/plate_mid_2mm.dxf",
     "cnc/plate_mid_2mm.step",
@@ -346,29 +346,29 @@
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": 39.206,
-     "y": 33.308,
+     "x": 47.192,
+     "y": 39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": -39.206,
-     "y": 33.308,
+     "x": -47.192,
+     "y": 39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": 39.206,
-     "y": -33.308,
+     "x": 47.192,
+     "y": -39.327,
      "d": 3.2
     },
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": -39.206,
-     "y": -33.308,
+     "x": -47.192,
+     "y": -39.327,
      "d": 3.2
     }
    ]
@@ -379,9 +379,9 @@
    "thickness": 2.0,
    "size": [
     65.65,
-    153.7
+    162.2
    ],
-   "mass_g_each": 16.3,
+   "mass_g_each": 16.7,
    "files": [
     "cnc/plate_top_2mm.dxf",
     "cnc/plate_top_2mm.step",
@@ -480,9 +480,9 @@
    "thickness": 5.0,
    "size": [
     127.92,
-    32.0
+    32.71
    ],
-   "mass_g_each": 14.6,
+   "mass_g_each": 16.0,
    "files": [
     "cnc/arm_5mm_x4.dxf",
     "cnc/arm_5mm_x4.step",
@@ -499,7 +499,7 @@
     {
      "name": "arm_outer",
      "purpose": "arm bolt + nyloc",
-     "x": 30.0,
+     "x": 40.0,
      "y": 0,
      "d": 3.2
     },
@@ -507,7 +507,7 @@
      "name": "brace",
      "purpose": "brace bolt",
      "x": 48.0,
-     "y": -9.531,
+     "y": -12.11,
      "d": 3.2
     }
    ]
@@ -518,9 +518,9 @@
    "thickness": 2.0,
    "size": [
     9.2,
-    82.26
+    78.15
    ],
-   "mass_g_each": 1.8,
+   "mass_g_each": 1.7,
    "files": [
     "cnc/brace_2mm_x2.dxf",
     "cnc/brace_2mm_x2.step",
@@ -531,14 +531,14 @@
      "name": "lug",
      "purpose": "bolt into the arm lug",
      "x": 0,
-     "y": -36.532,
+     "y": -34.473,
      "d": 3.2
     },
     {
      "name": "lug",
      "purpose": "bolt into the arm lug",
      "x": 0,
-     "y": 36.532,
+     "y": 34.473,
      "d": 3.2
     },
     {
@@ -708,6 +708,75 @@
    ]
   },
   {
+   "name": "nut_keeper",
+   "title": "Stack-nut keeper",
+   "module": "nut_keeper",
+   "material": "PETG",
+   "qty": 1,
+   "mass_g_each": 2.9,
+   "print_size": [
+    41.7,
+    41.7,
+    2.0
+   ],
+   "triangles": 3184,
+   "hardware": "",
+   "notes": "Lay it on the deck round the four stack nuts before the ESC goes on. Print it flat, 100 % infill. M3 plain nuts, 2.4 mm high: a nyloc is too tall to go under the ESC.",
+   "in_assembly": true,
+   "files": [
+    "print/stl/nut_keeper.stl",
+    "print/3mf/nut_keeper.3mf",
+    "print/step/nut_keeper.step"
+   ],
+   "checks": [
+    {
+     "name": "one valid solid",
+     "passed": true,
+     "detail": "1 solid(s), 2.26 cm3"
+    },
+    {
+     "name": "does not cut into the frame",
+     "passed": true,
+     "detail": "clear"
+    },
+    {
+     "name": "clear of electronics, motors and prop discs",
+     "passed": true,
+     "detail": "clear"
+    },
+    {
+     "name": "rests on a flat face",
+     "passed": true,
+     "detail": "1132 mm2 on the bed"
+    },
+    {
+     "name": "fits a 180 mm bed",
+     "passed": true,
+     "detail": "41.7 x 41.7 x 2.0 mm"
+    },
+    {
+     "name": "prints without supports",
+     "passed": true,
+     "detail": "0 mm2 of bridge (allowed 0), 0 mm2 of overhang (allowed 0)"
+    },
+    {
+     "name": "no walls under 0.9 mm",
+     "passed": true,
+     "detail": "0.0% of the surface, thinnest ray 2.00 mm (walls are designed at 1.6 mm or more)"
+    },
+    {
+     "name": "a nut cannot turn in it",
+     "passed": true,
+     "detail": "a nut turned 12 deg cuts 0.89 mm3 into the ring"
+    },
+    {
+     "name": "fits under the ESC",
+     "passed": true,
+     "detail": "0.5 mm left under the board"
+    }
+   ]
+  },
+  {
    "name": "camera_mount_19",
    "title": "Camera mount, micro 19 mm",
    "module": "camera_mount",
@@ -743,6 +812,11 @@
      "name": "clear of electronics, motors and prop discs",
      "passed": true,
      "detail": "clear"
+    },
+    {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
     },
     {
      "name": "rests on a flat face",
@@ -819,6 +893,11 @@
      "detail": "clear"
     },
     {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
+    },
+    {
      "name": "rests on a flat face",
      "passed": true,
      "detail": "384 mm2 on the bed"
@@ -861,14 +940,14 @@
    "module": "nose_bumper",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 3.0,
+   "mass_g_each": 4.3,
    "print_size": [
-    41.99,
-    16.4,
+    42.7,
+    19.4,
     9.1
    ],
-   "triangles": 1464,
-   "hardware": "1x M3x8 button head + M3 nyloc nut",
+   "triangles": 1472,
+   "hardware": "1x M3x8 + nyloc",
    "notes": "Screw from below through the nose hole, nut on top of the plate, under the camera lens.",
    "in_assembly": true,
    "files": [
@@ -880,7 +959,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 2.49 cm3"
+     "detail": "1 solid(s), 3.57 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -895,12 +974,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "557 mm2 on the bed"
+     "detail": "679 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "42.0 x 16.4 x 9.1 mm"
+     "detail": "42.7 x 19.4 x 9.1 mm"
     },
     {
      "name": "prints without supports",
@@ -910,7 +989,7 @@
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "1.6% of the surface, thinnest ray 0.59 mm (walls are designed at 1.6 mm or more)"
+     "detail": "1.1% of the surface, thinnest ray 0.58 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "TPU under the screw head",
@@ -938,7 +1017,7 @@
    ],
    "triangles": 2856,
    "hardware": "",
-   "notes": "Stretch it over the arm tip before the motor goes on: the lip snaps over the pad edge and the floor keys onto the four screw heads. Standard M3x8 motor screws.",
+   "notes": "Stretch it over the arm tip before the motor goes on: the lip snaps over the pad edge and the floor keys onto the four screw heads. The motor screws stay as in the parts list.",
    "in_assembly": true,
    "files": [
     "print/stl/arm_guard.stl",
@@ -1080,7 +1159,7 @@
     23.0
    ],
    "triangles": 7416,
-   "hardware": "2x M3x12 (front, into the standoffs), 2x M3x10 + nyloc (rear), M5 nut + thumbscrew",
+   "hardware": "2x M3x10 (in place of the frame's own); 2x M3x10 + nyloc; M5 nut + thumbscrew",
    "notes": "Replaces the two front top-plate screws. The M5 nut presses into the hex pocket on the right prong.",
    "in_assembly": true,
    "files": [
@@ -1137,31 +1216,31 @@
    ]
   },
   {
-   "name": "gps_mount",
-   "title": "GPS tray",
-   "module": "gps_mount",
+   "name": "gps_mast",
+   "title": "GPS mast and XT60 socket",
+   "module": "gps_mast",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 2.7,
+   "mass_g_each": 12.6,
    "print_size": [
     39.0,
-    27.1,
-    8.0
+    37.37,
+    38.0
    ],
-   "triangles": 1620,
-   "hardware": "2x M3x12 (replace the rear top-plate screws)",
-   "notes": "Shares the rear top-plate screws with the XT60 mount: fit one or the other. Press the module under the two lips; the lead drops through the floor opening.",
+   "triangles": 2196,
+   "hardware": "2x M3x10 (in place of the frame's own); 2.5 mm zip tie round the socket, foam tape under the module",
+   "notes": "Solder the XT60, push it down into the pocket until it stands on the floor, put a drop of CA beside it and pull a 2.5 mm zip tie tight in the groove round the socket: unplugging pulls the connector upwards. Print it standing. The GPS module sits in the tray on foam tape, its lead runs down inside the column and out at the foot. A hex key reaches the two screws past the tray's sides.",
    "in_assembly": true,
    "files": [
-    "print/stl/gps_mount.stl",
-    "print/3mf/gps_mount.3mf",
-    "print/step/gps_mount.step"
+    "print/stl/gps_mast.stl",
+    "print/3mf/gps_mast.3mf",
+    "print/step/gps_mast.step"
    ],
    "checks": [
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 2.23 cm3"
+     "detail": "1 solid(s), 10.45 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1174,52 +1253,82 @@
      "detail": "clear"
     },
     {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
+    },
+    {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "743 mm2 on the bed"
+     "detail": "754 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "39.0 x 27.1 x 8.0 mm"
+     "detail": "39.0 x 37.4 x 38.0 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "13 mm2 of bridge (allowed 15), 0 mm2 of overhang (allowed 0)"
+     "detail": "20 mm2 of bridge (allowed 22), 0 mm2 of overhang (allowed 0)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.9% of the surface, thinnest ray 0.80 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.5% of the surface, thinnest ray 0.15 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "tray sits behind the battery",
+     "name": "the GPS module fits its pocket and rests on a ledge",
      "passed": true,
-     "detail": "tray to Y -47.9, battery from Y -47.0"
+     "detail": "22 x 20 x 6 mm: 0.00 mm3 in its way, 48% of its underside carried"
     },
     {
-     "name": "pocket",
+     "name": "a pack strapped 5 mm aft still clears it",
      "passed": true,
-     "detail": "22.4 x 20.4 x 6.0 mm for a 22 x 20 mm module"
+     "detail": "6.2 mm to the battery"
+    },
+    {
+     "name": "the column does not sway",
+     "passed": true,
+     "detail": "10.5 N/mm at the tray, 2 wanted"
+    },
+    {
+     "name": "prints standing",
+     "passed": true,
+     "detail": "flare 40 deg from vertical"
+    },
+    {
+     "name": "plug and lead pass the frame",
+     "passed": true,
+     "detail": "clear"
+    },
+    {
+     "name": "the connector stands on the pocket's floor",
+     "passed": true,
+     "detail": "44% of its lower face"
+    },
+    {
+     "name": "a zip tie goes round the socket and squeezes it onto the connector",
+     "passed": true,
+     "detail": "strap 2.5 x 1.2 mm, 1.4 mm of TPU under it"
     }
    ]
   },
   {
    "name": "xt60_mount",
-   "title": "XT60 holder",
+   "title": "XT60 socket",
    "module": "xt60_mount",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 2.5,
+   "mass_g_each": 4.2,
    "print_size": [
     39.0,
-    16.3,
-    12.4
+    25.37,
+    18.88
    ],
-   "triangles": 1584,
-   "hardware": "2x M3x12 (replace the rear top-plate screws)",
-   "notes": "Shares the rear top-plate screws with the GPS tray: fit one or the other. Push the soldered XT60 in from above; a drop of CA on the TPU holds it for good.",
+   "triangles": 1620,
+   "hardware": "2x M3x10 (in place of the frame's own); 2.5 mm zip tie round the socket",
+   "notes": "Solder the XT60, push it down into the pocket until it stands on the floor, put a drop of CA beside it and pull a 2.5 mm zip tie tight in the groove round the socket: unplugging pulls the connector upwards. For a quad without a GPS: it takes the place of the GPS part, which has the same socket.",
    "in_assembly": false,
    "files": [
     "print/stl/xt60_mount.stl",
@@ -1230,7 +1339,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 2.07 cm3"
+     "detail": "1 solid(s), 3.45 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1243,14 +1352,19 @@
      "detail": "clear"
     },
     {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
+    },
+    {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "410 mm2 on the bed"
+     "detail": "442 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "39.0 x 16.3 x 12.4 mm"
+     "detail": "39.0 x 25.4 x 18.9 mm"
     },
     {
      "name": "prints without supports",
@@ -1260,12 +1374,22 @@
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.0% of the surface, thinnest ray 1.40 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.7% of the surface, thinnest ray 0.58 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "wires drop behind the top plate",
+     "name": "plug and lead pass the frame",
      "passed": true,
-     "detail": "opening Y -77.8 to -72.6, plate notch at Y -72.0"
+     "detail": "clear"
+    },
+    {
+     "name": "the connector stands on the pocket's floor",
+     "passed": true,
+     "detail": "44% of its lower face"
+    },
+    {
+     "name": "a zip tie goes round the socket and squeezes it onto the connector",
+     "passed": true,
+     "detail": "strap 2.5 x 1.2 mm, 1.4 mm of TPU under it"
     }
    ]
   },
@@ -1305,6 +1429,11 @@
      "name": "clear of electronics, motors and prop discs",
      "passed": true,
      "detail": "clear"
+    },
+    {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
     },
     {
      "name": "rests on a flat face",
@@ -1376,6 +1505,11 @@
      "detail": "clear"
     },
     {
+     "name": "fits the gear it holds",
+     "passed": true,
+     "detail": "no shared volume"
+    },
+    {
      "name": "rests on a flat face",
      "passed": true,
      "detail": "157 mm2 on the bed"
@@ -1396,6 +1530,11 @@
      "detail": "1.9% of the surface, thinnest ray 0.53 mm (walls are designed at 1.6 mm or more)"
     },
     {
+     "name": "short leads to the ESC",
+     "passed": true,
+     "detail": "8.5 mm from the can to the ESC"
+    },
+    {
      "name": "a full wall under the can",
      "passed": true,
      "detail": "1.6 mm"
@@ -1413,10 +1552,10 @@
    "module": "wire_clip",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 0.5,
+   "mass_g_each": 0.6,
    "print_size": [
-    17.08,
-    17.78,
+    18.74,
+    19.98,
     6.0
    ],
    "triangles": 836,
@@ -1432,7 +1571,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 0.41 cm3"
+     "detail": "1 solid(s), 0.49 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1447,12 +1586,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "68 mm2 on the bed"
+     "detail": "81 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "17.1 x 17.8 x 6.0 mm"
+     "detail": "18.7 x 20.0 x 6.0 mm"
     },
     {
      "name": "prints without supports",
@@ -1472,7 +1611,7 @@
     {
      "name": "hooks leave a mouth the arm can pass",
      "passed": true,
-     "detail": "1.4 mm hooks on a 11.5 mm arm"
+     "detail": "1.4 mm hooks on a 13.4 mm arm"
     }
    ]
   },
@@ -1489,7 +1628,7 @@
     5.5
    ],
    "triangles": 2548,
-   "hardware": "2x M3x10 + nyloc per skid",
+   "hardware": "4x M3x10 + nyloc (two per skid)",
    "notes": "Screws from below, heads buried in the skid, nyloc nuts on top of the brace.",
    "in_assembly": true,
    "files": [
@@ -1541,7 +1680,7 @@
     {
      "name": "clear of the lug bolts",
      "passed": true,
-     "detail": "skid ends at Y 26, lug bolts at Y 36.5"
+     "detail": "skid ends at Y 26, lug bolts at Y 34.5"
     }
    ]
   }
@@ -1581,36 +1720,31 @@
   ],
   "standoffs": [
    {
-    "item": "M3 x 28 mm round standoff, OD 5",
-    "qty": 4,
-    "where": "stack corners, on the mid plate"
-   },
-   {
     "item": "M3 x 35 mm round standoff, OD 5",
     "qty": 4,
-    "where": "front and rear bay, on the bottom plate"
+    "where": "front, rear"
+   },
+   {
+    "item": "M3 x 28 mm round standoff, OD 5",
+    "qty": 4,
+    "where": "stack front, stack rear"
    }
   ],
   "screws": [
    {
-    "item": "M3 x 30 (with the stack) + M3 nut",
+    "item": "M3 x 30 button head + M3 nut",
     "qty": 4,
-    "where": "stack bolts: through the 9.5 mm sandwich, nut on the deck, then the stack"
+    "where": "stack bolts: through the 9.5 mm floor, nut on the deck in the nut keeper, then the stack"
    },
    {
     "item": "M3 x 16 button head",
     "qty": 4,
-    "where": "inner arm bolts, from below into the 28 mm standoffs"
+    "where": "inner arm bolts, from below into the stack standoffs"
    },
    {
     "item": "M3 x 14 button head + nyloc",
     "qty": 4,
-    "where": "outer arm bolts, nut on the mid plate"
-   },
-   {
-    "item": "M3 x 8 button head",
-    "qty": 12,
-    "where": "bay standoffs from below (4) and all standoffs from above (8)"
+    "where": "outer arm bolts, from below, nut on the deck"
    },
    {
     "item": "M3 x 12 button head + nyloc",
@@ -1618,14 +1752,39 @@
     "where": "braces to the arm lugs"
    },
    {
+    "item": "M3 x 10 button head",
+    "qty": 4,
+    "where": "action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs"
+   },
+   {
+    "item": "M3 x 10 button head + nyloc",
+    "qty": 6,
+    "where": "action-camera mount, rear, nut under the top plate; landing skids to the braces, nut on top"
+   },
+   {
+    "item": "M3 x 8 button head",
+    "qty": 8,
+    "where": "front standoffs, from below; top plate into the standoffs; rear standoffs, from below"
+   },
+   {
+    "item": "M3 x 8 button head + nyloc",
+    "qty": 1,
+    "where": "nose bumper, from below, nut on the bottom plate"
+   },
+   {
     "item": "M3 x 8",
     "qty": 16,
-    "where": "motors (16 x 16 mm pattern)"
+    "where": "motors, 16 x 16 mm: check your motor's thread depth"
+   },
+   {
+    "item": "M2 x 5 pan head",
+    "qty": 2,
+    "where": "camera, through the cheeks of its mount"
    }
   ]
  },
  "mass_g": {
-  "carbon": 116.1,
+  "carbon": 125.5,
   "standoffs": 10.0
  },
  "frame_checks": [
@@ -1642,47 +1801,47 @@
   {
    "name": "plate_bottom: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 18826 mm3"
+   "detail": "1 solid(s), 20397 mm3"
   },
   {
    "name": "plate_mid: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 5613 mm3"
+   "detail": "1 solid(s), 6185 mm3"
   },
   {
    "name": "plate_top: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 10501 mm3"
+   "detail": "1 solid(s), 10803 mm3"
   },
   {
    "name": "arm_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 9405 mm3"
+   "detail": "1 solid(s), 10333 mm3"
   },
   {
    "name": "arm_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 9405 mm3"
+   "detail": "1 solid(s), 10333 mm3"
   },
   {
    "name": "arm_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 9405 mm3"
+   "detail": "1 solid(s), 10333 mm3"
   },
   {
    "name": "arm_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 9405 mm3"
+   "detail": "1 solid(s), 10333 mm3"
   },
   {
    "name": "brace_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 1182 mm3"
+   "detail": "1 solid(s), 1122 mm3"
   },
   {
    "name": "brace_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 1182 mm3"
+   "detail": "1 solid(s), 1122 mm3"
   },
   {
    "name": "standoff_front_right: one valid solid",
@@ -1857,7 +2016,7 @@
   {
    "name": "plate_bottom: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.20 mm near (12.9, -70.0)"
+   "detail": "narrowest 2.42 mm near (-29.6, 24.9)"
   },
   {
    "name": "plate_bottom: no corner tighter than R1",
@@ -1867,7 +2026,7 @@
   {
    "name": "plate_mid: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.25 mm near (26.4, 24.9)"
+   "detail": "narrowest 2.42 mm near (-29.6, 24.9)"
   },
   {
    "name": "plate_mid: no corner tighter than R1",
@@ -1887,7 +2046,7 @@
   {
    "name": "arm: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 2.59 mm near (83.9, 9.5)"
+   "detail": "narrowest 2.59 mm near (98.3, -9.5)"
   },
   {
    "name": "arm: no corner tighter than R1",
@@ -1907,10 +2066,166 @@
   {
    "name": "frame mass under 130 g",
    "passed": true,
-   "detail": "116.1 g carbon + 10.0 g standoffs"
+   "detail": "125.5 g carbon + 10.0 g standoffs"
   }
  ],
  "accessory_clashes": [],
+ "dressed_checks": [
+  {
+   "name": "a 19 mm camera's lens is not what hits first",
+   "passed": true,
+   "detail": "6.1 mm behind the line from bumper to fork at worst (20 deg tilt), 3 wanted"
+  },
+  {
+   "name": "a 22 mm camera's lens is not what hits first",
+   "passed": true,
+   "detail": "3.7 mm behind the line from bumper to fork at worst (20 deg tilt), 3 wanted"
+  },
+  {
+   "name": "the camera fork keeps out of the middle of the picture",
+   "passed": true,
+   "detail": "prong tips 44.6 deg off the axis of a 19 mm camera at 30 deg tilt (props 49.9), 42 wanted: a lens that sees more than 89 deg across has them in the picture"
+  },
+  {
+   "name": "a prong of the camera fork carries a tip load",
+   "passed": true,
+   "detail": "149 N up or down, 790 N sideways at 600 MPa, 28 mm ahead of the screw; 50 N wanted (beam estimate, static)"
+  },
+  {
+   "name": "the GPS sees over the battery",
+   "passed": true,
+   "detail": "the pack hides 11 deg of sky, 15 allowed"
+  },
+  {
+   "name": "room for a hand round the battery's plug",
+   "passed": true,
+   "detail": "24 x 22 x 15 mm clear, 3.2 mm more to gps_mast"
+  },
+  {
+   "name": "joint stack",
+   "passed": true,
+   "detail": "4 x M3 x 30 button head + M3 nut, grip 9.5 mm, 20.5 mm past it"
+  },
+  {
+   "name": "joint arm_inner",
+   "passed": true,
+   "detail": "4 x M3 x 16 button head, grip 9.5 mm, 6.5 mm past it"
+  },
+  {
+   "name": "joint arm_outer",
+   "passed": true,
+   "detail": "4 x M3 x 14 button head + nyloc, grip 9.5 mm, 4.5 mm past it"
+  },
+  {
+   "name": "joint front_standoff",
+   "passed": true,
+   "detail": "2 x M3 x 8 button head, grip 2.5 mm, 5.5 mm past it"
+  },
+  {
+   "name": "joint top_stack_front",
+   "passed": true,
+   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "joint top_stack_rear",
+   "passed": true,
+   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "joint rear_standoff",
+   "passed": true,
+   "detail": "2 x M3 x 8 button head, grip 2.5 mm, 5.5 mm past it"
+  },
+  {
+   "name": "joint brace",
+   "passed": true,
+   "detail": "4 x M3 x 12 button head + nyloc, grip 7.0 mm, 5.0 mm past it"
+  },
+  {
+   "name": "joint motor",
+   "passed": true,
+   "detail": "16 x M3 x 8, grip 5.0 mm, 3.0 mm past it"
+  },
+  {
+   "name": "joint camera_mount_19_right",
+   "passed": true,
+   "detail": "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+  },
+  {
+   "name": "joint camera_mount_19_left",
+   "passed": true,
+   "detail": "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+  },
+  {
+   "name": "joint nose_bumper",
+   "passed": true,
+   "detail": "1 x M3 x 8 button head + nyloc, grip 3.4 mm, 4.6 mm past it"
+  },
+  {
+   "name": "joint gopro_front",
+   "passed": true,
+   "detail": "2 x M3 x 10 button head, grip 4.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "joint gopro_rear",
+   "passed": true,
+   "detail": "2 x M3 x 10 button head + nyloc, grip 4.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "joint gps_mast",
+   "passed": true,
+   "detail": "2 x M3 x 10 button head, grip 5.0 mm, 5.0 mm past it"
+  },
+  {
+   "name": "joint brace_skid",
+   "passed": true,
+   "detail": "4 x M3 x 10 button head + nyloc, grip 4.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "no two of the 53 screws touch",
+   "passed": true,
+   "detail": "none"
+  },
+  {
+   "name": "no screw head touches the ground",
+   "passed": true,
+   "detail": "feet to Z -5.00, lowest screw brace_skid/1 to Z -3.15"
+  },
+  {
+   "name": "every bolt hole in the plates has its screw",
+   "passed": true,
+   "detail": "none left over"
+  },
+  {
+   "name": "each of the four arms slides out with its 3 bolts undone and the stack bolts slackened",
+   "passed": true,
+   "detail": "70 mm along its own axis, clear"
+  },
+  {
+   "name": "variant camera_mount_22, joint camera_mount_22_right",
+   "passed": true,
+   "detail": "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+  },
+  {
+   "name": "variant camera_mount_22, joint camera_mount_22_left",
+   "passed": true,
+   "detail": "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+  },
+  {
+   "name": "variant xt60_mount, joint xt60_mount",
+   "passed": true,
+   "detail": "2 x M3 x 10 button head, grip 5.0 mm, 5.0 mm past it"
+  }
+ ],
+ "gps_sky_hidden_by_battery_deg": 11,
+ "off_the_camera_axis_deg": {
+  "fork": 44.6,
+  "props": 49.9
+ },
+ "prong_tip_load_n": {
+  "up": 149,
+  "side": 790
+ },
  "all_checks_passed": true,
  "assembly": {
   "files": [
@@ -1927,7 +2242,7 @@
  "freecad": {
   "file": "assembly/Stinger-5inch.FCStd",
   "gui": true,
-  "features": 51,
+  "features": 55,
   "invalid": []
  }
 }

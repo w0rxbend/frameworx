@@ -22,6 +22,7 @@ from stinger.accessories.kit import (
     poly,
     prism_x,
 )
+from stinger.joints import Joint, camera_screws
 
 CHEEK_T = 2.6
 FLOOR_T = 1.6
@@ -56,6 +57,10 @@ def _mount(cam: E.Camera):
     return body, x_in, x_out
 
 
+def camera_joints(name: str, cam: E.Camera) -> tuple[Joint, Joint]:
+    return camera_screws(name, E.CAM_PIVOT, cam.width / 2 + FIT + CHEEK_T, CHEEK_T + FIT)
+
+
 def _accessory(cam: E.Camera, tag: str, in_assembly: bool) -> Accessory:
     part, x_in, x_out = _mount(cam)
     px, py, pz = E.CAM_PIVOT
@@ -77,13 +82,16 @@ def _accessory(cam: E.Camera, tag: str, in_assembly: bool) -> Accessory:
         ),
         ("TPU left between the camera and each standoff", gap >= 1.5, f"{gap:.2f} mm"),
     ]
+    name = f"camera_mount_{tag}"
     return Accessory(
-        f"camera_mount_{tag}",
+        name,
         f"Camera mount, {cam.name}",
         part,
         holds=("camera",),
+        wears={"camera": E.camera(cam)},
+        camera=cam,
         in_assembly=in_assembly,
-        hardware="2x M2x5 (the camera's own side screws)",
+        joints=camera_joints(name, cam),
         checks=own,
         ceilings=6.0,
         overhang=8.0,

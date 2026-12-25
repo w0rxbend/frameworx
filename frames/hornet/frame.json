@@ -18,7 +18,7 @@
     "Every hole exactly where Stinger has it: same electronics, same checks",
     "Swept wings, fishbone windows, a forked nose and a barbed stinger",
     "Two-colour TPU kit: orange parts carry the look, black parts do the chores",
-    "123 g of carbon, 56/56 frame checks passed"
+    "130 g of carbon, 56/56 frame checks and 28/28 checks on the dressed quad passed"
   ],
   "specs": {
     "Layout": "Wide-X",
@@ -29,16 +29,17 @@
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "5 mm x 4",
-    "Carbon": "123.3 g",
+    "Carbon": "129.8 g",
     "Standoffs": "8 x M3 (28 / 35 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "69 g TPU"
+    "Printed kit": "80 g TPU + 3 g PETG"
   },
   "accent": "#FF6B0A",
   "materials": [
     "Carbon fibre plate, 2 / 2.5 / 5 mm",
     "TPU 95A in two colours",
-    "M3 aluminium standoffs, 5 mm round"
+    "M3 aluminium standoffs, 5 mm round",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -87,6 +88,7 @@
       "exports/cnc/brace_2mm_x2.dxf"
     ],
     "print": [
+      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/head_19.stl",
       "exports/print/stl/head_22.stl",
       "exports/print/stl/side_pod_right.stl",
@@ -95,7 +97,7 @@
       "exports/print/stl/claw.stl",
       "exports/print/stl/stripe_pad.stl",
       "exports/print/stl/gopro_mount.stl",
-      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/gps_mast.stl",
       "exports/print/stl/xt60_mount.stl",
       "exports/print/stl/cap_holder.stl",
       "exports/print/stl/wire_clip.stl",
@@ -116,9 +118,9 @@
     }
   ],
   "verified": {
-    "checks": "56/56 frame checks, 13/13 printed parts",
-    "tests": 17,
-    "date": "2026-12-18"
+    "checks": "56/56 frame checks, 14/14 printed parts, 28/28 dressed-quad checks",
+    "tests": 34,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

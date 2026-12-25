@@ -14,6 +14,7 @@ from stinger.accessories.kit import (
     prism,
     prism_x,
 )
+from stinger.joints import WASHER_OD, WASHER_T, Bush, Joint, seats
 
 from tigerbeetle import equipment as E
 from tigerbeetle import model as M
@@ -58,6 +59,7 @@ def build() -> list[Accessory]:
     for p in c:
         part -= cylinder(*p, z0 - 1, z0 + BASE_T + 1, D_M3_FREE)
         part -= cylinder(*p, z0 + BASE_T - HEAD_RECESS, z0 + BASE_T + 1, D_M3_HEAD)
+    grip = HEAD_RECESS + M.T_PLATE
     front = E.BATTERY_Y + E.BATTERY[1] / 2
     own = [
         (
@@ -74,6 +76,28 @@ def build() -> list[Accessory]:
             checks=own,
             ceilings=40.0,
             overhang=30.0,
-            hardware="4x M3x12 + washer + nyloc (the plate's holes are 5.3 mm), M5 nut + thumbscrew",
+            joints=(
+                Joint(
+                    "gopro_mount",
+                    seats(c, z0 + BASE_T - HEAD_RECESS),
+                    grip + WASHER_T,
+                    "nut",
+                    axis=(0.0, 0.0, -1.0),
+                    first=("gopro_mount",),
+                    last=("gopro_mount_washer",),
+                    bushes=(
+                        Bush(
+                            "gopro_mount_washer",
+                            grip,
+                            grip + WASHER_T,
+                            WASHER_OD,
+                            3.2,
+                            f"steel washer, 9 mm x {WASHER_T:g} (DIN 9021 M3)",
+                        ),
+                    ),
+                    where="action-camera mount, washer and nut under the top plate: its holes are 5.3 mm",
+                ),
+            ),
+            hardware="M5 nut + thumbscrew",
         )
     ]

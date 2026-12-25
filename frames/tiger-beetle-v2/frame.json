@@ -11,12 +11,12 @@
   "package": "tigerbeetle_v2",
   "cli": "tigerbeetle-v2",
   "role": "6-inch for digital HD video, Tiger Beetle style",
-  "summary": "A new six-inch for digital HD video in the Tiger Beetle style: a tall rear bay for the air unit, a 20 mm HD camera mount, two antennas splayed at the tail and a wide X that keeps the props out of the picture. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "summary": "A new six-inch for digital HD video in the Tiger Beetle style: a tall rear bay for the air unit, a 20 mm HD camera mount, two antennas splayed at the tail and a wide X that moves the props out to the sides of the picture. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
   "hero": "exports/renders/hero.png",
   "tagline": "A tall bay, a wide X, two antennas: built for HD.",
   "highlights": [
     "Rear bay 30 mm tall for a digital air unit up to 36 × 36 × 15 mm, on 30.5 or 20 mm holes",
-    "Wide X at 265 mm, to keep the props out of a 150° HD view",
+    "Wide X at 265 mm: the props stand 48.7° off the HD camera's axis, the camera fork 54.6°",
     "20 mm HD camera mount, with 19 and 22 mm mounts as variants",
     "Twin antenna mount: two tubes 70° apart seen from behind, each leaning 35° back",
     "6 mm arms: 1091 N vertical to 600 MPa, 317 Hz first mode (FEA)"
@@ -31,9 +31,9 @@
     "Motors": "2507 class",
     "VTX bay": "36 × 36 × 15 mm, 30.5 / 20",
     "HD camera": "20 mm (19 / 22 mm variants)",
-    "Carbon": "173.4 g",
+    "Carbon": "173.9 g",
     "Arm FEA": "1091 N vertical, 317 Hz",
-    "Printed kit": "18 parts, ≈ 64 g installed"
+    "Printed kit": "20 parts, ≈ 75 g installed"
   },
   "accent": "#1ACCD9",
   "materials": [
@@ -41,7 +41,8 @@
     "Carbon fibre 6 mm arms and core rims",
     "TPU 95A printed kit",
     "Aluminium M3 standoffs, Ø5",
-    "Carbon or polycarbonate 1.5 mm panel inserts"
+    "Carbon or polycarbonate 1.5 mm panel inserts",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -98,9 +99,11 @@
       "exports/print/3mf/camera_mount_19.3mf",
       "exports/print/3mf/camera_mount_22.3mf",
       "exports/print/3mf/camera_mount_hd20.3mf",
+      "exports/print/3mf/cap_saddle.3mf",
       "exports/print/3mf/foot.3mf",
       "exports/print/3mf/gopro_mount.3mf",
       "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/nut_keeper.3mf",
       "exports/print/3mf/panel_armor.3mf",
       "exports/print/3mf/panel_frame.3mf",
       "exports/print/3mf/panel_honeycomb.3mf",
@@ -133,9 +136,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 18/18 printed parts",
-    "tests": 26,
-    "date": "2026-12-18"
+    "checks": "59/59 frame checks, 20/20 printed parts, 27/27 dressed-quad checks",
+    "tests": 29,
+    "date": "2026-12-25"
   },
   "tags": [
     "hd",

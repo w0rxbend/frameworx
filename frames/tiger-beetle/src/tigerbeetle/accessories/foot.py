@@ -1,16 +1,31 @@
-"""Feet: TPU pucks under the bolt heads on the underside of the bottom plate.
+"""Feet: TPU pucks on the underside of the bottom plate.
 
-Six of them: under the inner root bolt of each arm and under the two tail standoffs. They are the
-lowest points of the quad, so it stands on TPU and the bolt heads never meet the ground.
+Six of them: on the inner root bolt of each arm and on the two tail standoffs. They are the lowest
+points of the quad, so it stands on TPU and the bolt heads never meet the ground.
+
+A bolt goes through a foot, but the foot is not in its clamp: an aluminium sleeve as long as the web is
+thick runs through it, and a wide washer sits on the sleeve. The bolt pulls head, washer, sleeve and
+carbon together, and the washer's rim only keeps the foot from falling off.
 """
 
 from build123d import Axis, Plane, revolve
-from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, Accessory, cylinder, poly
+from stinger.accessories.kit import Accessory, cylinder, poly
+from stinger.joints import (
+    TRAPPED_BORE,
+    TRAPPED_RECESS,
+    TRAPPED_WEB,
+    WASHER_OD,
+    WASHER_T,
+    Joint,
+    seats,
+    sleeve_and_washer,
+)
 
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
 
-RADIUS, HEIGHT, CHAMFER, UNDER_HEAD = 6.0, 5.0, 1.5, 2.0
+RADIUS, HEIGHT, CHAMFER = 7.0, 6.0, 0.6
+HEAD_Z = -(TRAPPED_WEB + WASHER_T) - 1.65
 
 
 def _one(xy):
@@ -18,8 +33,8 @@ def _one(xy):
         [(0.0, 0.0), (RADIUS, 0.0), (RADIUS, -HEIGHT + CHAMFER), (RADIUS - CHAMFER, -HEIGHT), (0.0, -HEIGHT)]
     )
     body = revolve(Plane.XZ * section, Axis.Z, 360).translate((xy[0], xy[1], M.Z_BOTTOM))
-    body -= cylinder(*xy, -HEIGHT - 1, 1, D_M3_FREE)
-    body -= cylinder(*xy, -HEIGHT - 1, -UNDER_HEAD, D_M3_HEAD)
+    body -= cylinder(*xy, -HEIGHT - 1, 1, TRAPPED_BORE)
+    body -= cylinder(*xy, -HEIGHT - 1, -TRAPPED_WEB, TRAPPED_RECESS)
     return body
 
 
@@ -36,10 +51,47 @@ def spots() -> list[tuple[float, float]]:
     return out
 
 
+def joints() -> tuple[Joint, ...]:
+    points, under = spots(), TRAPPED_WEB + WASHER_T
+    common = {
+        "first": ("foot_washer", "foot_sleeve"),
+        "bushes": sleeve_and_washer("foot", 0.0, TRAPPED_WEB),
+        "traps": "foot",
+    }
+    arm = Joint(
+        "foot_arm",
+        seats(points[:4], M.Z_BOTTOM - under),
+        under + M.Z_CAMERA + M.T_PLATE - M.Z_BOTTOM,
+        "nut",
+        arm=True,
+        where="inner root bolt of each arm",
+        **common,
+    )
+    tail = Joint(
+        "foot_tail",
+        seats(points[4:], M.Z_BOTTOM - under),
+        under + M.T_PLATE,
+        "standoff",
+        into="standoff_rear",
+        where="tail standoffs",
+        **common,
+    )
+    return arm, tail
+
+
 def build() -> list[Accessory]:
     feet = [_one(p) for p in spots()]
     own = [
-        ("TPU under each bolt head", UNDER_HEAD >= 1.5, f"{UNDER_HEAD} mm"),
+        (
+            "the feet stand lower than the screw heads",
+            -HEIGHT < HEAD_Z - 1.0,
+            f"feet Z {-HEIGHT:g}, heads Z {HEAD_Z:g}",
+        ),
+        (
+            "wall round the washer",
+            RADIUS - CHAMFER - TRAPPED_RECESS / 2 >= 1.6,
+            f"{RADIUS - CHAMFER - TRAPPED_RECESS / 2:.1f} mm at the ground, washer OD {WASHER_OD:g}",
+        ),
         ("feet", len(feet) == 6, f"{len(feet)}"),
     ]
     return [
@@ -52,7 +104,11 @@ def build() -> list[Accessory]:
             instances=tuple(feet[1:]),
             checks=own,
             color="accent",
-            hardware="the bolts it covers, 3 mm longer",
-            notes="Under the inner root bolt of each arm and the two tail standoff bolts: the bolt head sinks into it.",
+            joints=joints(),
+            notes=(
+                "On the inner root bolt of each arm and on the two tail standoff bolts. Push the sleeve through the "
+                "web, lay the washer on it, then run the bolt through both. Never fit a foot without its sleeve: the "
+                "arm would be clamped through TPU and work loose."
+            ),
         )
     ]

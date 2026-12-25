@@ -8,8 +8,10 @@ cut whatever it hits.
 
 from stinger import tiger as profiles
 from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, FIT, Accessory, P, box, cylinder, prism
+from stinger.joints import Joint, seats
 
 WALL_T = 3.0
+LEAD = 3.0  # the wall is this much thicker at the very front: it has to stand ahead of the camera's lens
 FLOOR_T = 2.6
 HEAD_RECESS = 1.6
 LIP = 2.5  # the wall stands this much above the deck
@@ -22,6 +24,7 @@ Y_WALL = P.F[1] - 2.0
 def build() -> list[Accessory]:
     outer, pocket = profiles.body(-(FIT + WALL_T)), profiles.body(-FIT)
     far, top = 80.0, P.Z_DECK + LIP
+    outer = outer + outer.translate((0.0, LEAD, 0.0))
     floor = prism(outer, -FLOOR_T, 0.0) & box(-far, Y_FLOOR, -FLOOR_T - 1, far, 120, 1)
     wall = (prism(outer, 0.0, top) - prism(pocket, -1, top + 1)) & box(-far, Y_WALL, -1, far, 120, top + 1)
     # only the nose itself: on a long seven-inch the arms' legs reach forward past the front standoffs,
@@ -55,7 +58,18 @@ def build() -> list[Accessory]:
             checks=own,
             ceilings=45.0,
             color="accent",
-            hardware="uses the two front standoff bolts (M3x16)",
+            joints=(
+                Joint(
+                    "nose_shoe",
+                    seats(P.pair(P.F), -under_head),
+                    under_head + P.Z_DECK,
+                    "standoff",
+                    into="standoff_front",
+                    first=("nose_shoe",),
+                    replaces=("front_standoff",),
+                    where="front standoffs, from below through the nose shoe",
+                ),
+            ),
             notes="Goes on from below; the two front standoff bolts pass through its floor.",
         )
     ]

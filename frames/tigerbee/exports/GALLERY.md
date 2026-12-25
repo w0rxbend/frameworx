@@ -33,21 +33,23 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![Skirt (side panel), right](renders/parts/skirt_right.png)<br>Skirt (side panel), right | ![Skirt (side panel), left](renders/parts/skirt_left.png)<br>Skirt (side panel), left |
 | ![Side panel, honeycomb, x2](renders/parts/panel_honeycomb.png)<br>Side panel, honeycomb, x2 | ![Side panel, armor, x2](renders/parts/panel_armor.png)<br>Side panel, armor, x2 |
 | ![Composite side panel, TPU frame, x2](renders/parts/panel_frame.png)<br>Composite side panel, TPU frame, x2 | ![Composite side panel, carbon insert (CNC), x2](renders/parts/panel_insert_carbon.png)<br>Composite side panel, carbon insert (CNC), x2 |
-| ![LED side panel, clear insert (CNC or laser), x2](renders/parts/panel_insert_clear.png)<br>LED side panel, clear insert (CNC or laser), x2 | ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm |
-| ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm | ![Nose shoe (bumper)](renders/parts/nose_shoe.png)<br>Nose shoe (bumper) |
+| ![LED side panel, clear insert (CNC or laser), x2](renders/parts/panel_insert_clear.png)<br>LED side panel, clear insert (CNC or laser), x2 | ![Stack-nut keeper](renders/parts/nut_keeper.png)<br>Stack-nut keeper |
+| ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm |
+| ![Capacitor saddle (10 x 20 mm can)](renders/parts/cap_saddle.png)<br>Capacitor saddle (10 x 20 mm can) | ![Nose shoe (bumper)](renders/parts/nose_shoe.png)<br>Nose shoe (bumper) |
 | ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 | ![Tail mount: VTX antenna (SMA)](renders/parts/tail_mount.png)<br>Tail mount: VTX antenna (SMA) |
 | ![Foot, x4](renders/parts/foot.png)<br>Foot, x4 | ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad |
 | ![Receiver antenna clip (T antenna)](renders/parts/antenna_clip.png)<br>Receiver antenna clip (T antenna) | ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS tray](renders/parts/gps_mount.png)<br>GPS tray |
-| ![XT60 holder](renders/parts/xt60_mount.png)<br>XT60 holder |  |
+| ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS mast and XT60 socket](renders/parts/gps_mast.png)<br>GPS mast and XT60 socket |
+| ![XT60 socket](renders/parts/xt60_mount.png)<br>XT60 socket |  |
 
 ## Printed parts in place
 
 | | |
 |---|---|
 | ![Skirt (side panel), right](renders/installed/skirt_right.png)<br>Skirt (side panel), right | ![Skirt (side panel), left](renders/installed/skirt_left.png)<br>Skirt (side panel), left |
-| ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Nose shoe (bumper)](renders/installed/nose_shoe.png)<br>Nose shoe (bumper) |
+| ![Stack-nut keeper](renders/installed/nut_keeper.png)<br>Stack-nut keeper | ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm |
+| ![Capacitor saddle (10 x 20 mm can)](renders/installed/cap_saddle.png)<br>Capacitor saddle (10 x 20 mm can) | ![Nose shoe (bumper)](renders/installed/nose_shoe.png)<br>Nose shoe (bumper) |
 | ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 | ![Tail mount: VTX antenna (SMA)](renders/installed/tail_mount.png)<br>Tail mount: VTX antenna (SMA) |
 | ![Foot, x4](renders/installed/foot.png)<br>Foot, x4 | ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad |
 | ![Receiver antenna clip (T antenna)](renders/installed/antenna_clip.png)<br>Receiver antenna clip (T antenna) | ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS tray](renders/installed/gps_mount.png)<br>GPS tray |
+| ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS mast and XT60 socket](renders/installed/gps_mast.png)<br>GPS mast and XT60 socket |

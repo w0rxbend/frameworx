@@ -18,7 +18,7 @@
     "Servo turret tilts a vision camera from +15 to -90 degrees",
     "Rear bay for a Raspberry Pi 3/4/5 or Radxa ROCK, 12 mm free above it",
     "8 mm arms moved the first natural frequency from 203 Hz to 310 Hz",
-    "Four 45 mm talons keep the turret off the ground"
+    "A chin bar meets the wall before the vision camera; four 45 mm talons keep it off the ground"
   ],
   "specs": {
     "Layout": "Wide-X",
@@ -29,10 +29,10 @@
     "Companion computer": "Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C",
     "Turret": "+15 to -90 deg, 9 g servo",
     "Arms": "8 mm x 4",
-    "Carbon": "316.5 g",
+    "Carbon": "318.3 g",
     "Standoffs": "14 x M3 (35 mm)",
     "Battery bay": "46 x 140 x 46 mm",
-    "Printed kit": "122 g TPU + 17 g PETG"
+    "Printed kit": "145 g TPU + 21 g PETG"
   },
   "accent": "#8CF21A",
   "materials": [
@@ -48,7 +48,7 @@
     },
     {
       "file": "exports/renders/turret.png",
-      "caption": "The chin turret: a 9 g servo tilts the camera from the horizon to straight down."
+      "caption": "The turret behind its chin bar: a 9 g servo tilts the camera from the horizon to straight down."
     },
     {
       "file": "exports/renders/stance.png",
@@ -104,10 +104,13 @@
       "exports/print/stl/turret_spacer.stl",
       "exports/print/stl/talon_front.stl",
       "exports/print/stl/talon_rear.stl",
+      "exports/print/stl/chin_bar.stl",
       "exports/print/stl/sbc_tray.stl",
       "exports/print/stl/sbc_tray_zero.stl",
+      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/camera_mount_19.stl",
       "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/cap_saddle.stl",
       "exports/print/stl/crown.stl",
       "exports/print/stl/arm_guard.stl",
       "exports/print/stl/battery_pad.stl",
@@ -133,9 +136,9 @@
     }
   ],
   "verified": {
-    "checks": "85/85 frame checks, 18/18 printed parts",
-    "tests": 30,
-    "date": "2026-12-18"
+    "checks": "85/85 frame checks, 21/21 printed parts, 37/37 dressed-quad checks",
+    "tests": 39,
+    "date": "2026-12-25"
   },
   "tags": [
     "7-inch",

@@ -7,8 +7,8 @@ A cargo quad is sized from the load outwards:
   - the body's widest point (the bulge of its barrel sides, 84.3 mm out) and the 7 inch
     propellers fix the motor circle at 177 mm: 2.5 mm between a blade tip and the hull;
   - the arm is the one already sized for Raptor (8 mm, 20 mm wide at the sandwich, 12 mm at the
-    motor, 72 mm of free length), so the floor reaches out along each arm in a finger to hold
-    the first 83 mm of it. See the README, "Calculation", for the finite-element figures.
+    motor, 68 mm of free length), so the floor reaches out along each arm in a finger to hold
+    the first 87 mm of it. See the README, "Calculation", for the finite-element figures.
 """
 
 from math import asin, cos, degrees, radians, sin, sqrt
@@ -28,8 +28,10 @@ T_TOP = 2.0
 STANDOFF_H = 35.0  # all fourteen standoffs are the same
 
 # --- arm ----------------------------------------------------------------------------------------
-ARM_BOLT_U = (16.0, 75.0)
-LEG_BOLT_U = 63.0  # a third bolt through every arm: with the outer one it carries a landing leg
+ARM_BOLT_U = (16.0, 79.0)
+# a third bolt through every arm: with the outer one it carries a landing leg. It stands just outside the
+# hull, so a driver reaches it from above
+LEG_BOLT_U = 67.0
 LEG_R = 8.0  # the fingers of the floor are 16 mm wide
 PAD_R = 18.5
 MOTOR_PATTERN = 19.0  # 19 x 19 M3: 28xx motors
@@ -39,7 +41,7 @@ ROOT_U = -45.0
 ROOT_W = 11.0  # inside the sandwich the arm is only a core
 EDGE_W = 20.0  # widest: where the sandwich lets go of the arm
 NECK_W = 12.0
-EDGE_U = ARM_BOLT_U[1] + LEG_R  # 83: station where the fingers end
+EDGE_U = ARM_BOLT_U[1] + LEG_R  # 87: station where the fingers end
 TIP_MASS = 62.0  # g: a 2806.5 / 2807 motor, a 7 inch prop, screws
 
 # --- body ----------------------------------------------------------------------------------------

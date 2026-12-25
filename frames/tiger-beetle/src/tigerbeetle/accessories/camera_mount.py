@@ -17,14 +17,17 @@ from stinger.accessories.kit import (
     mirror_x,
     poly,
     prism_x,
+    screw_port,
 )
 from stinger.checks import overlap
+from stinger.joints import camera_screws
 
 from tigerbeetle import equipment as E
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
 
 CHEEK_T = 2.6
+PORT_D = 4.8  # through the front of each sleeve: the camera's side screw and its driver pass here
 FLOOR_T = 1.6
 Z0 = M.Z_CAMERA + M.T_PLATE
 TOP = M.Z_TOP - 0.2
@@ -53,6 +56,8 @@ def build() -> list[Accessory]:
     part = right + mirror_x(right) + floor
     for x in (sx, -sx):
         part -= cylinder(x, sy, Z0 - 1, TOP + 1, SLEEVE_BORE)
+    port = prism_x(screw_port((py, pz), PORT_D), x_out + 0.01, sx + SLEEVE_OD)
+    part -= port + mirror_x(port)
     swept = overlap(part, E.camera_sweep(cam, grow=0.0))
     gap = sx - SLEEVE_BORE / 2 - x_in
     own = [
@@ -69,7 +74,12 @@ def build() -> list[Accessory]:
             ceilings=8.0,
             overhang=14.0,
             color="accent",
-            hardware="2x M2x5 (the camera's own side screws)",
-            notes="Sleeves over the front standoffs before the top plate goes on; set the tilt, tighten the screws.",
+            camera=cam,
+            joints=camera_screws("camera_mount", (px, py, pz), x_out, CHEEK_T + FIT),
+            notes=(
+                "Hang the camera in the mount first: its two side screws go in through the ports in the sleeves, which "
+                "the standoffs fill afterwards. Set the tilt, tighten the screws, then slide the sleeves over the "
+                "front standoffs before the top plate goes on."
+            ),
         )
     ]

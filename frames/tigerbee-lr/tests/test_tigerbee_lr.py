@@ -3,9 +3,11 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
+from stinger import dressed, structure, tiger
+from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
-from stinger import structure, tiger
+from stinger.accessories import gps_mast
 from stinger.export import accessory_clashes
 
 import tigerbee_lr as tigerbee
@@ -67,3 +69,26 @@ def test_installed_accessories_do_not_overlap():
 def test_long_range_gear():
     names = {a.name for a in A.build_all()}
     assert {"gps_mast", "antenna_clip", "tail_mount"} <= names
+
+
+def test_every_check_of_the_dressed_quad_passes():
+    """Joints, screws, drivers, arm removal, the front line and the power parts, with everything fitted."""
+    failed = [row for row in dressed.checks() if not row[1]]
+    assert not failed, failed
+
+
+def test_the_gps_mast_is_as_tall_as_it_has_to_be():
+    """The mast this one replaced ended 40 mm above the top plate, below the top of the pack."""
+    assert dressed.sky_mask(dressed.gps()) <= 15.0
+    y, z = dressed.gps()
+    assert dressed.sky_mask((y, z - 20.0)) > 15.0
+
+
+def test_the_mast_checks_can_fail():
+    acc = next(a for a in A.build_all() if a.name == "gps_mast")
+    y, z = acc.gps
+    assert gps_mast.module_row(acc.part, y, z, gps_mast.GPS)[1]
+    assert not gps_mast.module_row(acc.part, y, z, (28.0, 28.0, 8.0))[1]
+    rear = E.BATTERY_Y - E.BATTERY_SIZE[1] / 2
+    rows = {r[0]: r for r in gps_mast.mast_checks(acc.part, rear - 2.0)}
+    assert not rows["a pack strapped 5 mm aft still clears it"][1]

@@ -42,7 +42,9 @@ class Style:
     nose_sag: float = 2.2  # how deep the dip between an ear and the bump is
     windows_bottom: tuple = ()  # rounded polygons cut from the lower skin (under the bays)
     deck_windows: tuple = ()  # and from the deck
-    prong: XY = (13.2, 75.5)  # tip of the top plate's camera fork
+    prong: XY = (14.2, 84.0)  # tip of the top plate's camera fork
+    prong_r: float = 3.4
+    prong_sag: float = 0.0  # prongs wider apart than the front standoffs: the depth of the hollow edge behind them
     fork: tuple[XY, float] = ((0.0, 58.0), 9.4)
     top_tail_notch: tuple[XY, float] = ((0.0, -80.0), 8.0)
     chevron_rows: tuple[float, ...] = ()  # Y of each pair of slanted windows in the top plate
@@ -212,6 +214,13 @@ def chevron_pair(y: float) -> list:
     return [right, left]
 
 
+def _shoulder(b_f, f, prong) -> list:
+    """The plate's edge from the front stack standoff to the prong: round the front standoff, or past it."""
+    if STYLE.prong_sag > 0:
+        return [replace(b_f, link=scallop(b_f, prong, STYLE.prong_sag)), prong]
+    return [replace(b_f, link=scallop(b_f, f, 2.5)), f, prong]
+
+
 @lru_cache(maxsize=1)
 def top_plate() -> Sheet:
     s, r = STYLE, P.LOBE_R
@@ -220,9 +229,7 @@ def top_plate() -> Sheet:
     right = [
         replace(lobe(P.R, r), link=scallop(lobe(P.R, r), lobe(b_r, r), 2.5)),
         replace(lobe(b_r, r), link=waist),
-        replace(lobe(b_f, r), link=scallop(lobe(b_f, r), lobe(P.F, r), 2.5)),
-        lobe(P.F, r),
-        lobe(s.prong, 3.4),
+        *_shoulder(lobe(b_f, r), lobe(P.F, r), lobe(s.prong, s.prong_r)),
     ]
     outline = face(belt(mirrored(right, top=bite(*s.fork), bottom=bite(*s.top_tail_notch))))
     holes = [
@@ -304,35 +311,6 @@ def sheets() -> dict:
         "arm": arm,
         "core_nose": core_nose,
         "core_tail": core_tail,
-    }
-
-
-def bill_of_materials() -> dict:
-    floor = P.T_BOTTOM + P.T_ARM + P.T_MID
-    return {
-        "carbon": [{"part": n, "qty": m().count, "thickness_mm": m().thickness} for n, m in sheets().items()],
-        "standoffs": [
-            {
-                "item": f"M3 x {P.STACK_STANDOFF_H:g} mm round standoff, OD {P.STANDOFF_OD:g}",
-                "qty": 8,
-                "where": "all eight on the deck",
-            }
-        ],
-        "screws": [
-            {
-                "item": "M3 x 30 (with the stack) + M3 nut",
-                "qty": 4,
-                "where": f"stack bolts through the {floor:g} mm floor",
-            },
-            {
-                "item": "M3 x 18 button head",
-                "qty": 8,
-                "where": "inner arm bolts and nose/tail bolts, from below into the standoffs",
-            },
-            {"item": f"M3 x {floor + 5:.0f} button head + nyloc", "qty": 4, "where": "outer arm bolts"},
-            {"item": "M3 x 8 button head", "qty": 8, "where": "top plate into the standoffs"},
-            {"item": f"M3 x {P.T_ARM + 4:.0f}", "qty": 16, "where": "motors: check your motor's thread depth"},
-        ],
     }
 
 

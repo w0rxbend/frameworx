@@ -44,13 +44,14 @@ LUG_U = 96.0  # brace lug
 TIP_MASS = 62.0  # g: a 2806.5 / 2807 motor, a 7 inch prop, screws
 
 # --- body hard points (right-hand side) -----------------------------------------------------------
-F = (15.5, 112.0)  # front standoffs: the FPV camera hangs between them
+F = (15.5, 109.0)  # front standoffs: the FPV camera hangs between them
 NOSE = (29.5, 108.0)  # nose-corner standoffs: front talons, front of the side panels
 MID = (33.0, 62.0)  # one pair ahead of the stack and one behind it (mirrored in Y)
 R = (32.0, -128.0)  # tail standoffs: rear talons, rear of the side panels
 A1 = (15.5, 94.0)  # accessory holes (action-camera mount)
-NOSE_BOLT = (0.0, 116.0)  # third bolt of the turret bracket
-VTX_Y = 52.0
+NOSE_BOLT = (0.0, 113.0)  # third bolt of the turret bracket
+VTX_Y = 59.5
+CAP_Y = 32.0  # the capacitor lies across the bay between the ESC and the VTX
 
 
 def arm_width(u: float, neck_u: float) -> float:

@@ -10,7 +10,7 @@ Radxa, and a turret under the nose where a servo tilts a second camera from the 
 It runs on the [Stinger engine](../stinger/) with its own dimensions.
 
 > [!IMPORTANT]
-> **Status: a CAD model.** The geometry is checked automatically (85 frame checks and 30 tests), and the arm is
+> **Status: a CAD model.** The geometry is checked automatically (85 frame checks, 37 on the dressed quad and 39 tests), and the arm is
 > calculated with a beam model and with finite elements. The frame has not been cut, printed or flown. The strength
 > figures are comparisons, not datasheet values (see [What is verified and what is not](#what-is-verified-and-what-is-not)).
 
@@ -28,11 +28,11 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Arms | **8 mm**, 20 mm wide where they leave the sandwich, 12 mm at the motor; a 3 mm brace from front arm to rear arm |
 | Floor | two skins (2 + 1.5 mm) with the arms and 8 mm inserts between them |
 | Standoffs | **14 identical** M3x35 |
-| Carbon | 8 distinct parts, **316 g** (a heavy frame, on purpose: see section 4) |
-| Prints | 18 kinds of parts: TPU about 122 g, PETG (the turret) about 17 g |
-| Turret | one axis, **+15 to -90 degrees**, direct drive from a 9 g servo |
+| Carbon | 8 distinct parts, **318 g**, plus 19.5 g of standoffs (heavy: see section 4 and [what is still open](#what-is-verified-and-what-is-not)) |
+| Prints | 21 kinds of parts: TPU about 145 g, PETG (the turret and the nut keeper) about 21 g |
+| Turret | one axis, **+15 to -90 degrees**, direct drive from a 9 g servo, behind a TPU chin bar |
 | Companion computer | 85 x 56 mm boards (Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or a Zero-size board (65 x 30 mm) |
-| Checks | 85/85 frame checks, every accessory passes its own, no clashes |
+| Checks | 85/85 frame checks, 37/37 on the dressed quad (joints, screws, crash line, power parts), every accessory passes its own, no clashes |
 
 ## 1. What was asked for, and what came out
 
@@ -41,10 +41,10 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Rounded | the body is a rectangle with R12 corners, the top plate has concave sides, and the carbon has no sharp corner anywhere (the smallest radius is 1 mm) |
 | Lots of room for the FC and a Radxa / Raspberry Pi | a 98 x 59 x 35 mm rear bay just for the computer, the stack separately in the centre. 12.1 mm stays free above the board for a fan or a HAT |
 | Lots of room for the camera and a servo | the computer-vision camera hangs **under the nose** instead of being squeezed into the body: there nothing stops it from moving or from seeing |
-| Tilt the camera down | a turret: from +15 degrees above the horizon to -90. At the bottom of its travel the lens looks past the front edge of the frame |
+| Tilt the camera down | a turret: from +15 degrees above the horizon to -90. It hangs low enough for a 76 degree view to miss the frame all the way down |
 | 7 inches | a 328 mm wheelbase, 74 mm between blade tips across and 32 mm along |
 | Elegant, aggressive lines | panels with raked "horns" at the front and "fins" at the rear, an arrow tail, arms and braces that close into one triangle |
-| Graffiti | "paint drips": slots running down from the top edge of the panels (they are the vents too); the tag **RAPTOR** sunk into the rear panels; a crown in the top plate and a crown-shaped antenna holder on the tail; an acid-green accent |
+| Graffiti | "paint drips": slots running down from the top edge of the panels (they are the vents too); the tag **RAPTOR** sunk into the rear panels; a crown in the top plate and a spiked crown on the tail for the antennas; an acid-green accent |
 | Brutal, monstrous, solid | 8 mm arms, 14 standoffs, four 45 mm talon legs, "fangs" in the motor pads, claw marks in the braces |
 
 From the four photo references:
@@ -63,19 +63,20 @@ The origin is the centre of the stack. +Y is the nose.
 
 | Bay | Where (Y, mm) | What goes in it |
 |---|---|---|
-| Nose | +30 to +125 | a 19 or 22 mm FPV camera between the front standoffs; an analog VTX, 20 x 20 or 30.5 x 30.5; about 37 mm of free deck between them (receiver, BEC); a window in the deck for the camera ribbon and the servo lead |
+| Nose | +30 to +125 | a 19 or 22 mm FPV camera between the front standoffs; an analog VTX, 20 x 20 or 30.5 x 30.5; about 31 mm of free deck between them (receiver, BEC); a 12.5 x 30 mm capacitor across the deck between the VTX and the ESC; a window in the deck for the camera ribbon and the servo lead |
 | Centre | -25 to +25 | the 30.5 x 30.5 stack (SpeedyBee F405 + 4-in-1 ESC). Open at the sides: the motor wires come in here, and the flight controller's USB is reached here |
 | Rear | -128 to -30 | the computer on a TPU tray. USB and Ethernet towards the tail, the SD card towards the stack |
-| Top | -70 to +70 | a battery up to 46 x 140 mm (6S 3000-4000 mAh, or a 6S2P 21700 pack), an action camera ahead of it, GPS and antennas behind it |
-| Under the nose | +97 to +136 | the turret with its servo and camera |
+| Top | -70 to +70 | a battery up to 46 x 140 mm (6S 3000-4000 mAh, or a 6S2P 21700 pack), an action camera ahead of it; behind it the crown: a GPS on a 40 mm mast, the XT60 socket, the antennas |
+| Under the nose | +86 to +125 | the turret with its servo and camera |
+| Round the nose | to +131 | the chin bar |
 
 Heights (Z = 0 is the underside of the bottom skin):
 
 | Level | Z, mm |
 |---|---|
 | Talons on the ground | -45 |
-| Lowest point of the turret (looking down) | -36.5 |
-| Turret tilt axis | -21.5 |
+| Lowest point of the turret (at 59 degrees down) | -39.4 |
+| Turret tilt axis | -22.5 |
 | Bottom skin / arms / deck | 0 to 2 / 2 to 10 / 10 to 11.5 |
 | Bays | 11.5 to 46.5 |
 | Blades (band, flex included) | 28 to 44 |
@@ -84,6 +85,7 @@ Heights (Z = 0 is the underside of the bottom skin):
 Worth knowing about the computer:
 
 - The board stands on four TPU posts, 5 mm above the deck. There is a window in the deck under it for air.
+- The battery lead runs over it to the tail, under the top plate. That is why the bays keep their 35 mm.
 - **Power it through the GPIO** (5 V from a BEC). The USB-C and HDMI on a Raspberry Pi face left and are covered by the
   left rear panel; the panel comes off without tools.
 - 100 x 72 mm boards (ROCK 5B, Orange Pi 5 Plus, Jetson carriers) **do not fit**: there are 61 mm between the mid
@@ -100,9 +102,16 @@ Three rigid PETG parts (not TPU: a camera on a soft mount cannot be calibrated):
 
 | Part | What it does |
 |---|---|
-| **Bracket** | bolts under the nose with three M3 bolts: two are the bolts that already hold the front standoffs, the third takes a nut on the deck. The left wall holds the servo, the right cheek the pivot |
+| **Bracket** | bolts under the nose with three M3 bolts: two are the bolts that already hold the front standoffs, the third takes a nyloc on the deck. The left wall holds the servo, the right cheek the pivot |
 | **Cradle** | holds a 25 x 24 mm camera board on four M2 posts. Its left wall slides onto the servo horn, its right wall onto an M3 screw in the cheek |
 | **Spacer** | a C-shaped washer on the pivot screw. It takes up the 2 mm of play needed to slide the cradle onto the horn, so it goes on last |
+
+**In a nose-in crash the camera comes last.** The turret used to stand ahead of everything else. Its axis has moved 12 mm
+back, and a TPU `chin_bar` now wraps the nose of the floor: it stands 5.7 mm ahead of the vision camera's lens at the
+worst tilt, leans on the edge of the carbon, and stays out of the picture. Above, the top plate's fork reaches ahead of
+the FPV camera. Its tips are in the picture of a wide lens: at 30 degrees of tilt they stand 46.3 degrees off the FPV
+camera's axis (the props 60.1), so a camera that sees more than about 93 degrees across has them in view. They stood at
+32.9 until they were set 14 mm further apart.
 
 What the code checks (`raptor check`):
 
@@ -110,7 +119,8 @@ What the code checks (`raptor check`):
   gap to the bracket is 2.2 mm.
 - In a 76 degree (diagonal) field of view there is **no part of the quad** at 0, -45 and -90 degrees: no talons, no
   arms, no motors.
-- The turret is always at least 8.5 mm above the talons.
+- The turret is always at least 5.6 mm above the ground the talons stand on. (An earlier version of this page said 8.5 mm:
+  the check looked only at the end of the travel, and the camera hangs lowest on the way there.)
 
 Limits to know about up front:
 
@@ -123,7 +133,7 @@ Limits to know about up front:
 - The camera sits 11.5 mm right of the frame's centre line, because the servo lies to its left. For calibration that is
   simply a known constant.
 - Assembly order: bracket, servo, horn, cradle, pivot screw, spacer. The servo covers the bracket's left bolt, so the
-  bracket goes on first.
+  bracket goes on first. The chin bar hooks round the nose before the front talons, whose bolts hold it.
 
 ## 4. Calculation: the arm
 
@@ -195,20 +205,36 @@ the smallest radius 1 mm (a 2 mm router bit).
 
 ### Hardware
 
+For the quad with every part of the assembly fitted. The code works the lengths out from the joints it checks.
+
 | What | Qty | Where |
 |---|---|---|
-| M3x35 standoff, round, 5 mm | 14 | all on the deck |
-| M3x35 + nut | 4 | stack bolts through the 11.5 mm floor |
-| M3x16 button head | 8 | inner arm bolts (4) and mid standoffs (4) |
-| M3x18 | 4 | nose and tail standoffs, through the talon |
-| M3x20 | 3 | turret bracket (the third with a nyloc) |
-| M3x16 + nyloc | 8 | outer arm bolts (4), braces (4) |
-| M3x8 | 14 | top plate |
-| M3x12 | 16 | motors: the arm is 8 mm, which leaves 4 mm of thread in the motor; **check your motor's thread depth** |
+| M3 x 35 mm round standoff, OD 5 | 14 | front, stack front, stack rear, rear, nose, mid front, mid rear |
+| M3 x 35 button head + M3 nut | 4 | stack bolts: through the 11.5 mm floor, nut on the deck in the nut keeper, then the stack |
+| M3 x 20 button head | 4 | front standoffs, from below through the turret bracket, before the servo goes in; nose standoffs, from below through the front talons and the chin bar, before the turret's servo goes in |
+| M3 x 20 button head + nyloc | 1 | turret bracket, nut on the deck |
+| M3 x 18 button head | 6 | inner arm bolts, from below into the stack standoffs; tail standoffs, from below through the rear talons |
+| M3 x 16 button head | 4 | mid front standoffs, from below; mid rear standoffs, from below |
+| M3 x 16 button head + nyloc | 8 | outer arm bolts, from below, nut on the deck; braces to the arm lugs |
+| M3 x 10 button head | 4 | tail part and top plate into the rear standoffs; action-camera mount, front, into the standoffs |
+| M3 x 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
+| M3 x 8 button head | 10 | top plate into the standoffs |
+| M3 x 8 button head + nyloc | 2 | companion-computer tray, nut under the deck |
+| M3 x 12 | 16 | motors, 19 x 19 mm: check your motor's thread depth |
+| M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
+| 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 | M3x10 | 1 | turret pivot |
-| M3x6 + nut | 2 | computer tray |
 | M2.5x6 self-tapping | 4 | computer board |
 | M2x5 self-tapping | 4 | camera board |
+
+**Changing an arm.** Any of the four: undo the arm's two bolts and its brace bolt, slacken the four stack bolts half a turn from below (they
+clamp the arm roots too, through open slots) and slide the arm out. The stack stays in place: the flat `nut_keeper` ring
+holds its nuts, which are under the ESC.
+
+**Not done: a core round the stack bolts.** The four stack bolts still clamp the arm roots, so they have to be slackened for
+an arm change. The way out is a core as thick as the arms round those four bolts, with each arm ending on a shallow V
+about 9 mm out from the centre and held by its own bolts only. That redraws the floor and the arms and
+needs their analysis again; it has not been started.
 
 ### What it is sized for
 
@@ -224,22 +250,25 @@ weighed).
 | `panel_front_left`: side panel, front left | TPU 95A | 1 | 9.8 | 13 x 109 x 35 |
 | `panel_rear_right`: side panel, rear right | TPU 95A | 1 | 11.2 | 13 x 129 x 35 |
 | `panel_rear_left`: side panel, rear left | TPU 95A | 1 | 11.2 | 13 x 129 x 35 |
-| `turret_bracket`: turret bracket | PETG | 1 | 11.4 | 57 x 36 x 28 |
+| `turret_bracket`: turret bracket | PETG | 1 | 12.1 | 57 x 39 x 29 |
 | `turret_cradle`: turret camera cradle | PETG | 1 | 5.5 | 34 x 27 x 18 |
 | `turret_spacer`: turret pivot spacer | PETG | 1 | 0.1 | 7 x 9 x 2 |
-| `talon_front`: talon (front leg) | TPU 95A | 2 | 6.5 | 28 x 51 x 12 |
+| `talon_front`: talon (front leg) | TPU 95A | 2 | 6.3 | 28 x 51 x 12 |
 | `talon_rear`: talon (rear leg) | TPU 95A | 2 | 6.3 | 26 x 51 x 12 |
+| `chin_bar`: chin bar | TPU 95A | 1 | 8.5 | 80 x 29 x 13 |
 | `sbc_tray`: companion-computer tray, 58 x 49 mm boards | TPU 95A | 1 | 4.4 | 56 x 67 x 5 |
 | `sbc_tray_zero`: companion-computer tray, 58 x 23 mm boards *(variant)* | TPU 95A | 1 | 6.2 | 52 x 67 x 5 |
+| `nut_keeper`: stack-nut keeper | PETG | 1 | 2.9 | 42 x 42 x 2 |
 | `camera_mount_19`: camera mount, micro 19 mm | TPU 95A | 1 | 5.7 | 40 x 18 x 27 |
 | `camera_mount_22`: camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 5.1 | 40 x 18 x 27 |
-| `crown`: crown (GPS tray and antenna holder) | TPU 95A | 1 | 5.7 | 74 x 32 x 19 |
+| `cap_saddle`: capacitor saddle (12.5 x 30 mm can) | TPU 95A | 1 | 2.2 | 34 x 17 x 7 |
+| `crown`: crown (GPS mast, XT60 socket and antenna holder) | TPU 95A | 1 | 19.3 | 74 x 45 x 40 |
 | `arm_guard`: arm guard | TPU 95A | 4 | 4.3 | 39 x 41 x 11 |
 | `battery_pad`: battery pad | TPU 95A | 1 | 10.0 | 46 x 140 x 3 |
 | `wire_clip`: motor-wire clip | TPU 95A | 4 | 0.6 | 21 x 21 x 6 |
-| `gopro_mount`: action-camera mount (GoPro prongs) | TPU 95A | 1 | 9.1 | 42 x 29 x 23 |
+| `gopro_mount`: action-camera mount (GoPro prongs) | TPU 95A | 1 | 8.5 | 42 x 26 x 23 |
 
-TPU 95A, 0.4 mm nozzle; the turret is PETG or ASA, 4 perimeters. Every part rests on the bed on a flat face and prints
+TPU 95A, 0.4 mm nozzle; the turret is PETG or ASA, 4 perimeters; the nut keeper is PETG, solid. Every part rests on the bed on a flat face and prints
 without supports, and the code checks that too (the overhang area is measured on the mesh). The talons are springs:
 4 perimeters and 40 % infill or more.
 
@@ -279,8 +308,43 @@ passes through all of its layers; the standoffs stand on carbon; the body and ev
 the prop discs; both FPV cameras clear their whole tilt range; the turret clears its whole travel; carbon webs are at
 least 2 mm; prints need no supports and have no walls under 0.9 mm.
 
+With the kit and its screws in place: each joint has its thread, its length and a path for the driver; no plastic is in
+the clamp of an arm bolt; no two screws share a place; each of the four arms slides out; a 24 x 22 x 15 mm box round the
+battery's plug is clear, with 4.2 mm more to the crown; the FPV lens stays 5.6 mm (19 mm camera) or
+3.1 mm (22 mm) behind the line from the floor to the fork, 3 mm being the least allowed; the chin bar meets a wall before
+the vision camera; the GPS looks over the pack, which hides 9 degrees of sky (15 allowed).
+
+These screws are **not** in the model, only in the parts list: the turret's servo screws and its M3 x 10 pivot, the four
+M2 x 5 of the vision camera's board, the four M2.5 x 6 of the computer, the VTX's screws, the action camera's thumbscrew
+and the SMA nut.
+
+**Checks that changed:**
+
+| Check | Before | Now | Why |
+|---|---|---|---|
+| bridges in the crown | 23 mm2 allowed | 24 mm2 allowed (23 measured) | the exit of the GPS lead at the foot of the hollow mast; short, but print one before you rely on it |
+| the crown's "GPS pocket" | a line of text that could not fail | the drawn module fits the pocket and at least 20 % of its underside is carried | the old row measured nothing |
+| the crown "sits behind the battery" | its front edge against the pack | the pack may slide 5 mm aft and still clears it; it hides at most 15 degrees of sky; the mast does not sway | the old tray passed while it lay in the pack's shadow |
+| room for a hand round the plug | only the battery was tested, and it passed with 638 mm3 of the crown in the box | every carbon and printed part and the battery | the tray moved 10 mm forward to clear it |
+
+The tests move the crown back, shorten the mast, offer a module that does not fit, and expect each of these to fail. The
+rules that changed with the engine are in [Stinger's README](../stinger/README.md#checks-that-changed).
+
+**Still open: this is a heavy, tall seven.** 318.3 g of carbon and 19.5 g of standoffs, and a bay 35 mm high along the
+whole length. The height is there for the computer: its board and plugs, and the battery lead over them with the 8 mm
+the check wants, need about 31 mm at the least. The mass is the 8 mm arms (sized by their frequency), a floor 74 x 283 mm
+and 14 standoffs, of which six more than the stack and the camera need carry the panels, the talons and the turret.
+Lighter plates, a lower nose and fewer standoffs have not been tried; that is a redesign with its own analysis.
+
 **Not verified:**
 
+- Torque, thread-lock and creep in the real joints: they are checked as geometry only. The talons' bolts still press on
+  TPU: they hold standoffs, not arms, but check them after the first flights.
+- A thin pole can still pass between the fork's prongs, 33 mm apart, or under the chin bar into the turret.
+- The camera fork in a crash: one prong carries 281 N up or down and 2256 N sideways at its tip, a static bending
+  estimate for the carbon alone. A crash is an impact, and that has not been calculated. TPU caps for the tips were
+  dropped: they are wider than the carbon, fill more of the picture and need a fixing of their own.
+- How hard the battery plug can be pulled: the XT60 is held by its pocket, a zip tie and CA glue. Print one and pull on it.
 - Nothing has been built. The TPU fits (the rings on the standoffs, the talons) follow rules that work for TPU 95A, but
   nobody has measured them on this frame.
 - The SG90 servo, the Raspberry Pi and the camera are modelled from their typical drawings. **Servos of this class

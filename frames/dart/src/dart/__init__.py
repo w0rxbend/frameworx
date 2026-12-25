@@ -36,6 +36,7 @@ params.configure(
 )
 
 from stinger import accessories, checks, design, frame  # noqa: E402 - must follow configure()
+from stinger import equipment as E  # noqa: E402
 from stinger.accessories import camera_mount  # noqa: E402
 
 from dart import profiles  # noqa: E402
@@ -44,7 +45,6 @@ design.NAME = "Dart 5-inch"
 design.SLUG = "dart"
 design.DOCUMENT = "Dart-5inch"
 design.MASS_LIMIT = 140.0  # 6 mm arms and a double floor: heavier than Stinger by design
-design.BOM = profiles.bill_of_materials
 design.EXTRA_COLORS.update(
     accent=(0.10, 0.62, 0.86),  # one cool accent on the parts that take the hits
     tpu=(0.16, 0.17, 0.19),
@@ -61,18 +61,21 @@ checks.EXTRA_BOLTS.update(
     }
 )
 design.COLOR_OF.update(arm_guard="accent")
+E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, params.A1[1]), "y", tuple(params.pair(params.A1))
 camera_mount.FLOOR_T = 1.2  # the bay is 7 mm lower than Stinger's: a 22 mm camera needs the thinner cradle floor
 accessories.MODULES = (
     "dart.accessories.skirt",
+    "nut_keeper",
     "camera_mount",
+    "cap_saddle",
     "dart.accessories.nose_shoe",
     "arm_guard",
     "dart.accessories.tail",
-    "dart.accessories.foot",
+    "tiger_foot",
     "dart.accessories.pad",
     "dart.accessories.antenna_clip",
     "wire_clip",
     "gopro_mount",
-    "gps_mount",
+    "gps_mast",
     "xt60_mount",
 )

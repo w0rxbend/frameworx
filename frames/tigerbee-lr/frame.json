@@ -17,7 +17,7 @@
   "highlights": [
     "True X at 315 mm: flies the same in every direction",
     "8 mm arms in a sandwich floor: 1676 N vertical to 600 MPa, 365 Hz first mode (FEA)",
-    "GPS on a printed mast 40 mm above the deck, behind the battery",
+    "GPS on a printed mast 60 mm above the top plate, looking over the battery",
     "Battery bay up to 46 × 110 × 46 mm: 6S LiPo or 6S1P 21700 Li-ion",
     "Receiver T antenna on a rear arm, VTX antenna at the tail"
   ],
@@ -30,10 +30,10 @@
     "Standoffs": "8 × M3×30",
     "Motors": "2806.5 class",
     "Battery bay": "46 × 110 × 46 mm",
-    "GPS": "mast, 40 mm above the deck",
-    "Carbon": "244.2 g",
+    "GPS": "mast, 60 mm above the top plate",
+    "Carbon": "244.6 g",
     "Arm FEA": "1676 N vertical, 365 Hz",
-    "Printed kit": "18 parts, ≈ 84 g installed"
+    "Printed kit": "20 parts, ≈ 100 g installed"
   },
   "accent": "#FAC71A",
   "materials": [
@@ -41,7 +41,8 @@
     "Carbon fibre 8 mm arms and core rims",
     "TPU 95A printed kit",
     "Aluminium M3 standoffs, Ø5",
-    "Carbon or polycarbonate 1.5 mm panel inserts"
+    "Carbon or polycarbonate 1.5 mm panel inserts",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -74,7 +75,7 @@
     },
     {
       "file": "exports/renders/installed/gps_mast.png",
-      "caption": "The GPS mast: 40 mm of open sky above the deck"
+      "caption": "The GPS mast looks over the battery; the XT60 socket is at its foot"
     },
     {
       "file": "exports/renders/accessories.png",
@@ -98,10 +99,12 @@
       "exports/print/3mf/battery_pad.3mf",
       "exports/print/3mf/camera_mount_19.3mf",
       "exports/print/3mf/camera_mount_22.3mf",
+      "exports/print/3mf/cap_saddle.3mf",
       "exports/print/3mf/foot.3mf",
       "exports/print/3mf/gopro_mount.3mf",
       "exports/print/3mf/gps_mast.3mf",
       "exports/print/3mf/nose_shoe.3mf",
+      "exports/print/3mf/nut_keeper.3mf",
       "exports/print/3mf/panel_armor.3mf",
       "exports/print/3mf/panel_frame.3mf",
       "exports/print/3mf/panel_honeycomb.3mf",
@@ -133,9 +136,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 18/18 printed parts",
-    "tests": 26,
-    "date": "2026-12-18"
+    "checks": "59/59 frame checks, 20/20 printed parts, 25/25 dressed-quad checks",
+    "tests": 31,
+    "date": "2026-12-25"
   },
   "tags": [
     "long-range",

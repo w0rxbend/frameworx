@@ -555,7 +555,7 @@
    "title": "FPV camera mount, 19 mm",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 5.0,
+   "mass_g_each": 4.8,
    "print_size": [
     46.95,
     17.5,
@@ -563,12 +563,12 @@
    ],
    "in_assembly": true,
    "hardware": "2x M2x5 (the camera's own side screws)",
-   "notes": "Sleeves over the front standoffs before the top plate goes on; set the tilt, tighten the screws.",
+   "notes": "Hang the camera in the mount first: its two side screws go in through the ports in the sleeves, which the standoffs fill afterwards. Set the tilt, tighten the screws, then slide the sleeves over the front standoffs before the top plate goes on.",
    "checks": [
     [
      "one valid solid",
      true,
-     "1 solid(s), 4.11 cm3"
+     "1 solid(s), 3.93 cm3"
     ],
     [
      "does not cut into the frame",
@@ -579,6 +579,11 @@
      "clear of electronics, motors and prop discs",
      true,
      "clear"
+    ],
+    [
+     "fits the gear it holds",
+     true,
+     "no shared volume"
     ],
     [
      "rests on a flat face",
@@ -598,7 +603,7 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.0% of the surface, thinnest ray 1.60 mm"
+     "0.4% of the surface, thinnest ray 0.25 mm"
     ],
     [
      "camera swings 15-45 deg without touching the mount",
@@ -1029,7 +1034,7 @@
    "mass_g_each": 1.1,
    "print_size": [
     28.59,
-    27.02,
+    27.03,
     7.4
    ],
    "in_assembly": true,
@@ -1069,7 +1074,7 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.8% of the surface, thinnest ray 0.06 mm"
+     "1.1% of the surface, thinnest ray 0.14 mm"
     ],
     [
      "top lip clears the motor base",
@@ -1090,7 +1095,7 @@
    "qty": 1,
    "mass_g_each": 1.8,
    "print_size": [
-    52.04,
+    52.03,
     18.12,
     3.6
    ],
@@ -1116,7 +1121,7 @@
     [
      "rests on a flat face",
      true,
-     "701 mm2 on the bed"
+     "700 mm2 on the bed"
     ],
     [
      "fits a 180 mm bed",
@@ -1131,7 +1136,7 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.1% of the surface, thinnest ray 0.55 mm"
+     "0.1% of the surface, thinnest ray 0.81 mm"
     ],
     [
      "wall flush with the plate's top face",
@@ -1145,20 +1150,20 @@
    "title": "Foot",
    "material": "TPU 95A",
    "qty": 6,
-   "mass_g_each": 0.5,
+   "mass_g_each": 0.7,
    "print_size": [
-    12.0,
-    12.0,
-    5.0
+    14.0,
+    14.0,
+    6.0
    ],
    "in_assembly": true,
-   "hardware": "the bolts it covers, 3 mm longer",
-   "notes": "Under the inner root bolt of each arm and the two tail standoff bolts: the bolt head sinks into it.",
+   "hardware": "4x M3x18 + nyloc + steel washer, 9 mm x 0.8 (DIN 9021 M3) + aluminium spacer, OD 6 / ID 3.2 x 2 mm; 2x M3x10 + steel washer, 9 mm x 0.8 (DIN 9021 M3) + aluminium spacer, OD 6 / ID 3.2 x 2 mm",
+   "notes": "On the inner root bolt of each arm and on the two tail standoff bolts. Push the sleeve through the web, lay the washer on it, then run the bolt through both. Never fit a foot without its sleeve: the arm would be clamped through TPU and work loose.",
    "checks": [
     [
      "one valid solid",
      true,
-     "1 solid(s), 0.42 cm3"
+     "1 solid(s), 0.57 cm3"
     ],
     [
      "does not cut into the frame",
@@ -1173,12 +1178,12 @@
     [
      "rests on a flat face",
      true,
-     "104 mm2 on the bed"
+     "124 mm2 on the bed"
     ],
     [
      "fits a 180 mm bed",
      true,
-     "12.0 x 12.0 x 5.0 mm"
+     "14.0 x 14.0 x 6.0 mm"
     ],
     [
      "prints without supports",
@@ -1188,12 +1193,17 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.0% of the surface, thinnest ray 1.50 mm"
+     "0.0% of the surface, thinnest ray 1.73 mm"
     ],
     [
-     "TPU under each bolt head",
+     "the feet stand lower than the screw heads",
      true,
-     "2.0 mm"
+     "feet Z -6, heads Z -4.45"
+    ],
+    [
+     "wall round the washer",
+     true,
+     "1.6 mm at the ground, washer OD 9"
     ],
     [
      "feet",
@@ -1233,9 +1243,14 @@
      "clear"
     ],
     [
+     "fits the gear it holds",
+     true,
+     "no shared volume"
+    ],
+    [
      "rests on a flat face",
      true,
-     "3154 mm2 on the bed"
+     "3155 mm2 on the bed"
     ],
     [
      "fits a 180 mm bed",
@@ -1250,7 +1265,7 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.1% of the surface, thinnest ray 0.09 mm"
+     "0.0% of the surface, thinnest ray 1.48 mm"
     ],
     [
      "covers the battery footprint",
@@ -1276,7 +1291,7 @@
     23.0
    ],
    "in_assembly": true,
-   "hardware": "4x M3x12 + washer + nyloc (the plate's holes are 5.3 mm), M5 nut + thumbscrew",
+   "hardware": "4x M3x10 + nyloc + steel washer, 9 mm x 0.8 (DIN 9021 M3); M5 nut + thumbscrew",
    "notes": "",
    "checks": [
     [
@@ -1326,20 +1341,20 @@
    "title": "Crown (GPS tray and antenna holder)",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 4.8,
+   "mass_g_each": 5.3,
    "print_size": [
-    42.98,
+    56.54,
     32.6,
     18.82
    ],
    "in_assembly": true,
-   "hardware": "2x M3x12 (replace the two rear top-plate screws); the SMA socket's own nut",
+   "hardware": "2x M3x10 (in place of the two rear top-plate screws); the SMA socket's own nut",
    "notes": "GPS under the two lips; VTX pigtail through the tab; receiver antenna ends in the two tubes.",
    "checks": [
     [
      "one valid solid",
      true,
-     "1 solid(s), 3.94 cm3"
+     "1 solid(s), 4.39 cm3"
     ],
     [
      "does not cut into the frame",
@@ -1354,12 +1369,12 @@
     [
      "rests on a flat face",
      true,
-     "950 mm2 on the bed"
+     "1097 mm2 on the bed"
     ],
     [
      "fits a 180 mm bed",
      true,
-     "43.0 x 32.6 x 18.8 mm"
+     "56.5 x 32.6 x 18.8 mm"
     ],
     [
      "prints without supports",
@@ -1369,7 +1384,7 @@
     [
      "no walls under 0.9 mm",
      true,
-     "0.6% of the surface, thinnest ray 0.56 mm"
+     "0.5% of the surface, thinnest ray 0.80 mm"
     ],
     [
      "sits behind the battery",
@@ -1739,6 +1754,43 @@
     "frame mass as modelled",
     true,
     "165.1 g of carbon"
+   ]
+  ],
+  "joints": [
+   [
+    "joint camera_mount_right",
+    true,
+    "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+   ],
+   [
+    "joint camera_mount_left",
+    true,
+    "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+   ],
+   [
+    "joint foot_arm",
+    true,
+    "4 x M3 x 18 button head + nyloc, grip 11.8 mm, 6.2 mm past it"
+   ],
+   [
+    "joint foot_tail",
+    true,
+    "2 x M3 x 10 button head, grip 4.8 mm, 5.2 mm past it"
+   ],
+   [
+    "joint gopro_mount",
+    true,
+    "4 x M3 x 10 button head + nyloc, grip 4.8 mm, 5.2 mm past it"
+   ],
+   [
+    "joint crown",
+    true,
+    "2 x M3 x 10 button head, grip 5.0 mm, 5.0 mm past it"
+   ],
+   [
+    "no two of the 14 screws touch",
+    true,
+    "none"
    ]
   ],
   "clashes": []

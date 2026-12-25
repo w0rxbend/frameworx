@@ -38,8 +38,8 @@ for the printer in `exports/print/`, assemblies and the FreeCAD document in `exp
 | Front bay | 30.5 × 30.5 and 20 × 20 patterns on the camera plate (VTX), 19 mm camera |
 | Props | 7"; the closest pair of discs keeps 4.8 mm between them |
 | Carbon | **165 g** (plus 8.5 g of aluminium standoffs) |
-| Printed kit | 16 parts: 5 side-panel variants, bumpers, feet, camera mounts, GoPro, GPS, XT60; ≈ 54 g of print in the assembly |
-| Checks | 48 frame checks; each of the 16 printed parts checked on its own; no two installed parts overlap |
+| Printed kit | 16 parts: 5 side-panel variants, bumpers, feet, camera mounts, GoPro, GPS, XT60; ≈ 55 g of print in the assembly |
+| Checks | 48 frame checks and 7 on the kit's screws; each of the 16 printed parts checked on its own; no two installed parts overlap |
 
 ## 1. How it was rebuilt, and how accurately
 
@@ -137,6 +137,9 @@ A tracing gives shapes; a frame also needs decisions. Every one of them lives in
 - the narrowest carbon web is no thinner than 1.5 mm (the thinnest, 1.87 mm, is on the bottom plate);
 - the reconstruction is as faithful as section 1 says.
 
+The screws the printed feet take over are checked too: thread, length, the seat of the head, a path for the driver, and
+nothing printed in the clamp of a bolt that holds an arm.
+
 The printed parts go through the same mill as on every other frame in the repository: they do not cut
 into the frame, do not touch the electronics or the props, lie on the bed on a flat face, print without
 supports, have no walls thinner than 0.9 mm, and do not overlap each other once installed.
@@ -170,7 +173,7 @@ and insert are checked against each other (no overlap) and, together, against th
 
 | Part | Material | Qty | Mass, g | Size, mm | Hardware |
 |---|---|---|---|---|---|
-| `camera_mount` — FPV camera mount, 19 mm | TPU 95A | 1 | 5.0 | 47 × 18 × 25 | 2x M2x5 (the camera's own side screws) |
+| `camera_mount` — FPV camera mount, 19 mm | TPU 95A | 1 | 4.8 | 47 × 18 × 25 | 2x M2x5 (the camera's own side screws), through the ports in the sleeves |
 | `side_panel_right` — Side panel, right | TPU 95A | 1 | 3.7 | 12 × 74 × 25 | — |
 | `side_panel_left` — Side panel, left | TPU 95A | 1 | 3.7 | 12 × 74 × 25 | — |
 | `side_honeycomb` — Side panel, honeycomb *(variant)* | TPU 95A | 2 | 3.4 | 10 × 74 × 25 | — |
@@ -180,10 +183,10 @@ and insert are checked against each other (no overlap) and, together, against th
 | `side_insert_clear` — LED side panel, clear insert (CNC or laser) *(variant)* | Polycarbonate 1.5 mm | 2 | 1.5 | 18 × 55 × 2 | — |
 | `arm_guard` — Arm guard | TPU 95A | 4 | 1.1 | 29 × 27 × 7 | — |
 | `nose_bumper` — Nose bumper | TPU 95A | 1 | 1.8 | 52 × 18 × 4 | the two front-standoff bolts, 2 mm longer |
-| `foot` — Foot | TPU 95A | 6 | 0.5 | 12 × 12 × 5 | the bolts it covers, 3 mm longer |
+| `foot` — Foot | TPU 95A | 6 | 0.7 | 14 × 14 × 6 | on the four arm bolts M3×18 + nyloc, on the two tail standoffs M3×10; each with a 9 mm washer (DIN 9021) and an aluminium sleeve OD 6 / ID 3.2 × 2 mm |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 6.1 | 40 × 110 × 2 | — |
-| `gopro_mount` — Action-camera mount (GoPro prongs) | TPU 95A | 1 | 16.3 | 74 × 39 × 23 | 4x M3x12 + washer + nyloc (the plate's holes are 5.3 mm), M5 nut + thumbscrew |
-| `crown` — Crown (GPS tray and antenna holder) | TPU 95A | 1 | 4.8 | 43 × 33 × 19 | 2x M3x12 (replace the two rear top-plate screws); the SMA socket's own nut |
+| `gopro_mount` — Action-camera mount (GoPro prongs) | TPU 95A | 1 | 16.3 | 74 × 39 × 23 | 4x M3x10 + nyloc + a 9 mm washer under the plate (its holes are 5.3 mm); M5 nut + thumbscrew |
+| `crown` — Crown (GPS tray and antenna holder) | TPU 95A | 1 | 5.3 | 57 × 33 × 19 | 2x M3x10 (in place of the two rear top-plate screws); the SMA socket's own nut |
 | `xt60_holder` — XT60 holder | TPU 95A | 1 | 3.2 | 42 × 16 × 20 | a zip tie round the socket and the holder |
 | `wire_clip` — Motor-wire clip | TPU 95A | 4 | 0.5 | 17 × 19 × 6 | — |
 
@@ -209,14 +212,20 @@ polycarbonate on a CNC or a laser.
 
 ## 7. Assembly notes
 
-- **Hardware.** Standoffs: 6 × M3×25 and 2 × M3×32, Ø5. Root and stack bolts: M3 through the bottom
-  plate, the arm and the camera plate (2 + 5 + 2 = 9 mm), so M3×12 with a nut; the stack bolts are
-  M3×30 through the same layers.
+- **Hardware.** Standoffs: 6 × M3×25 and 2 × M3×32, Ø5. Root bolts: M3 through the bottom plate, the
+  arm and the camera plate (2 + 5 + 2 = 9 mm), so **M3×14 with a nyloc** (M3×12 only with a plain nut
+  and thread-lock: it ends 1 mm short of filling a nyloc). Where a foot goes on, M3×18 with a nyloc.
+  The stack bolts are M3×30 through the same layers.
+- **The camera first.** Its two M2 side screws go in through the round ports in the mount's sleeves, which the
+  standoffs fill afterwards. So hang the camera in the mount and set the tilt before the mount goes on.
 - **Before the top deck goes on.** Slide the camera mount's sleeves over the front standoffs and the
   XT60 holder over the two rear ones. The nose bumper goes under the nose of the camera plate, held by
   the two front-standoff bolts (2 mm longer); the feet go under the inner root bolt of each arm and
-  the two tail-standoff bolts (3 mm longer).
-- **On top.** The crown sits on the two rear top-plate screws (swap them for M3×12); the battery pad's
+  the two tail-standoff bolts.
+- **Feet, safely.** Push the 2 mm aluminium sleeve through the foot, lay the washer on it, then run the
+  bolt through both. The bolt must clamp metal on carbon. A foot on its bolt without the sleeve puts TPU
+  into the clamp of an arm: it creeps, the bolt goes slack and the arm rocks.
+- **On top.** The crown sits on the two rear top-plate screws (swap them for M3×10); the battery pad's
   openings line up with the deck's windows, so the strap threads through both.
 - **Last.** The side panels push on from outside, both rings opening inboard, and come off a finished
   quad. The arm guards stretch over the arm tips with the motors off (the left arms take the same
@@ -224,6 +233,29 @@ polycarbonate on a CNC or a laser.
 - **On the bench.** Props off until the quad is configured and you mean to fly. Treat the 6S pack with
   respect (balance-charge it, never leave it charging unattended, store it at storage voltage), and
   check your local rules before a seven-inch goes anywhere far.
+
+### Faults of the reconstructed frame, left as they are
+
+This is a measured model, so its carbon is not improved here. Worth knowing before you build or fly one:
+
+- **An arm does not come out with two bolts.** The stack bolt runs through the fork of the arm's root and
+  clamps it as well. To change an arm, slacken the four stack bolts too; their nuts are under the ESC, so
+  hold them with a drop of glue or a printed ring when you build the stack.
+- **The lens is the first thing to hit.** The 19 mm camera reaches about 14 mm ahead of the carbon and
+  11 mm ahead of the nose bumper. This is recorded, not fixed: the carbon is a measured one. Tilt it up, or fit a guard of your own. The newer frames in this style
+  reach ahead of the lens with the top plate's fork.
+- **The arms are 5 mm** and their strength was not calculated here.
+
+One of the kit's own checks changed for the same reason as the feet: "TPU under each bolt head, at least
+1.5 mm" asked for the fault. It is now "no polymer between the head and the carbon on an arm bolt", and a
+test takes the sleeve out and expects it to fail.
+
+The kit's other screws used to be text, and measuring them found two faults. The sleeves of the camera mount
+stood in the driver's way to the camera's side screws, and the crown's antenna tubes leaned over its two
+screws. The sleeves now have ports, and the tubes stand on pads ahead of the screws. Measured with a screw
+in place: the feet's, the camera's, the crown's and the action-camera mount's. Not measured: the frame's own
+bolts, which are checked only as holes that line up, the two longer bolts of the nose bumper, the VTX's
+screws, the thumbscrew and the SMA nut.
 
 ## 8. Rebuild it
 
@@ -255,7 +287,7 @@ the [Stinger engine](../stinger/) (the `stinger` package); the geometry is this 
 | Path | What |
 |---|---|
 | `exports/cnc/` | each carbon part as DXF (cut outline, mm), STEP and STL, plus DXFs of the two side-panel inserts |
-| `exports/print/stl`, `print/3mf`, `print/step` | each printed part, lying on its bed face |
+| `exports/print/stl`, `print/3mf`, `print/step` | each printed part, lying on its bed face; a test reads each STEP and STL back and expects one whole solid and a closed mesh (the earlier `nose_bumper.step` and `battery_pad.step` held no solid, and the `arm_guard` mesh had open edges) |
 | `exports/assembly/` | `tigerbeetle_frame` and `tigerbeetle_complete` as STEP and STL; `TigerBeetle-7inch.FCStd` |
 | `exports/renders/` | the quad from every side, the bare and the exploded frame, the cut sheet, the overlays on the scans, every part on its own (`parts/`) and in place (`installed/`) |
 | `exports/GALLERY.md` | every render on one page |

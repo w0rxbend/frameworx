@@ -22,13 +22,14 @@ design.EXTRA_COLORS.update(
 
 frame.SHEETS.update(profiles.SHEETS)
 accessories.MODULES = (
+    "nut_keeper",
     "hornet.accessories.head",
     "hornet.accessories.side_pod",
     "hornet.accessories.tail_fins",
     "hornet.accessories.claw",
     "hornet.accessories.stripe_pad",
     "gopro_mount",
-    "gps_mount",
+    "gps_mast",
     "xt60_mount",
     "cap_holder",
     "wire_clip",

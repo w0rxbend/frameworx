@@ -15,9 +15,9 @@
   "hero": "exports/renders/hero.png",
   "tagline": "The first frame, and the engine under eight others.",
   "highlights": [
-    "Wide-X 225 mm with 116 g of carbon, props up to 5.1\"",
-    "An arm comes out with two bolts, without touching the stack",
-    "Twelve kinds of TPU parts, every one printable without supports",
+    "Wide-X 225 mm with 126 g of carbon, props up to 5.1\"",
+    "Every joint is checked with its screw in: thread, length, driver, no plastic in an arm clamp",
+    "Thirteen kinds of printed parts, every one printable without supports",
     "Its code is the Stinger engine that eight more frames run on"
   ],
   "specs": {
@@ -29,16 +29,17 @@
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "5 mm x 4",
-    "Carbon": "116.1 g",
+    "Carbon": "125.5 g",
     "Standoffs": "8 x M3 (28 / 35 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "61 g TPU"
+    "Printed kit": "73 g TPU + 3 g PETG"
   },
   "accent": "#F7C21A",
   "materials": [
     "Carbon fibre plate, 2 / 2.5 / 5 mm",
     "TPU 95A printed kit",
-    "M3 aluminium standoffs, 5 mm round"
+    "M3 aluminium standoffs, 5 mm round",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -59,7 +60,7 @@
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: a 19 mm camera on its TPU mount, plus the nose bumper."
+      "caption": "The nose: a 19 mm camera behind the top plate's fork, plus the nose bumper."
     },
     {
       "file": "exports/renders/frame_exploded.png",
@@ -89,13 +90,14 @@
     "print": [
       "exports/print/stl/side_panel_right.stl",
       "exports/print/stl/side_panel_left.stl",
+      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/camera_mount_19.stl",
       "exports/print/stl/camera_mount_22.stl",
       "exports/print/stl/nose_bumper.stl",
       "exports/print/stl/arm_guard.stl",
       "exports/print/stl/tail_mount.stl",
       "exports/print/stl/gopro_mount.stl",
-      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/gps_mast.stl",
       "exports/print/stl/xt60_mount.stl",
       "exports/print/stl/battery_pad.stl",
       "exports/print/stl/cap_holder.stl",
@@ -112,9 +114,9 @@
   },
   "lineage": [],
   "verified": {
-    "checks": "56/56 frame checks, 14/14 printed parts",
-    "tests": 26,
-    "date": "2026-12-18"
+    "checks": "56/56 frame checks, 15/15 printed parts, 29/29 dressed-quad checks",
+    "tests": 63,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

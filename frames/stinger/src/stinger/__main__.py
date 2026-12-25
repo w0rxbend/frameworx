@@ -20,6 +20,7 @@ PACKAGE = "stinger"  # what `python -m` must start to rebuild this design; a sib
 def _check() -> bool:
     from stinger import accessories as A
     from stinger import checks as C
+    from stinger import dressed
     from stinger.export import accessory_clashes
 
     ok = C.report(C.frame_checks())
@@ -28,6 +29,7 @@ def _check() -> bool:
         ok &= C.report(rows)
     clashes = accessory_clashes()
     ok &= C.report([("no two installed accessories overlap", not clashes, str(clashes or "none"))])
+    ok &= C.report(dressed.checks())
     print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
     return ok
 

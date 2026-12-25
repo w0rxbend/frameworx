@@ -47,6 +47,8 @@ class Accessory:
     hardware: str = ""
     notes: str = ""
     holds: tuple[str, ...] = ()  # equipment this part is meant to touch
+    press: float = 0.5  # mm3 it may squeeze the equipment it holds by: more only where a press fit is meant
+    wears: dict = field(default_factory=dict)  # gear it carries in place of the standard one: name -> solid
     ceilings: float = 0.0  # mm2 of flat bridge the print is allowed (window tops and the like)
     overhang: float = 0.0  # mm2 of sloped overhang the print is allowed
     in_assembly: bool = True  # False for a variant that shares its place with another part
@@ -54,6 +56,10 @@ class Accessory:
     color: str = "tpu"  # colour key for renders and the FreeCAD document
     material: str = MATERIAL  # a rigid part (a camera turret) names its own
     checks: list[Row] = field(default_factory=list)
+    joints: tuple = ()  # the screws it brings or takes over (stinger.joints.Joint); they lead its hardware line
+    needs: tuple[str, ...] = ()  # printed parts of the assembly a variant is screwed to
+    camera: object = None  # the equipment.Camera a camera mount is made for
+    gps: tuple = ()  # (y, z) of the GPS antenna it carries: the module's middle and top
     module: str = ""
 
 
@@ -73,6 +79,14 @@ def prism_y(profile: Face, y0: float, y1: float) -> Part:
     return extrude(
         Plane(origin=(0, y1, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * profile, amount=y1 - y0, dir=(0, -1, 0)
     )
+
+
+def screw_port(at: XY, d: float) -> Face:
+    """A hole through a standing wall for a small screw and its driver: round, with a 50 degree roof, so that it
+    prints without support. `at` is (y, z) of the screw's axis."""
+    (y, z), r = at, d / 2
+    a, b = r * cos(radians(40.0)), r * sin(radians(40.0))
+    return disc(at, d) + poly([(y - a, z + b), (y + a, z + b), (y, z + r / sin(radians(40.0)))])
 
 
 def poly(points: list[XY], r: float = 0.0) -> Face:

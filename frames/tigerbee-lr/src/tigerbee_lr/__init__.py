@@ -46,7 +46,7 @@ params.configure(
 
 from stinger import accessories, checks, design, frame, tiger  # noqa: E402 - must follow configure()
 from stinger import equipment as E  # noqa: E402
-from stinger.accessories import arm_guard, camera_mount, tiger_antenna, wire_clip  # noqa: E402
+from stinger.accessories import arm_guard, camera_mount, gps_mast, tiger_antenna, wire_clip  # noqa: E402
 
 tiger.ARM = tiger.Arm(root_u=-45.0, root_w=12.0, edge_w=20.0, neck_w=12.0, diamond=(12.6, 6.0, 8.0), relief_d=6.4)
 params.ARM_WIDTH = tiger.arm_width
@@ -68,7 +68,7 @@ tiger.STYLE = tiger.Style(
         ((0.0, 36.0), (6.5, 47.0), (0.0, 58.0), (-6.5, 47.0)),
         ((-6.0, -62.0), (6.0, -62.0), (6.0, -50.0), (-6.0, -50.0)),
     ),
-    prong=(13.2, 90.0),
+    prong=(15.0, 98.0),
     fork=((0.0, 72.0), 9.4),
     top_tail_notch=((0.0, -98.0), 8.0),
     chevron_rows=(-72.0, -58.0, -44.0, -30.0, -16.0, -2.0, 12.0, 26.0, 40.0),
@@ -86,9 +86,14 @@ E.MOTOR_D, E.MOTOR_H = 34.5, 21.0
 E.PROP_T = 8.0
 E.BATTERY_SIZE = (46.0, 110.0, 46.0)  # 6S 3000-4000 mAh LiPo, or 6S1P 21700 Li-ion
 E.BATTERY_Y = -12.0
+E.CAP_D, E.CAP_L = 12.5, 30.0
+E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, params.A1[1] - 4.5), "y", tuple(params.pair(params.A1))
 camera_mount.FLOOR_T = 1.2
 arm_guard.MOTOR_BASE_D = 34.6
 wire_clip.U = 112.0
+gps_mast.GPS = (25.0, 25.0, 8.0)  # covers the common 18-25 mm modules (M8N/M10 class)
+gps_mast.HEIGHT = 60.0  # above the top of a 46 mm pack
+gps_mast.FORWARD = 0.0
 tiger_antenna.U = 88.0  # past the sandwich's edge (70 mm out)
 
 design.NAME = "Tigerbee 7-inch LR"
@@ -96,8 +101,11 @@ design.SLUG = "tigerbee_lr"
 design.DOCUMENT = "Tigerbee-7inch-LR"
 design.MASS_LIMIT = 270.0
 design.TIP_MASS = TIP_MASS
-design.BOM = tiger.bill_of_materials
-design.EQUIPMENT.update(gps="on a mast above the top plate's tail", receiver="T antenna on the rear right arm")
+design.GPS_MASK_LIMIT = 15.0
+design.EQUIPMENT.update(
+    gps="on a mast at the tail, above the top of the battery",
+    receiver="T antenna on the rear right arm",
+)
 design.EXTRA_COLORS.update(accent=(0.98, 0.78, 0.10), tpu=(0.12, 0.12, 0.13), aluminium=(0.15, 0.15, 0.16))
 frame.SHEETS.clear()
 frame.SHEETS.update(tiger.sheets())
@@ -108,11 +116,13 @@ checks.EXTRA_BOLTS.update(
         "rear_core": (params.pair(params.R), 3.0, [("core_tail", params.Z_ARM, params.Z_MID)]),
     }
 )
-design.COLOR_OF.update(arm_guard="accent")
+design.COLOR_OF.update(arm_guard="accent", gps_mast="accent")
 accessories.MODULES = (
     "tiger_skirt",
     "tiger_panels",
+    "nut_keeper",
     "camera_mount",
+    "cap_saddle",
     "tiger_nose",
     "arm_guard",
     "tiger_tail",
@@ -121,5 +131,5 @@ accessories.MODULES = (
     "tiger_antenna",
     "wire_clip",
     "gopro_mount",
-    "tigerbee_lr.accessories.gps_mast",
+    "gps_mast",
 )

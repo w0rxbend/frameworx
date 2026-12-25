@@ -13,12 +13,12 @@ from pathlib import Path
 
 import ezdxf
 import numpy as np
-from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step
+from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, import_step
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 
 from stinger import accessories as A
 from stinger import checks as C
-from stinger import design
+from stinger import design, dressed, fastening
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
@@ -85,6 +85,30 @@ def write_step(shape, path: Path) -> None:
     assert export_step(shape, path, unit=Unit.MM, timestamp=STEP_TIME), path
 
 
+def file_faults(part: Part, folder: Path, grid: float = 1e-4) -> list[str]:
+    """Write a part's STEP and STL, read both back, and say what was lost on the way.
+
+    The STEP must hold the same solid. The STL, with its corners snapped to `grid` as a slicer does, must have no
+    triangle that collapses and every edge shared by exactly two triangles.
+    """
+    step, stl = folder / "part.step", folder / "part.stl"
+    write_step(part, step)
+    write_stl(part, stl)
+    faults = []
+    back = import_step(step)
+    if len(back.solids()) != len(part.solids()) or abs(back.volume - part.volume) > 1e-3 * part.volume:
+        faults.append(f"STEP: {len(back.solids())} solids, {back.volume:.1f} of {part.volume:.1f} mm3")
+    rec = np.frombuffer(stl.read_bytes()[84:], dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("attr", "<u2")])
+    corners = np.rint(rec["v"].reshape(-1, 3).astype(float) / grid).astype(int)
+    ids = np.unique(corners, axis=0, return_inverse=True)[1].reshape(-1, 3)
+    flat = (ids == np.roll(ids, 1, axis=1)).any(axis=1)
+    edges = np.sort(np.concatenate([ids[~flat][:, k] for k in ([0, 1], [1, 2], [2, 0])]), axis=1)
+    open_edges = int((np.unique(edges, axis=0, return_counts=True)[1] != 2).sum())
+    if flat.any() or open_edges:
+        faults.append(f"STL: {int(flat.sum())} collapsed triangles, {open_edges} edges not shared by two")
+    return faults
+
+
 def write_dxf(sheet: F.Sheet, path: Path) -> None:
     # ezdxf stamps the time and two random GUIDs into every file, some when the document is
     # created and some when it is saved; fixed values keep a regenerated but unchanged part
@@ -112,9 +136,10 @@ def sheet_file(name: str) -> str:
 
 
 def bill_of_materials() -> dict:
-    if design.BOM is not None:
-        return design.BOM()
-    thick = P.T_BOTTOM + P.T_ARM + P.T_MID  # the sandwich
+    """What to buy for the frame with its installed parts. The screws come from the joints that are checked."""
+    heights: dict[float, list[str]] = {}
+    for name, (_x, _y, _z, h) in P.STANDOFFS.items():
+        heights.setdefault(h, []).append(name.removeprefix("standoff_").rsplit("_", 1)[0])
     return {
         "carbon": [
             {
@@ -127,32 +152,13 @@ def bill_of_materials() -> dict:
         ],
         "standoffs": [
             {
-                "item": f"M3 x {P.STACK_STANDOFF_H:g} mm round standoff, OD {P.STANDOFF_OD:g}",
-                "qty": 4,
-                "where": "stack corners, on the mid plate",
-            },
-            {
-                "item": f"M3 x {P.BAY_STANDOFF_H:g} mm round standoff, OD {P.STANDOFF_OD:g}",
-                "qty": 4,
-                "where": "front and rear bay, on the bottom plate",
-            },
+                "item": f"M3 x {h:g} mm round standoff, OD {P.STANDOFF_OD:g}",
+                "qty": len(tags),
+                "where": ", ".join(t.replace("_", " ") for t in dict.fromkeys(tags)),
+            }
+            for h, tags in heights.items()
         ],
-        "screws": [
-            {
-                "item": "M3 x 30 (with the stack) + M3 nut",
-                "qty": 4,
-                "where": f"stack bolts: through the {thick:g} mm sandwich, nut on the deck, then the stack",
-            },
-            {"item": "M3 x 16 button head", "qty": 4, "where": "inner arm bolts, from below into the 28 mm standoffs"},
-            {"item": "M3 x 14 button head + nyloc", "qty": 4, "where": "outer arm bolts, nut on the mid plate"},
-            {
-                "item": "M3 x 8 button head",
-                "qty": 12,
-                "where": "bay standoffs from below (4) and all standoffs from above (8)",
-            },
-            {"item": "M3 x 12 button head + nyloc", "qty": 4, "where": "braces to the arm lugs"},
-            {"item": "M3 x 8", "qty": 16, "where": "motors (16 x 16 mm pattern)"},
-        ],
+        "screws": fastening.shopping_list(),
     }
 
 
@@ -252,6 +258,13 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
     clashes = accessory_clashes()
     manifest["accessory_clashes"] = clashes
     all_ok &= not clashes
+    rows = dressed.checks()
+    manifest["dressed_checks"] = [{"name": n, "passed": ok, "detail": d} for n, ok, d in rows]
+    all_ok &= all(r[1] for r in rows)
+    if (here := dressed.gps()) is not None:
+        manifest["gps_sky_hidden_by_battery_deg"] = round(dressed.sky_mask(here))
+    manifest["off_the_camera_axis_deg"] = {k: round(v, 1) for k, v in dressed.view_angles().items()}
+    manifest["prong_tip_load_n"] = {k: round(v) for k, v in dressed.prong_loads().items() if k != "length"}
     manifest["all_checks_passed"] = bool(all_ok)
 
     frame_parts = [deepcopy(p) for p in F.parts().values()]

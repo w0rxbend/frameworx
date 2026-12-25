@@ -8,6 +8,7 @@ the two keeps the frame's vibration out of the SD card.
 from stinger import checks as C
 from stinger import frame as F
 from stinger.accessories.kit import D_M3_FREE, Accessory, P, cylinder, poly, prism
+from stinger.joints import DOWN, Joint, seats
 
 from orb import payload, profiles
 
@@ -42,6 +43,20 @@ def _tray():
     return part
 
 
+def joint() -> Joint:
+    return Joint(
+        "sbc_tray",
+        seats(profiles.TRAY_SCREWS, Z0 + FLOOR_T),
+        FLOOR_T + P.T_MID,
+        "nut",
+        axis=DOWN,
+        first=("sbc_tray",),
+        covered_by=("battery", "sbc", "plate_top", "power_lead"),
+        bench=True,
+        where="companion-computer tray, nut under the deck",
+    )
+
+
 def build() -> list[Accessory]:
     board = payload.sbc()
     hits = {n: round(v, 2) for n, p in F.parts().items() if (v := C.overlap(board, p)) > C.EPS}
@@ -59,7 +74,8 @@ def build() -> list[Accessory]:
             _tray(),
             holds=("sbc",),
             checks=own,
-            hardware="2x M3x6 + nut (tray to the deck), 4x M2.5x6 self-tapping (board to the posts)",
+            joints=(joint(),),
+            hardware="4x M2.5x6 self-tapping (board to the posts)",
             notes="For Raspberry Pi Zero / Zero 2 W and Radxa Zero / Zero 3W / 3E (58 x 23 mm holes), across the bay.",
         )
     ]

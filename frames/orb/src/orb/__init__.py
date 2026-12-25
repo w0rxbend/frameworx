@@ -59,6 +59,19 @@ E.MOTOR_D, E.MOTOR_H = 34.5, 21.0  # 2806.5 / 2807
 E.PROP_T = 8.0
 E.BATTERY_SIZE = (46.0, 132.0, 46.0)  # 6S 3000-3300 mAh
 E.BATTERY_Y = 0.0
+E.PAD_T = 2.4  # thicker than a screw head: the two camera standoffs' screws are under the pack
+E.CAP_D, E.CAP_L = 12.5, 30.0
+E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (28.7, 49.4), "y", profiles.CAP_TIES
+E.XT60_TILT, E.XT60_SEAT = 90.0, (-81.0, params.Z_ROOF + 6.1)  # flat, facing back, under the GPS tray
+_OVER = params.Z_DECK + 14.0  # over the companion computer
+E.LEAD = [
+    (0.0, -24.5, params.Z_DECK + 8.0),
+    (0.0, -30.0, _OVER),
+    (0.0, -69.5, _OVER),
+    (0.0, -69.5, E.XT60_SEAT[1]),
+    (0.0, -73.0, E.XT60_SEAT[1]),
+]
+E.HAND_L = 12.0  # the plug lies flat behind the perch: this much of it stands clear, where the others clear 15
 E.VTX_LARGE_AT = (sizing.SIDE_BAY_X, 0.0)  # a 30.5 x 30.5 VTX goes in the right-hand side bay, under the gills
 
 design.NAME = "Orb 7-inch"
@@ -66,7 +79,8 @@ design.SLUG = "orb"
 design.DOCUMENT = "Orb-7inch"
 design.MASS_LIMIT = 330.0
 design.TIP_MASS = sizing.TIP_MASS
-design.BOM = profiles.bill_of_materials
+design.GPS_MASK_LIMIT = 15.0
+design.FORK_ANGLE = 44.0
 design.EXTRA_COLORS.update(
     hull=(0.80, 0.81, 0.83),  # pale hull grey
     accent=(0.93, 0.42, 0.10),  # one warm marking colour
@@ -118,7 +132,9 @@ accessories.MODULES = (
     "orb.accessories.leg",
     "orb.accessories.cargo",
     "orb.accessories.sbc_tray",
+    "nut_keeper",
     "camera_mount",
+    "cap_saddle",
     "orb.accessories.perch",
     "arm_guard",
     "orb.accessories.pad",

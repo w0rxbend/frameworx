@@ -38,7 +38,7 @@ EXTRA_STANDOFFS: dict[str, XY] = {}  # more standoff pairs, tag -> right-hand (x
 D_M3 = 3.2
 D_M2 = 2.2
 LOBE_R = 4.8  # carbon round every M3: 3.2 mm of material outside the hole
-LEG_R = 5.2
+LEG_R = 6.0
 
 # --- electronics patterns -----------------------------------------------------------------
 STACK_PITCH = 30.5  # SpeedyBee F405 V3/V4 + BLS 50/55 A 4-in-1
@@ -47,7 +47,7 @@ VTX_PITCH_SMALL = 20.0
 VTX_PITCH_LARGE = 30.5
 
 # --- body hard points (right-hand side, mirrored in X) -------------------------------------
-ARM_BOLT_U = (16.0, 30.0)  # the two arm bolts, measured along the arm from the stack bolt
+ARM_BOLT_U = (16.0, 40.0)  # the two arm bolts, measured along the arm from the stack bolt
 F: XY = (15.5, 56.0)  # front bay standoff (camera)
 R: XY = (14.5, -70.0)  # rear bay standoff (antenna)
 A1: XY = (15.5, 38.0)  # accessory hole in both long plates; takes an optional fifth standoff pair
@@ -55,10 +55,11 @@ AL: XY = (24.5, 0.0)  # accessory lobe on the top plate
 NOSE_HOLE: XY = (0.0, 72.0)  # bumper screw in the bottom plate
 
 # --- arm ------------------------------------------------------------------------------------
-ARM_W_ROOT = 15.0
+ARM_W_ROOT = 15.0  # at the stack bolt
+ARM_W_EDGE = 18.0  # widest: where the plates let go of the arm and the bending moment peaks
 ARM_W_NECK = 11.0
 ARM_NECK_BACK = 21.0  # the taper ends this far short of the motor centre; the pad fillet starts there
-ARM_WIDTH: Callable[[float], float] | None = None  # full width at station u, replacing the straight taper
+ARM_WIDTH: Callable[[float], float] | None = None  # full width at station u, replacing the law below
 ARM_GAP = 0.1  # each root stays this far from the X and Y axes: 0.2 mm between neighbours
 STACK_SLOT_W = 3.4  # open slot round the stack bolt: an arm slides out without touching the stack
 MOTOR_PAD_R = 16.0
@@ -90,16 +91,22 @@ def on_arm(u: float, v: float = 0.0) -> XY:
     return S[0] + u * ARM_DIR[0] - v * ARM_DIR[1], S[1] + u * ARM_DIR[1] + v * ARM_DIR[0]
 
 
+def arm_edge_u() -> float:
+    """Station where the bottom and mid plates end and the free length of the arm begins."""
+    return ARM_BOLT_U[1] + LEG_R
+
+
 def arm_half_width(u: float) -> float:
-    """Half the arm's width at station u: a straight taper from the stack bolt to the neck,
+    """Half the arm's width at station u: it swells to the edge of the sandwich, then tapers to the neck,
     unless the design supplies its own width law."""
     if ARM_WIDTH is not None:
         return ARM_WIDTH(u) / 2
-    if u <= 0:
-        return ARM_W_ROOT / 2
     if u >= ARM_NECK_U:
         return ARM_W_NECK / 2
-    return ARM_W_ROOT / 2 + (ARM_W_NECK - ARM_W_ROOT) / 2 * u / ARM_NECK_U
+    edge = arm_edge_u()
+    if u <= edge:  # the same slope runs on behind the stack bolt, into the root
+        return (ARM_W_ROOT + (ARM_W_EDGE - ARM_W_ROOT) * u / edge) / 2
+    return (ARM_W_EDGE + (ARM_W_NECK - ARM_W_EDGE) * (u - edge) / (ARM_NECK_U - edge)) / 2
 
 
 def quad(p: XY) -> list[XY]:
@@ -133,7 +140,7 @@ def _derive() -> None:
     g["ARM_ANGLE"] = degrees(atan2(ARM_DIR[1], ARM_DIR[0]))  # 37.0 deg from +X
     g["ARM_NECK_U"] = ARM_LEN - ARM_NECK_BACK
     g["B"] = on_arm(ARM_BOLT_U[0])  # (28.03, 24.88)
-    g["C"] = on_arm(ARM_BOLT_U[1])  # (39.21, 33.31)
+    g["C"] = on_arm(ARM_BOLT_U[1])  # (47.2, 39.3)
     g["LUG"] = on_arm(LUG_U, -(arm_half_width(LUG_U) + LUG_OFFSET))
 
     g["MOTORS"] = {

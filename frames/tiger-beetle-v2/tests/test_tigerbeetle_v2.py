@@ -3,9 +3,9 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
+from stinger import dressed, structure, tiger
 from stinger import frame as F
 from stinger import params as P
-from stinger import structure, tiger
 from stinger.export import accessory_clashes
 
 import tigerbeetle_v2 as tigerbee
@@ -71,3 +71,9 @@ def test_hd_gear():
     names = {a.name: a for a in A.build_all()}
     assert names["camera_mount_hd20"].in_assembly and not names["camera_mount_19"].in_assembly
     assert "twin_antenna" in names
+
+
+def test_every_check_of_the_dressed_quad_passes():
+    """Joints, screws, drivers, arm removal, the front line and the power parts, with everything fitted."""
+    failed = [row for row in dressed.checks() if not row[1]]
+    assert not failed, failed

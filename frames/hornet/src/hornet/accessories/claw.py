@@ -69,7 +69,7 @@ def build() -> list[Accessory]:
             instances=tuple(v for k, v in placed.items() if k != "front_right"),
             notes=(
                 "Stretch it over the arm tip before the motor goes on: the lip snaps over the pad edge and the "
-                "floor keys onto the screw heads. Standard M3x8 motor screws."
+                "floor keys onto the screw heads. The motor screws stay as in the parts list."
             ),
         )
     ]

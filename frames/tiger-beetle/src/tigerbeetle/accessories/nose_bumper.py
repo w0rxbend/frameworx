@@ -4,7 +4,7 @@ A wall round the nose, flush with the plate's top face (the camera swings down j
 a floor under the nose that the two front-standoff bolts clamp to the plate.
 """
 
-from build123d import Face, extrude, offset
+from build123d import extrude
 from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, FIT, Accessory, cylinder, poly
 
 from tigerbeetle import frame as F
@@ -17,11 +17,11 @@ Y_CUT = 100.0
 
 
 def build() -> list[Accessory]:
-    plate = Face(F.spline(M.plates()["camera_plate"].outline))
+    plate = F.grown(M.plates()["camera_plate"].outline)
     keep = poly([(-60.0, Y_CUT), (60.0, Y_CUT), (60.0, 160.0), (-60.0, 160.0)])
     nose = plate & keep
-    outer = offset(nose, FIT + WALL_T) & keep
-    inner = offset(nose, FIT) & keep
+    outer = F.mitred(nose, FIT + WALL_T) & keep
+    inner = F.mitred(nose, FIT) & keep
     z, t = M.Z_CAMERA, M.T_PLATE
     part = extrude(outer - inner, amount=t + FLOOR_T).translate((0, 0, z - FLOOR_T))  # top flush with the plate
     part += extrude(inner, amount=FLOOR_T).translate((0, 0, z - FLOOR_T))

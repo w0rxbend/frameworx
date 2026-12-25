@@ -24,6 +24,7 @@ CORNER = 5.0  # outside corners of the body
 SHOULDER_Y = (-62.0, 50.0)  # where the strip starts to narrow towards the tail and the nose
 NOSE = (9.5, 75.0)  # nose corner (the nose ends at Y 80)
 TAIL = (11.0, -78.0)  # tail corner (the tail ends at Y -83)
+PRONG = (15.0, 84.0)  # tip of the top plate's camera fork: it ends at Y 87.4, ahead of the lens
 TAIL_NOTCH = ((0.0, -85.5), 6.0)
 RIM = 4.0  # width of the two core rims
 PILL_W = 4.0
@@ -163,7 +164,7 @@ def top_plate() -> Sheet:
         lobe(b_f, r),
         bite((P.F[0] + r + TOP_FILLET, TOP_KINK_Y), TOP_FILLET),
         lobe(P.F, r),
-        lobe((13.2, 75.5), 3.4),
+        lobe(PRONG, 3.4),
     ]
     outline = face(belt(mirrored(right, top=bite((0.0, 58.0), 9.4), bottom=bite((0.0, -80.0), 8.0))))
     holes = [
@@ -251,43 +252,3 @@ SHEETS = {
     "core_nose": core_nose,
     "core_tail": core_tail,
 }
-
-
-def bill_of_materials() -> dict:
-    floor = P.T_BOTTOM + P.T_ARM + P.T_MID
-    return {
-        "carbon": [
-            {"part": name, "qty": make().count, "thickness_mm": make().thickness} for name, make in SHEETS.items()
-        ],
-        "standoffs": [
-            {
-                "item": f"M3 x {P.STACK_STANDOFF_H:g} mm round standoff, OD {P.STANDOFF_OD:g}",
-                "qty": 8,
-                "where": "all eight stand on the deck",
-            },
-        ],
-        "screws": [
-            {
-                "item": "M3 x 30 (with the stack) + M3 nut",
-                "qty": 4,
-                "where": f"stack bolts: through the {floor:g} mm floor, nut on the deck, then the stack",
-            },
-            {
-                "item": "M3 x 16 button head",
-                "qty": 8,
-                "where": "inner arm bolts (4) and nose/tail bolts (4): from below through the floor into the standoffs",
-            },
-            {
-                "item": "M3 x 14 button head + nyloc",
-                "qty": 4,
-                "where": "outer arm bolts (M3 x 16 with the feet fitted)",
-            },
-            {"item": "M3 x 8 button head", "qty": 8, "where": "top plate into the standoffs"},
-            {
-                "item": "M3 x 10",
-                "qty": 16,
-                "where": "motors: the arm is 6 mm, so M3 x 8 leaves only 2 mm in the motor; "
-                "check your motor's thread depth",
-            },
-        ],
-    }

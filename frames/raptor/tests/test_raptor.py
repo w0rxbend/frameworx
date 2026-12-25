@@ -3,13 +3,15 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
+from stinger import dressed, fastening, structure
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
-from stinger import structure
+from stinger.accessories import gps_mast
 from stinger.export import accessory_clashes
 
-from raptor import payload, profiles, sizing
+from raptor import guard, payload, profiles, sizing
+from raptor.accessories import talon
 
 ACCESSORIES = {acc.name: acc for acc in A.build_all()}
 
@@ -102,6 +104,7 @@ def test_companion_computer_bay():
 
 def test_rigid_parts_are_not_tpu():
     assert {a.name for a in A.build_all() if a.material == "PETG"} == {
+        "nut_keeper",
         "turret_bracket",
         "turret_cradle",
         "turret_spacer",
@@ -116,3 +119,45 @@ def test_accessory_checks(name):
 
 def test_installed_accessories_do_not_overlap():
     assert accessory_clashes() == []
+
+
+def test_every_check_of_the_dressed_quad_passes():
+    """Joints, screws, drivers, arm removal, the front line and the power parts, with everything fitted."""
+    failed = [row for row in dressed.checks() if not row[1]]
+    assert not failed, failed
+
+
+def test_the_chin_bar_shields_the_vision_camera():
+    bar = ACCESSORIES["chin_bar"].part
+    assert all(row[1] for row in guard.rows(bar))
+    assert not guard.rows(bar.translate((0, -4.0, 0)))[0][1]  # a bar further back lets the lens hit first
+    assert not guard.rows(bar.translate((0, 0, -20.0)))[1][1]  # and one hung lower is in the picture
+
+
+def test_the_gps_sees_over_the_pack():
+    y, z = dressed.gps()
+    assert dressed.sky_mask((y, z)) <= 15.0 < dressed.sky_mask((y, z - 32.0))  # the old tray lay on the top plate
+
+
+def test_the_turrets_lowest_point_is_found_on_the_way_down():
+    """Looking straight down the camera ends at Z -37.5; it hangs lower before it gets there."""
+    low, tilt = talon.turret_reach()
+    assert payload.TILT_RANGE[0] < tilt < 0
+    assert low < payload.TILT_Z - 15.0
+    assert -talon.HEIGHT <= low - 5.0
+
+
+def test_the_crown_leaves_room_for_the_hand_on_the_plug():
+    """The mast's flare took 638 mm3 of this room, and the check looked at the battery alone and passed."""
+    solids = fastening.placed(A.assembly())
+    assert dressed.hand_rows(solids)[0][1]
+    back = {**solids, "crown": solids["crown"].translate((0, -gps_mast.FORWARD, 0))}
+    assert not dressed.hand_rows(back)[0][1]
+
+
+def test_the_crowns_pocket_and_mast_checks_can_fail():
+    part, (y, z) = ACCESSORIES["crown"].part, ACCESSORIES["crown"].gps
+    assert gps_mast.module_row(part, y, z, gps_mast.GPS)[1]
+    assert not gps_mast.module_row(part, y, z, (28.0, 28.0, 8.0))[1]
+    rear = E.BATTERY_Y - E.BATTERY_SIZE[1] / 2
+    assert not {r[0]: r for r in gps_mast.mast_checks(part, rear - 2.0)}["a pack strapped 5 mm aft still clears it"][1]

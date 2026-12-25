@@ -3,8 +3,10 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
+from stinger import dressed, fastening
+from stinger import equipment as E
 from stinger import frame as F
-from stinger.export import accessory_clashes
+from stinger.export import accessory_clashes, file_faults
 
 import hornet  # noqa: F401 - registers the design
 
@@ -35,3 +37,26 @@ def test_accessory_checks(name):
 
 def test_installed_accessories_do_not_overlap():
     assert accessory_clashes() == []
+
+
+def test_every_check_of_the_dressed_quad_passes():
+    """Joints, screws, drivers, arm removal, the front line and the power parts, with everything fitted."""
+    failed = [row for row in dressed.checks() if not row[1]]
+    assert not failed, failed
+
+
+def test_a_driver_needs_the_ports_through_the_jaws():
+    """The jaws used to wall the camera's own side screws in, and nothing measured those screws."""
+    acc = ACCESSORIES["head_19"]
+    joint = next(j for j in acc.joints if j.name == "head_19_right")
+    world, plastic = fastening.world(A.assembly(), [joint]), fastening.polymers(A.assembly())
+    assert fastening.joint_rows([joint], world, plastic)[0][1]
+    _x, y, z = joint.at[0]
+    lid = E.box(12.0, y - 4.0, z - 4.0, 30.0, y + 4.0, z + 4.0) - E.box(0.0, y - 5, z - 5, 14.5, y + 5, z + 5)
+    assert not fastening.joint_rows([joint], {**world, "head_19": world["head_19"] + lid}, plastic)[0][1]
+
+
+@pytest.mark.parametrize("name", list(ACCESSORIES))
+def test_the_print_files_hold_the_whole_part(name, tmp_path):
+    """The STEP opens as the same solid and the STL is closed."""
+    assert not file_faults(ACCESSORIES[name].part, tmp_path)

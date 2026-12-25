@@ -3,7 +3,7 @@
 Kept from the Tiger Beetle reconstruction: the ears and bump of its nose, the two feet of its tail, the
 long top deck with a camera fork in front and chevron windows down its length, the diamond past
 the motor. Changed: a wide X with the front and rear arms at the same angle (the Tiger Beetle's
-differ by seven degrees), so the props stay out of the camera's view; a sandwich floor instead of
+differ by seven degrees), so the props stand far off the camera's axis; a sandwich floor instead of
 two overlapping plates; eight equal standoffs on one deck; and 6 mm arms whose width follows the
 bending moment (see the README for the calculation).
 
@@ -37,6 +37,7 @@ params.configure(
 )
 
 from stinger import accessories, checks, design, frame, tiger  # noqa: E402 - must follow configure()
+from stinger import equipment as E  # noqa: E402
 from stinger.accessories import camera_mount  # noqa: E402
 
 tiger.ARM = tiger.Arm(root_u=-45.0, root_w=13.5, edge_w=18.0, neck_w=11.0)
@@ -74,7 +75,6 @@ design.SLUG = "tigerbee"
 design.DOCUMENT = "Tigerbee-5inch"
 design.MASS_LIMIT = 150.0
 design.TIP_MASS = TIP_MASS
-design.BOM = tiger.bill_of_materials
 design.EXTRA_COLORS.update(accent=(0.98, 0.55, 0.05), tpu=(0.12, 0.12, 0.13), aluminium=(0.80, 0.55, 0.10))
 frame.SHEETS.clear()
 frame.SHEETS.update(tiger.sheets())
@@ -86,11 +86,14 @@ checks.EXTRA_BOLTS.update(
     }
 )
 design.COLOR_OF.update(arm_guard="accent")
+E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, params.A1[1]), "y", tuple(params.pair(params.A1))
 camera_mount.FLOOR_T = 1.2  # a 28 mm bay: the 22 mm camera needs the thinner cradle floor (as on Dart)
 accessories.MODULES = (
     "tiger_skirt",
     "tiger_panels",
+    "nut_keeper",
     "camera_mount",
+    "cap_saddle",
     "tiger_nose",
     "arm_guard",
     "tiger_tail",
@@ -99,6 +102,6 @@ accessories.MODULES = (
     "tiger_antenna",
     "wire_clip",
     "gopro_mount",
-    "gps_mount",
+    "gps_mast",
     "xt60_mount",
 )

@@ -9,6 +9,7 @@ SD card and the camera connector.
 from stinger import checks as C
 from stinger import frame as F
 from stinger.accessories.kit import D_M3_FREE, Accessory, P, cylinder, poly, prism
+from stinger.joints import DOWN, Joint, seats
 
 from raptor import payload, profiles
 
@@ -39,6 +40,20 @@ def _tray(pattern):
     return part
 
 
+def joint(name: str) -> Joint:
+    return Joint(
+        name,
+        seats(profiles.TRAY_SCREWS, Z0 + FLOOR_T),
+        FLOOR_T + P.T_MID,
+        "nut",
+        axis=DOWN,
+        first=(name,),
+        covered_by=("battery", "sbc", "plate_top", "power_lead"),
+        bench=True,
+        where="companion-computer tray, nut under the deck",
+    )
+
+
 def build() -> list[Accessory]:
     board = payload.sbc()
     hits = {n: round(v, 2) for n, p in F.parts().items() if (v := C.overlap(board, p)) > C.EPS}
@@ -53,7 +68,7 @@ def build() -> list[Accessory]:
         ("tray screw heads clear the board", head >= 1.0, f"{head:.1f} mm between an M3 button head and the board"),
         ("room above the board", room >= 8.0, f"{room:.1f} mm from the USB block to the top plate, for a fan or a HAT"),
     ]
-    hardware = "2x M3x6 + nut (tray to the deck), 4x M2.5x6 self-tapping (board to the posts)"
+    hardware = "4x M2.5x6 self-tapping (board to the posts)"
     return [
         Accessory(
             "sbc_tray",
@@ -61,6 +76,7 @@ def build() -> list[Accessory]:
             _tray(payload.SBC_HOLES),
             holds=("sbc",),
             checks=own,
+            joints=(joint("sbc_tray"),),
             hardware=hardware,
             notes="For Raspberry Pi 3/4/5 and Radxa ROCK 3C/4C+/5C. SD card to the front, USB and Ethernet aft.",
         ),
@@ -71,6 +87,7 @@ def build() -> list[Accessory]:
             holds=("sbc",),
             in_assembly=False,
             checks=own[1:2],
+            joints=(joint("sbc_tray_zero"),),
             hardware=hardware,
             notes="For Raspberry Pi Zero 2 W and Radxa Zero 3. It uses the same two deck screws.",
         ),

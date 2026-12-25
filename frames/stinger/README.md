@@ -27,13 +27,13 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 |---|---|
 | Layout | wide-X, **225 mm** wheelbase, motors at (±88, ±70.1) mm |
 | Props | up to 5.1"; 46.5 mm between blade tips side to side, 10.6 mm front to rear |
-| Carbon | 5 distinct parts, **116 g**: 3 plates, arm x4, brace x2 |
+| Carbon | 5 distinct parts, **126 g**: 3 plates, arm x4, brace x2 |
 | Standoffs | 4 x M3x28 (stack) + 4 x M3x35 (nose and tail), 5 mm round, 10 g |
 | Motors | 22xx / 23xx, 16 x 16 mm M3 pattern |
 | Stack bay | 28 mm tall; a 45.6 x 44 mm ESC fits between the standoffs |
 | Battery | 6S 1100-1300 mAh class, up to 38 x 78 x 40 mm, strapped on top |
-| TPU | 12 kinds of parts, full installed set about 61 g |
-| Checks | 56/56 frame checks, every accessory passes its own, no clashes |
+| Printed kit | 13 kinds of parts, full installed set about 76 g (TPU, and one flat PETG ring) |
+| Checks | 56/56 frame checks, 29/29 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
 
 ## What it is, and why it looks like a bee
 
@@ -43,7 +43,7 @@ ends in a pointed tail. That tail is the **stinger**, and it is what the frame i
 antenna mount and takes the knocks when the tail meets the ground.
 
 The style is not just paint. A scallop removes carbon where it carries nothing and keeps a full ring of material round
-every hole, so the plates are light without a single carbon web under 2.5 mm.
+every hole, so the plates are light without a single carbon web under 2.4 mm.
 
 ## Hardware it is sized for
 
@@ -51,14 +51,16 @@ every hole, so the plates are light without a single carbon web under 2.5 mm.
 |---|---|---|
 | SpeedyBee F405 V3/V4 stack + 4-in-1 ESC | centre, on the mid plate | 30.5 x 30.5, M3x30 bolts from below through the whole sandwich |
 | Analog VTX | rear bay, on the bottom plate | 20 x 20 **and** 30.5 x 30.5 holes, 3.2 mm |
-| 19 mm camera (or 22 mm) | front bay | TPU mount on the front standoffs, 15-45 degree tilt |
+| 19 mm camera (or 22 mm) | front bay | TPU mount on the front standoffs, 15-45 degree tilt; the lens stays behind the top plate's fork |
 | Receiver | front bay, between the stack and the camera | double-sided tape |
 | Battery | on the top plate | four slots for a 20 mm strap, TPU pad |
 | VTX antenna (SMA) + ELRS T antenna | tail | TPU mount on the rear standoffs |
+| Battery plug (XT60) + GPS | tail of the top plate | one TPU part: the socket points back and up, the GPS stands on a 38 mm mast ahead of it and looks over the battery |
+| Capacitor, 10 x 20 mm | front bay, ahead of the ESC | TPU saddle and a zip tie on the bottom plate |
 
 Electronics sizes come from published specifications: ESC 45.6 x 44 mm, FC 41.6 x 39.4 mm, stack height 18.3 mm,
-TX800 VTX 28 x 28 mm. The camera, the GPS module (22 x 20 mm) and the capacitor (10 mm can) are parameters, because
-there is no single standard for them.
+TX800 VTX 28 x 28 mm. The camera, the GPS module (22 x 20 mm), the capacitor (10 x 20 mm can) and the bend of the
+battery lead are parameters, because there is no single standard for them.
 
 ## How the frame works
 
@@ -67,13 +69,18 @@ there is no single standard for them.
 Left to right: bottom plate, top plate, mid plate, arm, brace.
 
 - **A sandwich.** The roots of the four arms are clamped between the bottom plate (2.5 mm) and the mid plate (2 mm).
-- **An arm comes out without touching the stack.** Each arm is held by two bolts of its own; the stack bolt passes
-  through an open slot in the root. Undo two bolts and slide the arm out along its axis.
+- **An arm comes out with the stack in place.** Each arm has two bolts of its own and one through its brace. The stack
+  bolt goes through an open slot in the root and clamps it too. So: undo those three, slacken the four stack bolts half
+  a turn from below, and slide the arm out along its axis. The stack nuts sit under the ESC, where no spanner reaches;
+  the flat `nut_keeper` ring round them stops them turning.
 - **All four arms are the same part.** The left arm is the right arm flipped over.
 - **The roots butt against each other** along the X and Y axes (0.2 mm gap), so a hit on one arm is partly taken by
   its neighbours.
 - **Braces** tie the lugs of the front and rear arm on each side together and stop an arm from twisting in its root.
   Each brace has two holes in the middle for a landing skid.
+- **The camera stands behind the carbon.** The two prongs of the top plate reach ahead of the lens, and the nose bumper
+  below does the same. They are not outside the picture: at 30 degrees of tilt the prong tips stand 44.6 degrees off
+  the lens's axis (the props 49.9), so a camera that sees more than about 89 degrees across has them in view.
 - **The stinger** is the tail of the bottom plate. It lies under the antenna mount and takes the ground strikes.
 
 ![The bare frame, exploded](exports/renders/frame_exploded.png)
@@ -97,29 +104,37 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 
 | Part | Qty | Thickness, mm | Size, mm | Mass, g |
 |---|---|---|---|---|
-| `plate_bottom_2.5mm` | 1 | 2.5 | 89 x 166 | 29.2 |
-| `plate_top_2mm` | 1 | 2.0 | 66 x 154 | 16.3 |
-| `plate_mid_2mm` | 1 | 2.0 | 89 x 77 | 8.7 |
-| `arm_5mm_x4` | 4 | 5.0 | 128 x 32 | 14.6 |
-| `brace_2mm_x2` | 2 | 2.0 | 9 x 82 | 1.8 |
+| `plate_bottom_2.5mm` | 1 | 2.5 | 106 x 166 | 31.6 |
+| `plate_mid_2mm` | 1 | 2.0 | 106 x 91 | 9.6 |
+| `plate_top_2mm` | 1 | 2.0 | 66 x 162 | 16.7 |
+| `arm_5mm_x4` | 4 | 5.0 | 128 x 33 | 16.0 |
+| `brace_2mm_x2` | 2 | 2.0 | 9 x 78 | 1.7 |
 
-Every inside corner has a radius of at least 1 mm (a 2 mm router bit), and every carbon web is at least 2.5 mm.
+Every inside corner has a radius of at least 1 mm (a 2 mm router bit), and every carbon web is at least 2.4 mm.
 M3 holes are 3.2 mm. No chamfers needed.
 
 ### Hardware
 
+For the quad with every part of the kit fitted, as on the renders. The code works these lengths out from the joints it
+checks, so the list, the text of each printed part and the geometry cannot disagree.
+
 | What | Qty | Where |
 |---|---|---|
-| M3x28 standoff, 5 mm round | 4 | stack corners, on the mid plate |
-| M3x35 standoff, 5 mm round | 4 | nose and tail, on the bottom plate |
-| M3x30 + nut (comes with the stack) | 4 | stack bolts, through the 9.5 mm sandwich |
-| M3x16 button head | 4 | inner arm bolts, from below into the 28 mm standoffs |
-| M3x14 button head + nyloc | 4 | outer arm bolts, nut on the mid plate |
-| M3x8 button head | 12 | standoffs from below (4) and from above (8) |
-| M3x12 button head + nyloc | 4 | braces to the arm lugs |
-| M3x8 | 16 | motors (16 x 16 mm pattern) |
+| M3 x 35 mm round standoff, OD 5 | 4 | front, rear |
+| M3 x 28 mm round standoff, OD 5 | 4 | stack front, stack rear |
+| M3 x 30 button head + M3 nut | 4 | stack bolts: through the 9.5 mm floor, nut on the deck in the nut keeper, then the stack |
+| M3 x 16 button head | 4 | inner arm bolts, from below into the stack standoffs |
+| M3 x 14 button head + nyloc | 4 | outer arm bolts, from below, nut on the deck |
+| M3 x 12 button head + nyloc | 4 | braces to the arm lugs |
+| M3 x 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
+| M3 x 10 button head + nyloc | 6 | action-camera mount, rear, nut under the top plate; landing skids to the braces, nut on top |
+| M3 x 8 button head | 8 | front standoffs, from below; top plate into the standoffs; rear standoffs, from below |
+| M3 x 8 button head + nyloc | 1 | nose bumper, from below, nut on the bottom plate |
+| M3 x 8 | 16 | motors, 16 x 16 mm: check your motor's thread depth |
+| M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
+| 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 
-## Printed accessories (TPU)
+## Printed accessories
 
 ![The printed kit](exports/renders/accessories.png)
 
@@ -130,22 +145,23 @@ supports.
 |---|---|---|---|
 | `side_panel_left/right`: honeycomb side panels | 1 each | 6.0 | snap onto the four standoffs from outside; come off with the quad assembled |
 | `camera_mount_19` / `_22`: camera mount | 1 | 5.7 / 5.1 | sleeves over the front standoffs; the camera on its own M2 screws |
-| `nose_bumper`: nose bumper | 1 | 3.0 | M3x8 + nut through the nose hole |
+| `nose_bumper`: nose bumper | 1 | 4.3 | M3x8 + nyloc through the nose hole |
 | `arm_guard`: arm-tip guard | 4 | 2.9 | stretches over the arm, keys onto the motor screw heads |
 | `tail_mount`: VTX antenna (SMA, 40 degrees) and T antenna | 1 | 5.7 | sleeves over the rear standoffs |
-| `gopro_mount`: action-camera mount | 1 | 9.1 | 2 x M3x12 into the front standoffs, 2 x M3x10 + nuts |
-| `gps_mount`: GPS tray, 22 x 20 mm | 1 | 2.7 | 2 x M3x12 instead of the rear top-plate screws |
-| `xt60_mount`: XT60 holder | 1 | 2.5 | the same screws as the GPS tray: fit **one or the other** |
+| `gopro_mount`: action-camera mount | 1 | 9.1 | 2 x M3x10 into the front standoffs, 2 x M3x10 + nylocs |
+| `gps_mast`: XT60 socket and GPS mast, 38 mm tall, 22 x 20 mm tray | 1 | 12.6 | 2 x M3x10 instead of the rear top-plate screws; a zip tie round the socket |
+| `xt60_mount`: the same socket without a GPS *(variant)* | 1 | 4.2 | takes the place of `gps_mast` |
 | `battery_pad`: battery pad | 1 | 3.8 | two pegs drop into the top plate's chevrons |
 | `cap_holder`: saddle for a 10 mm capacitor | 1 | 0.7 | zip tie through the bottom plate's chevrons |
-| `wire_clip`: motor-wire clip | 4 | 0.5 | snaps onto the arm |
-| `brace_skid`: landing skid | 2 | 2.4 | 2 x M3x10 + nuts into the brace holes |
+| `nut_keeper`: ring round the four stack nuts, **PETG** | 1 | 2.9 | lies on the mid plate under the ESC |
+| `wire_clip`: motor-wire clip | 4 | 0.6 | snaps onto the arm |
+| `brace_skid`: landing skid | 2 | 2.4 | 2 x M3x10 + nylocs into the brace holes |
 
 ![Rear view](exports/renders/complete_rear.png)
 
 ### Printing notes
 
-- TPU 95A, 0.4 mm nozzle, 0.2 mm layers, 4 perimeters, 25-40 % infill.
+- TPU 95A, 0.4 mm nozzle, 0.2 mm layers, 4 perimeters, 25-40 % infill. The nut keeper is PETG, solid.
 - Walls in the models are at least 1.6 mm. Holes are modelled with 0.2 mm of allowance for TPU shrinkage.
 - The side panels print **top edge down** (the file is already flipped).
 - Print one wire clip and one side panel first: they tell you whether your TPU grips a 5 mm standoff and the arm.
@@ -153,11 +169,15 @@ supports.
 
 ## Assembly
 
-1. Bottom plate, then the 4 arms, then the mid plate. Insert the stack bolts (M3x30) and the outer arm bolts.
+1. Bottom plate, then the 4 arms, then the mid plate. Insert the stack bolts (M3x30, plain nuts: a nyloc is too tall to
+   go under the ESC) and the outer arm bolts. Lay the nut keeper round the four stack nuts.
 2. Screw the inner arm bolts into the 28 mm standoffs. Tighten everything in a cross pattern.
 3. The 35 mm standoffs go on the nose and the tail. Slide `camera_mount` and `tail_mount` over them.
-4. Stack, VTX, camera, wiring. Braces onto the arm lugs.
-5. Top plate. The side panels snap on last.
+4. Stack, VTX, camera, wiring. The capacitor goes into its saddle ahead of the ESC. Braces onto the arm lugs.
+5. Solder the battery lead to the XT60, push the plug down into the socket of `gps_mast` until it stands on the floor
+   of the pocket. Unplugging pulls it upwards: pull a 2.5 mm zip tie tight round the socket, in its groove, and add a
+   drop of CA glue. The GPS module goes into the tray on foam tape, its lead down inside the mast.
+6. Top plate, then the tail part and the action-camera mount on its screws. The side panels snap on last.
 
 > [!CAUTION]
 > Props off whenever the quad is on the bench with a battery plugged in. Charge and store LiPos with care, and fly
@@ -175,11 +195,37 @@ supports.
   supports and has no walls thinner than 0.9 mm;
 - the accessories, installed together, do not intersect each other.
 
+Then it dresses the quad with the installed kit and its screws, and runs 29 more checks. The screws are every one that
+holds a carbon or printed part, the motors' and the camera's own two. Not in the model: the VTX's screws, the thumbscrew
+of the action camera and the nut of the SMA socket.
+
+- each joint is measured with the screw in it: the hole, the thread, the length against the grip, the seat under the
+  head, and a straight path for the driver at the moment the joint is done up;
+- **no plastic in the clamp of an arm bolt.** TPU creeps under a bolt head, the bolt goes slack and the arm rocks. A
+  printed part may ride on such a bolt only round a metal sleeve;
+- no two screws share a place, no bolt hole is left without a screw, and no screw head is what the quad stands on;
+- each of the four arms really slides out once the bolts named above are undone and the stack bolts are slack;
+- the lens stays at least 3 mm behind the line from the floor's bumper to the top plate's fork, at every tilt;
+- the prong tips stay at least 42 degrees off the lens's axis, and one prong carries at least 50 N at its tip (a beam
+  estimate: 149 N up or down, 790 N sideways);
+- the battery hides at most 15 degrees of sky from the GPS: 11 measured, along the frame;
+- a 24 x 22 x 15 mm box round the battery's plug, for the fingers, is clear of every part;
+- there is a place for the XT60, its lead and the capacitor, and nothing else is in it.
+
 ### What is not verified, and where the assumptions are
 
-- **Strength was not designed by calculation.** The sections were taken from typical 5" frames (a 5 mm arm, 15 mm wide
-  at the root, 11 mm at the neck). See [Strength, measured afterwards](#strength-measured-afterwards) for what the
-  engine's analysis says about it now.
+- **Strength was not designed by calculation at first.** The 5 mm section came from typical 5" frames. The analysis came
+  later and changed the arm once: see [Strength, measured afterwards](#strength-measured-afterwards).
+- **The GPS mast is TPU.** Its stiffness is an estimate (10.5 N/mm at the tray), and how much it moves in flight has not
+  been measured. The 11 degrees of hidden sky are worked out for the largest battery, 40 mm tall.
+- **How hard the plug can be pulled is unproven.** The XT60 is held by its pocket, a zip tie and CA glue. Print one and
+  pull on it before you fly.
+- **The camera fork in a crash.** The 149 N are a static bending estimate for the 2 mm carbon alone. A crash is an impact,
+  and nothing here says a prong survives one. TPU caps for the tips were considered and dropped: they are wider than
+  the carbon, fill more of the picture and need a fixing of their own.
+- **A thin pole can still find the lens.** It can pass between the two prongs, which stand 23 mm apart (20 before: they
+  were moved out of the picture a little). The line above is about walls, ground and branches wider than the gap.
+- **Fasteners are checked as geometry.** Torque, thread-lock and creep over time have not been measured.
 - **TPU fits** depend on the printer and the filament, hence the test print above.
 - **USB.** The window in the side panels sits on the centre of the stack, at the height of the FC board. If the
   connector on your F405 revision is elsewhere, change `GATE_Y` in
@@ -190,22 +236,26 @@ supports.
 ### Strength, measured afterwards
 
 When [Dart](../dart/) was designed, the engine gained a beam model (`stinger.structure`) and a finite-element check
-(`stinger.fea`), and Stinger's arm became the baseline everything else is compared against. `uv run stinger analyse`
-gives, for one 14.6 g arm against a 600 MPa allowable (raw numbers in
+(`stinger.fea`), and Stinger's arm became the baseline. The baseline came out weak: 597 N and 251 Hz, about 15 000 rpm,
+in the middle of a five-inch motor's range. So the arm was redrawn at the same 5 mm: its outer bolt moved from 30 to
+40 mm along the arm, which shortens the free length, and it is now widest (18 mm) where the plates let go of it.
+`uv run stinger analyse` gives, for one arm against a 600 MPa allowable (raw numbers in
 [`exports/analysis/analysis.json`](exports/analysis/analysis.json)):
 
-| | Beam model | FEA (3D, orthotropic carbon) |
-|---|---|---|
-| Vertical load at the allowable | 581 N | **597 N** |
-| Side load at the allowable | 1510 N | **1514 N** |
-| Vertical stiffness | 139 N/mm | **119 N/mm** |
-| Side stiffness | 830 N/mm | **580 N/mm** |
-| First natural frequency (40 g at the tip) | 296 Hz | **251 Hz** |
+| | First arm, FEA | Beam model | **FEA now** (3D, orthotropic carbon) |
+|---|---|---|---|
+| Mass | 14.6 g | | 16.0 g |
+| Vertical load at the allowable | 597 N | 998 N | **916 N** |
+| Side load at the allowable | 1514 N | 2881 N | **2489 N** |
+| Vertical stiffness | 119 N/mm | 342 N/mm | **247 N/mm** |
+| Side stiffness | 580 N/mm | 2942 N/mm | **1420 N/mm** |
+| First natural frequency (40 g at the tip) | 251 Hz | 465 Hz | **357 Hz** (about 21400 rpm) |
 
 ![Stress under a vertical load](exports/analysis/stress_vertical.png)
 
 These are comparisons, not datasheet values: the real plate can be weaker or stronger than 600 MPa, and nothing has
-been broken on a test rig. Dart's README shows what sizing by calculation buys against these numbers.
+been broken on a test rig. The analysis assumes a rigid clamp at the plates: that is why the checks insist on metal under
+every arm-bolt head. Dart's README shows what sizing by calculation from the start buys.
 
 ## The Stinger engine
 
@@ -222,6 +272,10 @@ swaps in its own numbers and parts, and gets every check, every export format an
 | [`frame.py`](src/stinger/frame.py) | the carbon `Sheet`s (one 2D face, used for both the DXF and the solid), the standoffs, the assembled frame |
 | [`equipment.py`](src/stinger/equipment.py) | stand-in models of the electronics, motors, props and battery that the checks test against |
 | [`checks.py`](src/stinger/checks.py) | interference, bolt-bore probes, prop keep-out, web width, corner radius, mass |
+| [`joints.py`](src/stinger/joints.py) | what a screwed joint is, and how long its screw has to be; the one source of the parts list |
+| [`hardware.py`](src/stinger/hardware.py) | one screw against the whole aircraft: hole, thread, length, seat, driver path. Taken over from the Armor Line |
+| [`fastening.py`](src/stinger/fastening.py) | every joint of the frame as dressed, and the rules on top: no plastic in an arm clamp, no shared places, no orphan holes, an arm that comes out |
+| [`dressed.py`](src/stinger/dressed.py) | the checks on the quad with its kit: the joints, the lens behind the crash line, the fork in the picture and its strength, the GPS's view of the sky, the hand on the battery plug |
 | [`accessories/`](src/stinger/accessories/) | the printed kit; `kit.py` holds the shared fits and print rules, `check()` the checks every printed part must pass |
 | [`meshcheck.py`](src/stinger/meshcheck.py) | printability: overhang and bridge area, thin-wall ray probes |
 | [`structure.py`](src/stinger/structure.py), [`fea.py`](src/stinger/fea.py) | arm sizing: a fast beam model and a 3D finite-element check |
@@ -239,16 +293,34 @@ A sibling package does all of its configuration on import, before anything is bu
 | `params.configure(**inputs)` | other input dimensions (wheelbase, plate thicknesses, standoff height, hard points, an arm width law); it must run before any other engine module is imported, because they read the values on import |
 | `design.NAME`, `SLUG`, `DOCUMENT` | the name in the manifest, the file-name stem, the FreeCAD document name |
 | `design.EXTRA_COLORS`, `design.COLOR_OF` | palette overrides (an `accent` colour, say) and per-part colours |
-| `design.BOM`, `design.EQUIPMENT` | its own bill of materials, and manifest lines about what it carries |
+| `design.EQUIPMENT` | manifest lines about what it carries (the bill of materials is worked out from the joints) |
+| `design.GPS_MASK_LIMIT`, `design.FORK_ANGLE`, `design.PRONG_LOAD`, `design.FRAGILE`, `design.DRESSED_CHECKS` | how much sky the pack may hide from the GPS; how near the lens's axis the camera fork may come, and the load a prong must carry; parts that must not be counted on to shield the camera; its own checks on the dressed quad |
+| `fastening.EXTRA_JOINTS`, `Accessory.joints` | screws a design or a printed part adds, or takes over from the frame |
 | `design.MASS_LIMIT`, `design.TIP_MASS` | the frame-mass check limit, and the mass at the arm tip for the analysis |
 | `design.EXTRA_RENDERS` | more overview images |
 | `frame.SHEETS`, `frame.EXTRA` | its own carbon profiles, and extra parts such as cores or pucks |
 | `checks.EXTRA_BOLTS` | more bolt axes to probe through every layer |
 | `accessories.MODULES` | the printed kit: engine parts by name, its own by dotted path |
-| `equipment` constants | motor size, prop thickness, battery size and position |
+| `equipment` constants | motor size, prop thickness, battery size and position; the capacitor, the XT60 and its lead |
 | `tiger.STYLE`, `tiger.ARM` | Tiger-style plates and arms |
 
 A design's `__main__.py` is a few lines: import the design, then call `stinger.__main__.main(root=..., prog=...)`.
+
+### Checks that changed
+
+| Check | Before | Now | Why |
+|---|---|---|---|
+| `foot`: TPU under the bolt head | at least 1.5 mm of TPU between the head and the carbon | no polymer at all between the head and the carbon, on any bolt that clamps an arm; the foot hangs on a metal sleeve and a washer | the old check asked for the fault: TPU creeps and the arm works loose |
+| screw lengths in the parts list | typed by hand | computed from the grip and the nut, then measured on the solid | Tigerbee LR's list gave bolts too short for their nylocs once its feet were on; Orb's list and its cargo plate named different bolts |
+| the GPS and the battery | the tray's own rows "tray sits behind the battery" and "pocket" (the second could not fail); about 70 degrees of sky hidden, no limit | a mast (`gps_mast` replaces `gps_mount` on Stinger, Hornet, Dart and Tigerbee); at most 15 degrees hidden, the pack may slide 5 mm aft, the drawn module fits its pocket and has a ledge under it, the mast does not sway | the old rows measured the tray, not what the GPS sees |
+| `xt60_mount`: "wires drop behind the top plate" | the Y of one opening against the plate's edge | the drawn plug and its lead cut into no carbon part, and 40 % of the connector's face is carried | the socket now leans back, so one Y says nothing; the solids do |
+| room for a hand round the plug | only the battery was tested | the whole box against every carbon and printed part and the battery, with the clearance printed | Raptor's mast stood in the box and the row passed |
+| a holder and the gear it holds | never compared | at most 0.5 mm3 shared | the solder cups of the XT60 cut 10.4 mm3 into their holder on seven frames |
+| what a driver may pass through | any part whose name began with "battery" | the battery itself, not the battery pad | a pad closed over a screw went unseen |
+| an arm slides out | the front right one | all four | a print behind another arm went unseen |
+| the camera's side screws | text | joints, measured like the others | Hornet's jaws and Tiger Beetle's sleeves walled them in; both now have ports for the driver |
+
+`tests/test_fastening.py` breaks each new rule on purpose and expects the check to fail.
 
 ### Who runs on it
 

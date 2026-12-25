@@ -29,10 +29,10 @@
     "Companion computer": "Zero size (Raspberry Pi Zero, Radxa Zero)",
     "Cargo": "21 x M3 nuts on a 15 mm grid",
     "Arms": "8 mm x 4",
-    "Carbon": "300.6 g",
+    "Carbon": "302.2 g",
     "Standoffs": "14 x M3 (35 mm)",
     "Battery bay": "46 x 132 x 46 mm",
-    "Printed kit": "201 g TPU + 33 g PETG"
+    "Printed kit": "218 g TPU + 36 g PETG"
   },
   "accent": "#ED6B1A",
   "materials": [
@@ -95,8 +95,10 @@
       "exports/print/stl/cargo_plate.stl",
       "exports/print/stl/cargo_hook.stl",
       "exports/print/stl/sbc_tray.stl",
+      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/camera_mount_19.stl",
       "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/cap_saddle.stl",
       "exports/print/stl/perch.stl",
       "exports/print/stl/arm_guard.stl",
       "exports/print/stl/battery_pad.stl",
@@ -121,9 +123,9 @@
     }
   ],
   "verified": {
-    "checks": "80/80 frame checks, 13/13 printed parts",
-    "tests": 25,
-    "date": "2026-12-18"
+    "checks": "80/80 frame checks, 15/15 printed parts, 29/29 dressed-quad checks",
+    "tests": 33,
+    "date": "2026-12-25"
   },
   "tags": [
     "7-inch",

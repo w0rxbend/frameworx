@@ -16,8 +16,8 @@
   "tagline": "A five-inch that did the maths before the carbon.",
   "highlights": [
     "6 mm arms sized by a beam model and checked by FEA",
-    "Against Stinger's arm: +77 % vertical load, +85 % side load",
-    "First natural frequency up from 251 Hz to 396 Hz",
+    "Against Stinger's first arm: +77 % vertical load, +85 % side load",
+    "First natural frequency 396 Hz, against 251 Hz for Stinger's first arm",
     "Sandwich floor: two thin skins with the arms and cores between them",
     "Eight identical M3x28 standoffs on one flat deck"
   ],
@@ -30,16 +30,17 @@
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "6 mm x 4",
-    "Carbon": "135.4 g",
+    "Carbon": "135.9 g",
     "Standoffs": "8 x M3 (28 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "62 g TPU"
+    "Printed kit": "76 g TPU + 3 g PETG"
   },
   "accent": "#1A9EDB",
   "materials": [
     "Carbon fibre plate, 1.5 / 2 / 6 mm",
     "TPU 95A printed kit",
-    "M3 aluminium standoffs, 5 mm round"
+    "M3 aluminium standoffs, 5 mm round",
+    "PETG stack-nut keeper"
   ],
   "gallery": [
     {
@@ -91,8 +92,10 @@
     "print": [
       "exports/print/stl/skirt_right.stl",
       "exports/print/stl/skirt_left.stl",
+      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/camera_mount_19.stl",
       "exports/print/stl/camera_mount_22.stl",
+      "exports/print/stl/cap_saddle.stl",
       "exports/print/stl/nose_shoe.stl",
       "exports/print/stl/arm_guard.stl",
       "exports/print/stl/tail_mount.stl",
@@ -101,7 +104,7 @@
       "exports/print/stl/antenna_clip.stl",
       "exports/print/stl/wire_clip.stl",
       "exports/print/stl/gopro_mount.stl",
-      "exports/print/stl/gps_mount.stl",
+      "exports/print/stl/gps_mast.stl",
       "exports/print/stl/xt60_mount.stl"
     ],
     "assembly": [
@@ -119,9 +122,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 14/14 printed parts",
-    "tests": 20,
-    "date": "2026-12-18"
+    "checks": "59/59 frame checks, 16/16 printed parts, 26/26 dressed-quad checks",
+    "tests": 23,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

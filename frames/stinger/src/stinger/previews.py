@@ -12,7 +12,7 @@ from pathlib import Path
 from build123d import Axis, Vector
 
 from stinger import accessories as A
-from stinger import design
+from stinger import design, fastening
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
@@ -32,8 +32,23 @@ def _gear(skip: tuple[str, ...] = ()) -> list[Item]:
     return [Item(p, c, o, edges=o == 1.0) for n, (p, c, o) in E.build().items() if not n.startswith(skip)]
 
 
+def _worn() -> list[Item]:
+    """The gear as the assembly carries it: with the camera its mount is made for."""
+    worn = {name: part for a in A.assembly() for name, part in a.wears.items()}
+    gear = {n: (worn.get(n, p), c, o) for n, (p, c, o) in E.build().items() if not n.startswith(("prop_", "battery"))}
+    return [Item(p, c, o, edges=o == 1.0) for p, c, o in gear.values()]
+
+
 def _accessories() -> list[Item]:
     return [Item(p, a.color) for a in A.assembly() for p in (a.part, *a.instances)]
+
+
+def _screws() -> list[Item]:
+    """Every screw, nut, washer and sleeve of the dressed quad: what a builder looks for in a picture."""
+    js = fastening.joints()
+    world = fastening.world(A.assembly(), js)
+    solids = [fastening.H.body(s) for _j, s in fastening.fit(js, world)] + list(fastening.bush_solids(js).values())
+    return [Item(p, "steel", edges=False) for p in solids]
 
 
 def _exploded() -> list[Item]:
@@ -182,19 +197,20 @@ def write_gallery(out: Path, overview: list[Path], parts: dict[str, list[tuple[s
 def render_all(out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     frame_parts = list(F.parts().values())
+    screws = _screws()
     props = [Item(E.prop(xy), "prop", 0.13, edges=False) for xy in P.MOTORS.values()]
     jobs = [
-        ("hero", _frame() + _gear(("prop_",)) + _accessories() + props, FRONT_ISO, frame_parts, 0.8),
-        ("complete_rear", _frame() + _gear(("prop_", "battery")) + _accessories(), REAR_ISO, frame_parts, 1.0),
-        ("complete_top", _frame() + _gear(("prop_", "battery")) + _accessories(), "top", frame_parts, 1.0),
-        ("complete_side", _frame() + _gear(("prop_", "battery")) + _accessories(), "side", frame_parts, 1.0),
-        ("nose", _frame() + _gear(("prop_", "battery")) + _accessories(), LOW_FRONT, frame_parts, 1.9),
+        ("hero", _frame() + _gear(("prop_",)) + _accessories() + screws + props, FRONT_ISO, frame_parts, 0.8),
+        ("complete_rear", _frame() + _worn() + _accessories() + screws, REAR_ISO, frame_parts, 1.0),
+        ("complete_top", _frame() + _worn() + _accessories() + screws, "top", frame_parts, 1.0),
+        ("complete_side", _frame() + _worn() + _accessories() + screws, "side", frame_parts, 1.0),
+        ("nose", _frame() + _worn() + _accessories() + screws, LOW_FRONT, frame_parts, 1.9),
         ("frame", _frame(), FRONT_ISO, None, 1.0),
         ("frame_top", _frame(), "top", None, 1.0),
         ("frame_exploded", _exploded(), FRONT_ISO, None, 1.0),
         ("cut_sheet", _cut_sheet(), "top", None, 1.0),
     ]
-    complete = _frame() + _gear(("prop_", "battery")) + _accessories()
+    complete = _frame() + _worn() + _accessories() + screws
     for name, view, zoom, prefixes in design.EXTRA_RENDERS:
         focus = [p for a in A.assembly() if a.name.startswith(prefixes) for p in (a.part, *a.instances)]
         jobs.append((name, complete, view, focus or frame_parts, zoom))

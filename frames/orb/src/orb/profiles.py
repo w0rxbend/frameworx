@@ -29,11 +29,12 @@ TAIL_PAIR = (NOSE[0], -NOSE[1])
 SIDE_REAR = (SIDE[0], -SIDE[1])
 LEG_BOLT = P.on_arm(sizing.LEG_BOLT_U)
 RIM_STANDOFFS = [*P.pair(NOSE), *P.pair(TAIL_PAIR), *P.pair(SIDE), *P.pair(SIDE_REAR)]
-PRONG = ((13.2, 88.0), 3.4)  # the top plate's two prongs guard the lens: they end at Y 91.4
+PRONG = ((20.0, 95.0), 3.4)  # the top plate's two prongs guard the lens from either side: they end at Y 98.4
 PRONG_FILLET = 4.0
 FORK = ((0.0, 60.0), 9.4)
 TAIL_NOTCH = ((0.0, -70.0), 7.0)  # the battery lead comes up here
 TAIL_CORNER = 2.5
+CAP_TIES = ((37.3, 54.0), (19.9, 54.0))  # the capacitor's zip tie, right of the front bay
 TRAY_SCREWS = [(12.0, sizing.SBC_Y), (-12.0, sizing.SBC_Y)]
 STRAP_SLOTS = [((sx * 19.5, sy * 32.0), 3.6, 26.0) for sx in (1, -1) for sy in (1, -1)]  # centre, w, l
 PILLS = [(sx * 8.5, y) for y in (-33.0, -11.0, 11.0, 33.0) for sx in (1, -1)]
@@ -118,6 +119,7 @@ def deck() -> Sheet:
         *_holes("vtx_20", "VTX 20 x 20, behind the camera", _square((0, P.VTX_BAY_Y), P.VTX_PITCH_SMALL)),
         *(h for c in side for h in _holes("bay_30p5", "side bay, 30.5 x 30.5: VTX, receiver", _square(c, 30.5))),
         *(h for c in side for h in _holes("bay_20", "side bay, 20 x 20", _square(c, 20.0))),
+        *_holes("cap_tie", "zip tie of the capacitor saddle", list(CAP_TIES)),
         *_holes("tray", "companion-computer tray, M3 + nut", TRAY_SCREWS),
     ]
     windows = [
@@ -244,51 +246,3 @@ PUCKS = {
     "puck_side_rear_right": SIDE_REAR,
     "puck_side_rear_left": (-SIDE_REAR[0], SIDE_REAR[1]),
 }
-
-
-def bill_of_materials() -> dict:
-    floor = P.T_BOTTOM + P.T_ARM + P.T_MID
-    return {
-        "carbon": [
-            {"part": name, "qty": make().count, "thickness_mm": make().thickness} for name, make in SHEETS.items()
-        ],
-        "standoffs": [
-            {
-                "item": f"M3 x {P.STACK_STANDOFF_H:g} mm round standoff, OD {P.STANDOFF_OD:g}",
-                "qty": len(P.STANDOFFS),
-                "where": "all fourteen stand on the deck",
-            },
-        ],
-        "screws": [
-            {
-                "item": "M3 x 35 (with the stack) + M3 nut",
-                "qty": 4,
-                "where": f"stack bolts: through the {floor:g} mm base, nut on the deck, then the stack",
-            },
-            {
-                "item": "M3 x 22 button head",
-                "qty": 4,
-                "where": "inner arm bolts: through the cargo plate and the base into the stack standoffs "
-                "(M3 x 16 without the cargo plate)",
-            },
-            {
-                "item": "M3 x 18 button head",
-                "qty": 8,
-                "where": "rim standoffs: through the bumper and the base",
-            },
-            {"item": "M3 x 16 button head", "qty": 2, "where": "camera standoffs, through the base"},
-            {
-                "item": "M3 x 20 button head + nyloc",
-                "qty": 8,
-                "where": "the two outer bolts of each arm: head on the deck, nut in the leg "
-                "(M3 x 16 and a nut under the base without the legs)",
-            },
-            {"item": "M3 x 8 button head", "qty": 14, "where": "top plate into the standoffs"},
-            {
-                "item": "M3 x 12",
-                "qty": 16,
-                "where": "motors: the arm is 8 mm, so M3 x 12 puts 4 mm of thread in the motor; "
-                "check your motor's thread depth",
-            },
-        ],
-    }

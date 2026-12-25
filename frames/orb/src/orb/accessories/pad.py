@@ -9,6 +9,8 @@ PAD_T = E.PAD_T
 PEG_D, PEG_H = 4.6, 1.8  # the plate's slots are 6 mm wide
 PEGS = [c for c in profiles.PILLS if abs(c[1]) < 20.0]
 SLOT_GROW = 0.6
+HEAD_D = 7.0  # holes over the two camera standoffs' screws: heads sit in them, a key reaches them
+HEAD_H = 1.65
 Z0 = P.Z_ROOF
 
 
@@ -24,10 +26,13 @@ def build() -> list[Accessory]:
         pad -= prism(
             poly([(x - a, y - b), (x + a, y - b), (x + a, y + b), (x - a, y + b)], a - 0.05), Z0 - 1, Z0 + PAD_T + 1
         )
+    for xy in P.pair(P.F):
+        pad -= cylinder(*xy, Z0 - 1, Z0 + PAD_T + 1, HEAD_D)
     for xy in PEGS:
         pad += cylinder(*xy, Z0 - PEG_H, Z0 + 0.01, PEG_D)
     own = [
         ("covers the battery footprint", True, f"{w:.0f} x {l:.0f} mm"),
+        ("the pack clears the screw heads under it", PAD_T - HEAD_H >= 0.5, f"{PAD_T - HEAD_H:.2f} mm"),
         ("pegs sit in the plate's slots", len(PEGS) == 4, f"{len(PEGS)} pegs"),
     ]
     return [

@@ -11,7 +11,7 @@ from stinger.accessories import tail_mount as base
 from stinger.accessories.kit import Accessory, P, mirror_x, poly, prism_x
 
 FIN_T = 2.4
-FIN_X = 11.5  # centre of each fin where it leaves the wall
+FIN_X = 11.6  # centre of each fin where it leaves the wall
 CANT = 12.0  # degrees outwards from vertical
 ROOT_Z = 14.5  # the cant hinges about this height
 Y0 = base.WALL_Y[0]  # rear face of the back wall

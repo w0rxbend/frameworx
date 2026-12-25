@@ -27,10 +27,11 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Arms | **6 mm**, widest (16 mm) where they leave the sandwich, 10.5 mm at the motor |
 | Floor | **two thin skins** (2 + 1.5 mm) with the arms between them, instead of one thick plate |
 | Standoffs | **8 identical** M3x28, all standing on one level |
-| Carbon | 6 distinct parts, 135 g |
-| TPU | 13 kinds of parts, full installed set about 62 g |
-| Against Stinger's arm | vertical load **+77 %**, side load **+85 %**, first natural frequency **251 -> 396 Hz**, +3 g per arm |
-| Checks | 59/59 frame checks, every accessory passes its own, no clashes |
+| Carbon | 6 distinct parts, 136 g |
+| Printed kit | 15 kinds of parts, full installed set about 79 g (TPU, and one flat PETG ring) |
+| Against Stinger's first arm | vertical load **+77 %**, side load **+85 %**, first natural frequency **251 -> 396 Hz**, +3 g per arm |
+| Against Stinger's arm of today | vertical load +15 %, side load +13 %, 357 -> 396 Hz (section 2) |
+| Checks | 59/59 frame checks, 26/26 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
 
 ## 1. Research
 
@@ -62,7 +63,8 @@ last number is the one that says how hard a hit the arm survives.
 
 ### Step 1. Beam model: which section to take
 
-Compared with Stinger's arm (5 mm, 13 -> 11 mm), over the free part of the arm without the motor pad:
+Compared with Stinger's arm as it was then (5 mm, 13 -> 11 mm, outer bolt at 30 mm), over the free part of the arm
+without the motor pad:
 
 | Variant | Mass | Load to failure, vertical / side | Stiffness | Frequency |
 |---|---|---|---|---|
@@ -100,24 +102,25 @@ the neck: all of the material is working.*
 
 ### Result
 
-Both arms computed by the same code on the same mesh:
+Dart against the Stinger arm it was measured by, computed by the same code on the same mesh. Stinger has since had its
+arm redrawn after these results; the last column is that arm.
 
-| | Stinger | **Dart** | Change |
-|---|---|---|---|
-| Arm mass | 14.6 g | 17.6 g | +21 % |
-| Vertical load to failure | 597 N | **1056 N** | +77 % |
-| Side load to failure | 1514 N | **2806 N** | +85 % |
-| Vertical stiffness | 119 N/mm | **305 N/mm** | +156 % |
-| Side stiffness | 580 N/mm | **1182 N/mm** | +104 % |
-| First natural frequency | 251 Hz | **396 Hz** | +58 % |
-| Energy to failure, vertical | 1.50 J | 1.83 J | +22 % |
-| Energy to failure, side | 1.98 J | 3.33 J | +69 % |
+| | Stinger, first arm | **Dart** | Change | Stinger today |
+|---|---|---|---|---|
+| Arm mass | 14.6 g | 17.6 g | +21 % | 16.0 g |
+| Vertical load to failure | 597 N | **1056 N** | +77 % | 916 N |
+| Side load to failure | 1514 N | **2806 N** | +85 % | 2489 N |
+| Vertical stiffness | 119 N/mm | **305 N/mm** | +156 % | 247 N/mm |
+| Side stiffness | 580 N/mm | **1182 N/mm** | +104 % | 1420 N/mm |
+| First natural frequency | 251 Hz | **396 Hz** | +58 % | 357 Hz |
+| Energy to failure, vertical | 1.50 J | 1.83 J | +22 % | 1.70 J |
+| Energy to failure, side | 1.98 J | 3.33 J | +69 % | 2.18 J |
 
 The raw numbers are in [`exports/analysis/analysis.json`](exports/analysis/analysis.json).
 
 ### What this means, and what it does not
 
-- **The relative numbers are solid.** "77 % stronger than Stinger's arm" compares two shapes by one method on one mesh.
+- **The relative numbers are solid.** "77 % stronger than Stinger's first arm" compares two shapes by one method on one mesh.
 - **The absolute ones are not.** 1056 N is for an allowable stress of 600 MPa. A real plate can manage 450 MPa or
   850 MPa: it depends on the fibre, the resin and the lay-up. Nothing has been tested.
 - **Peaks at the edge of the clamp** are an artefact of the perfectly rigid clamp in the model. That is why the stress
@@ -157,7 +160,11 @@ The bottom skin is open under both bays: less weight, and the VTX screws are rea
 - The free part has no hole and no cut-out at all.
 - Both bolts and the stack-bolt slot lie on the arm's axis: in side bending that is the neutral line, so the holes
   barely weaken the section.
-- As on Stinger, an arm comes out without dismantling the stack (an open slot), and the roots butt against each other.
+- An arm comes out with the stack in place. It has two bolts of its own, and the stack bolt clamps its root too, through
+  an open slot. Undo the two, slacken the four stack bolts half a turn from below, slide the arm out. The stack nuts are
+  under the ESC, out of reach; the flat `nut_keeper` ring stops them turning.
+- The roots butt against each other.
+- Nothing but metal and carbon is in the clamp of an arm bolt: the feet hang on theirs round an aluminium sleeve.
 - Four 5.5 mm holes under the motor base take about a gram out of each arm, where the carbon carries almost nothing.
 
 ### Heights
@@ -180,9 +187,9 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 |---|---|---|---|---|
 | `plate_bottom_2mm` | 1 | 2.0 | 100 x 163 | 20.7 |
 | `plate_mid_1.5mm` (the deck) | 1 | 1.5 | 100 x 163 | 19.6 |
-| `plate_top_2mm` | 1 | 2.0 | 66 x 154 | 17.2 |
+| `plate_top_2mm` | 1 | 2.0 | 66 x 162 | 17.7 |
 | `arm_6mm_x4` | 4 | 6.0 | 128 x 32 | 17.6 |
-| `core_nose_6mm` | 1 | 6.0 | 48 x 31 | 4.0 |
+| `core_nose_6mm` | 1 | 6.0 | 48 x 30 | 4.0 |
 | `core_tail_6mm` | 1 | 6.0 | 48 x 22 | 3.4 |
 
 > [!IMPORTANT]
@@ -191,16 +198,25 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 
 ### Hardware
 
+For the quad with every part of the kit fitted. The code works the lengths out from the joints it checks.
+
 | What | Qty | Where |
 |---|---|---|
-| M3x28 standoff, 5 mm round | 8 | all on the deck |
-| M3x30 + nut (comes with the stack) | 4 | stack bolts, through the 9.5 mm floor |
-| M3x16 | 8 | inner arm bolts (4) and nose and tail bolts (4): from below through the floor into the standoffs |
-| M3x14 + nyloc | 4 | outer arm bolts (M3x16 if you fit the feet) |
-| M3x8 | 8 | top plate |
-| **M3x10** | 16 | motors. The arm is 6 mm: M3x8 leaves only 2 mm of thread in the motor. **Check your motor's thread depth** |
+| M3 x 28 mm round standoff, OD 5 | 8 | front, stack front, stack rear, rear |
+| M3 x 30 button head + M3 nut | 4 | stack bolts: through the 9.5 mm floor, nut on the deck in the nut keeper, then the stack |
+| M3 x 18 button head + nyloc | 4 | outer arm bolts, from below through the feet, nut on the deck |
+| M3 x 16 button head | 6 | inner arm bolts, from below into the stack standoffs; front standoffs, from below through the nose shoe |
+| M3 x 14 button head | 2 | rear standoffs, from below |
+| M3 x 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
+| M3 x 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
+| M3 x 8 button head | 4 | top plate into the standoffs |
+| M3 x 10 | 16 | motors, 16 x 16 mm. The arm is 6 mm: M3x8 leaves only 2 mm of thread in the motor. **Check your motor's thread depth** |
+| M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
+| 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
+| aluminium spacer, OD 6 / ID 3.2 x 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |
+| steel washer, 9 mm x 0.8 (DIN 9021 M3) | 4 | outer arm bolts, from below through the feet, nut on the deck |
 
-## 5. Printed parts (TPU)
+## 5. Printed parts
 
 ![The printed kit](exports/renders/accessories.png)
 
@@ -210,17 +226,21 @@ Files are in [`exports/print/`](exports/print), already in print orientation, no
 |---|---|---|---|
 | `skirt_left/right` | 1 each | 5.9 | side panels with upright "gills" (8 slots, 3 mm); snap onto the four standoffs from outside |
 | `camera_mount_19` / `_22` | 1 | 4.2 / 3.8 | camera mount on the front standoffs, 15-45 degree tilt |
-| `nose_shoe` | 1 | 6.5 | nose bumper: a floor and a wall round the edge of the floor, on the two front bolts |
+| `nose_shoe` | 1 | 9.4 | nose bumper: a floor and a wall round the edge of the floor, on the two front bolts |
 | `arm_guard` | 4 | 3.1 | arm-tip guard; the motor screws bear on carbon, not on TPU |
 | `tail_mount` | 1 | 3.9 | the VTX antenna's SMA at 40 degrees |
 | `antenna_clip` | 1 | 1.5 | the receiver's T antenna on the rear right arm, away from the VTX antenna |
-| `foot` | 4 | 0.6 | feet under the tips of the sandwich legs: the lowest points, so the quad stands level |
+| `foot` | 4 | 0.7 | feet under the tips of the sandwich legs: the lowest points, so the quad stands level. Each goes on its bolt with a 2 mm aluminium sleeve and a 9 mm washer |
 | `battery_pad` | 1 | 4.7 | battery pad, four pegs in the top plate's slots |
+| `cap_saddle` | 1 | 1.2 | the 10 x 20 mm capacitor on the deck ahead of the ESC, held by a zip tie |
+| `nut_keeper` | 1 | 2.9 | **PETG**: a flat ring round the four stack nuts, under the ESC |
 | `wire_clip` | 4 | 0.6 | motor-wire clips |
 | `gopro_mount` | 1 | 9.1 | action-camera mount |
-| `gps_mount` **or** `xt60_mount` | 1 | 2.7 / 2.5 | GPS tray or XT60 holder: fit one of the two |
+| `gps_mast` **or** `xt60_mount` | 1 | 12.6 / 4.2 | the XT60 socket on the tail of the top plate, with a GPS on a 38 mm mast ahead of it or without one |
 
-Print: TPU 95A, 0.4 mm nozzle, 0.2 mm layers, 4 perimeters. The side panels print top edge down.
+Print: TPU 95A, 0.4 mm nozzle, 0.2 mm layers, 4 perimeters. The side panels print top edge down. The nut keeper is
+PETG, solid. The XT60 goes into its socket from above; a 2.5 mm zip
+tie round the socket, in its groove, and a drop of CA glue hold it.
 
 ![Rear view](exports/renders/complete_rear.png)
 
@@ -233,7 +253,7 @@ mount is built here with a thinner, 1.2 mm cradle floor: a 22 mm camera needs it
 ## 6. Code
 
 Dart runs on the Stinger engine but with its own dimensions: the `dart` package calls `params.configure()` and supplies
-its own profiles and parts list. So all 59 geometric checks of the engine apply here too.
+its own profiles and parts list. So all 59 geometric checks of the engine apply here too, and its 26 checks on the dressed quad.
 
 ```sh
 cd frames/dart
@@ -254,10 +274,33 @@ Want another section? Change the numbers in [`src/dart/sizing.py`](src/dart/sizi
 
 **Verified:** no parts intersect; every bolt passes through all of its layers; the body and the accessories stay at
 least 2.5 mm outside the prop discs; the stack, both VTX sizes, the 19 and 22 mm cameras over their whole tilt range,
-and the battery all fit; every printed part rests on the bed and prints without supports.
+and the battery all fit; every printed part rests on the bed and prints without supports. With the kit and its
+screws in place (all that hold a carbon or printed part, the motors' and the camera's own two; not the VTX's, the action
+camera's thumbscrew or the SMA nut): each joint has its thread, its length and a path for the driver; no plastic is
+clamped by an arm bolt; each of the four arms slides out; the camera's lens stays at least 3 mm behind the line from the
+nose shoe to the top plate's fork; the battery hides 11 degrees of sky from the GPS (15 allowed); fingers fit round the
+battery's plug.
 
 **Not verified:** everything in [What this means, and what it does not](#what-this-means-and-what-it-does-not); TPU fits
-on your printer; the USB position on your particular flight-controller revision (`GATE_Y` in the side panel).
+on your printer; the USB position on your particular flight-controller revision (`GATE_Y` in the side panel); the torque
+a real joint holds. More on the front and the tail:
+
+- A thin pole can still pass between the prongs of the fork, 23 mm apart, and find the lens. The prongs are not outside
+  the picture either: at 30 degrees of tilt their tips stand 47.2 degrees off the lens's axis (the props 51.9), so a
+  camera that sees more than about 94 degrees across has them in view.
+- The camera fork in a crash: one prong carries 149 N up or down and 790 N sideways at its tip, a static bending
+  estimate for the carbon alone. A crash is an impact, and that has not been calculated. TPU caps for the tips were
+  dropped: they are wider than the carbon, fill more of the picture and need a fixing of their own.
+- How hard the battery plug can be pulled: the XT60 is held by its pocket, a zip tie and CA glue. Print one and pull on it.
+- How much the GPS mast moves in flight. Its stiffness is an estimate.
+
+**A check that changed.** The feet used to be checked for "TPU under the screw head, at least 1.5 mm". That asked for the
+fault: TPU creeps, the arm bolt goes slack and the arm rocks. The rule is now the opposite, no polymer in the clamp of an
+arm bolt, and the engine's tests take the sleeve out and expect it to fail.
+
+The rules that changed with the engine (the GPS mast and its limit, the hand round the plug, the holder against its
+connector, the driver and the battery pad, all four arms, the camera's side screws) are listed with their reasons in
+[Stinger's README](../stinger/README.md#checks-that-changed).
 
 ## What is in `exports/`
 

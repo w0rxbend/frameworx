@@ -23,11 +23,11 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 |---|---|
 | Layout | wide-X, **225 mm** wheelbase, props up to 5.1" |
 | Hard points | identical to Stinger: every hole, the whole stack-up, the hardware list |
-| Carbon | 5 distinct parts, **123 g** (Stinger: 116 g) |
+| Carbon | 5 distinct parts, **130 g** (Stinger: 126 g) |
 | Standoffs | 4 x M3x28 + 4 x M3x35, 5 mm round, red anodised on the renders |
 | Electronics | SpeedyBee F405 V3/V4 + 4-in-1 ESC (30.5 x 30.5), analog VTX (20 x 20 or 30.5 x 30.5), 19 / 22 mm camera |
-| TPU | two colours: an accent set that carries the look, a black set that does the chores; full installed set about 69 g |
-| Checks | 56/56 frame checks, every accessory passes its own, no clashes |
+| TPU | two colours: an accent set that carries the look, a black set that does the chores; full installed set about 83 g |
+| Checks | 56/56 frame checks, 28/28 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
 
 ## What changed from Stinger
 
@@ -42,10 +42,11 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Sides | flat honeycomb panels | **V-shaped pods** under the wings, a row of shark teeth |
 | Tail | the antenna mount | the same mount + **twin canted fins** |
 | Arm tips | a round guard | **claws**, built up to a thick bumper at the point |
-| Carbon | 116 g | 123 g |
+| Carbon | 126 g | 130 g |
 
 Shared with Stinger: wide-X 225 mm, props up to 5.1", 4 x M3x28 + 4 x M3x35 standoffs, every hole, the whole height
-scheme, the hardware list and the assembly order. See the [Stinger README](../stinger/README.md) for all of those.
+scheme, the hardware list and the assembly order (without the separate nose bumper's screw). See the
+[Stinger README](../stinger/README.md) for all of those.
 
 ## Where the style comes from
 
@@ -70,11 +71,11 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 
 | Part | Qty | Thickness, mm | Size, mm | Mass, g |
 |---|---|---|---|---|
-| `plate_bottom_2.5mm` | 1 | 2.5 | 89 x 174 | 29.6 |
-| `plate_top_2mm` | 1 | 2.0 | 83 x 155 | 18.4 |
-| `plate_mid_2mm` | 1 | 2.0 | 89 x 77 | 9.1 |
-| `arm_5mm_x4` | 4 | 5.0 | 136 x 32 | 15.1 |
-| `brace_2mm_x2` | 2 | 2.0 | 15 x 82 | 2.8 |
+| `plate_bottom_2.5mm` | 1 | 2.5 | 106 x 174 | 30.7 |
+| `plate_mid_2mm` | 1 | 2.0 | 106 x 91 | 9.5 |
+| `plate_top_2mm` | 1 | 2.0 | 83 x 162 | 18.5 |
+| `arm_5mm_x4` | 4 | 5.0 | 136 x 33 | 16.6 |
+| `brace_2mm_x2` | 2 | 2.0 | 12 x 78 | 2.4 |
 
 Inside radii are at least 1 mm (a 2 mm router bit), carbon webs at least 2.3 mm.
 
@@ -95,21 +96,21 @@ Files are in [`exports/print/`](exports/print), already in print orientation. No
 
 | Part | Qty | Mass, g | What it is |
 |---|---|---|---|
-| `head_19` / `head_22` | 1 | 9.0 / 8.2 | camera mount + nose bumper: the jaws wrap the nose and stop short of the centre, leaving a gap for the lens |
+| `head_19` / `head_22` | 1 | 9.3 / 8.6 | camera mount + nose bumper: the jaws wrap the nose and stop short of the centre, leaving a gap for the lens; a port in each jaw lets the driver reach the camera's side screws |
 | `side_pod_left/right` | 1 each | 6.4 | the side fairing, a V in plan under the wing; snaps onto the four standoffs from outside |
 | `tail_fins` | 1 | 7.9 | mount for the SMA (40 degrees) and the T antenna, with a fin either side of the antenna |
 | `claw` | 4 | 3.9 | arm-tip guard, 4.6 mm of TPU at the point |
 
-**Black TPU:**
+**Black TPU** (the nut keeper is PETG):
 
 | Part | Qty | Mass, g | |
 |---|---|---|---|
 | `stripe_pad` | 1 | 4.5 | battery pad cut with the same fishbone; four pegs drop into the plate's windows |
 | `gopro_mount` | 1 | 9.1 | as on Stinger |
-| `gps_mount` **or** `xt60_mount` | 1 | 2.7 / 2.5 | as on Stinger |
-| `cap_holder`, `wire_clip` x4, `brace_skid` x2 | | 0.7 / 0.5 / 2.4 | as on Stinger |
+| `gps_mast` **or** `xt60_mount` | 1 | 12.6 / 4.2 | as on Stinger: the XT60 socket with a GPS on a 38 mm mast, or without one |
+| `cap_holder`, `nut_keeper`, `wire_clip` x4, `brace_skid` x2 | | 0.7 / 2.9 / 0.6 / 2.4 | as on Stinger |
 
-The full installed set is about 69 g. Print settings are Stinger's (TPU 95A, 0.4 mm nozzle, 4 perimeters); the side
+The full installed set is about 83 g. Print settings are Stinger's (TPU 95A, 0.4 mm nozzle, 4 perimeters); the side
 pods print top edge down, like Stinger's panels.
 
 ![Rear view](exports/renders/complete_rear.png)
@@ -126,7 +127,15 @@ sides. They are TPU, so in a crash they fold and spring back instead of snapping
 Hornet inherits every check of the engine, and a few of its own parts bring extra ones. From the last run
 (`exports/manifest.json`):
 
-- the jaws stand ahead of the carbon (to Y 82.5, the carbon to Y 80.1), so they meet a wall or a branch first;
+- the jaws stand ahead of the carbon floor (to Y 85.0, the floor to Y 79.6) and the top plate's two mandibles reach
+  further still (Y 87.1). A wall or a thick branch leans on those two, and the lens stays 5.6 mm (19 mm camera) or
+  3.2 mm (22 mm camera) behind that line at the worst tilt;
+- the mandibles are not outside the picture: at 30 degrees of tilt their tips stand 43.8 degrees off the lens's axis (the
+  props 49.9), so a camera that sees more than about 88 degrees across has them in view. They stood at 37.5 until they
+  were set 5.6 mm further apart;
+- the jaws used to wall in the camera's own side screws: no driver reached them once the camera was in. Each jaw now has
+  a 4.8 mm port on their axis;
+- the battery hides 11 degrees of sky from the GPS on its mast (15 allowed);
 - the lens gap is 18 mm for a 14 mm lens (micro) and 21 mm for a 17 mm lens (mini), and both cameras swing 15-45
   degrees without touching the head;
 - each side pod stays under its wing (pod to X 40.8, wing to X 41.4) and its USB gate reaches past the flight
@@ -135,9 +144,24 @@ Hornet inherits every check of the engine, and a few of its own parts bring extr
 - the T antenna bar sits at Z 6.4, under the rear props (which start at Z 24);
 - the fins stand clear either side of the antenna nut.
 
+## The arm
+
+`uv run hornet analyse`, with the windows cut in, against a 600 MPa allowable (raw numbers in
+[`exports/analysis/analysis.json`](exports/analysis/analysis.json)):
+
+| | FEA (3D, orthotropic carbon) |
+|---|---|
+| Arm mass | 16.6 g |
+| Vertical load / side load | **936 N** / **2431 N** |
+| Stiffness, vertical / side | 243 / 1374 N/mm |
+| First natural frequency (40 g at the tip) | **349 Hz** |
+
+These compare arms, they are not datasheet values: see [Stinger](../stinger/README.md#strength-measured-afterwards).
+
 ## Assembly
 
-The order is Stinger's: bottom plate, arms, mid plate, stack bolts and outer arm bolts; inner arm bolts into the 28 mm
+The order is Stinger's: bottom plate, arms, mid plate, stack bolts and outer arm bolts, the nut keeper round the stack
+nuts; inner arm bolts into the 28 mm
 standoffs; the 35 mm standoffs on the nose and the tail, with `head` and `tail_fins` slid over them; stack, VTX,
 camera, wiring and braces; top plate; the side pods snap on last. The claws go over the arm tips before the motors.
 
@@ -150,7 +174,7 @@ Hornet does not copy the engine. The `hornet` package imports `stinger` and swap
 
 - `frame.SHEETS`: the five carbon profiles ([`profiles.py`](src/hornet/profiles.py));
 - `accessories.MODULES`: the list of printed parts (Hornet's own in [`accessories/`](src/hornet/accessories/), plus
-  the engine's `gopro_mount`, `gps_mount`, `xt60_mount`, `cap_holder`, `wire_clip` and `brace_skid`).
+  the engine's `gopro_mount`, `gps_mast`, `xt60_mount`, `cap_holder`, `nut_keeper`, `wire_clip` and `brace_skid`).
 
 Parameters, electronics, every check, the export and the renders are shared. That is why every check Stinger runs also
 runs here, automatically.
@@ -159,6 +183,7 @@ runs here, automatically.
 cd frames/hornet
 uv sync
 uv run hornet check                     # every check
+uv run hornet analyse                   # beam model + FEA of the arm (needs libGLU)
 FREECAD_CMD=/path/to/FreeCAD uv run hornet export   # exports/ (the .FCStd only if FreeCAD is found)
 xvfb-run -a uv run hornet render        # exports/renders/ and GALLERY.md
 uv run pytest -q
@@ -166,11 +191,30 @@ uv run pytest -q
 
 ## What is verified and what is not
 
-**Verified:** the same as Stinger, 56 frame checks (bolts, prop discs, electronics, webs, radii), plus every accessory
-on its own and all of them together. Everything passes.
+**Verified:** the same as Stinger, 56 frame checks (bolts, prop discs, electronics, webs, radii), every accessory on its
+own and all of them together, and 28 checks on the dressed quad (the joints and their screws, the lens behind the crash
+line, the fork in the picture, the power parts). Not in the model: the VTX's screws, the action camera's thumbscrew and
+the SMA nut. Everything passes.
 
-**Not verified:** strength (in particular of the thinner fins and wings in a crash), TPU fits on your printer, and the
-USB position on your particular flight-controller revision.
+**Not verified:** the strength of anything but the arm (in particular of the thinner fins and wings in a crash), TPU
+fits on your printer, the torque a real joint holds, and the USB position on your particular flight-controller revision.
+More on the front and the tail:
+
+- A thin pole can still pass between the mandibles, 23 mm apart, and find the lens.
+- The mandibles in a crash: one of them carries 155 N up or down and 823 N sideways at its tip, a static bending
+  estimate for the carbon alone. A crash is an impact, and that has not been calculated. TPU caps for the tips were
+  dropped: they are wider than the carbon, fill more of the picture and need a fixing of their own.
+- How hard the battery plug can be pulled: the XT60 is held by its pocket, a zip tie and CA glue. Print one and pull on it.
+- How much the GPS mast moves in flight. Its stiffness is an estimate.
+
+**A check that changed.** "The jaws stand ahead of the carbon" used to compare the jaws with all of the carbon (at least
+2 mm ahead). The top plate now deliberately reaches past them to shield the lens, so the jaws are compared with the
+floor they wrap, still at least 2 mm, and the new line check measures what the old one was for: at least 3 mm between
+the lens and whatever a wall touches first. The engine's tests push the fork back and expect that check to fail.
+
+The rules that changed with the engine (the GPS mast and its limit, the hand round the plug, the holder against its
+connector, the driver and the battery pad, all four arms, the camera's side screws) are listed with their reasons in
+[Stinger's README](../stinger/README.md#checks-that-changed).
 
 ## What is in `exports/`
 
@@ -179,6 +223,7 @@ exports/
   cnc/            DXF + STEP + STL of the carbon parts
   print/          stl/ 3mf/ step/ of the printed parts, in print orientation
   assembly/       Hornet-5inch.FCStd (FreeCAD), hornet_frame.step/.stl, hornet_complete.step/.stl
+  analysis/       analysis.json and the stress plots of the arm
   renders/        overview images, parts/ (every part on its own), installed/ (every printed part in place)
   GALLERY.md      every image on one page
   manifest.json   dimensions, masses, hole tables, bill of materials, the result of every check

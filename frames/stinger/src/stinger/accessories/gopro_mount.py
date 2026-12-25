@@ -19,6 +19,7 @@ from stinger.accessories.kit import (
     prism,
     prism_x,
 )
+from stinger.joints import DOWN, Joint, seats
 
 BASE_T = 4.0
 HEAD_RECESS = 2.0
@@ -76,7 +77,29 @@ def build() -> list[Accessory]:
             checks=own,
             ceilings=35.0,
             overhang=25.0,
-            hardware="2x M3x12 (front, into the standoffs), 2x M3x10 + nyloc (rear), M5 nut + thumbscrew",
+            joints=(
+                Joint(
+                    "gopro_front",
+                    seats(P.pair(P.F), Z0 + BASE_T - HEAD_RECESS),
+                    BASE_T - HEAD_RECESS + P.T_TOP,
+                    "standoff",
+                    into="standoff_front",
+                    axis=DOWN,
+                    first=("gopro_mount",),
+                    replaces=("top_front",),
+                    where="action-camera mount, front, into the standoffs",
+                ),
+                Joint(
+                    "gopro_rear",
+                    seats(P.pair(P.A1), Z0 + BASE_T - HEAD_RECESS),
+                    BASE_T - HEAD_RECESS + P.T_TOP,
+                    "nut",
+                    axis=DOWN,
+                    first=("gopro_mount",),
+                    where="action-camera mount, rear, nut under the top plate",
+                ),
+            ),
+            hardware="M5 nut + thumbscrew",
             notes="Replaces the two front top-plate screws. The M5 nut presses into the hex pocket on the right prong.",
         )
     ]

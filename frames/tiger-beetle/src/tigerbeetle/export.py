@@ -22,6 +22,7 @@ from stinger.freecad import SCRIPT
 from tigerbeetle import accessories as A
 from tigerbeetle import checks as C
 from tigerbeetle import equipment as E
+from tigerbeetle import fastening
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
 
@@ -156,8 +157,10 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
         (out / sub).mkdir(parents=True, exist_ok=True)
     rows = C.frame_checks()
     acc_rows = {a.name: A.check(a) for a in A.build_all()}
+    joint_rows = fastening.checks()
     clashes = A.clashes()
     passed = all(r[1] for r in rows) and all(r[1] for rs in acc_rows.values() for r in rs) and not clashes
+    passed = passed and all(r[1] for r in joint_rows)
     manifest: dict = {
         "name": design.NAME,
         "units": "mm",
@@ -182,7 +185,7 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
         },
         "carbon": [],
         "accessories": [],
-        "checks": {"frame": [list(r) for r in rows], "clashes": clashes},
+        "checks": {"frame": [list(r) for r in rows], "joints": [list(r) for r in joint_rows], "clashes": clashes},
         "all_checks_passed": passed,
     }
     for name in SHEETS:

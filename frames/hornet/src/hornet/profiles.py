@@ -16,7 +16,7 @@ from stinger.outline import XY, belt, bite, chevron, circle, face, lobe, mirrore
 
 WING_TIP = (39.0, -6.0)  # swept back: the leading edge is longer than the trailing one
 WING_R = 2.4
-MANDIBLE = (11.2, 77.5)  # fork tips of the top plate, hooked towards each other
+MANDIBLE = (14.0, 84.5)  # fork tips of the top plate, hooked a little towards each other
 FANG = (10.5, 77.0)  # forked nose of the bottom plate
 BARB = (8.0, -80.5)
 STING_Y = -93.0
@@ -35,12 +35,17 @@ def hexagon(center: XY, af: float, r: float = WINDOW_R):
 
 def fishbone(y: float) -> list:
     """A pair of swept triangles either side of the spine: one segment of the hornet's abdomen."""
-    right = [(SPINE, y + 4.5), (SPINE + 7.0, y - 3.5), (SPINE, y - 4.5)]
+    right = [(SPINE, y + 4.5), (SPINE + 8.0, y - 3.5), (SPINE, y - 4.5)]
     return [rounded_poly(right, WINDOW_R), rounded_poly([(-x, yy) for x, yy in reversed(right)], WINDOW_R)]
 
 
 def _both(points: list[XY], r: float = WINDOW_R) -> list:
     return [rounded_poly(points, r), rounded_poly([(-x, y) for x, y in reversed(points)], r)]
+
+
+def _comb() -> list:
+    """The two cells either side of the middle one, between a front and a rear arm root."""
+    return [hexagon((sx * 16.6, 0.0), 7.5, 1.5) for sx in (1, -1)]
 
 
 @lru_cache(maxsize=1)
@@ -81,9 +86,9 @@ def bottom_plate() -> Sheet:
     right = [
         barb,
         n_r,
-        _link(v_r, scallop(v_r, c_r, 8.5)),
+        _link(v_r, scallop(v_r, c_r, 11.0)),
         _link(c_r, scallop(c_r, c_f, C_R[0] + leg - F.WAIST_X)),
-        _link(c_f, scallop(c_f, f, 5.0)),
+        _link(c_f, scallop(c_f, f, 8.5)),
         f,
         fang,
     ]
@@ -100,8 +105,9 @@ def bottom_plate() -> Sheet:
         *_holes("vtx_20", "analog VTX 20 x 20", _square((0, P.VTX_BAY_Y), P.VTX_PITCH_SMALL)),
     ]
     windows = [
-        hexagon((0.0, 0.0), 13.0, 2.0),
-        hexagon((0.0, P.VTX_BAY_Y), 10.0, 1.5),
+        hexagon((0.0, 0.0), 18.0, 2.0),
+        *_comb(),
+        hexagon((0.0, P.VTX_BAY_Y), 15.0, 1.5),
         chevron((0, 27.5), 8.5, 5.0, 4.4),  # the capacitor saddle ties down through these two
         chevron((0, 38.5), 8.5, 5.0, 4.4),
         rounded_poly([(-8.5, 51.5), (8.5, 51.5), (8.5, 61.5), (-8.5, 61.5)], 2.5),
@@ -122,7 +128,7 @@ def mid_plate() -> Sheet:
         *_holes("arm_inner", "arm bolt + 28 mm standoff", P.quad(P.B)),
         *_holes("arm_outer", "arm bolt + nyloc", P.quad(P.C)),
     ]
-    return Sheet("plate_mid", P.T_MID, outline, holes, [hexagon((0.0, 0.0), 16.0, 2.0)])
+    return Sheet("plate_mid", P.T_MID, outline, holes, [hexagon((0.0, 0.0), 18.0, 2.0), *_comb()])
 
 
 TIP_REACH = 21.0  # the pointed tip stands this far beyond the motor centre
@@ -141,7 +147,6 @@ def arm() -> Sheet:
     pad = lobe((length, 0), P.MOTOR_PAD_R)
     nodes = [
         guide(-45, -1),
-        guide(0, -1),
         guide(P.LUG_U - 9.5, -1, F.LUG_FILLET),
         lobe((P.LUG_U, lug_v), P.LUG_R, F.LUG_FILLET),
         guide(P.LUG_U + 9.5, -1),
@@ -150,7 +155,7 @@ def arm() -> Sheet:
         lobe((length + TIP_REACH, 0), TIP_R),  # ... out to the point ...
         _link(pad, F.PAD_FILLET),  # ... and back round the other side
         guide(P.ARM_NECK_U, 1),
-        guide(0, 1),
+        guide(P.arm_edge_u(), 1),
         guide(-45, 1),
     ]
     blank = face(belt(nodes))
@@ -176,7 +181,7 @@ def arm() -> Sheet:
     return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
 
 
-FIN_TIP = (8.5, -5.0)  # the brace's winglet, swept like the wings above it
+FIN_TIP = (6.0, -5.0)  # the brace's winglet, swept like the wings above it
 
 
 @lru_cache(maxsize=1)

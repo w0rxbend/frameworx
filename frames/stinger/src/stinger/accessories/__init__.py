@@ -14,15 +14,17 @@ from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
 from stinger.accessories.kit import BED, WALL, Accessory, Row, lay_on_bed
+from stinger.joints import describe
 
 MODULES = (
     "side_panel",
+    "nut_keeper",
     "camera_mount",
     "nose_bumper",
     "arm_guard",
     "tail_mount",
     "gopro_mount",
-    "gps_mount",
+    "gps_mast",
     "xt60_mount",
     "battery_pad",
     "cap_holder",
@@ -41,6 +43,7 @@ def build_all() -> tuple[Accessory, ...]:
             acc.module = name.rsplit(".", 1)[-1]
             acc.color = design.COLOR_OF.get(acc.name, acc.color)
             acc.part.label = acc.name
+            acc.hardware = "; ".join(t for t in (describe(acc.joints), acc.hardware) if t)
             out.append(acc)
     names = [a.name for a in out]
     assert len(names) == len(set(names)), f"duplicate accessory names: {names}"
@@ -58,6 +61,19 @@ def _obstacles() -> dict[str, object]:
     return out
 
 
+def held_row(acc: Accessory, gear: dict) -> Row:
+    """A part may touch what it holds, not cut into it: the gear, as it is drawn, shares no volume with its holder."""
+    gear = {**gear, **acc.wears}
+    hits = {
+        n: round(v, 2) for n, p in gear.items() if n.startswith(acc.holds) and (v := C.overlap(acc.part, p)) > C.EPS
+    }
+    return (
+        "fits the gear it holds",
+        sum(hits.values()) <= acc.press,
+        f"cuts into {hits} mm3, {acc.press:g} allowed" if hits else "no shared volume",
+    )
+
+
 def check(acc: Accessory) -> list[Row]:
     """The checks every accessory has to pass, followed by its own."""
     part, rows = acc.part, []
@@ -73,6 +89,8 @@ def check(acc: Accessory) -> list[Row]:
         if not n.startswith(acc.holds) and (v := C.overlap(part, p)) > C.EPS
     }
     rows.append(("clear of electronics, motors and prop discs", not hits, str(hits or "clear")))
+    if acc.holds:
+        rows.append(held_row(acc, {n: p for n, (p, _c, _o) in E.build().items()}))
 
     printed = lay_on_bed(part, acc.bed)
     bb = printed.bounding_box()

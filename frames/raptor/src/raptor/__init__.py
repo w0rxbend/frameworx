@@ -65,13 +65,24 @@ E.MOTOR_D, E.MOTOR_H = 34.5, 21.0  # 2806.5 / 2807
 E.PROP_T = 8.0
 E.BATTERY_SIZE = (46.0, 140.0, 46.0)  # 6S 3000-4000 mAh LiPo, or a 6S2P 21700 pack
 E.BATTERY_Y = 0.0
+E.CAP_D, E.CAP_L = 12.5, 30.0
+E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, sizing.CAP_Y), "x", tuple(profiles.CAP_TIES)
+_TAIL, _OVER = sizing.R[1] - 5.6, params.Z_TOP - 5.5  # the lead passes over the companion computer's plugs
+E.LEAD = [
+    (0.0, -24.5, params.Z_DECK + 8.0),
+    (0.0, -29.0, _OVER),
+    (0.0, _TAIL, _OVER),
+    (0.0, _TAIL, params.Z_ROOF - 0.5),
+]
 
 design.NAME = "Raptor 7-inch"
 design.SLUG = "raptor"
 design.DOCUMENT = "Raptor-7inch"
 design.MASS_LIMIT = 320.0
 design.TIP_MASS = sizing.TIP_MASS
-design.BOM = profiles.bill_of_materials
+design.GPS_MASK_LIMIT = 15.0
+design.FORK_ANGLE = 45.0
+design.FRAGILE = (*design.FRAGILE, "turret")  # the lens must not count on the parts that carry it
 design.EQUIPMENT.update(
     vtx="analog, 20 x 20 or 30.5 x 30.5 M3, front bay",
     companion_computer="85 x 56 mm board with 58 x 49 mm M2.5 holes (Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C), "
@@ -105,11 +116,14 @@ checks.EXTRA_BOLTS.update(
         "nose_bolt": ([sizing.NOSE_BOLT], 3.0, [_BOTTOM, ("core_nose", *_Z), _DECK]),
     }
 )
-from stinger.accessories import arm_guard, wire_clip  # noqa: E402
+from stinger.accessories import arm_guard, gps_mast, wire_clip  # noqa: E402
 
 from raptor import payload  # noqa: E402
 
 payload.register()
+gps_mast.GPS = (25.0, 25.0, 8.0)  # covers the common 18-25 mm modules (M8N/M10 class)
+gps_mast.HEIGHT = 40.0  # the pack ends well ahead of the tail: this is enough to look over it
+gps_mast.FORWARD = 10.0  # there is room ahead of the screws: the tray keeps out of the hand on the plug
 arm_guard.MOTOR_BASE_D = 34.6  # a 28xx motor
 wire_clip.U = 112.0  # between the brace lug and the motor
 design.COLOR_OF.update(arm_guard="accent")
@@ -117,12 +131,18 @@ design.EXTRA_RENDERS[:] = [
     ("turret", ((0.75, 1.1, -0.42), (0, 0, 1), False), 0.42, ("turret",)),
     ("stance", ((1.0, 0.25, 0.12), (0, 0, 1), False), 1.0, ()),
 ]
+from raptor import guard  # noqa: E402
+
+design.DRESSED_CHECKS.append(guard.checks)
 accessories.MODULES = (
     "raptor.accessories.panels",
     "raptor.accessories.turret",
     "raptor.accessories.talon",
+    "raptor.accessories.chin_bar",
     "raptor.accessories.sbc_tray",
+    "nut_keeper",
     "camera_mount",
+    "cap_saddle",
     "raptor.accessories.crown",
     "arm_guard",
     "raptor.accessories.pad",

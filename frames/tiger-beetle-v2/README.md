@@ -1,12 +1,12 @@
 # Tiger Beetle V2 6" HD — built for digital video
 
 **A tall rear bay for a digital air unit, a 20 mm HD camera up front, two antennas splayed at the tail,
-and props kept out of a 150° view.**
+and a camera fork that stays out of the picture longer than the props do.**
 
 A six-inch for a digital HD video system, in the style of the
 [Tiger Beetle 7" reconstruction](../tiger-beetle/), and the owner's own new design. Digital systems ask
 for their own things from a frame: a tall rear bay for the video transmitter with its fan, a mount for a
-20 mm HD camera, two antennas well apart at the tail, and props outside a wide-angle field of view. The
+20 mm HD camera, two antennas well apart at the tail, and props far out in a wide field of view. The
 V2 name once belonged to an early attempt at redrawing the Tiger Beetle by hand; that attempt is
 retired, and this is a new frame from a blank page.
 
@@ -27,15 +27,15 @@ Every image lives in the [gallery](exports/GALLERY.md).
 
 | | |
 |---|---|
-| Layout | wide X, **265 mm** wheelbase, 6" props (pushed out to the sides, out of the HD camera's view) |
+| Layout | wide X, **265 mm** wheelbase, 6" props (pushed out to the sides: the blades stand 48.7° off the HD camera's axis) |
 | Arms | **6 mm**, 20 mm wide where they leave the sandwich, 12 mm at the motor; bolt at 46 mm |
 | Floor | a sandwich: 2 + 1.5 mm skins with the arms and the nose and tail rims between them |
 | Standoffs | 8 identical M3×30 (a VTX with a fan is taller than an analog one) |
 | Gear | 30.5 stack; digital VTX up to 36 × 36 × 15 mm on 30.5 / 20; 20 mm HD camera (19 and 22 mm mounts too); two antennas |
 | Props | tips 57.6 mm apart side to side, 9.2 mm front to rear |
-| Carbon | **173 g** (limit 175 g), plus 9.5 g of standoffs |
-| Printed kit | 18 parts, ≈ 64 g of print in the assembly |
-| Checks | 59/59 frame checks; every one of the 18 printed parts passes its own checks; no clashes |
+| Carbon | **174 g** (limit 175 g), plus 9.5 g of standoffs |
+| Printed kit | 20 parts, ≈ 75 g of print in the assembly |
+| Checks | 59/59 frame checks; 27/27 on the dressed quad (joints, screws, crash line, power parts); every one of the 20 printed parts passes its own checks; no clashes |
 
 ## The idea: the Tiger Beetle, re-cut for HD
 
@@ -52,8 +52,10 @@ What changed, and why:
 | Antennas | one SMA | two tubes 70° apart, leaning back: clear of the props and the side panels |
 | Layout and floor | different arm angles, two plates that overlap | a wide X, a full-length sandwich |
 
-The X is wide because an HD camera sees about 150°: the props have to move out to the sides to stay out
-of the picture. The floor is a sandwich (as on Dart), and the 6 mm arms are sized for a six-inch motor.
+The X is wide to move the props out to the sides of the HD camera's picture. An earlier version of this page said they
+were out of a 150° view. They are not, and now it is measured: at 30° of tilt the nearest blade tip stands 48.7° off the
+lens's axis, so any camera that sees more than about 97° across has the props in its corners. The prongs of the top
+plate used to come in before them, at 41.9°; they now stand 32 mm apart and come in after, at 54.6°. The floor is a sandwich (as on Dart), and the 6 mm arms are sized for a six-inch motor.
 
 ## Hardware it is sized for
 
@@ -65,6 +67,7 @@ of the picture. The floor is a sandwich (as on Dart), and the 6 mm arms are size
 | Motor | 2507 class, 31 mm can (48 g at the arm tip with a 6" prop and screws) |
 | Battery | envelope 40 × 95 × 40 mm: 6S 1500–2200 mAh, behind the action-camera mount |
 | Antennas | two, on the twin antenna mount at the tail |
+| Power | an XT60 socket on the tail of the top plate, a 10 × 20 mm capacitor on the deck |
 
 > [!NOTE]
 > The gear sizes are typical envelopes, not specific products. Measure yours against
@@ -106,17 +109,26 @@ fibres**: cut the arms along the fibres.
 
 ## What the checks say
 
-`tigerbeetle-v2 check` runs 59 frame checks and then every printed part's own list. As measured on the
+`tigerbeetle-v2 check` runs 59 frame checks, every printed part's own list, and then 27 checks on the quad with
+its kit and its screws on. As measured on the
 current model:
 
 - every bolt passes every layer it crosses: stack, inner and outer arm bolts, standoff and core bolts;
+- every joint that holds a carbon or printed part is measured with its screw in, the camera's two side screws included:
+  thread, length, the seat of the head, a straight path for the driver; no two screws share a place, and no bolt hole is
+  left empty (not in the model: the VTX's screws, the action camera's thumbscrew, the antennas' own nuts);
+- nothing printed lies in the clamp of an arm bolt, and each of the four arms slides out once its two bolts are undone and the stack
+  bolts are slack;
+- the camera's lens stays 6.5 mm (19 mm camera) or 4.1 mm (22 mm) behind the line from the nose shoe to the top plate's
+  fork, at the worst tilt; 3 mm is the least allowed;
+- fingers fit round the battery's plug: a 24 × 22 × 15 mm box is clear, with 6.0 mm more to the nearest part;
 - the body stays 2.5 mm outside every prop disc; prop tips are 57.6 mm apart side to side and 9.2 mm
   front to rear;
 - the ESC, the FC, a 20 × 20 and a 30.5 VTX, the camera across 15–45° of tilt, the 22 mm mini camera
   and the battery all fit;
 - the narrowest carbon web is 2.75 mm (on the top plate; the limit is 2 mm) and no inside corner is
   tighter than R1;
-- 173.4 g of carbon against a 175 g limit: the tightest budget of the three new Tiger Line designs.
+- 173.9 g of carbon against a 175 g limit: the tightest budget of the three new Tiger Line designs.
 
 **Found and fixed for this release: the twin antenna mount.** In the first export its two tubes stood
 straight up: a line-wrapping slip had swallowed the two rotations into a comment, so the code said
@@ -152,17 +164,19 @@ the digital systems' HD cameras). It replaces the 19 mm mount, which stays as a 
 | `panel_frame` — Composite side panel, TPU frame *(variant)* | TPU 95A | 2 | 3.7 | 30 × 58 × 7 |
 | `panel_insert_carbon` — Composite side panel, carbon insert (CNC) *(variant)* | Carbon 1.5 mm | 2 | 1.7 | 21 × 39 × 2 |
 | `panel_insert_clear` — LED side panel, clear insert (CNC or laser) *(variant)* | Polycarbonate 1.5 mm | 2 | 1.5 | 21 × 39 × 2 |
+| `nut_keeper` — Stack-nut keeper | PETG | 1 | 2.9 | 42 × 42 × 2 |
 | `camera_mount_hd20` — HD camera mount, 20 mm | TPU 95A | 1 | 4.5 | 40 × 18 × 22 |
 | `camera_mount_19` — Camera mount, micro 19 mm *(variant)* | TPU 95A | 1 | 4.6 | 40 × 18 × 22 |
 | `camera_mount_22` — Camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 4.1 | 40 × 18 × 22 |
-| `nose_shoe` — Nose shoe (bumper) | TPU 95A | 1 | 6.0 | 53 × 33 × 15 |
+| `cap_saddle` — Capacitor saddle (10 × 20 mm can) | TPU 95A | 1 | 1.2 | 14 × 24 × 6 |
+| `nose_shoe` — Nose shoe (bumper) | TPU 95A | 1 | 8.8 | 54 × 36 × 15 |
 | `arm_guard` — Arm guard | TPU 95A | 4 | 3.4 | 36 × 39 × 9 |
 | `twin_antenna` — Twin antenna mount | TPU 95A | 1 | 6.0 | 40 × 23 × 25 |
-| `foot` — Foot | TPU 95A | 4 | 0.6 | 13 × 13 × 4 |
+| `foot` — Foot | TPU 95A | 4 | 0.7 | 14 × 14 × 6 |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 6.4 | 40 × 95 × 2 |
 | `wire_clip` — Motor-wire clip | TPU 95A | 4 | 0.7 | 22 × 24 × 6 |
 | `gopro_mount` — Action-camera mount (GoPro prongs) | TPU 95A | 1 | 9.1 | 42 × 29 × 23 |
-| `xt60_mount` — XT60 holder *(variant)* | TPU 95A | 1 | 2.4 | 41 × 14 × 12 |
+| `xt60_mount` — XT60 socket | TPU 95A | 1 | 4.2 | 41 × 25 × 19 |
 
 Every printed part is checked: it does not cut into the frame, does not touch the electronics or the
 prop discs, lies on the bed on a flat face, prints without supports and has no walls thinner than
@@ -184,21 +198,37 @@ prop discs, lies on the bed on a flat face, prints without supports and has no w
 Every outline is arcs and lines, the smallest radius is 1 mm (a 2 mm cutter), every web is at least
 2 mm. Cut the arms along the fibres.
 
-**Prints:** TPU 95A, 0.4 mm nozzle. Each part is exported lying on its bed face (`print/stl`,
+**Prints:** TPU 95A, 0.4 mm nozzle; the nut keeper is PETG, solid. Each part is exported lying on its bed face (`print/stl`,
 `print/3mf`, `print/step`). The two side-panel inserts are cut from sheet rather than printed.
 
 ## Assembly notes
 
-The full bill of materials is in `exports/manifest.json` (`bom`):
+The full bill of materials is in `exports/manifest.json` (`bom`). It is for the quad with every part of the assembly
+fitted; the code works the lengths out from the joints it checks:
 
 | Item | Qty | Where |
 |---|---|---|
-| M3 × 30 mm round standoff, OD 5 | 8 | all eight on the deck |
-| M3 × 30 (with the stack) + M3 nut | 4 | stack bolts through the 9.5 mm floor |
-| M3 × 18 button head | 8 | inner arm bolts and nose/tail bolts, from below into the standoffs |
-| M3 × 14 button head + nyloc | 4 | outer arm bolts |
-| M3 × 8 button head | 8 | top plate into the standoffs |
-| M3 × 10 | 16 | motors: check your motor's thread depth |
+| M3 × 30 mm round standoff, OD 5 | 8 | front, stack front, stack rear, rear |
+| M3 × 30 button head + M3 nut | 4 | stack bolts: through the 9.5 mm floor, nut on the deck in the nut keeper, then the stack |
+| M3 × 18 button head + nyloc | 4 | outer arm bolts, from below through the feet, nut on the deck |
+| M3 × 16 button head | 6 | inner arm bolts, from below into the stack standoffs; front standoffs, from below through the nose shoe |
+| M3 × 14 button head | 2 | rear standoffs, from below |
+| M3 × 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
+| M3 × 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
+| M3 × 8 button head | 4 | top plate into the standoffs |
+| M3 × 10 | 16 | motors, 16 x 16 mm: check your motor's thread depth |
+| M2 × 5 pan head | 2 | camera, through the cheeks of its mount |
+| 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
+| aluminium spacer, OD 6 / ID 3.2 × 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |
+| steel washer, 9 mm × 0.8 (DIN 9021 M3) | 4 | outer arm bolts, from below through the feet, nut on the deck |
+
+- **Feet.** Push the 2 mm aluminium sleeve through each foot, lay the 9 mm washer on it and run the outer arm bolt
+  through both. Never fit a foot without its sleeve: TPU creeps under a bolt head and the arm works loose.
+- **Stack nuts.** Plain nuts, with the `nut_keeper` ring round them, before the ESC goes on: no spanner reaches them later.
+- **Changing an arm.** The stack bolts clamp the arm roots as well, through open slots. Undo the arm's own two bolts,
+  slacken the four stack bolts half a turn from below, slide the arm out. The stack stays where it is.
+- **Power.** Solder the battery lead to the XT60, push the plug down into its socket at the tail, pull a 2.5 mm zip
+  tie tight round the socket, in its groove, and add a drop of CA glue. The capacitor lies in `cap_saddle`, on the deck ahead of the ESC, under a zip tie.
 
 Props off on the bench, always; a digital air unit gets hot on the desk without airflow, so keep bench
 sessions short. Balance-charge your packs, never leave them charging unattended,
@@ -229,6 +259,16 @@ The Tiger Beetle style (the outlines of the floor, the deck and the arm) is a sh
 `stinger/accessories/tiger_*.py`. This frame's dimensions are in `src/tigerbeetle_v2/__init__.py`; its
 own parts are `src/tigerbeetle_v2/accessories/hd_camera.py` and `twin_antenna.py`.
 
+## A check that changed
+
+The feet used to be checked for "TPU under the screw head, at least 1.5 mm". That asked for the fault: TPU creeps, the
+arm bolt goes slack and the arm rocks. The rule is now the opposite, no polymer in the clamp of an arm bolt, with a metal
+sleeve through the foot; the engine's tests take the sleeve out and expect the check to fail.
+
+The rules that changed with the engine (the GPS mast and its limit, the hand round the plug, the holder against its
+connector, the driver and the battery pad, all four arms, the camera's side screws) are listed with their reasons in
+[Stinger's README](../stinger/README.md#checks-that-changed).
+
 ## Map of the exports
 
 | Path | What |
@@ -244,6 +284,14 @@ own parts are `src/tigerbeetle_v2/accessories/hd_camera.py` and `twin_antenna.py
 ## What has not been verified
 
 - Nothing has been made yet; the TPU fits use the rules that work on the repository's other frames.
+- Joints are checked as geometry: torque, thread-lock and creep over time have not been measured.
+- A thin pole can still pass between the prongs of the camera fork, 32 mm apart, and find the lens. The prongs are in the
+  picture of a wide lens: at 30° of tilt their tips stand 54.6° off its axis (the props 48.7°), so a camera that sees
+  more than about 109° across has them in view.
+- The camera fork in a crash: one prong carries 140 N up or down and 660 N sideways at its tip, a static bending
+  estimate for the carbon alone. A crash is an impact, and that has not been calculated. TPU caps for the tips were
+  dropped: they are wider than the carbon, fill more of the picture and need a fixing of their own.
+- How hard the battery plug can be pulled: the XT60 is held by its pocket, a zip tie and CA glue. Print one and pull on it.
 - The FEA models a single arm, rigidly clamped; the real frequency will be a little lower.
 - The equipment sizes (stack, VTX, camera, battery) are typical envelopes, not specific products.
 

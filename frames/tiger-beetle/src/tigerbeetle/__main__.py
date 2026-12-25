@@ -19,10 +19,12 @@ ROOT = Path(__file__).resolve().parents[2]
 def _check() -> bool:
     from tigerbeetle import accessories as A
     from tigerbeetle import checks as C
+    from tigerbeetle import fastening
 
     ok = C.report(C.frame_checks())
     for acc in A.build_all():
         ok &= C.report([(f"{acc.name}: {n}", p, d) for n, p, d in A.check(acc)])
+    ok &= C.report(fastening.checks())
     clashes = A.clashes()
     ok &= C.report([("no two installed printed parts overlap", not clashes, str(clashes or "none"))])
     print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")

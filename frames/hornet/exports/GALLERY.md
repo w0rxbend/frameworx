@@ -12,6 +12,12 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![frame, top](renders/frame_top.png)<br>frame, top | ![frame, exploded](renders/frame_exploded.png)<br>frame, exploded |
 | ![carbon parts as cut](renders/cut_sheet.png)<br>carbon parts as cut | ![all printed parts](renders/accessories.png)<br>all printed parts |
 
+## Arm analysis
+
+| | |
+|---|---|
+| ![stress side](analysis/stress_side.png)<br>stress side | ![stress vertical](analysis/stress_vertical.png)<br>stress vertical |
+
 ## Carbon parts
 
 | | |
@@ -24,21 +30,21 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 
 | | |
 |---|---|
-| ![Head: camera mount and bumper, micro 19 mm](renders/parts/head_19.png)<br>Head: camera mount and bumper, micro 19 mm | ![Head: camera mount and bumper, mini 22 mm](renders/parts/head_22.png)<br>Head: camera mount and bumper, mini 22 mm |
-| ![Side pod, right](renders/parts/side_pod_right.png)<br>Side pod, right | ![Side pod, left](renders/parts/side_pod_left.png)<br>Side pod, left |
-| ![Tail: antenna mount with twin fins](renders/parts/tail_fins.png)<br>Tail: antenna mount with twin fins | ![Claw (arm guard), x4](renders/parts/claw.png)<br>Claw (arm guard), x4 |
-| ![Battery pad](renders/parts/stripe_pad.png)<br>Battery pad | ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |
-| ![GPS tray](renders/parts/gps_mount.png)<br>GPS tray | ![XT60 holder](renders/parts/xt60_mount.png)<br>XT60 holder |
-| ![Capacitor saddle (10 mm can)](renders/parts/cap_holder.png)<br>Capacitor saddle (10 mm can) | ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Landing skid, x2](renders/parts/brace_skid.png)<br>Landing skid, x2 |  |
+| ![Stack-nut keeper](renders/parts/nut_keeper.png)<br>Stack-nut keeper | ![Head: camera mount and bumper, micro 19 mm](renders/parts/head_19.png)<br>Head: camera mount and bumper, micro 19 mm |
+| ![Head: camera mount and bumper, mini 22 mm](renders/parts/head_22.png)<br>Head: camera mount and bumper, mini 22 mm | ![Side pod, right](renders/parts/side_pod_right.png)<br>Side pod, right |
+| ![Side pod, left](renders/parts/side_pod_left.png)<br>Side pod, left | ![Tail: antenna mount with twin fins](renders/parts/tail_fins.png)<br>Tail: antenna mount with twin fins |
+| ![Claw (arm guard), x4](renders/parts/claw.png)<br>Claw (arm guard), x4 | ![Battery pad](renders/parts/stripe_pad.png)<br>Battery pad |
+| ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS mast and XT60 socket](renders/parts/gps_mast.png)<br>GPS mast and XT60 socket |
+| ![XT60 socket](renders/parts/xt60_mount.png)<br>XT60 socket | ![Capacitor saddle (10 mm can)](renders/parts/cap_holder.png)<br>Capacitor saddle (10 mm can) |
+| ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 | ![Landing skid, x2](renders/parts/brace_skid.png)<br>Landing skid, x2 |
 
 ## Printed parts in place
 
 | | |
 |---|---|
-| ![Head: camera mount and bumper, micro 19 mm](renders/installed/head_19.png)<br>Head: camera mount and bumper, micro 19 mm | ![Side pod, right](renders/installed/side_pod_right.png)<br>Side pod, right |
-| ![Side pod, left](renders/installed/side_pod_left.png)<br>Side pod, left | ![Tail: antenna mount with twin fins](renders/installed/tail_fins.png)<br>Tail: antenna mount with twin fins |
-| ![Claw (arm guard), x4](renders/installed/claw.png)<br>Claw (arm guard), x4 | ![Battery pad](renders/installed/stripe_pad.png)<br>Battery pad |
-| ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS tray](renders/installed/gps_mount.png)<br>GPS tray |
-| ![Capacitor saddle (10 mm can)](renders/installed/cap_holder.png)<br>Capacitor saddle (10 mm can) | ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Landing skid, x2](renders/installed/brace_skid.png)<br>Landing skid, x2 |  |
+| ![Stack-nut keeper](renders/installed/nut_keeper.png)<br>Stack-nut keeper | ![Head: camera mount and bumper, micro 19 mm](renders/installed/head_19.png)<br>Head: camera mount and bumper, micro 19 mm |
+| ![Side pod, right](renders/installed/side_pod_right.png)<br>Side pod, right | ![Side pod, left](renders/installed/side_pod_left.png)<br>Side pod, left |
+| ![Tail: antenna mount with twin fins](renders/installed/tail_fins.png)<br>Tail: antenna mount with twin fins | ![Claw (arm guard), x4](renders/installed/claw.png)<br>Claw (arm guard), x4 |
+| ![Battery pad](renders/installed/stripe_pad.png)<br>Battery pad | ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |
+| ![GPS mast and XT60 socket](renders/installed/gps_mast.png)<br>GPS mast and XT60 socket | ![Capacitor saddle (10 mm can)](renders/installed/cap_holder.png)<br>Capacitor saddle (10 mm can) |
+| ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 | ![Landing skid, x2](renders/installed/brace_skid.png)<br>Landing skid, x2 |

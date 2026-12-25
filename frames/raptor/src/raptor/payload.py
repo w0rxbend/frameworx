@@ -44,7 +44,7 @@ def sbc() -> Part:
 SBC_TOP = SBC_Z + SBC_BOARD[2] + SBC_PORTS_H
 
 # --- chin turret ---------------------------------------------------------------------------------
-TILT_Y, TILT_Z = 121.0, -21.5  # the tilt axis runs along X through this point, under the nose
+TILT_Y, TILT_Z = 109.0, -22.5  # the tilt axis runs along X through this point, under the nose
 TILT_RANGE = (-90.0, 15.0)  # straight down ... a little above the horizon
 TILT_SHOWN = -35.0  # how the renders and the assembly show it
 

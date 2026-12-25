@@ -14,6 +14,7 @@ RGB = tuple[float, float, float]
 COLORS: dict[str, RGB] = {
     "carbon": (0.23, 0.24, 0.27),
     "aluminium": (0.80, 0.62, 0.16),
+    "steel": (0.66, 0.68, 0.72),
     "tpu": (0.97, 0.76, 0.10),
     "tpu_dark": (0.20, 0.21, 0.23),
     "pcb": (0.10, 0.42, 0.30),

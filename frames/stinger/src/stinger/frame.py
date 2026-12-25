@@ -81,7 +81,7 @@ WAIST_X = 23.0  # half-width of the sandwich between the legs (the ESC is 45.6 w
 WAIST_Y = 22.0
 NOSE = (9.0, 73.0)  # nose shoulder of the bottom plate: the nose ends at Y 79
 STINGER_Y = -85.0
-PRONG = (13.2, 75.5)  # tip of the top plate's camera fork: it ends at Y 78.9
+PRONG = (15.0, 84.0)  # tip of the top plate's camera fork: it ends at Y 87.4, ahead of the lens
 FORK = ((0.0, 58.0), 9.4)  # the fork's round bottom
 TAIL_NOTCH = ((0.0, -81.0), 9.0)
 
@@ -103,9 +103,9 @@ def bottom_plate() -> Sheet:
     # body, so they are not lobes of their own: the scallops run from lobe to leg tip past them.
     right = [
         n_r,
-        _link(v_r, scallop(v_r, c_r, 8.5)),
+        _link(v_r, scallop(v_r, c_r, 11.0)),
         _link(c_r, scallop(c_r, c_f, C_R[0] + leg - WAIST_X)),
-        _link(c_f, scallop(c_f, f, 5.0)),
+        _link(c_f, scallop(c_f, f, 8.5)),
         f,
         nose,
     ]
@@ -183,7 +183,7 @@ def top_plate() -> Sheet:
 # --- arm ------------------------------------------------------------------------------------
 ARM_GUIDE_R = 2.0  # radius of the guide circles the flanks are tangent to
 LUG_FILLET = 4.0
-PAD_FILLET = 9.0
+PAD_FILLET = 7.0
 ROOT_FILLET = 1.0
 
 
@@ -230,14 +230,13 @@ def arm() -> Sheet:
     lug_v = -(hw(P.LUG_U) + P.LUG_OFFSET)
     nodes = [
         guide(-45, -1),
-        guide(0, -1),
         guide(P.LUG_U - 9.5, -1, LUG_FILLET),
         lobe((P.LUG_U, lug_v), P.LUG_R, LUG_FILLET),
         guide(P.LUG_U + 9.5, -1),
         guide(P.ARM_NECK_U, -1, PAD_FILLET),
         lobe((length, 0), P.MOTOR_PAD_R, PAD_FILLET),
         guide(P.ARM_NECK_U, 1),
-        guide(0, 1),
+        guide(P.arm_edge_u(), 1),
         guide(-45, 1),
     ]
     blank = face(belt(nodes))

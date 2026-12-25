@@ -34,8 +34,9 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![Hull panel A (front right, rear left), x2](renders/parts/hull_a.png)<br>Hull panel A (front right, rear left), x2 | ![Hull panel B (front left, rear right), x2](renders/parts/hull_b.png)<br>Hull panel B (front left, rear right), x2 |
 | ![Rim bumper, x4](renders/parts/bumper.png)<br>Rim bumper, x4 | ![Landing leg, x4](renders/parts/leg.png)<br>Landing leg, x4 |
 | ![Cargo plate](renders/parts/cargo_plate.png)<br>Cargo plate | ![Cargo release (servo hook)](renders/parts/cargo_hook.png)<br>Cargo release (servo hook) |
-| ![Companion-computer tray (Zero size)](renders/parts/sbc_tray.png)<br>Companion-computer tray (Zero size) | ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm |
-| ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm | ![Perch (GPS tray and antenna holder)](renders/parts/perch.png)<br>Perch (GPS tray and antenna holder) |
+| ![Companion-computer tray (Zero size)](renders/parts/sbc_tray.png)<br>Companion-computer tray (Zero size) | ![Stack-nut keeper](renders/parts/nut_keeper.png)<br>Stack-nut keeper |
+| ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm |
+| ![Capacitor saddle (12.5 x 30 mm can)](renders/parts/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) | ![Perch (XT60 socket, GPS tray and antenna holder)](renders/parts/perch.png)<br>Perch (XT60 socket, GPS tray and antenna holder) |
 | ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 | ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad |
 | ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 |  |
 
@@ -46,6 +47,7 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![Hull panel A (front right, rear left), x2](renders/installed/hull_a.png)<br>Hull panel A (front right, rear left), x2 | ![Hull panel B (front left, rear right), x2](renders/installed/hull_b.png)<br>Hull panel B (front left, rear right), x2 |
 | ![Rim bumper, x4](renders/installed/bumper.png)<br>Rim bumper, x4 | ![Landing leg, x4](renders/installed/leg.png)<br>Landing leg, x4 |
 | ![Cargo plate](renders/installed/cargo_plate.png)<br>Cargo plate | ![Companion-computer tray (Zero size)](renders/installed/sbc_tray.png)<br>Companion-computer tray (Zero size) |
-| ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Perch (GPS tray and antenna holder)](renders/installed/perch.png)<br>Perch (GPS tray and antenna holder) |
+| ![Stack-nut keeper](renders/installed/nut_keeper.png)<br>Stack-nut keeper | ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm |
+| ![Capacitor saddle (12.5 x 30 mm can)](renders/installed/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) | ![Perch (XT60 socket, GPS tray and antenna holder)](renders/installed/perch.png)<br>Perch (XT60 socket, GPS tray and antenna holder) |
 | ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 | ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad |
 | ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 |  |

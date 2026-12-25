@@ -9,8 +9,11 @@ description = "Hornet 5-inch FPV frame: the Stinger hard points in a swept, horn
 requires-python = ">=3.12,<3.13"
 dependencies = ["stinger"]
 
+[project.optional-dependencies]
+fea = ["gmsh>=4.11", "scikit-fem>=10"]
+
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10"]
+dev = ["pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10", "gmsh>=4.11", "scikit-fem>=10"]
 
 [project.scripts]
 hornet = "hornet.__main__:main"

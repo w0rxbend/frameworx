@@ -8,6 +8,7 @@ held by the two rim-standoff bolts it passes, and a wall up the outside.
 
 from build123d import Axis
 from stinger.accessories.kit import D_M3_FREE, FIT, Accessory, P, cylinder, poly
+from stinger.joints import Joint, seats
 
 from orb import profiles, sizing
 from orb.payload import spin
@@ -40,6 +41,19 @@ def _segment():
     return part
 
 
+def joint() -> Joint:
+    return Joint(
+        "bumper",
+        seats(profiles.RIM_STANDOFFS, -FLANGE_T),
+        FLANGE_T + P.Z_DECK - P.Z_BOTTOM,
+        "standoff",
+        into="standoff_",
+        first=("bumper",),
+        replaces=("nose_standoff", "rear_standoff", "side_front_standoff", "side_rear_standoff"),
+        where="rim standoffs, from below through the bumper",
+    )
+
+
 def build() -> list[Accessory]:
     front = _segment()
     gap = (P.Z_ARM, P.Z_MID)
@@ -60,7 +74,7 @@ def build() -> list[Accessory]:
             checks=own,
             instances=tuple(front.rotate(Axis.Z, 90.0 * k) for k in (1, 2, 3)),
             color="accent",
-            hardware="uses the two rim-standoff bolts it covers (M3x18)",
+            joints=(joint(),),
             notes="Print it flange down. The four segments are the same; each goes between two fingers of the base.",
         )
     ]

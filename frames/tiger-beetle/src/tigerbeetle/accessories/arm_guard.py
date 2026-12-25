@@ -6,7 +6,7 @@ heads. The arm's tip is the first thing to meet a gate or the ground; this takes
 keeps the carbon from delaminating.
 """
 
-from build123d import extrude, offset
+from build123d import extrude
 from stinger.accessories.kit import FIT, Accessory, cylinder, poly
 
 from tigerbeetle import equipment as E
@@ -21,12 +21,12 @@ HEAD_HOLE = 6.8
 
 def _local():
     _pl, part = M.arms()["front_right"]
-    arm = poly([tuple(p) for p in M.resample(part.outline, 0.6)])  # a fine polygon offsets cleanly; a spline did not
+    arm = F.grown(part.outline)
     keep = poly([(-80.0, -60.0), (X_CUT, -60.0), (X_CUT, 60.0), (-80.0, 60.0)])
     tip = arm & keep
-    outer = offset(tip, FIT + WALL_T) & keep
-    inner = offset(tip, FIT) & keep
-    lip = (inner - offset(tip, -LIP)) & keep
+    outer = F.mitred(tip, FIT + WALL_T) & keep
+    inner = F.mitred(tip, FIT) & keep
+    lip = (inner - F.mitred(tip, -LIP)) & keep
     t = M.T_ARM
     band = extrude(outer - inner, amount=t + 2 * FIT + 2 * LIP_T).translate((0, 0, -FIT - LIP_T))
     top = extrude(lip, amount=LIP_T).translate((0, 0, t + FIT))

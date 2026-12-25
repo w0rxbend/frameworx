@@ -1,7 +1,7 @@
 """Battery pad: a TPU mat on the top plate. Its openings are the top plate's own windows, so a strap
 threads through both, and the pad cannot slide because its ribs sit in the windows."""
 
-from build123d import Face, extrude, offset
+from build123d import extrude
 from stinger.accessories.kit import Accessory, poly
 
 from tigerbeetle import equipment as E
@@ -18,7 +18,7 @@ def build() -> list[Accessory]:
     pad = poly([(-w / 2, y0), (w / 2, y0), (w / 2, y1), (-w / 2, y1)], 5.0)
     top = M.plates()["top_plate"]
     for win in top.windows:
-        pad -= offset(Face(F.spline(win)), GROW)
+        pad -= F.grown(win, GROW)
     part = extrude(pad, amount=PAD_T).translate((0, 0, M.Z_TOP + M.T_PLATE))
     n = len([1 for f in part.faces()])
     return [

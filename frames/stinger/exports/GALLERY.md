@@ -31,20 +31,22 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | | |
 |---|---|
 | ![Side panel, right](renders/parts/side_panel_right.png)<br>Side panel, right | ![Side panel, left](renders/parts/side_panel_left.png)<br>Side panel, left |
-| ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm |
-| ![Nose bumper](renders/parts/nose_bumper.png)<br>Nose bumper | ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 |
-| ![Tail mount: VTX antenna (SMA) and T antenna](renders/parts/tail_mount.png)<br>Tail mount: VTX antenna (SMA) and T antenna | ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |
-| ![GPS tray](renders/parts/gps_mount.png)<br>GPS tray | ![XT60 holder](renders/parts/xt60_mount.png)<br>XT60 holder |
-| ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad | ![Capacitor saddle (10 mm can)](renders/parts/cap_holder.png)<br>Capacitor saddle (10 mm can) |
-| ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 | ![Landing skid, x2](renders/parts/brace_skid.png)<br>Landing skid, x2 |
+| ![Stack-nut keeper](renders/parts/nut_keeper.png)<br>Stack-nut keeper | ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm |
+| ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm | ![Nose bumper](renders/parts/nose_bumper.png)<br>Nose bumper |
+| ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 | ![Tail mount: VTX antenna (SMA) and T antenna](renders/parts/tail_mount.png)<br>Tail mount: VTX antenna (SMA) and T antenna |
+| ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS mast and XT60 socket](renders/parts/gps_mast.png)<br>GPS mast and XT60 socket |
+| ![XT60 socket](renders/parts/xt60_mount.png)<br>XT60 socket | ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad |
+| ![Capacitor saddle (10 mm can)](renders/parts/cap_holder.png)<br>Capacitor saddle (10 mm can) | ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 |
+| ![Landing skid, x2](renders/parts/brace_skid.png)<br>Landing skid, x2 |  |
 
 ## Printed parts in place
 
 | | |
 |---|---|
 | ![Side panel, right](renders/installed/side_panel_right.png)<br>Side panel, right | ![Side panel, left](renders/installed/side_panel_left.png)<br>Side panel, left |
-| ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Nose bumper](renders/installed/nose_bumper.png)<br>Nose bumper |
-| ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 | ![Tail mount: VTX antenna (SMA) and T antenna](renders/installed/tail_mount.png)<br>Tail mount: VTX antenna (SMA) and T antenna |
-| ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) | ![GPS tray](renders/installed/gps_mount.png)<br>GPS tray |
-| ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad | ![Capacitor saddle (10 mm can)](renders/installed/cap_holder.png)<br>Capacitor saddle (10 mm can) |
-| ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 | ![Landing skid, x2](renders/installed/brace_skid.png)<br>Landing skid, x2 |
+| ![Stack-nut keeper](renders/installed/nut_keeper.png)<br>Stack-nut keeper | ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm |
+| ![Nose bumper](renders/installed/nose_bumper.png)<br>Nose bumper | ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 |
+| ![Tail mount: VTX antenna (SMA) and T antenna](renders/installed/tail_mount.png)<br>Tail mount: VTX antenna (SMA) and T antenna | ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |
+| ![GPS mast and XT60 socket](renders/installed/gps_mast.png)<br>GPS mast and XT60 socket | ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad |
+| ![Capacitor saddle (10 mm can)](renders/installed/cap_holder.png)<br>Capacitor saddle (10 mm can) | ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 |
+| ![Landing skid, x2](renders/installed/brace_skid.png)<br>Landing skid, x2 |  |

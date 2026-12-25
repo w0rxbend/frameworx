@@ -6,6 +6,7 @@ accessory holes in the middle of each brace.
 """
 
 from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, Accessory, P, cylinder, mirror_x, poly, prism_x
+from stinger.joints import Joint, seats
 
 HEIGHT = 5.5
 WIDTH = 8.6
@@ -47,7 +48,17 @@ def build() -> list[Accessory]:
             qty=2,
             checks=own,
             instances=(mirror_x(right),),
-            hardware="2x M3x10 + nyloc per skid",
+            joints=(
+                Joint(
+                    "brace_skid",
+                    seats(P.quad((x, P.BRACE_ACC_Y)), Z1 - UNDER_HEAD),
+                    UNDER_HEAD + P.T_BRACE,
+                    "nut",
+                    first=("brace_skid",),
+                    where="landing skids to the braces, nut on top",
+                    note="two per skid",
+                ),
+            ),
             notes=note,
         )
     ]
