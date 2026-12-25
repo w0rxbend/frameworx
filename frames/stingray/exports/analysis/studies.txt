@@ -13,3 +13,9 @@ uniform 16 mm                         13.0   25.9   265.4    381    1219    102
 uniform 24 mm                         19.5   38.9   895.6    571    2743    123
 taper 24 -> 14 mm, 4 mm thick         10.5   15.0   273.8    366    1281     78
 taper 24 -> 14 mm (Stingray)          13.1   29.2   342.2    571    1602    108
+
+first bending mode with all the arm carries
+-------------------------------------------
+at the tip: motor, prop, nut 66.5 + pad 6.7 + cup, foot, leg 11.6 + screws 3.8 = 88.6 g; sleeves along the arm 12.7 g
+f1 = 88 Hz: MISSES the 250 Hz target; below the props' 110-190 Hz band
+a prop shakes it once per turn at 5302 rpm

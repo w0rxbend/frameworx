@@ -18,7 +18,7 @@ def build() -> list[Accessory]:
     part = part - Pos(0, y, zc) * Cylinder(d / 2 + 0.2, LENGTH + 2, rotation=(0, 90, 0))
     part = part - box(-1.6, y - W / 2 - 1, z0 + 1.0, 1.6, y + W / 2 + 1, z0 + 2.4)  # the zip tie's tunnel
     for xy in P.CAP_HOLES:  # under the saddle's walls, where there is material to bite
-        part = part - cyl(*xy, z0 - 1, z0 + 2.2, D_PILOT)
+        part = part - cyl(*xy, z0 - 1, z0 + 3.4, D_PILOT)  # 3 mm of thread, and 0.4 to spare
     return [
         Accessory(
             "cap_cradle",
@@ -27,6 +27,6 @@ def build() -> list[Accessory]:
             holds=("capacitor",),
             bridges=50.0,
             overhang=60.0,
-            hardware="4x M2x6 from below through the plate; a 2.5 mm zip tie",
+            hardware="4x M2x8 from below through the plate; a 2.5 mm zip tie",
         )
     ]

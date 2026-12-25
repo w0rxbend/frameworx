@@ -1,23 +1,84 @@
 """Every file a builder needs: cut files for the carbon, print files for the skin, assemblies, a manifest."""
 
+import copy
 import json
 import os
 import subprocess
 import tempfile
+from collections import Counter
+from itertools import product
+from math import dist, floor
 from pathlib import Path
 
-from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, export_stl
+from build123d import Compound, ExportDXF, Location, Mesher, Part, Unit, export_step, export_stl
 
 from stingray import accessories as ACC
 from stingray import analysis as AN
+from stingray import fastening as FS
 from stingray import gear as G
 from stingray import geometry as GEO
 from stingray import params as P
 from stingray import shell as S
-from stingray.checks import CARBON, PETG, TPU
+from stingray.checks import CARBON, PETG, TPU, arm_mode
+from stingray.hardware import body
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
+
+
+WELDS = (0.0003, 0.001)  # mm: points of neighbouring faces' meshes this close are one point
+
+
+def welded(points: list, triangles: list, weld: float) -> tuple[list, list]:
+    """The mesh with its near-coincident points merged. OCCT meshes face by face, and where two faces meet in a
+    sliver their points can miss each other by a micron: a crack that lib3mf refuses. Once merged, such a sliver may
+    be left as two triangles back to back, which cancel out."""
+    cells: dict[tuple, int] = {}
+    keep, index = [], []
+    for p in points:
+        c = tuple(floor(v / weld) for v in p)
+        near = (cells.get((c[0] + i, c[1] + j, c[2] + k)) for i in (0, 1, -1) for j in (0, 1, -1) for k in (0, 1, -1))
+        n = next((n for n in near if n is not None and dist(keep[n], p) <= weld), None)
+        if n is None:
+            n = len(keep)
+            keep.append(p)
+            cells.setdefault(c, n)
+        index.append(n)
+    out: dict[tuple, list] = {}
+    for t in triangles:
+        a, b, c = (index[i] for i in t)
+        if len({a, b, c}) < 3:
+            continue
+        a, b, c = min((a, b, c), (b, c, a), (c, a, b))  # the same triangle always reads the same way
+        if out.get((a, c, b)):
+            out[(a, c, b)].pop()
+        else:
+            out.setdefault((a, b, c), []).append([a, b, c])
+    return keep, [t for same in out.values() for t in same]
+
+
+def closed(triangles: list) -> bool:
+    """Whether the mesh is watertight: every edge is used by two triangles, once each way."""
+    edges = Counter((t[i], t[(i + 1) % 3]) for t in triangles for i in range(3))
+    return all(n == 1 and edges.get((b, a)) == 1 for (a, b), n in edges.items())
+
+
+def _write_3mf(part: Part, path: Path):
+    # now and then OCCT's mesher leaves a broken triangle on a spline face: a finer, then a coarser mesh is tried
+    meshes = ((0.02, 0.2), (0.01, 0.1), (0.05, 0.3), (0.03, 0.15))
+    for (lin, ang), weld in product(meshes, WELDS):
+        points, triangles = welded(*Mesher._mesh_shape(copy.deepcopy(part), lin, ang), weld)
+        if not closed(triangles):
+            continue
+        m = Mesher(unit=Unit.MM)
+        mesh = m.model.AddMeshObject()
+        mesh.SetGeometry(*Mesher._create_3mf_mesh(points, triangles))
+        if mesh.IsValid():
+            mesh.SetName(path.stem)
+            m.model.AddBuildItem(mesh, m.wrapper.GetIdentityTransform())
+            m.write(str(path))
+            return
+    raise RuntimeError(f"no valid 3mf mesh for {path.name}")
 
 
 def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
@@ -26,9 +87,7 @@ def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
     export_stl(part, str(stem.with_suffix(".stl")), tolerance=0.02, angular_tolerance=0.2)
     if three_mf is not None:
         three_mf.parent.mkdir(parents=True, exist_ok=True)
-        m = Mesher(unit=Unit.MM)
-        m.add_shape(part, linear_deflection=0.02, angular_deflection=0.2)
-        m.write(str(three_mf))
+        _write_3mf(part, three_mf)
 
 
 def cut_files() -> list[dict]:
@@ -80,23 +139,26 @@ def print_files() -> list[dict]:
     return rows
 
 
+def together(parts: dict) -> Compound:
+    """The parts in one compound, each a copy, where it sits in the model."""
+    return Compound(children=[p.moved(Location()) for p in parts.values()])
+
+
 def assemblies() -> dict[str, Path]:
     frame = GEO.parts()
-    acc = {}
-    for a in ACC.assembly():
-        for i, p in enumerate((a.part, *a.instances)):
-            acc[a.name if i == 0 else f"{a.name}_{i + 1}"] = p
+    acc = {n.replace(":", "_"): p for n, p in ACC.placed().items()}
+    screws = {"screw_" + s.name.replace("/", "_").replace(".", "_"): body(s) for s in FS.screws() if not s.alt}
     gear = {n: p for n, (p, _c, _o) in G.build().items()}
     out = OUT / "assembly"
     out.mkdir(parents=True, exist_ok=True)
     files = {}
-    for name, parts in (("stingray_frame", frame), ("stingray_complete", {**frame, **acc})):
-        comp = Compound(children=[p.moved(p.location) for p in parts.values()])
+    for name, parts in (("stingray_frame", frame), ("stingray_complete", {**frame, **acc, **screws})):
+        comp = together(parts)
         _solid_files(comp, out / name)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
     tmp = Path(tempfile.mkdtemp(prefix="stingray_parts_"))
-    groups = {"frame": frame, "accessories": acc, "gear": gear}
+    groups = {"frame": frame, "accessories": acc, "hardware": screws, "gear": gear}
     index = []
     for g, parts in groups.items():
         for n, p in parts.items():
@@ -112,7 +174,10 @@ def _color(group: str, name: str):
     from stingray.render import PALETTE
 
     if group == "frame":
-        return PALETTE["aluminium" if name.startswith("standoff") else "carbon"]
+        steel = name.startswith(("stack_nut", "stack_shim"))
+        return PALETTE["carbon" if name in GEO.PLATES else "steel" if steel else "aluminium"]
+    if group == "hardware":
+        return PALETTE["steel"]
     if group == "accessories":
         a = next((x for x in ACC.build_all() if name.startswith(x.name)), None)
         return PALETTE[a.color] if a else PALETTE["shell"]
@@ -204,9 +269,12 @@ def manifest(cut: list, prints: list) -> dict:
         "arm": {k: round(v, 1) if isinstance(v, float) else v for k, v in arm.__dict__.items()},
         "carbon": cut,
         "carbon_mass_g": round(sum(r["mass_g"] * r["qty"] for r in cut), 1),
+        "hardware": FS.hardware(),
+        "hardware_mass_g": FS.hardware_mass(),
         "printed": prints,
         "skin_mass_g": round(sum(r["mass_g_solid"] * r["qty"] for r in prints), 1),
         "printed_clashes": ACC.clashes(),
+        "arm_first_mode": dict(zip(("state", "text"), arm_mode(), strict=True)),
     }
 
 
@@ -219,6 +287,14 @@ def analysis() -> dict:
         "arms": [r.__dict__ for r in AN.arm_study()],
         "wheelbase": [r.__dict__ for r in AN.wheelbase_study()],
         "chosen_arm": AN.chosen().__dict__,
+        "resonance": {
+            "carried_g": {**AN.carried().__dict__, "tip": AN.carried().tip},
+            "f1_Hz": AN.resonance(),
+            "f1_rpm": 60 * AN.resonance(),
+            "accepted_Hz": AN.F_ACCEPTED,
+            "target_Hz": AN.F_TARGET,
+            "meets_target": bool(AN.resonance() >= AN.F_TARGET),
+        },
     }
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "studies.json").write_text(json.dumps(data, indent=1))

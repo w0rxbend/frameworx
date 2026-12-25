@@ -8,6 +8,7 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.13, 0.135, 0.15),
     "aluminium": (0.72, 0.74, 0.77),
+    "steel": (0.42, 0.43, 0.46),
     "shell": (0.95, 0.95, 0.955),  # the skin: one soft white, the way a phone's back is one colour
     "soft": (0.70, 0.71, 0.73),  # TPU: a quiet grey for the pads under the battery and in the belly
     "accent": (0.0, 0.62, 0.62),  # teal TPU: the leg boots and the receiver's antenna tubes

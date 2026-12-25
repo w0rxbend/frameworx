@@ -19,11 +19,15 @@ from build123d import (
     Cone,
     Cylinder,
     Edge,
+    Face,
+    Keep,
     Kind,
     Part,
     Plane,
     Polygon,
     Pos,
+    Shell,
+    SlotCenterToCenter,
     Solid,
     Vector,
     Wire,
@@ -31,12 +35,70 @@ from build123d import (
     offset,
     revolve,
 )
+from build123d.topology import SkipClean, downcast
+from OCP.BRepBuilderAPI import BRepBuilderAPI_Sewing
 
 from stingray import geometry as GEO
 from stingray import params as P
+from stingray.hardware import SIZES
 
 N_PROFILE = 24
 MIRROR = Plane.XY.offset(P.Z_MID)
+
+
+# --- fast booleans on the lofted skin ----------------------------------------------------------------
+# The top shell's outside is one spline surface over the whole body: every face of every cutter gets
+# intersected with all of it, and cutting the cavity out took a quarter of an hour. Two things make it a
+# minute, on the same surfaces: the outside is split into patches, so a cutter only meets the patches near
+# it, and the cavity, which never touches the outside, is joined to it by its rim instead of subtracted.
+PATCH_Y = (-60.0, -40.0, -25.0, -12.0, 0.0, 12.0, 25.0, 40.0, 55.0)
+
+
+def _sewn(faces) -> Solid:
+    sewing = BRepBuilderAPI_Sewing(1e-4)
+    for f in faces:
+        sewing.Add(f.wrapped)
+    sewing.Perform()
+    return Solid(Shell(downcast(sewing.SewedShape())))
+
+
+def patched(solid: Part) -> Solid:
+    """The same solid, its faces split by the planes x = 0 and y = PATCH_Y."""
+    planes = [Plane(origin=(0, y, 0), z_dir=(0, 1, 0)) for y in PATCH_Y] + [Plane.YZ]
+    pieces = [solid]
+    for plane in planes:
+        pieces = [s for p in pieces for s in p.split(plane, Keep.ALL)]
+
+    def cut_face(f) -> bool:
+        b, c = f.bounding_box(), f.center()
+        return (b.size.X < 1e-5 and abs(c.X) < 1e-5) or (b.size.Y < 1e-5 and any(abs(c.Y - y) < 1e-5 for y in PATCH_Y))
+
+    return _sewn([f for p in pieces for f in p.faces() if not cut_face(f)])
+
+
+def _flat_at(part: Part, z: float) -> list:
+    return [f for f in part.faces() if f.bounding_box().size.Z < 1e-6 and abs(f.center().Z - z) < 1e-6]
+
+
+def _one_face(faces: list) -> Face:
+    if len(faces) > 1:
+        faces = faces[0].fuse(*faces[1:]).clean().faces()
+    if len(faces) != 1:
+        raise ValueError(f"{len(faces)} faces where one was expected")
+    return faces[0]
+
+
+def hollowed(outer: Part, inner: Part, levels: tuple) -> Solid:
+    """`outer` less `inner`, for an inner solid that opens through the outer one only in the planes z = levels.
+    A smaller flat of the inner solid in the same plane (the camera bay's ceiling, ahead of the deck) stays."""
+    drop, rims = [], []
+    for z in levels:
+        out_faces = _flat_at(outer, z)
+        in_faces = [max(_flat_at(inner, z), key=lambda f: f.area)]
+        drop += out_faces + in_faces
+        a, b = _one_face(out_faces), _one_face(in_faces)
+        rims.append(Face(a.outer_wire(), [*a.inner_wires(), b.outer_wire()]))
+    return _sewn([f for f in (*outer.faces(), *inner.faces()) if not any(f.is_same(d) for d in drop)] + rims)
 
 
 def mirrored(part: Part) -> Part:
@@ -395,15 +457,44 @@ def pod_envelope(quad: str, grow: float = 0.0) -> Part:
     return GEO.cyl(mx, my, -20, 40, 2 * (pod_r() + grow))
 
 
+def lip_wedge(quad: str, grow: float = 0.0) -> Part:
+    """What reaches over the top sleeve's end from the motor's cup: a ring whose underside leans out at 45 deg
+    from the cup's wall, kept to the middle of the sleeve."""
+    r, z0, half = pod_r() + grow, P.SLEEVE_LIP["z"] - 0.4142 * grow, P.SLEEVE_LIP["half"] + grow
+    top = P.SLEEVE["crest_root"] + 4.0
+    cone = _revolved(quad, [(r - 1.0, z0 - 1.0), (r + top - z0, top), (r - 1.0, top)])
+    return cone & GEO.prism(_band(quad, P.U_MOTOR - r - top, P.U_MOTOR, half), 0.0, 40.0)
+
+
+def _band(quad: str, u0: float, u1: float, half: float) -> object:
+    """A straight strip along an arm, from u0 to u1, `half` either side of its middle."""
+    return GEO.poly([P.on_arm(quad, u, v) for u, v in ((u0, -half), (u1, -half), (u1, half), (u0, half))])
+
+
+def half_turn(part: Part) -> Part:
+    """The part turned half way round the stack: from an arm to the one across from it."""
+    return part.rotate(Axis.Z, 180.0)
+
+
 @lru_cache
 def sleeve(quad: str, low: bool) -> Part:
+    """A sleeve for one of the two front arms. The print also goes, turned half way round, on the arm across from
+    it. The body is not the same fore and aft, so the root has to suit both places. The other two arms are the mirror
+    image: they need a print of their own."""
+    if quad == "front_left":
+        return sleeve("front_right", low).mirror(Plane.YZ)
+    if quad != "front_right":
+        raise ValueError(f"no sleeve is drawn for {quad}: it takes the front one across from it, turned")
     spec = P.SLEEVE_LOW if low else P.SLEEVE
     out = sleeve_outer(quad, spec) - sleeve_cavity(quad, spec) - pod_envelope(quad, P.GAP)
-    if low:  # under the body the sleeve stops at the belly pad's window
-        out = mirrored(out) - GEO.prism(belly_window(), P.Z_FOOT - 1, P.Z_MID + 1)
-    else:  # inside the top shell it stops at the shell's inner wall
-        out = out - TOP.cavity()
-    return largest(out - carbon_room())
+    if low:  # under the body the sleeve stops at the belly pad's window, wherever that is the wider
+        window = GEO.prism(belly_window(), P.Z_FOOT - 1, P.Z_MID + 1)
+        out = mirrored(out) - window - half_turn(window)
+    else:  # its end tucks under the cup's wedge. Its root reaches the top shell's inner wall at both places: at
+        # one of them it ends a little further in, where there is nothing in its way
+        out = out - lip_wedge(quad, P.GAP) - (TOP.cavity() & half_turn(TOP.cavity()))
+    out = out - carbon_room() - half_turn(carbon_room())
+    return largest(out)
 
 
 def largest(part: Part, crumbs: float = 0.01) -> Part:
@@ -438,21 +529,66 @@ def pod_top(quad: str) -> Part:
     r_out, r_pad = pod_r(), P.PAD_D / 2 + P.GAP
     r_in, z_top, rd = P.POD["r_in"], P.POD["z_top"], P.POD["round"]
     z_in = P.T_PLATE + P.GAP
-    prof = [(r_pad, P.Z_MID), (r_out, P.Z_MID), (r_out, z_top - rd)]
+    prof = [(r_pad, P.POD_SPLIT), (r_out, P.POD_SPLIT), (r_out, z_top - rd)]
     for k in range(1, 8):
         a = pi / 2 * k / 8
         prof.append((r_out - rd + rd * cos(a), z_top - rd + rd * sin(a)))
     prof += [(r_out - rd, z_top), (r_in, z_top), (r_in, z_in), (r_pad, z_in)]
     out = _revolved(quad, prof)
+    top = P.POD_SPLIT + P.POD_EAR["top"]
+    for xy in pod_ears(quad):
+        out = out + (GEO.prism(_lug(quad, xy), P.POD_SPLIT, top) - GEO.cyl(*P.MOTORS[quad], -1.0, 9.0, 2 * r_pad))
+    out = out + (lip_wedge(quad) & sleeve_outer(quad, P.SLEEVE))
     out = out - carbon_room() - sleeve_cavity(quad, P.SLEEVE, u_end=P.U_MOTOR - P.MOTOR_D / 2 + 1.0)
-    return out
+    for xy in pod_ears(quad):
+        out = out - GEO.cyl(*xy, P.POD_SPLIT - 1, top + 1, SIZES["M2"].clear)
+        out = out - GEO.cyl(*xy, top, top + 20, SIZES["M2"].heads["pan"][0] + 0.5)
+    return out - _bore(quad, z_in)
+
+
+def _bore(quad: str, z0: float) -> Part:
+    return GEO.cyl(*P.MOTORS[quad], z0, 60.0, 2 * P.POD["r_in"])
+
+
+def _lug(quad: str, xy) -> object:
+    """A lug's outline: from inside the cup's wall out to its screw."""
+    return GEO.slot(P.on_arm(quad, P.U_MOTOR, 0.95 * _side(quad, xy)), xy, P.POD_EAR["d"])
+
+
+def _side(quad: str, xy) -> float:
+    """Which side of the arm a lug is on, times the cup's radius."""
+    ears = pod_ears(quad)
+    return pod_r() if xy == ears[0] else -pod_r()
+
+
+def pod_ears(quad: str) -> list:
+    """The two lugs, across the arm, where an M2 screw from above pulls the cup down onto the foot."""
+    r = pod_r() + P.POD_EAR["out"]
+    return [P.on_arm(quad, P.U_MOTOR, r), P.on_arm(quad, P.U_MOTOR, -r)]
+
+
+def motor_seats(quad: str, w: float) -> list:
+    """A slot w wide round each corner's motor screw, over every pattern the pad takes."""
+    r0, r1 = min(P.MOTOR_HOLES) / 2, max(P.MOTOR_HOLES) / 2
+    return [
+        GEO.slot(P.on_arm(quad, P.U_MOTOR + a * r0, b * r0), P.on_arm(quad, P.U_MOTOR + a * r1, b * r1), w)
+        for a in (1, -1)
+        for b in (1, -1)
+    ]
 
 
 FOOT_CHAMFER = 2.5
-FOOT_HOLE = 9.0  # radius: the shaft's clip and the bottom of the motor stay reachable
-HEADS = 2.0  # under the pad: room for the motor screws' heads
 # the landing leg: it leaves the foot's floor this far outboard of the motor's axis and rakes outward
-LEG = {"u": 13.0, "rake": 12.0, "root": 4.4, "tip": 3.3, "spigot": 2.3, "spigot_len": 6.0, "sole": 1.6}
+LEG = {
+    "u": 13.0,
+    "rake": 12.0,
+    "root": 4.4,
+    "tip": 3.3,
+    "spigot": 2.3,
+    "spigot_len": 6.0,
+    "sole": 1.6,
+    "bead": 0.45,
+}  # the bead round the spigot that the boot snaps over
 
 
 def leg_axis(quad: str) -> tuple:
@@ -471,37 +607,51 @@ def _cone(p0, d, s0: float, s1: float, r0: float, r1: float) -> Part:
 
 @lru_cache
 def pod_foot(quad: str) -> Part:
-    """The motor's foot and its slim landing leg in one piece, printed standing on its rim, leg up.
-
-    The foot is a flat ring with a 45 deg chamfer and a straight skirt up to the parting line; the leg
-    is a raked, tapered post ending in a spigot for its TPU boot."""
-    r_out, r_pad = pod_r(), P.PAD_D / 2 + P.GAP
-    c = FOOT_CHAMFER
+    """The motor's foot and its slim landing leg in one piece, printed on its clamped face, leg up: a disc
+    against the pad's underside, held by the motor's own screws through FOOT_FLOOR of plastic, their washers
+    and heads up inside four open recesses. Two lugs take the cup's screws, and a ledge between two ribs
+    carries the bottom sleeve's end. The leg is a raked, tapered post ending in a spigot for its TPU boot."""
+    r_out, c = pod_r(), FOOT_CHAMFER
     prof = [
-        (FOOT_HOLE, P.Z_FOOT),
+        (P.FOOT_BORE, P.Z_FOOT),
         (r_out - c, P.Z_FOOT),
         (r_out, P.Z_FOOT + c),
-        (r_out, P.Z_MID),
-        (r_pad, P.Z_MID),
-        (r_pad, -HEADS),
-        (FOOT_HOLE, -HEADS),
+        (r_out, P.POD_SPLIT),
+        (P.FOOT_BORE, P.POD_SPLIT),
     ]
+    out = _revolved(quad, prof)
+    for xy in pod_ears(quad):
+        out = out + GEO.prism(_lug(quad, xy), P.Z_FOOT, P.POD_SPLIT)
+    u1 = P.U_MOTOR - pod_r()
+    half = _sleeve_at(P.SLEEVE_LOW, u1)[0] + P.GAP + 0.1  # the bottom sleeve's end lies between the ribs
+    low = 2 * P.Z_MID - P.SLEEVE_LOW["crest_tip"]  # its underside there
+    shelf = GEO.prism(_band(quad, u1 - P.SLEEVE_LIP["foot"], P.U_MOTOR - 10.0, half + 2.0), P.Z_FOOT, P.POD_SPLIT)
+    channel = GEO.prism(_band(quad, u1 - 10.0, P.U_MOTOR, half), low - P.GAP, 5.0) - pod_envelope(quad)
+    out = out + (shelf - channel)
     p0, d, length = leg_axis(quad)
     n = LEG["spigot_len"]
-    leg = _cone(p0, d, 0.0, length - n, LEG["root"], LEG["tip"]) + along(
-        p0, d, length - n - 0.5, length, 2 * LEG["spigot"]
-    )
-    mx, my = P.MOTORS[quad]
-    leg = leg - GEO.cyl(mx, my, -HEADS, 20.0, 2 * r_pad) - GEO.cyl(mx, my, -40.0, 20.0, 2 * FOOT_HOLE)
-    return _revolved(quad, prof) + leg - carbon_room()
+    out = out + _cone(p0, d, 0.0, length - n, LEG["root"], LEG["tip"])
+    out = out + along(p0, d, length - n - 0.5, length, 2 * LEG["spigot"])
+    out = out + along(p0, d, length - n / 2 - 0.6, length - n / 2 + 0.6, 2 * (LEG["spigot"] + LEG["bead"]))
+    for seat, bore in zip(motor_seats(quad, P.FOOT_SEAT), motor_seats(quad, SIZES["M3"].clear), strict=True):
+        out = out - GEO.prism(seat, P.Z_FOOT - 1, -P.FOOT_FLOOR) - GEO.prism(bore, P.Z_FOOT - 1, 1.0)
+    for xy in pod_ears(quad):
+        out = out - GEO.cyl(*xy, P.POD_SPLIT + P.POD_EAR["top"] - P.POD_EAR["screw"] - 0.4, 1.0, M2_PILOT)
+    return largest(out)
 
 
+M2_PILOT = SIZES["M2"].pilot[0]
+
+
+@lru_cache
 def leg_boot(quad: str) -> Part:
     """A soft TPU tip pushed on the leg's spigot, its sole cut level: the only thing that touches the ground."""
     p0, d, length = leg_axis(quad)
     n = LEG["spigot_len"]
-    boot = _cone(p0, d, length - n, length + 4.0, LEG["tip"], LEG["tip"] + 0.5)
+    boot = _cone(p0, d, length - n, length + 4.0, LEG["tip"] + 0.7, LEG["tip"] + 1.2)
     boot = boot - along(p0, d, length - n - 1.0, length, 2 * (LEG["spigot"] + 0.1))
+    groove = LEG["spigot"] + LEG["bead"] + 0.1
+    boot = boot - along(p0, d, length - n / 2 - 0.7, length - n / 2 + 0.7, 2 * groove)
     return boot & GEO.box(-200, -200, ground_z(), 200, 200, P.Z_FOOT)
 
 
@@ -527,27 +677,60 @@ VENT_Z, VENT_D = 11.0, 1.8
 def shell_top() -> Part:
     from stingray import gear as G
 
-    out = TOP.solid() - TOP.cavity() - carbon_room()
-    for q in P.QUADS:
-        out = out - sleeve_room(q)
     deck = GEO.deck_outline()
-    out = out - GEO.prism(offset(deck, P.GAP, kind=Kind.ARC), P.Z_DECK, 60)  # the deck's rebate
-    out = out - GEO.prism(offset(deck, -2.5, kind=Kind.ARC), 0, 60)  # its window: the deck sits on a lip
-    out = out - G.eye()  # the camera's side screws go in before the shell: no holes on the nose
-    for y in VENTS:
-        out = out - Pos(0, y, VENT_Z) * Cylinder(VENT_D / 2, 80, rotation=(0, 90, 0))
-    # the VTX's SMA bulkhead: a boss proud of the tail, and its bore
+    rebate = offset(deck, P.GAP, kind=Kind.ARC)
+    window = offset(deck, -2.5, kind=Kind.ARC)  # the deck sits on the lip left between the two
+    inside = GEO.prism(offset(GEO.body_face(), P.GAP + 0.6, kind=Kind.ARC), -10, 60)
+    room = carbon_room()
     mouth, d = sma_axis()
     _y, _rake, bore, boss_d, proud = P.SMA
-    out = out + (along(mouth, d, -4.0, proud, boss_d) - TOP.cavity())
-    out = out - along(mouth, d, -12.0, proud + 1.0, bore)
-    # the receiver's two antenna tubes
-    for p0, dv in rx_tube_axes():
-        out = out - along(p0, dv, -8.0, 8.0, P.RX_TUBES[2])
-    # the grille over the VTX's fan: a staggered field of round holes
-    for x, y in grille_holes():
-        out = out - GEO.cyl(x, y, 12.0, 60.0, P.GRILLE[3])
-    return out
+    with SkipClean():  # merging the patches again would undo what they are for
+        hole = TOP.cavity() + [room & inside, GEO.prism(window, P.Z_MID, P.Z_DECK + 1.0)]
+        hole = hole & GEO.box(-100, -150, P.Z_MID, 100, 150, P.Z_DECK)
+        out = patched(TOP.solid()) - GEO.prism(rebate, P.Z_DECK, 60)
+        out = hollowed(out, hole, (P.Z_MID, P.Z_DECK))
+        # ahead of the deck the camera bay's ceiling is a little higher than the deck's underside
+        out = out - (TOP.cavity() & GEO.box(-60, P.DECK_Y1, P.Z_DECK - 0.5, 60, 80, 60))
+        out = out - [room - inside, *(sleeve_room(q) for q in P.QUADS)]
+        out = out - G.eye()  # the camera's side screws go in before the shell: no holes on the nose
+        # the VTX's SMA bulkhead: a boss proud of the tail, and its bore
+        out = out + (along(mouth, d, -4.0, proud, boss_d) - TOP.cavity())
+        small = [along(mouth, d, -12.0, proud + 1.0, bore)]
+        small += [Pos(0, y, VENT_Z) * Cylinder(VENT_D / 2, 80, rotation=(0, 90, 0)) for y in VENTS]
+        small += [along(p0, dv, -8.0, 8.0, P.RX_TUBES[2]) for p0, dv in rx_tube_axes()]
+        small += [GEO.cyl(x, y, 12.0, 60.0, P.GRILLE[3]) for x, y in grille_holes()]  # over the VTX's fan
+        small += [usb_prism(sx, 0.0, -8.0, 8.0) for sx in (1, -1)]
+        out = out - small
+    return Part(Compound(out.solids()).wrapped)
+
+
+# --- the USB windows -----------------------------------------------------------------------------------
+def usb_plane(sx: int) -> Plane:
+    """On the shell's flank at the USB window's middle, looking straight out of it; x runs along the frame."""
+    zc = P.USB[2]
+    prof = [(x, z) for x, z in TOP.outer(0.0) if abs(z - zc) < P.USB[1] / 2]
+    (x0, z0), (x1, z1) = prof[0], prof[-1]
+    n = hypot(x1 - x0, z1 - z0)
+    x = x0 + (x1 - x0) * (zc - z0) / (z1 - z0)
+    return Plane(origin=(sx * x, 0, zc), x_dir=(0, sx, 0), z_dir=(sx * (z1 - z0) / n, 0, (x0 - x1) / n))
+
+
+def usb_prism(sx: int, grow: float, s0: float, s1: float) -> Part:
+    """The window's stadium, grow bigger all round, from s0 to s1 along its axis (0 is the flank's outside)."""
+    length, h, _z = P.USB
+    plane = usb_plane(sx)
+    face = SlotCenterToCenter(length - h, h + 2 * grow)
+    return extrude(plane.offset(s0) * face, amount=s1 - s0)
+
+
+@lru_cache
+def usb_plug(sx: int) -> Part:
+    """A TPU cap for a USB window: a flange outside, a tongue through the wall and a bead at each end behind it."""
+    plane, half = usb_plane(sx), P.USB[0] / 2
+    flange = usb_prism(sx, 1.5, -2.0, 1.4) - TOP.solid(0.05)
+    tongue = usb_prism(sx, -0.15, -P.T_SHELL - 1.4, 0.6)
+    beads = extrude(plane.offset(-P.T_SHELL - 1.4) * GEO.rect(-half - 0.5, -1.6, half + 0.5, 1.6), amount=1.1)
+    return flange + tongue + beads
 
 
 def along(p0, d, s0: float, s1: float, dia: float) -> Part:
@@ -628,7 +811,15 @@ def shell_belly() -> Part:
     out = out - carbon_room()
     for q in P.QUADS:
         out = out - sleeve_room(q)
+    # four bosses from the sole up to the carbon, each with its M3 head up inside it
+    for xy in P.BELLY_SCREWS:
+        out = out + (GEO.cyl(*xy, P.Z_FOOT, 0.0, BELLY_BOSS_D) & belly_solid())
+        out = out - GEO.cyl(*xy, P.Z_FOOT - 1, P.BELLY_SEAT, BELLY_BOSS_D - 2 * 1.3)
+        out = out - GEO.cyl(*xy, P.Z_FOOT - 1, 1.0, SIZES["M3"].clear)
     return out
+
+
+BELLY_BOSS_D = 9.0
 
 
 def belly_window() -> object:
