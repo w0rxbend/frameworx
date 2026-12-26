@@ -162,7 +162,9 @@ def vtx_tray() -> Part:
         out = out + prism(_bar(s * hx, s * side, rear - 0.1 - VTX_WALL, front - 1.0), z0, VTX_WALL_TOP)
         # a finger forward to the arm's edge: with the ear behind the pod's boss it fixes the tray fore and aft
         cx, cy = _arm_corner(q, side)
-        ring = [(cx, cy), (s * (side - 2.0), cy + 2.0), (s * (side - 4.0), cy + 2.0)]
+        dx, dy = P.arm_dir(q)
+        rise = 2.0 * min(1.0, abs(dy / dx))  # along the arm's edge where the arm lies flatter than 45 degrees
+        ring = [(cx, cy), (s * (side - 2.0), cy + rise), (s * (side - 4.0), cy + rise)]
         out = out + prism(poly([*ring, (s * (side - 4.0), front - 8.0), (cx, front - 8.0)]), z0, z1)
         # the front ear, under the pod's rib, and round the pod's boss, open to the rear; it stops short of the arm
         ear = min(by + 5.5, _arm_corner(q, EAR_X)[1] - EAR_AIR)
