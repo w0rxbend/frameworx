@@ -5,46 +5,45 @@
   "display_name": "Eagle 7\"",
   "size_in": 7,
   "props_in": 7,
-  "wheelbase_mm": 304.0,
+  "wheelbase_mm": 306.0,
   "collection": "armor",
   "engine": "standalone",
   "package": "eagle",
   "cli": "eagle",
   "role": "7-inch stealth deadcat",
-  "summary": "A graphite stealth deadcat on an 8 mm unibody carbon plate with a bolted 2.5 mm carbon root brace: a sharp chine down each flank, twin canted V-fins round the SMA turret, gold trim, four canted octagonal TPU landing claws; every printed part is screwed, pinned or trapped, and the arms ring at 251 Hz.",
+  "summary": "Graphite stealth deadcat: a hooked beak under a level brow and a tail falling at 45 degrees, over four identical 8 mm carbon arms on a 306 mm deadcat; 459 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Graphite stealth deadcat bolted over 8 mm unibody carbon",
+  "tagline": "Wide stance, long beak, nothing in the picture.",
   "highlights": [
-    "One-piece 8 mm unibody carbon plate with a bolted 2.5 mm carbon root brace reaching out along every arm in an ear: three M3 bolts per arm root, 28 -> 17 mm straight taper",
-    "First bending mode 251 Hz on the governing 152.4 mm rear deadcat arm with all 92.1 g a motor pad carries (291 Hz bare, twisting 379 Hz), against 134 Hz for v1.1 counted the same way",
-    "Every printed part is fastened and checked: 70 fitted screws, 10 M3 heat-set inserts and 16 M3 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
-    "Graphite chined stealth shell clamping onto the brace ears with six hull screws, twin canted V-fins round the 35-deg SMA turret, gold four-gill strakes and low gold TPU motor collars; four canted octagonal TPU claws hold the belly 18.2 mm up",
-    "32/32 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks, no clashes"
+    "Deadcat stance: front arms at 39.1 degrees, rear arms at 46.2, 29.6 mm between tips. The props' discs cross 9.3, 8.4 and 2.2 % of the picture at 20, 30 and 45 degrees, and no part of the frame or its gear stands in it",
+    "Four identical 8 mm carbon arms from one cut file, the same as Griffin's: an arm comes off with its motor after 2 screws, and the stack stays closed",
+    "Lowest arm mode 191 Hz on a root fitted to this frame's own 3D study, 30 % above the 125-147 Hz hover band; an arm's joint takes 2082 N sideways and 612 N up at the motor, by hand and with bolts free to tilt",
+    "459 g for the whole frame, prints solid: 264 g carbon, 36 bought screws, 4 heat-set inserts",
+    "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model"
   ],
   "specs": {
-    "Wheelbase": "304 mm, deadcat",
-    "Props": "7\", 28.6 mm tip gap",
+    "Wheelbase": "306 mm, deadcat",
+    "Props": "7\", 29.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Plate": "8 mm unibody carbon, 28 -> 17 mm straight taper, lightened pads",
-    "Arm first mode": "251 Hz with all the pad carries (291 Hz bare), target 250 Hz",
-    "Brace + deck": "2.5 mm carbon root brace + 2.5 mm deck on six M3 standoffs; 30.5 stack",
-    "Video": "Analog VTX (Rush Tank Max Solo class), single 35-deg SMA lollipop",
-    "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, 45 x 85 x 45 envelope, on the deck",
-    "Carbon mass": "304.5 g + 7.1 g standoffs",
-    "Printed shell": "13 parts, 23 pieces, <= 171.5 g solid",
-    "Hardware": "70 screws (M3 and M2), 10 M3 inserts, 16 M3 nyloc nuts, 8 washers, 69.6 g"
+    "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
+    "Arm first mode": "191 Hz, layers slipping; hover 125-147 Hz, limit 175 Hz",
+    "Plates + stack": "2 mm floor and deck, 4 mm clamp plate, 8 mm core; 30.5 x 30.5 M3 stack",
+    "Video": "Analog VTX (Rush Tank Max Solo class), 22 mm camera at 20-45 deg, one lollipop raked 45 deg",
+    "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 16 mm straps",
+    "Frame mass": "459 g with prints solid and hardware, limit 460 g",
+    "Carbon mass": "263.6 g + 5.7 g posts",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 147.7 g solid",
+    "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#E0AD2E",
   "materials": [
-    "Carbon fibre 8 mm unibody main plate",
-    "Carbon fibre 2.5 mm root brace plate and 2.5 mm top deck",
-    "Aluminium M3 standoffs (6)",
-    "PETG/ASA graphite shells, V-fin tail unit and faceted front/rear arm covers",
-    "PETG/ASA gold four-gill side strakes",
-    "TPU 95A gold motor bumper collars",
-    "TPU 95A near-black canted octagonal landing claws, battery pad and camera shims",
-    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts"
+    "Carbon fibre 8 mm arms (4, all the same) and core",
+    "Carbon fibre 4 mm clamp plate",
+    "Carbon fibre 2 mm floor and deck",
+    "Aluminium M3 x 25 hex posts (4)",
+    "PETG/ASA canopy, tail pod, arm shrouds and stack tray",
+    "TPU 95A motor boots, battery saddle, front stops and VTX tray",
+    "Black steel M3 and M4 screws, nyloc nuts, brass M3 heat-set inserts"
   ],
   "gallery": [
     {
@@ -53,11 +52,15 @@
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the twin V-fins round the SMA turret"
+      "caption": "From behind: the falling tail with the XT60 and the video antenna square on it"
+    },
+    {
+      "file": "exports/renders/complete_front.png",
+      "caption": "Straight from the front"
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window in the chined shell"
+      "caption": "The nose: no part of the frame in front of the camera"
     },
     {
       "file": "exports/renders/complete_top.png",
@@ -65,60 +68,57 @@
     },
     {
       "file": "exports/renders/complete_side.png",
-      "caption": "From the side"
+      "caption": "From the side: level brow, hooked beak, falling tail"
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub, the six hull screws and the four raked landing claws"
+      "caption": "From below: the bare carbon floor and the four TPU boots"
     },
     {
       "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the graphite stealth shell and its gold trim"
+      "caption": "Without the electronics: the frame on its own"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 8 mm unibody plate and 2.5 mm root brace inside"
+      "caption": "Through the skin: the carbon skeleton inside"
     },
     {
       "file": "exports/renders/fastening.png",
-      "caption": "Every screw, in gold, through the ghosted shell"
+      "caption": "Every screw, in gold, through the ghosted skin"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: unibody plate, brace, deck and shells lifted apart"
+      "caption": "Exploded: the carbon and the prints lifted apart"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton: 8 mm unibody plate, 2.5 mm root brace, 2.5 mm deck"
-    },
-    {
-      "file": "exports/renders/cut_sheet.png",
-      "caption": "The carbon cut sheet"
+      "caption": "The carbon skeleton: floor, core, four arms, clamp plate, deck"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/main_plate_8mm_x1.dxf",
-      "exports/cnc/brace_plate_2.5mm_x1.dxf",
-      "exports/cnc/top_deck_2.5mm_x1.dxf",
-      "exports/cnc/main_plate_8mm_x1.step",
-      "exports/cnc/brace_plate_2.5mm_x1.step",
-      "exports/cnc/top_deck_2.5mm_x1.step"
+      "exports/cnc/arm_8mm_x4_weave0.dxf",
+      "exports/cnc/core_8mm_x1_weave0.dxf",
+      "exports/cnc/floor_2mm_x1_weave0.dxf",
+      "exports/cnc/clamp_4mm_x1_weave0.dxf",
+      "exports/cnc/deck_2mm_x1_weave0.dxf",
+      "exports/cnc/arm_8mm_x4_weave0.step",
+      "exports/cnc/core_8mm_x1_weave0.step",
+      "exports/cnc/floor_2mm_x1_weave0.step",
+      "exports/cnc/clamp_4mm_x1_weave0.step",
+      "exports/cnc/deck_2mm_x1_weave0.step"
     ],
     "print": [
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/belly_tub.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/arm_fairing_front.3mf",
-      "exports/print/3mf/arm_fairing_rear.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/side_accent.3mf",
-      "exports/print/3mf/camera_cradle.3mf",
-      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/shroud.3mf",
+      "exports/print/3mf/boot.3mf",
+      "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/tail_pod.3mf",
+      "exports/print/3mf/tray.3mf",
       "exports/print/3mf/vtx_tray.3mf",
-      "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/battery_pad.3mf"
+      "exports/print/3mf/saddle.3mf",
+      "exports/print/3mf/front_stop.3mf",
+      "exports/print/3mf/front_stop_long.3mf",
+      "exports/print/3mf/front_shim.3mf"
     ],
     "assembly": [
       "exports/assembly/Eagle-7inch.FCStd",
@@ -128,35 +128,30 @@
   },
   "lineage": [
     {
-      "slug": "valkyrie",
-      "relation": "Armor Line unibody sibling: front motor positions and the arm-cover, landing-claw and strake designs shared with"
-    },
-    {
-      "slug": "comet",
-      "relation": "Armor Line unibody sibling: the same one-piece plate design, in a stretched X"
+      "slug": "griffin",
+      "relation": "Armor Line reference for v2.0: the same arm, joint, shrouds, boots, trays and checks"
     },
     {
       "slug": "hawk",
-      "relation": "Armor Line deadcat sibling, on replaceable sandwich arms"
+      "relation": "Armor Line deadcat sibling"
     },
     {
       "slug": "swift",
-      "relation": "Armor Line engine template (params, geometry, shell, accessories, print checks, exports) descends from the Shell Line code of"
+      "relation": "engine template forked from the Shell Line code of"
     }
   ],
   "verified": {
-    "checks": "32/32 frame checks, 13/13 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
-    "tests": 43,
-    "date": "2026-12-19"
+    "checks": "143/143 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
+    "tests": 205,
+    "date": "2026-12-26"
   },
   "tags": [
-    "long-range",
-    "analog",
-    "printed-shell",
-    "armor",
-    "unibody",
+    "armor-line",
+    "7-inch",
     "deadcat",
-    "stealth",
-    "landing-legs"
+    "sandwich-floor",
+    "6s",
+    "analog",
+    "one-arm-file"
   ]
 }

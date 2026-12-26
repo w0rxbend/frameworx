@@ -1,157 +1,45 @@
-"""Eagle's checks: the carbon skeleton (holes, webs, prop discs, the electronics it must hold), then the
-whole aircraft (its stance and the arms' first bending mode). The printed parts' own checks are in
-accessories/base.py, the screws' in fastening.py."""
+"""Everything the frame promises, in the order it is built up. The `check` command prints every line, and one failure
+fails the whole. Shared: the checks themselves stand beside what they check, in carbon.py, arm_module.py,
+analysis.py, aircraft.py, printcheck.py and fastening.py."""
 
-from itertools import combinations
-from math import hypot
+from collections.abc import Callable
 
-from eagle import gear as G
-from eagle import geometry as GEO
-from eagle import params as P
-from eagle.hardware import overlap
+from . import accessories as ACC
+from . import aircraft as X
+from . import arm_module as M
+from . import carbon as C
+from . import fastening as F
 
 Row = tuple[str, bool, str]
-EPS = 1e-3
-CARBON = 1.55e-3
-ALUMINIUM = 2.7e-3
-PETG = 1.27e-3
-TPU = 1.21e-3
-MIN_WEB = 2.0
 
 
-def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
-    pin = GEO.cyl(*xy, z0, z1, d)
-    ring = GEO.cyl(*xy, z0, z1, d + 2.4) - GEO.cyl(*xy, z0 - 1, z1 + 1, d + 0.4)
-    inside, around = overlap(part, pin), overlap(part, ring)
-    return inside < EPS and around > EPS, f"{inside:.3f} mm3 in bore, {around:.1f} mm3 around"
+def list_rows() -> list[Row]:
+    """The lists that a builder orders and prints from, against the model."""
+    hits, pressed = ACC.pairs()
+    names = {d.name for d in X.prints()}
+    mine = set(ACC.placed())
+    drawn = {n for n in X.world() if n.startswith((*X.BODY_PRINTS, "shroud_", "boot_"))}
+    odd = sorted(mine ^ drawn)
+    return [
+        F.hardware_row(),
+        ("every print on the aircraft is on the print list", not odd, ", ".join(odd) or f"{len(names)} designs"),
+        ("no two prints on the list run into each other", not hits, str(hits or f"{len(pressed)} pairs press")),
+    ]
 
 
-def plate_web(face) -> float:
-    f = face.faces()[0]
-    wires = [f.outer_wire(), *f.inner_wires()]
-    best = float("inf")
-    for a, b in combinations(wires, 2):
-        A, B = a.bounding_box(), b.bounding_box()
-        if A.min.X - B.max.X > best or B.min.X - A.max.X > best or A.min.Y - B.max.Y > best or B.min.Y - A.max.Y > best:
-            continue
-        best = min(best, a.distance_to(b))
-    return best
+SECTIONS: dict[str, Callable[[], list[Row]]] = {
+    "the carbon skeleton": C.checks,
+    "the arms: shroud, boot, bolts, stiffness": lambda: M.checks(X.world()),
+    "the whole aircraft": X.checks,
+    "the lists": list_rows,
+}
 
 
-def carbon_mass() -> tuple[float, float]:
-    b = GEO.build()
-    c = sum(p.volume * CARBON for p, m in b.values() if m == "carbon")
-    a = sum(p.volume * ALUMINIUM for p, m in b.values() if m == "aluminium")
-    return c, a
-
-
-def frame_checks() -> list[Row]:
-    rows: list[Row] = []
-    parts = GEO.parts()
-    for name, part in parts.items():
-        n = len(part.solids())
-        rows.append((f"{name}: one valid solid", n == 1 and part.is_valid, f"{n} solid(s), {part.volume:.0f} mm3"))
-    hits = [(a, b, round(v, 3)) for (a, pa), (b, pb) in combinations(parts.items(), 2) if (v := overlap(pa, pb)) > EPS]
-    rows.append(("no two skeleton parts overlap", not hits, str(hits or "none")))
-
-    mp, bp, dk = parts["main_plate"], parts["brace_plate"], parts["top_deck"]
-    bad = []
-    for xy in GEO.brace_bolts():
-        for nm, pt, z0, z1 in (("main", mp, P.Z_BOTTOM, P.Z_CLAMP), ("brace", bp, P.Z_CLAMP, P.Z_FLOOR)):
-            ok, det = bore(pt, xy, 3.0, z0 + 0.05, z1 - 0.05)
-            if not ok:
-                bad.append(f"{nm} {xy}: {det}")
-    for xy in P.REAR_STANDOFFS:
-        ok, det = bore(mp, xy, 3.0, P.Z_BOTTOM + 0.05, P.Z_CLAMP - 0.05)
-        if not ok:
-            bad.append(f"main rear {xy}: {det}")
-    for xy in P.STANDOFFS:
-        ok, det = bore(dk, xy, 3.0, P.Z_DECK + 0.05, P.Z_TOP - 0.05)
-        if not ok:
-            bad.append(f"deck {xy}: {det}")
-    for q in P.QUADS:
-        for xy in GEO.motor_holes(q):
-            ok, det = bore(mp, xy, 3.0, P.Z_BOTTOM + 0.05, P.Z_CLAMP - 0.05)
-            if not ok:
-                bad.append(f"motor {q} {xy}: {det}")
-
-    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, brace, standoffs, motors"))
-
-    gaps = [hypot(a[0] - b[0], a[1] - b[1]) - P.PROP_D for a, b in combinations(P.MOTORS.values(), 2)]
-    rows.append(("props clear each other", min(gaps) >= P.TIP_GAP_MIN, f"{min(gaps):.1f} mm between tips"))
-    lolly = G.lollipop()
-    for q, xy in P.MOTORS.items():
-        k = G.keepout(xy)
-        inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, k)) > EPS}
-        rows.append((f"prop {q}: skeleton {P.PROP_MARGIN} mm outside its disc", not inside, str(inside or "clear")))
-        v = overlap(lolly, k)
-        rows.append((f"prop {q}: clear of lollipop antenna", v < EPS, f"{v:.2f} mm3"))
-
-    gear = G.build()
-    probes = {
-        "4-in-1 ESC": gear["esc"][0],
-        "flight controller": gear["fc"][0],
-        "receiver": gear["rx"][0],
-        "VTX in tail bay": gear["vtx"][0],
-        f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg": G.camera_sweep(),
-        "battery on deck": gear["battery"][0],
-        "ESC capacitor": gear["capacitor"][0],
-    }
-    if P.HAS_GPS:
-        probes["GPS module"] = gear["gps"][0]
-    if P.HAS_ACTION_CAM:
-        probes["action camera"] = gear["action_cam"][0]
-    for label, probe in probes.items():
-        inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
-        rows.append((f"{label} fits the skeleton", not inside, str(inside or "clear")))
-
-    kit = {n: p for n, (p, _c, _o) in gear.items() if not n.startswith(("prop", "camera"))}
-    kit["camera sweep"] = probes[f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg"]
-    hits = [(a, b, round(v, 1)) for (a, pa), (b, pb) in combinations(kit.items(), 2) if (v := overlap(pa, pb)) > EPS]
-    rows.append(("electronics, battery and motors clear each other", not hits, str(hits or "none")))
-
-    for name, make in GEO.PLATES.items():
-        web = plate_web(make().face)
-        rows.append((f"{name}: narrowest carbon web", web >= MIN_WEB - 1e-6, f"{web:.2f} mm"))
-    c, a = carbon_mass()
-    rows.append(
-        (f"skeleton mass under {P.MASS_LIMIT:g} g", c + a < P.MASS_LIMIT, f"{c:.1f} g carbon + {a:.1f} g standoffs")
-    )
-    return rows
-
-
-LEGS = "landing_leg"  # the printed part the aircraft stands on
-
-
-def skin_checks() -> list[Row]:
-    """The whole aircraft: how it stands, and how its arms ring."""
-    from eagle import accessories as ACC
-    from eagle import analysis as AN
-
-    rows: list[Row] = []
-    legs = [a for a in ACC.assembly() if a.name == LEGS]
-    lows = [p.bounding_box().min.Z for a in legs for p in (a.part, *a.instances)]
-    ground = min(lows)
-    rest = [p for a in ACC.assembly() if a.name != LEGS for p in (a.part, *a.instances)]
-    rest += [p for n, (p, _c, _o) in G.build().items() if not n.startswith("prop")]
-    rest += list(GEO.parts().values())
-    lowest_else = min(p.bounding_box().min.Z for p in rest)
-    ok = max(lows) - ground < 1e-3 and lowest_else - ground >= 10.0
-    rows.append(
-        (
-            "stands level on 4 landing legs, belly >= 10 mm above ground",
-            ok,
-            f"legs at z {ground:.1f}; next lowest {lowest_else - ground:.1f} mm up",
-        )
-    )
-    ok, detail = AN.verdict()
-    rows.append((f"arms' first bending mode at least {AN.TARGET_HZ:g} Hz with all the pad carries", ok, detail))
-    return rows
+def every_check() -> dict[str, list[Row]]:
+    return {name: run() for name, run in SECTIONS.items()}
 
 
 def report(rows: list[Row]) -> bool:
     for name, ok, detail in rows:
-        print(f"{'PASS' if ok else 'FAIL'}  {name}: {detail}")
-    failed = sum(1 for r in rows if not r[1])
-    print(f"{len(rows) - failed}/{len(rows)} checks passed")
-    return failed == 0
+        print(f"{'PASS' if ok else 'FAIL'}  {name:66s} {detail}")
+    return all(ok for _n, ok, _d in rows)

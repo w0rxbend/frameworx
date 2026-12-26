@@ -1,1792 +1,2002 @@
 {
  "name": "Eagle 7\"",
- "style": "Deadcat Stealth Fighter",
+ "style": "Graphite Stealth Deadcat",
  "layout": "deadcat",
  "units": "mm",
- "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the unibody plate",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the floor plate",
  "heights_z": {
-  "main_plate": [
+  "ground": -16.0,
+  "floor": [
    0.0,
-   8.0
+   2.0
   ],
-  "brace_plate": [
-   8.0,
-   10.5
+  "arms": [
+   2.0,
+   10.0
   ],
-  "top_deck": [
-   39.5,
-   42.0
+  "clamp": [
+   10.0,
+   14.0
   ],
-  "shell_split": 4.5,
-  "belly": -3.8,
-  "ground": -22.0
+  "deck": [
+   39.0,
+   41.0
+  ],
+  "canopy_roof": 42.8,
+  "tail_pod_roof": 52.5
  },
- "wheelbase": 304.0,
+ "wheelbase": 306.0,
  "prop": {
   "diameter": 177.8,
   "margin": 2.5,
-  "min_tip_gap": 28.6
+  "min_tip_gap": 29.6
  },
- "body_clearance": 3.0,
  "motors": {
   "front_right": [
-   118.0,
-   96.0
+   118.684,
+   96.556
   ],
   "front_left": [
-   -118.0,
-   96.0
+   -118.684,
+   96.556
   ],
   "rear_right": [
-   105.5,
-   -110.0
+   105.905,
+   -110.422
   ],
   "rear_left": [
-   -105.5,
-   -110.0
+   -105.905,
+   -110.422
   ]
  },
- "arm": {
-  "name": "  + straight taper 28 -> 17 mm (Eagle)",
-  "mass": 21.2,
-  "tip_mass": 92.1,
-  "k_vertical": 249.3,
-  "k_side": 2066.3,
-  "f_vertical": 2025.3,
-  "f_side": 6278.4,
-  "freq": 251.4,
-  "freq_bare": 291.5,
-  "torsion": 378.9
+ "weave": {
+  "rule": "the sheet's fibres run along X and Y of every cut file",
+  "on_the_aircraft_deg": {
+   "arm": 39.1,
+   "core": 45.0,
+   "floor": 45.0,
+   "clamp": 45.0,
+   "deck": 0.0
+  },
+  "off_an_arm_deg": {
+   "floor": 5.9,
+   "core": 5.9,
+   "clamp": 5.9,
+   "arm_front_right": 0.0,
+   "arm_front_left": 0.0,
+   "arm_rear_right": 0.0,
+   "arm_rear_left": 0.0
+  }
  },
- "arm_target_hz": 250.0,
+ "modes_hz": {
+  "in_phase/slip": 197.5,
+  "in_phase/bonded": 223.5,
+  "opposed/slip": 190.8,
+  "opposed/bonded": 216.3
+ },
+ "twist_hz": 268.1,
+ "hover_hz": [
+  124.8,
+  147.2
+ ],
+ "arm_bolts_class": "10.9",
+ "f_side_joint": {
+  "300 MPa": [
+   2082,
+   2438
+  ],
+  "400 MPa": [
+   2553,
+   2987
+  ]
+ },
+ "f_up_joint": {
+  "300 MPa": [
+   612,
+   666
+  ],
+  "400 MPa": [
+   682,
+   773
+  ]
+ },
+ "f_up_outer_bolt_gives": {
+  "300 MPa": [
+   270,
+   325
+  ],
+  "400 MPa": [
+   360,
+   434
+  ]
+ },
+ "f_up_bare_arm_n": 1993,
  "carbon": [
   {
-   "part": "main_plate",
-   "file": "main_plate_8mm_x1",
+   "part": "arm",
+   "file": "arm_8mm_x4_weave0",
+   "thickness": 8.0,
+   "qty": 4,
+   "area_mm2": 2910.0,
+   "mass_g": 36.1
+  },
+  {
+   "part": "core",
+   "file": "core_8mm_x1_weave0",
    "thickness": 8.0,
    "qty": 1,
-   "area_mm2": 20648.4,
-   "mass_g": 256.0
+   "area_mm2": 1187.2,
+   "mass_g": 14.7
   },
   {
-   "part": "brace_plate",
-   "file": "brace_plate_2.5mm_x1",
-   "thickness": 2.5,
+   "part": "floor",
+   "file": "floor_2mm_x1_weave0",
+   "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 8925.3,
-   "mass_g": 34.6
+   "area_mm2": 13493.6,
+   "mass_g": 41.8
   },
   {
-   "part": "top_deck",
-   "file": "top_deck_2.5mm_x1",
-   "thickness": 2.5,
+   "part": "clamp",
+   "file": "clamp_4mm_x1_weave0",
+   "thickness": 4.0,
    "qty": 1,
-   "area_mm2": 3586.2,
-   "mass_g": 13.9
+   "area_mm2": 8425.8,
+   "mass_g": 52.2
+  },
+  {
+   "part": "deck",
+   "file": "deck_2mm_x1_weave0",
+   "thickness": 2.0,
+   "qty": 1,
+   "area_mm2": 3385.7,
+   "mass_g": 10.5
   }
  ],
- "carbon_mass_g": 304.5,
+ "carbon_mass_g": 263.6,
  "printed": [
   {
-   "part": "fuselage_top",
-   "title": "Top fuselage shell",
-   "qty": 1,
+   "part": "shroud",
+   "title": "Arm shroud",
+   "qty": 4,
    "material": "PETG/ASA",
-   "volume_cm3": 29.8,
-   "mass_g_solid": 37.9,
+   "volume_cm3": 6.33,
+   "mass_g_solid": 8.0,
    "size_mm": [
-    86.0,
-    166.4,
-    37.5
+    24.6,
+    30.2,
+    66.9
    ],
-   "print_face": "underside down",
-   "hardware": "6x M3 heat-set inserts in its lugs, pressed in from the split",
-   "notes": "lowered over the finished frame; it sits on the four brace-plate ears, and the six hull screws through the belly's lugs pull it down onto them. Fit the gold side strakes from inside first",
-   "held_by": "hull clamshell > main_plate",
-   "goes_on": "from above",
+   "print_face": "standing on its root end",
+   "held_by": "trapped by arm, clamp, arm/out screw, boot",
+   "notes": "clips over the arm from above and roofs the wires; pulls straight up by hand, with the outer arm bolt in place or out. The pocket in its root keeps that bolt's nut from turning",
    "in_assembly": true
   },
   {
-   "part": "belly_tub",
-   "title": "Belly tub",
-   "qty": 1,
-   "material": "PETG/ASA",
-   "volume_cm3": 12.43,
-   "mass_g_solid": 15.8,
-   "size_mm": [
-    86.0,
-    166.0,
-    8.0
-   ],
-   "print_face": "underside down",
-   "hardware": "6x M3 x 10 socket head up through its counterbored lugs into the top shell's inserts",
-   "notes": "goes on from below, last; it bears on the underside of the main plate's arm roots. Every other screw under the main plate stays reachable through its window, except the four inner brace bolts",
-   "held_by": "hull clamshell > main_plate",
-   "goes_on": "from below",
-   "in_assembly": true
-  },
-  {
-   "part": "tail_unit",
-   "title": "Antenna tail unit",
-   "qty": 1,
-   "material": "PETG/ASA",
-   "volume_cm3": 8.35,
-   "mass_g_solid": 10.6,
-   "size_mm": [
-    46.0,
-    33.2,
-    25.0
-   ],
-   "print_face": "underside down",
-   "hardware": "2x M3 x 10 button head through its lugs and the deck into the rear standoffs",
-   "notes": "twin outward-canted stealth V-fins round the 35-deg SMA turret; sits flush on the deck's tail and takes the rear deck screws through its two lugs",
-   "held_by": "tail/deck_0 > top_deck",
-   "goes_on": "from above",
-   "in_assembly": true
-  },
-  {
-   "part": "arm_fairing_front",
-   "title": "Arm fairing, front",
-   "qty": 2,
-   "material": "PETG/ASA",
-   "volume_cm3": 6.95,
-   "mass_g_solid": 8.8,
-   "size_mm": [
-    59.0,
-    55.4,
-    20.5
-   ],
-   "print_face": "top down",
-   "hardware": "1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm",
-   "notes": "printed roof down; faceted gable-ridge cover sized for the deadcat front arms. Drops over the arm between the brace ear and motor collar; the cross pin keeps it down and motor wires run inside",
-   "held_by": "fairing seat front_right > main_plate (and 1 more like it)",
-   "goes_on": "from above",
-   "in_assembly": true
-  },
-  {
-   "part": "arm_fairing_rear",
-   "title": "Arm fairing, rear",
-   "qty": 2,
-   "material": "PETG/ASA",
-   "volume_cm3": 6.98,
-   "mass_g_solid": 8.9,
-   "size_mm": [
-    57.3,
-    58.0,
-    20.5
-   ],
-   "print_face": "top down",
-   "hardware": "1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm",
-   "notes": "printed roof down; faceted gable-ridge cover sized for the deadcat rear arms. Drops over the arm between the brace ear and motor collar; the cross pin keeps it down and motor wires run inside",
-   "held_by": "fairing seat rear_right > main_plate (and 1 more like it)",
-   "goes_on": "from above",
-   "in_assembly": true
-  },
-  {
-   "part": "motor_pod",
-   "title": "Motor bumper collar",
+   "part": "boot",
+   "title": "Motor boot",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 3.78,
-   "mass_g_solid": 4.6,
+   "volume_cm3": 5.26,
+   "mass_g_solid": 6.4,
    "size_mm": [
-    43.5,
-    48.5,
-    11.0
+    44.6,
+    38.6,
+    27.9
    ],
-   "print_face": "underside down",
-   "hardware": "2x M3 x 14 button head with washers, down through its ears and the claw's into nyloc nuts",
-   "notes": "low gold TPU bumper collar over the motor pad from above; with the landing claw below it clamps the pad. Snug the bolts, do not crush the TPU",
-   "held_by": "pad clamp front_right > main_plate (and 3 more like it)",
-   "goes_on": "from above",
+   "print_face": "foot down",
+   "held_by": "trapped by arm",
+   "notes": "bumper, foot and vibration pad in one, held under the motor by nothing but its shape. The motor's screws bear on the carbon through its holes: it is never clamped",
    "in_assembly": true
   },
   {
-   "part": "landing_leg",
-   "title": "Landing claw",
-   "qty": 4,
-   "material": "TPU 95A",
-   "volume_cm3": 6.17,
-   "mass_g_solid": 7.5,
-   "size_mm": [
-    41.0,
-    48.5,
-    21.7
-   ],
-   "print_face": "top down",
-   "hardware": "2x M3 nyloc nuts in the hexagonal pockets under its ears",
-   "notes": "printed flange down, canted octagonal claw raked 4.5 mm outward along the arm so all four share one print; holds the belly 18.2 mm off the ground. Four blind pockets in the flange clear the heads of the motor's M3 screws (16 x 16 and 19 x 19): the motor screws go in first, and the claw comes off to reach them",
-   "held_by": "pad clamp front_right > main_plate (and 3 more like it)",
-   "goes_on": "from below",
-   "in_assembly": true
-  },
-  {
-   "part": "side_accent",
-   "title": "Side accent strake",
-   "qty": 2,
-   "material": "PETG/ASA",
-   "volume_cm3": 1.28,
-   "mass_g_solid": 1.6,
-   "size_mm": [
-    5.7,
-    45.7,
-    6.5
-   ],
-   "print_face": "underside down",
-   "hardware": "2x M2 x 6 pan head driven horizontally from inside the top shell into its pilots",
-   "notes": "gold four-gill stealth strake, fore-aft symmetric so one print fits both flanks; screwed on from inside the top shell on the bench before the shell goes on the frame",
-   "held_by": "side/right_0 > fuselage_top > hull clamshell > main_plate (and 1 more like it)",
-   "goes_on": "from above",
-   "in_assembly": true
-  },
-  {
-   "part": "camera_cradle",
-   "title": "Camera cradle",
+   "part": "canopy",
+   "title": "Canopy",
    "qty": 1,
    "material": "PETG/ASA",
-   "volume_cm3": 1.54,
-   "mass_g_solid": 2.0,
+   "volume_cm3": 33.4,
+   "mass_g_solid": 42.4,
    "size_mm": [
-    27.1,
-    14.0,
-    20.2
+    125.6,
+    153.9,
+    42.8
    ],
-   "print_face": "underside down",
-   "hardware": "2x M2 x 12 from below through the main plate into its bosses; 2x M2 x 6 through the cheeks into the camera's pivot threads",
-   "notes": "screw it down before the top shell goes on. The camera goes in last, through the nose window; its pivot screws go in through the ports in the hull's flanks, so the tilt can be set with the shell on",
-   "held_by": "cradle/base_0 > main_plate",
-   "goes_on": "from above",
+   "print_face": "roof down",
+   "held_by": "2x M3 x 8 button head; 2x M3 heat-set insert in it; trapped by floor, clamp, tail_pod",
+   "notes": "one piece from the nose to the tail pod, with the camera in it. Press the two inserts in from below",
    "in_assembly": true
   },
   {
-   "part": "camera_shim",
-   "title": "Shim for a 19 mm camera",
-   "qty": 2,
-   "material": "TPU 95A",
-   "volume_cm3": 0.2,
-   "mass_g_solid": 0.2,
+   "part": "tail_pod",
+   "title": "Tail pod",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 16.28,
+   "mass_g_solid": 20.7,
    "size_mm": [
-    17.2,
-    8.0,
-    1.5
+    60.9,
+    51.2,
+    54.5
    ],
-   "print_face": "outer side down",
-   "hardware": "the camera's pivot screw passes through it",
-   "notes": "only for a 19 mm camera: one each side, inside the cradle's cheeks",
-   "held_by": "cradle/pivot_right > camera_cradle > cradle/base_0 > main_plate",
-   "goes_on": "from above",
-   "in_assembly": false
+   "print_face": "roof down",
+   "held_by": "2x M3 x 8 button head; 2x M3 heat-set insert in it",
+   "notes": "carries the receiver, all three antennas and the XT60. Press the two inserts in from below",
+   "in_assembly": true
+  },
+  {
+   "part": "tray",
+   "title": "Stack tray",
+   "qty": 1,
+   "material": "PETG/ASA",
+   "volume_cm3": 2.62,
+   "mass_g_solid": 3.3,
+   "size_mm": [
+    65.3,
+    68.9,
+    7.0
+   ],
+   "print_face": "flat",
+   "held_by": "trapped by clamp, esc, post, stack screw",
+   "notes": "keeps the stack bolts' lower nuts from turning and carries the capacitor. It sits under the ESC",
+   "in_assembly": true
   },
   {
    "part": "vtx_tray",
    "title": "VTX tray",
    "qty": 1,
-   "material": "PETG/ASA",
-   "volume_cm3": 5.04,
-   "mass_g_solid": 6.4,
+   "material": "TPU 95A",
+   "volume_cm3": 2.21,
+   "mass_g_solid": 2.7,
    "size_mm": [
-    28.8,
-    44.8,
-    9.8
+    54.8,
+    49.1,
+    7.0
    ],
-   "print_face": "underside down",
-   "hardware": "4x M2 x 12 from below through the main plate, self-tapping into its 4.1 mm floor",
-   "notes": "sized for a 25 x 41 x 12 mm VTX envelope (Rush Tank Max Solo class): test-fit yours",
-   "held_by": "vtx/0 > main_plate",
-   "goes_on": "from above",
+   "print_face": "flat",
+   "held_by": "trapped by floor, arm, tail_pod",
+   "notes": "goes in from behind, under the clamp plate; the pod holds its ears down",
    "in_assembly": true
   },
   {
-   "part": "cap_cradle",
-   "title": "Capacitor cradle",
-   "qty": 1,
-   "material": "PETG/ASA",
-   "volume_cm3": 0.94,
-   "mass_g_solid": 1.2,
-   "size_mm": [
-    18.0,
-    15.6,
-    6.9
-   ],
-   "print_face": "underside down",
-   "hardware": "4x M2 x 14 from below through the main plate and root brace plate; one zip tie through the tunnel under the capacitor",
-   "notes": "for a capacitor up to 13 mm across and 27 mm long, lying across the frame",
-   "held_by": "cap/0 > main_plate",
-   "goes_on": "from above",
-   "in_assembly": true
-  },
-  {
-   "part": "battery_pad",
-   "title": "Battery pad",
+   "part": "saddle",
+   "title": "Battery saddle",
    "qty": 1,
    "material": "TPU 95A",
-   "volume_cm3": 8.41,
-   "mass_g_solid": 10.2,
+   "volume_cm3": 8.19,
+   "mass_g_solid": 9.9,
    "size_mm": [
-    46.0,
-    80.0,
-    2.6
+    66.7,
+    81.5,
+    12.0
    ],
-   "print_face": "top down",
-   "hardware": "contact adhesive or 3M VHB to the top deck",
-   "notes": "glue to the top deck; its holes leave the deck screws reachable, the strap slots stay open",
-   "held_by": "pad glued to the deck > top_deck",
-   "goes_on": "from above",
+   "print_face": "flat",
+   "held_by": "contact adhesive or 3M VHB",
+   "notes": "glue it to the lid; the lid's screws stay in reach through it",
    "in_assembly": true
+  },
+  {
+   "part": "front_stop",
+   "title": "Front stop",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 2.86,
+   "mass_g_solid": 3.5,
+   "size_mm": [
+    15.6,
+    7.9,
+    45.0
+   ],
+   "print_face": "standing on one end, with a brim",
+   "held_by": "trapped by canopy",
+   "notes": "snaps into the canopy's roof, for the standard and the short pack",
+   "in_assembly": true
+  },
+  {
+   "part": "front_stop_long",
+   "title": "Front stop, long pack",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 2.86,
+   "mass_g_solid": 3.5,
+   "size_mm": [
+    15.6,
+    10.0,
+    45.0
+   ],
+   "print_face": "standing on one end, with a brim",
+   "held_by": "trapped by canopy",
+   "notes": "the same stop for a pack of 103 mm, in the front slots",
+   "in_assembly": false
+  },
+  {
+   "part": "front_shim",
+   "title": "Pack shim",
+   "qty": 1,
+   "material": "TPU 95A",
+   "volume_cm3": 3.42,
+   "mass_g_solid": 4.1,
+   "size_mm": [
+    13.4,
+    16.1,
+    41.0
+   ],
+   "print_face": "standing on one end",
+   "held_by": "nothing: it lies between the pack and its stop",
+   "notes": "only for a pack of 75 mm: it fills the gap behind the front stop",
+   "in_assembly": false
   }
  ],
- "skin_mass_g": 171.5,
+ "skin_mass_g": 147.7,
  "printed_clashes": [],
+ "printed_pressed_mm3": [
+  [
+   "shroud_front_right",
+   "boot_front_right",
+   0.81
+  ],
+  [
+   "shroud_front_left",
+   "boot_front_left",
+   0.81
+  ],
+  [
+   "shroud_rear_right",
+   "boot_rear_right",
+   0.81
+  ],
+  [
+   "shroud_rear_left",
+   "boot_rear_left",
+   0.81
+  ],
+  [
+   "canopy",
+   "saddle",
+   23.55
+  ],
+  [
+   "tail_pod",
+   "vtx_tray",
+   1.67
+  ]
+ ],
  "hardware": [
   {
-   "item": "M2 x 6 pan head screw",
-   "qty": 4,
-   "mass_g": 1.0,
-   "where": "side"
-  },
-  {
-   "item": "M2 x 6 socket head screw",
-   "qty": 2,
-   "mass_g": 0.5,
-   "where": "cradle"
-  },
-  {
-   "item": "M2 x 12 pan head screw",
-   "qty": 6,
-   "mass_g": 2.2,
-   "where": "cradle, vtx"
-  },
-  {
-   "item": "M2 x 14 pan head screw",
-   "qty": 4,
-   "mass_g": 1.6,
-   "where": "cap"
-  },
-  {
-   "item": "M3 x 6 button head screw",
-   "qty": 4,
-   "mass_g": 2.1,
-   "where": "deck"
-  },
-  {
-   "item": "M3 x 10 button head screw",
-   "qty": 2,
-   "mass_g": 1.4,
-   "where": "tail"
-  },
-  {
-   "item": "M3 x 10 socket head screw",
-   "qty": 6,
-   "mass_g": 5.2,
-   "where": "hull"
+   "item": "M3 x 8 button head screw",
+   "qty": 8,
+   "mass_g": 4.9,
+   "where": "deck, pod, nose",
+   "finish": "black"
   },
   {
    "item": "M3 x 12 button head screw",
-   "qty": 2,
-   "mass_g": 1.6,
-   "where": "frame"
-  },
-  {
-   "item": "M3 x 12 socket head screw",
    "qty": 16,
-   "mass_g": 15.5,
-   "where": "motor"
+   "mass_g": 12.7,
+   "where": "motor",
+   "finish": "black"
   },
   {
-   "item": "M3 x 14 button head screw",
-   "qty": 8,
-   "mass_g": 7.1,
-   "where": "pod"
-  },
-  {
-   "item": "M3 x 16 button head screw",
-   "qty": 12,
-   "mass_g": 11.7,
-   "where": "frame"
-  },
-  {
-   "item": "M3 x 30 button head screw",
+   "item": "M3 x 20 button head screw",
    "qty": 4,
-   "mass_g": 6.5,
-   "where": "fairing"
+   "mass_g": 4.6,
+   "where": "arm",
+   "finish": "black",
+   "class": "10.9"
   },
   {
-   "item": "M3 heat-set insert, 4 mm long (4 mm bore)",
-   "qty": 10,
-   "mass_g": 2.6,
-   "where": "hull, fairing"
+   "item": "M3 x 35 button head screw",
+   "qty": 4,
+   "mass_g": 7.4,
+   "where": "stack",
+   "finish": "black"
+  },
+  {
+   "item": "M4 x 20 button head screw",
+   "qty": 4,
+   "mass_g": 8.8,
+   "where": "arm",
+   "finish": "black",
+   "class": "10.9"
+  },
+  {
+   "item": "M3 heat-set insert, 5.7 mm long (4 mm bore)",
+   "qty": 4,
+   "mass_g": 1.5,
+   "where": "pod, nose"
   },
   {
    "item": "M3 nyloc nut",
-   "qty": 16,
-   "mass_g": 9.6,
-   "where": "frame, pod"
+   "qty": 8,
+   "mass_g": 4.8,
+   "where": "stack",
+   "finish": "black"
   },
   {
-   "item": "M3 washer, 7 mm",
-   "qty": 8,
-   "mass_g": 1.0,
-   "where": "pod"
+   "item": "M4 nyloc nut",
+   "qty": 4,
+   "mass_g": 4.7,
+   "where": "arm",
+   "finish": "black"
+  },
+  {
+   "item": "hot glue: only against the pull of the plug",
+   "qty": 1,
+   "mass_g": 0.0,
+   "where": "xt60"
+  },
+  {
+   "item": "hot glue",
+   "qty": 1,
+   "mass_g": 0.0,
+   "where": "rx_antenna_left"
+  },
+  {
+   "item": "hot glue",
+   "qty": 1,
+   "mass_g": 0.0,
+   "where": "rx_antenna_right"
+  },
+  {
+   "item": "double-sided foam tape",
+   "qty": 1,
+   "mass_g": 0.0,
+   "where": "rx"
   },
   {
    "item": "contact adhesive or 3M VHB",
    "qty": 1,
    "mass_g": 0.0,
-   "where": "battery_pad"
+   "where": "saddle"
+  },
+  {
+   "item": "M3 x 25 hex post, female-female, 5.5 mm flats, aluminium",
+   "qty": 4,
+   "mass_g": 5.7,
+   "where": "post_front_right, post_front_left, post_rear_right, post_rear_left"
+  },
+  {
+   "item": "cable tie, 2.5 mm wide",
+   "qty": 3,
+   "mass_g": 0.0,
+   "where": "capacitor, vtx"
+  },
+  {
+   "item": "battery strap, 16 mm wide",
+   "qty": 2,
+   "mass_g": 0.0,
+   "where": "deck"
   }
  ],
- "hardware_mass_g": 69.6,
+ "hardware_mass_g": 55.1,
+ "frame_mass_g": {
+  "carbon": 263.6,
+  "posts": 5.7,
+  "canopy": 42.4,
+  "tail_pod": 20.7,
+  "tray": 3.3,
+  "vtx_tray": 2.7,
+  "saddle": 9.9,
+  "front_stop": 3.5,
+  "shrouds": 32.2,
+  "boots": 25.5,
+  "screws": 49.4,
+  "frame": 458.9
+ },
+ "balance": {
+  "short": {
+   "all_up_g": 1304,
+   "centre_mm": [
+    0.0,
+    -8.9,
+    37.4
+   ]
+  },
+  "standard": {
+   "all_up_g": 1167,
+   "centre_mm": [
+    0.0,
+    -7.6,
+    30.1
+   ]
+  },
+  "long": {
+   "all_up_g": 1297,
+   "centre_mm": [
+    0.0,
+    -4.4,
+    33.7
+   ]
+  }
+ },
+ "service": [
+  {
+   "task": "battery",
+   "title": "Battery swapped",
+   "screws": 0,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 2,
+   "tools": [],
+   "steps": [
+    "fingers beside the plug",
+    "straps opened, plug pulled, pack off"
+   ],
+   "note": ""
+  },
+  {
+   "task": "usb",
+   "title": "USB plugged in",
+   "screws": 0,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 0,
+   "tools": [],
+   "steps": [
+    "through the flank"
+   ],
+   "note": ""
+  },
+  {
+   "task": "lid",
+   "title": "Stack opened",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 4,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "four screws, lid lifted off with its saddle"
+   ],
+   "note": ""
+  },
+  {
+   "task": "boards",
+   "title": "Flight controller and ESC lifted",
+   "screws": 8,
+   "loose_nuts": 4,
+   "plugs": 3,
+   "solder_joints": 0,
+   "pieces": 6,
+   "tools": [
+    "2.0 mm hex key",
+    "5.5 mm socket"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "four screws, lid lifted off with its saddle",
+    "four nuts, boards up"
+   ],
+   "note": "the ESC's motor wires and power leads stay soldered: long enough to lift it, not to take it away"
+  },
+  {
+   "task": "tail",
+   "title": "Tail pod off: receiver, antennas, XT60",
+   "screws": 2,
+   "loose_nuts": 0,
+   "plugs": 3,
+   "solder_joints": 0,
+   "pieces": 8,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "two screws from below, pod back and up"
+   ],
+   "note": ""
+  },
+  {
+   "task": "vtx",
+   "title": "VTX out",
+   "screws": 2,
+   "loose_nuts": 0,
+   "plugs": 3,
+   "solder_joints": 0,
+   "pieces": 12,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "two screws from below, pod back and up",
+    "VTX drawn back in its tray"
+   ],
+   "note": ""
+  },
+  {
+   "task": "skin",
+   "title": "Skin off",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 4,
+   "solder_joints": 0,
+   "pieces": 15,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "two screws from below, pod back and up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "two screws from below, canopy up with its camera"
+   ],
+   "note": ""
+  },
+  {
+   "task": "tilt",
+   "title": "Camera tilted",
+   "screws": 2,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 0,
+   "tools": [
+    "1.5 mm hex key"
+   ],
+   "steps": [
+    "through the ports in the flanks"
+   ],
+   "note": ""
+  },
+  {
+   "task": "camera",
+   "title": "Camera out",
+   "screws": 6,
+   "loose_nuts": 0,
+   "plugs": 4,
+   "solder_joints": 0,
+   "pieces": 15,
+   "tools": [
+    "1.5 mm hex key",
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "two screws from below, pod back and up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "two screws from below, canopy up with its camera",
+    "the camera's two screws, canopy in hand"
+   ],
+   "note": ""
+  },
+  {
+   "task": "stop",
+   "title": "Front stop changed for another pack",
+   "screws": 0,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 3,
+   "tools": [],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "stop pulled up out of the roof"
+   ],
+   "note": "its barbs snap through the roof's slots: how hard that is by hand is not tested"
+  },
+  {
+   "task": "capacitor",
+   "title": "Capacitor swapped",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 2,
+   "pieces": 6,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "four screws, lid lifted off with its saddle",
+    "the capacitor's tie cut and drawn out",
+    "capacitor up, and back past the roof's edge"
+   ],
+   "note": ""
+  },
+  {
+   "task": "tray",
+   "title": "Tray out",
+   "screws": 12,
+   "loose_nuts": 4,
+   "plugs": 6,
+   "solder_joints": 0,
+   "pieces": 22,
+   "tools": [
+    "2.0 mm hex key",
+    "5.5 mm socket"
+   ],
+   "steps": [
+    "straps opened, plug pulled, pack off",
+    "two screws from below, pod back and up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "shroud pulled up",
+    "two screws from below, canopy up with its camera",
+    "four screws, lid lifted off with its saddle",
+    "four nuts, boards up",
+    "tray lifted off the posts"
+   ],
+   "note": "with the capacitor on it the tray is longer than the lid's opening, so the skin comes off first"
+  },
+  {
+   "task": "motor_screws_front_right",
+   "title": "Motor screws re-torqued, front right",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 0,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "motor screws, through the boot"
+   ],
+   "note": ""
+  },
+  {
+   "task": "motor_front_right",
+   "title": "Motor swapped, front right",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 6,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "shroud pulled up",
+    "motor off"
+   ],
+   "note": ""
+  },
+  {
+   "task": "arm_front_right",
+   "title": "Arm swapped with its motor and boot, front right",
+   "screws": 2,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 8,
+   "tools": [
+    "2.0 mm hex key",
+    "2.5 mm hex key"
+   ],
+   "steps": [
+    "outer arm bolt out",
+    "shroud pulled up",
+    "arm drawn out"
+   ],
+   "note": ""
+  },
+  {
+   "task": "arm_motor_front_right",
+   "title": "Arm swapped, motor moved over, front right",
+   "screws": 6,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 8,
+   "tools": [
+    "2.0 mm hex key",
+    "2.5 mm hex key"
+   ],
+   "steps": [
+    "outer arm bolt out",
+    "shroud pulled up",
+    "motor off",
+    "arm drawn out"
+   ],
+   "note": ""
+  },
+  {
+   "task": "boot_front_right",
+   "title": "Boot swapped, front right",
+   "screws": 0,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 1,
+   "tools": [],
+   "steps": [
+    "boot unhooked at the heel and swung off"
+   ],
+   "note": ""
+  },
+  {
+   "task": "motor_screws_rear_right",
+   "title": "Motor screws re-torqued, rear right",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 0,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "motor screws, through the boot"
+   ],
+   "note": ""
+  },
+  {
+   "task": "motor_rear_right",
+   "title": "Motor swapped, rear right",
+   "screws": 4,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 6,
+   "tools": [
+    "2.0 mm hex key"
+   ],
+   "steps": [
+    "shroud pulled up",
+    "motor off"
+   ],
+   "note": ""
+  },
+  {
+   "task": "arm_rear_right",
+   "title": "Arm swapped with its motor and boot, rear right",
+   "screws": 2,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 8,
+   "tools": [
+    "2.0 mm hex key",
+    "2.5 mm hex key"
+   ],
+   "steps": [
+    "outer arm bolt out",
+    "shroud pulled up",
+    "arm drawn out"
+   ],
+   "note": ""
+  },
+  {
+   "task": "arm_motor_rear_right",
+   "title": "Arm swapped, motor moved over, rear right",
+   "screws": 6,
+   "loose_nuts": 0,
+   "plugs": 1,
+   "solder_joints": 0,
+   "pieces": 8,
+   "tools": [
+    "2.0 mm hex key",
+    "2.5 mm hex key"
+   ],
+   "steps": [
+    "outer arm bolt out",
+    "shroud pulled up",
+    "motor off",
+    "arm drawn out"
+   ],
+   "note": ""
+  },
+  {
+   "task": "boot_rear_right",
+   "title": "Boot swapped, rear right",
+   "screws": 0,
+   "loose_nuts": 0,
+   "plugs": 0,
+   "solder_joints": 0,
+   "pieces": 1,
+   "tools": [],
+   "steps": [
+    "boot unhooked at the heel and swung off"
+   ],
+   "note": ""
+  }
+ ],
+ "view_blocked_percent": {
+  "20 deg": 0.0,
+  "30 deg": 0.0,
+  "45 deg": 0.0
+ },
+ "props_in_view_percent": {
+  "20 deg": 9.3,
+  "30 deg": 8.4,
+  "45 deg": 2.2
+ },
  "fastening": {
   "screws": [
    {
-    "name": "frame/stack_0",
-    "screw": "M3 x 16 button",
+    "name": "arm/out_front_right",
+    "screw": "M4 x 20 button",
     "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "standoff_stack_0",
-    "thread": "tapped",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "clamps the root brace to the unibody plate and carries the stack standoff"
-   },
-   {
-    "name": "deck/stack_0",
-    "screw": "M3 x 6 button",
-    "through": [
-     "top_deck"
-    ],
-    "into": "standoff_stack_0",
-    "thread": "tapped",
-    "engagement_mm": 3.5,
-    "access": "behind battery",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "under the battery: the pad has a hole over each"
-   },
-   {
-    "name": "frame/stack_1",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "standoff_stack_1",
-    "thread": "tapped",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "clamps the root brace to the unibody plate and carries the stack standoff"
-   },
-   {
-    "name": "deck/stack_1",
-    "screw": "M3 x 6 button",
-    "through": [
-     "top_deck"
-    ],
-    "into": "standoff_stack_1",
-    "thread": "tapped",
-    "engagement_mm": 3.5,
-    "access": "behind battery",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "under the battery: the pad has a hole over each"
-   },
-   {
-    "name": "frame/stack_2",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "standoff_stack_2",
-    "thread": "tapped",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "clamps the root brace to the unibody plate and carries the stack standoff"
-   },
-   {
-    "name": "deck/stack_2",
-    "screw": "M3 x 6 button",
-    "through": [
-     "top_deck"
-    ],
-    "into": "standoff_stack_2",
-    "thread": "tapped",
-    "engagement_mm": 3.5,
-    "access": "behind battery",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "under the battery: the pad has a hole over each"
-   },
-   {
-    "name": "frame/stack_3",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "standoff_stack_3",
-    "thread": "tapped",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "clamps the root brace to the unibody plate and carries the stack standoff"
-   },
-   {
-    "name": "deck/stack_3",
-    "screw": "M3 x 6 button",
-    "through": [
-     "top_deck"
-    ],
-    "into": "standoff_stack_3",
-    "thread": "tapped",
-    "engagement_mm": 3.5,
-    "access": "behind battery",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "under the battery: the pad has a hole over each"
-   },
-   {
-    "name": "frame/arm_in_front_right",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
+     "floor",
+     "arm_front_right",
+     "clamp"
     ],
     "into": "nut",
     "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "behind belly_tub",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "frame/arm_out_front_right",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
+    "engagement_mm": 6.0,
+    "lock": "nyloc",
+    "class": "10.9",
     "access": "open",
-    "washer": false,
     "alternative_pattern": false,
-    "note": "the outer one, in the brace ears, is the arm's root"
+    "note": "the shroud's pocket keeps the nut from turning"
    },
    {
-    "name": "frame/arm_in_front_left",
-    "screw": "M3 x 16 button",
+    "name": "arm/in_front_right",
+    "screw": "M3 x 20 button",
     "through": [
-     "main_plate",
-     "brace_plate"
+     "floor",
+     "arm_front_right",
+     "clamp"
     ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "behind belly_tub",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "frame/arm_out_front_left",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "the outer one, in the brace ears, is the arm's root"
-   },
-   {
-    "name": "frame/arm_in_rear_right",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "behind belly_tub",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "frame/arm_out_rear_right",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "the outer one, in the brace ears, is the arm's root"
-   },
-   {
-    "name": "frame/arm_in_rear_left",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "behind belly_tub",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "frame/arm_out_rear_left",
-    "screw": "M3 x 16 button",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 5.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "the outer one, in the brace ears, is the arm's root"
-   },
-   {
-    "name": "frame/rear_0",
-    "screw": "M3 x 12 button",
-    "through": [
-     "main_plate"
-    ],
-    "into": "standoff_rear_0",
+    "into": "post_front_right",
     "thread": "tapped",
-    "engagement_mm": 4.0,
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "10.9",
     "access": "open",
-    "washer": false,
     "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "tail/deck_0",
-    "screw": "M3 x 10 button",
-    "through": [
-     "tail_unit",
-     "top_deck"
-    ],
-    "into": "standoff_rear_0",
-    "thread": "tapped",
-    "engagement_mm": 4.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "the rear deck screws, through the tail unit's lugs"
-   },
-   {
-    "name": "frame/rear_1",
-    "screw": "M3 x 12 button",
-    "through": [
-     "main_plate"
-    ],
-    "into": "standoff_rear_1",
-    "thread": "tapped",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "tail/deck_1",
-    "screw": "M3 x 10 button",
-    "through": [
-     "tail_unit",
-     "top_deck"
-    ],
-    "into": "standoff_rear_1",
-    "thread": "tapped",
-    "engagement_mm": 4.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "the rear deck screws, through the tail unit's lugs"
+    "note": "a stainless one bends at half the load"
    },
    {
     "name": "motor/front_right_16_0",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_16_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_16_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_16_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_19_0",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_19_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_19_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_right_19_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_right"
     ],
     "into": "motor_front_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
-    "name": "motor/front_left_16_0",
-    "screw": "M3 x 12 socket",
+    "name": "arm/out_front_left",
+    "screw": "M4 x 20 button",
     "through": [
-     "main_plate"
+     "floor",
+     "arm_front_left",
+     "clamp"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 6.0,
+    "lock": "nyloc",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "the shroud's pocket keeps the nut from turning"
+   },
+   {
+    "name": "arm/in_front_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "floor",
+     "arm_front_left",
+     "clamp"
+    ],
+    "into": "post_front_left",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "a stainless one bends at half the load"
+   },
+   {
+    "name": "motor/front_left_16_0",
+    "screw": "M3 x 12 button",
+    "through": [
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_16_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_16_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_16_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_19_0",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_19_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_19_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/front_left_19_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_front_left"
     ],
     "into": "motor_front_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:front_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
-    "name": "motor/rear_right_16_0",
-    "screw": "M3 x 12 socket",
+    "name": "arm/out_rear_right",
+    "screw": "M4 x 20 button",
     "through": [
-     "main_plate"
+     "floor",
+     "arm_rear_right",
+     "clamp"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 6.0,
+    "lock": "nyloc",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "the shroud's pocket keeps the nut from turning"
+   },
+   {
+    "name": "arm/in_rear_right",
+    "screw": "M3 x 20 button",
+    "through": [
+     "floor",
+     "arm_rear_right",
+     "clamp"
+    ],
+    "into": "post_rear_right",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "a stainless one bends at half the load"
+   },
+   {
+    "name": "motor/rear_right_16_0",
+    "screw": "M3 x 12 button",
+    "through": [
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_16_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_16_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_16_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_19_0",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_19_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_19_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_right_19_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "into": "motor_rear_right",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_right",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
-    "name": "motor/rear_left_16_0",
-    "screw": "M3 x 12 socket",
+    "name": "arm/out_rear_left",
+    "screw": "M4 x 20 button",
     "through": [
-     "main_plate"
+     "floor",
+     "arm_rear_left",
+     "clamp"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 6.0,
+    "lock": "nyloc",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "the shroud's pocket keeps the nut from turning"
+   },
+   {
+    "name": "arm/in_rear_left",
+    "screw": "M3 x 20 button",
+    "through": [
+     "floor",
+     "arm_rear_left",
+     "clamp"
+    ],
+    "into": "post_rear_left",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "10.9",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": "a stainless one bends at half the load"
+   },
+   {
+    "name": "motor/rear_left_16_0",
+    "screw": "M3 x 12 button",
+    "through": [
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_16_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_16_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_16_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": true,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_19_0",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_19_1",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_19_2",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
     "name": "motor/rear_left_19_3",
-    "screw": "M3 x 12 socket",
+    "screw": "M3 x 12 button",
     "through": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "into": "motor_rear_left",
     "thread": "device",
     "engagement_mm": 4.0,
-    "access": "behind landing_leg:rear_left",
-    "washer": false,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
     "alternative_pattern": false,
     "note": "check the motor's thread depth: 4 mm goes in"
    },
    {
-    "name": "hull/lug_0",
-    "screw": "M3 x 10 socket",
+    "name": "stack/front_right",
+    "screw": "M3 x 35 button",
     "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "hull/lug_1",
-    "screw": "M3 x 10 socket",
-    "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "hull/lug_2",
-    "screw": "M3 x 10 socket",
-    "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "hull/lug_3",
-    "screw": "M3 x 10 socket",
-    "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "hull/lug_4",
-    "screw": "M3 x 10 socket",
-    "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "hull/lug_5",
-    "screw": "M3 x 10 socket",
-    "through": [
-     "belly_tub"
-    ],
-    "into": "fuselage_top",
-    "thread": "insert",
-    "engagement_mm": 4.9,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "pulls the two shells together onto the brace ears"
-   },
-   {
-    "name": "side/right_0",
-    "screw": "M2 x 6 pan",
-    "through": [
-     "fuselage_top"
-    ],
-    "into": "side_accent:right",
-    "thread": "self_tap",
-    "engagement_mm": 3.4,
-    "access": "on the bench",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "from inside the top shell, before it goes on the frame"
-   },
-   {
-    "name": "side/right_1",
-    "screw": "M2 x 6 pan",
-    "through": [
-     "fuselage_top"
-    ],
-    "into": "side_accent:right",
-    "thread": "self_tap",
-    "engagement_mm": 3.4,
-    "access": "on the bench",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "from inside the top shell, before it goes on the frame"
-   },
-   {
-    "name": "side/left_0",
-    "screw": "M2 x 6 pan",
-    "through": [
-     "fuselage_top"
-    ],
-    "into": "side_accent:left",
-    "thread": "self_tap",
-    "engagement_mm": 3.4,
-    "access": "on the bench",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "from inside the top shell, before it goes on the frame"
-   },
-   {
-    "name": "side/left_1",
-    "screw": "M2 x 6 pan",
-    "through": [
-     "fuselage_top"
-    ],
-    "into": "side_accent:left",
-    "thread": "self_tap",
-    "engagement_mm": 3.4,
-    "access": "on the bench",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "from inside the top shell, before it goes on the frame"
-   },
-   {
-    "name": "fairing/pin_front_right",
-    "screw": "M3 x 30 button",
-    "through": [
-     "arm_fairing_front:front_right"
-    ],
-    "into": "arm_fairing_front:front_right",
-    "thread": "insert",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "a cross pin under the arm, clear of the carbon"
-   },
-   {
-    "name": "pod/front_right_0",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:front_right",
-     "landing_leg:front_right"
+     "floor",
+     "core",
+     "clamp"
     ],
     "into": "nut",
     "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
+    "engagement_mm": 21.0,
+    "lock": "nyloc",
+    "class": "",
+    "access": "behind battery, strap, xt60_plug, front_shim",
     "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
+    "note": "the tray keeps the lower nut from turning; the upper one goes on through the deck"
    },
    {
-    "name": "pod/front_right_1",
-    "screw": "M3 x 14 button",
+    "name": "stack/rear_right",
+    "screw": "M3 x 35 button",
     "through": [
-     "motor_pod:front_right",
-     "landing_leg:front_right"
+     "floor",
+     "core",
+     "clamp"
     ],
     "into": "nut",
     "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
+    "engagement_mm": 21.0,
+    "lock": "nyloc",
+    "class": "",
+    "access": "behind battery, strap, xt60_plug, front_shim",
     "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
+    "note": "the tray keeps the lower nut from turning; the upper one goes on through the deck"
    },
    {
-    "name": "fairing/pin_front_left",
-    "screw": "M3 x 30 button",
+    "name": "stack/front_left",
+    "screw": "M3 x 35 button",
     "through": [
-     "arm_fairing_front:front_left"
+     "floor",
+     "core",
+     "clamp"
     ],
-    "into": "arm_fairing_front:front_left",
-    "thread": "insert",
-    "engagement_mm": 4.0,
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 21.0,
+    "lock": "nyloc",
+    "class": "",
+    "access": "behind battery, strap, xt60_plug, front_shim",
+    "alternative_pattern": false,
+    "note": "the tray keeps the lower nut from turning; the upper one goes on through the deck"
+   },
+   {
+    "name": "stack/rear_left",
+    "screw": "M3 x 35 button",
+    "through": [
+     "floor",
+     "core",
+     "clamp"
+    ],
+    "into": "nut",
+    "thread": "nut",
+    "engagement_mm": 21.0,
+    "lock": "nyloc",
+    "class": "",
+    "access": "behind battery, strap, xt60_plug, front_shim",
+    "alternative_pattern": false,
+    "note": "the tray keeps the lower nut from turning; the upper one goes on through the deck"
+   },
+   {
+    "name": "deck/front_right",
+    "screw": "M3 x 8 button",
+    "through": [
+     "deck"
+    ],
+    "into": "post_front_right",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
     "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "a cross pin under the arm, clear of the carbon"
-   },
-   {
-    "name": "pod/front_left_0",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:front_left",
-     "landing_leg:front_left"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "pod/front_left_1",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:front_left",
-     "landing_leg:front_left"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "fairing/pin_rear_right",
-    "screw": "M3 x 30 button",
-    "through": [
-     "arm_fairing_rear:rear_right"
-    ],
-    "into": "arm_fairing_rear:rear_right",
-    "thread": "insert",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "a cross pin under the arm, clear of the carbon"
-   },
-   {
-    "name": "pod/rear_right_0",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:rear_right",
-     "landing_leg:rear_right"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "pod/rear_right_1",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:rear_right",
-     "landing_leg:rear_right"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "fairing/pin_rear_left",
-    "screw": "M3 x 30 button",
-    "through": [
-     "arm_fairing_rear:rear_left"
-    ],
-    "into": "arm_fairing_rear:rear_left",
-    "thread": "insert",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": "a cross pin under the arm, clear of the carbon"
-   },
-   {
-    "name": "pod/rear_left_0",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:rear_left",
-     "landing_leg:rear_left"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "pod/rear_left_1",
-    "screw": "M3 x 14 button",
-    "through": [
-     "motor_pod:rear_left",
-     "landing_leg:rear_left"
-    ],
-    "into": "nut",
-    "thread": "nut",
-    "engagement_mm": 4.65,
-    "access": "behind prop",
-    "washer": true,
-    "alternative_pattern": false,
-    "note": "snug, not tight: both ears are TPU"
-   },
-   {
-    "name": "cradle/base_0",
-    "screw": "M2 x 12 pan",
-    "through": [
-     "main_plate"
-    ],
-    "into": "camera_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
     "alternative_pattern": false,
     "note": ""
    },
    {
-    "name": "cradle/base_1",
-    "screw": "M2 x 12 pan",
+    "name": "deck/front_left",
+    "screw": "M3 x 8 button",
     "through": [
-     "main_plate"
+     "deck"
     ],
-    "into": "camera_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
+    "into": "post_front_left",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
     "access": "open",
-    "washer": false,
     "alternative_pattern": false,
     "note": ""
    },
    {
-    "name": "cradle/pivot_right",
+    "name": "deck/rear_right",
+    "screw": "M3 x 8 button",
+    "through": [
+     "deck"
+    ],
+    "into": "post_rear_right",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "deck/rear_left",
+    "screw": "M3 x 8 button",
+    "through": [
+     "deck"
+    ],
+    "into": "post_rear_left",
+    "thread": "tapped",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "pod/right",
+    "screw": "M3 x 8 button",
+    "through": [
+     "floor"
+    ],
+    "into": "tail_pod",
+    "thread": "insert",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "pod/left",
+    "screw": "M3 x 8 button",
+    "through": [
+     "floor"
+    ],
+    "into": "tail_pod",
+    "thread": "insert",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "nose/right",
+    "screw": "M3 x 8 button",
+    "through": [
+     "floor"
+    ],
+    "into": "canopy",
+    "thread": "insert",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "nose/left",
+    "screw": "M3 x 8 button",
+    "through": [
+     "floor"
+    ],
+    "into": "canopy",
+    "thread": "insert",
+    "engagement_mm": 6.0,
+    "lock": "patch",
+    "class": "",
+    "access": "open",
+    "alternative_pattern": false,
+    "note": ""
+   },
+   {
+    "name": "camera/right",
     "screw": "M2 x 6 socket",
     "through": [
-     "camera_cradle",
-     "camera_shim"
+     "canopy"
     ],
     "into": "camera",
     "thread": "device",
-    "engagement_mm": 3.45,
+    "engagement_mm": 3.8,
+    "lock": "own",
+    "class": "",
     "access": "open",
-    "washer": false,
     "alternative_pattern": false,
-    "note": "the camera's own side screws, through the ports in the hull's flanks"
+    "note": "the camera's own screw; a ball-end key comes in through the flank"
    },
    {
-    "name": "cradle/pivot_left",
+    "name": "camera/left",
     "screw": "M2 x 6 socket",
     "through": [
-     "camera_cradle"
+     "canopy"
     ],
     "into": "camera",
     "thread": "device",
-    "engagement_mm": 3.45,
+    "engagement_mm": 3.8,
+    "lock": "own",
+    "class": "",
     "access": "open",
-    "washer": false,
     "alternative_pattern": false,
-    "note": "the camera's own side screws, through the ports in the hull's flanks"
-   },
-   {
-    "name": "vtx/0",
-    "screw": "M2 x 12 pan",
-    "through": [
-     "main_plate"
-    ],
-    "into": "vtx_tray",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "vtx/1",
-    "screw": "M2 x 12 pan",
-    "through": [
-     "main_plate"
-    ],
-    "into": "vtx_tray",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "vtx/2",
-    "screw": "M2 x 12 pan",
-    "through": [
-     "main_plate"
-    ],
-    "into": "vtx_tray",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "vtx/3",
-    "screw": "M2 x 12 pan",
-    "through": [
-     "main_plate"
-    ],
-    "into": "vtx_tray",
-    "thread": "self_tap",
-    "engagement_mm": 4.0,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "cap/0",
-    "screw": "M2 x 14 pan",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "cap_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 3.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "cap/1",
-    "screw": "M2 x 14 pan",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "cap_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 3.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "cap/2",
-    "screw": "M2 x 14 pan",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "cap_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 3.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
-   },
-   {
-    "name": "cap/3",
-    "screw": "M2 x 14 pan",
-    "through": [
-     "main_plate",
-     "brace_plate"
-    ],
-    "into": "cap_cradle",
-    "thread": "self_tap",
-    "engagement_mm": 3.5,
-    "access": "open",
-    "washer": false,
-    "alternative_pattern": false,
-    "note": ""
+    "note": "the camera's own screw; a ball-end key comes in through the flank"
    }
   ],
   "trapped": [
    {
-    "name": "hull clamshell",
+    "name": "shroud front_right",
     "parts": [
-     "fuselage_top",
-     "belly_tub"
+     "shroud_front_right"
     ],
     "by": [
-     "main_plate",
-     "brace_plate"
+     "arm_front_right",
+     "clamp",
+     "screw:arm/out_front_right",
+     "boot_front_right"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "pad clamp front_right",
+    "name": "boot front_right",
     "parts": [
-     "motor_pod:front_right",
-     "landing_leg:front_right"
+     "boot_front_right"
     ],
     "by": [
-     "main_plate"
+     "arm_front_right"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "fairing seat front_right",
+    "name": "shroud front_left",
     "parts": [
-     "arm_fairing_front:front_right"
+     "shroud_front_left"
     ],
     "by": [
-     "main_plate",
-     "brace_plate",
-     "motor_pod:front_right"
+     "arm_front_left",
+     "clamp",
+     "screw:arm/out_front_left",
+     "boot_front_left"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "pad clamp front_left",
+    "name": "boot front_left",
     "parts": [
-     "motor_pod:front_left",
-     "landing_leg:front_left"
+     "boot_front_left"
     ],
     "by": [
-     "main_plate"
+     "arm_front_left"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "fairing seat front_left",
+    "name": "shroud rear_right",
     "parts": [
-     "arm_fairing_front:front_left"
+     "shroud_rear_right"
     ],
     "by": [
-     "main_plate",
-     "brace_plate",
-     "motor_pod:front_left"
+     "arm_rear_right",
+     "clamp",
+     "screw:arm/out_rear_right",
+     "boot_rear_right"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "pad clamp rear_right",
+    "name": "boot rear_right",
     "parts": [
-     "motor_pod:rear_right",
-     "landing_leg:rear_right"
+     "boot_rear_right"
     ],
     "by": [
-     "main_plate"
+     "arm_rear_right"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "fairing seat rear_right",
+    "name": "shroud rear_left",
     "parts": [
-     "arm_fairing_rear:rear_right"
+     "shroud_rear_left"
     ],
     "by": [
-     "main_plate",
-     "brace_plate",
-     "motor_pod:rear_right"
+     "arm_rear_left",
+     "clamp",
+     "screw:arm/out_rear_left",
+     "boot_rear_left"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "pad clamp rear_left",
+    "name": "boot rear_left",
     "parts": [
-     "motor_pod:rear_left",
-     "landing_leg:rear_left"
+     "boot_rear_left"
     ],
     "by": [
-     "main_plate"
+     "arm_rear_left"
     ],
     "play_mm": 0.6
    },
    {
-    "name": "fairing seat rear_left",
+    "name": "canopy's rear edge",
     "parts": [
-     "arm_fairing_rear:rear_left"
+     "canopy"
     ],
     "by": [
-     "main_plate",
-     "brace_plate",
-     "motor_pod:rear_left"
+     "floor",
+     "clamp",
+     "tail_pod"
     ],
     "play_mm": 0.6
+   },
+   {
+    "name": "front stop",
+    "parts": [
+     "front_stop"
+    ],
+    "by": [
+     "canopy"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "tray",
+    "parts": [
+     "tray"
+    ],
+    "by": [
+     "clamp",
+     "esc",
+     "post_",
+     "screw:stack/"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "VTX tray",
+    "parts": [
+     "vtx_tray"
+    ],
+    "by": [
+     "floor",
+     "arm_",
+     "tail_pod"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "video antenna",
+    "parts": [
+     "lollipop"
+    ],
+    "by": [
+     "tail_pod"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "capacitor",
+    "parts": [
+     "capacitor",
+     "tie_capacitor"
+    ],
+    "by": [
+     "tray",
+     "clamp"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "VTX",
+    "parts": [
+     "vtx",
+     "tie_vtx_0",
+     "tie_vtx_1"
+    ],
+    "by": [
+     "vtx_tray",
+     "floor"
+    ],
+    "play_mm": 0.6
+   },
+   {
+    "name": "battery",
+    "parts": [
+     "battery"
+    ],
+    "by": [
+     "saddle",
+     "strap_",
+     "front_stop",
+     "tail_pod"
+    ],
+    "play_mm": 1.0
+   },
+   {
+    "name": "strap 0",
+    "parts": [
+     "strap_0"
+    ],
+    "by": [
+     "deck",
+     "battery"
+    ],
+    "play_mm": 3.5
+   },
+   {
+    "name": "strap 1",
+    "parts": [
+     "strap_1"
+    ],
+    "by": [
+     "deck",
+     "battery"
+    ],
+    "play_mm": 3.5
    }
   ],
   "glued": [
    {
-    "name": "pad glued to the deck",
-    "part": "battery_pad",
-    "to": "top_deck",
+    "name": "saddle",
+    "part": "saddle",
+    "to": "deck",
     "glue": "contact adhesive or 3M VHB"
+   },
+   {
+    "name": "receiver",
+    "part": "rx",
+    "to": "tail_pod",
+    "glue": "double-sided foam tape"
+   },
+   {
+    "name": "XT60",
+    "part": "xt60",
+    "to": "tail_pod",
+    "glue": "hot glue: only against the pull of the plug"
+   },
+   {
+    "name": "antenna right",
+    "part": "rx_antenna_right",
+    "to": "tail_pod",
+    "glue": "hot glue"
+   },
+   {
+    "name": "antenna left",
+    "part": "rx_antenna_left",
+    "to": "tail_pod",
+    "glue": "hot glue"
    }
   ]
  },
  "freecad": {
-  "objects": 120,
+  "objects": 123,
   "gui": 1
  }
 }
