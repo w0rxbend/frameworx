@@ -57,30 +57,79 @@ def test_motors_are_symmetric_and_match_the_wheelbase():
         assert (x > 0, y > 0) == (P.sign(q)[0] > 0, P.sign(q)[1] > 0)
         assert P.MOTORS[q.replace("right", "left")][0] == pytest.approx(-abs(x))
         assert hypot(x, y) == pytest.approx(L.U_MOTOR)
-    assert P.WHEELBASE == pytest.approx(2 * L.U_MOTOR)
+    assert P.WHEELBASE == pytest.approx(2 * L.U_MOTOR)  # the circle all four stand on; no two are square across it
+    (x0, y0), (x1, y1) = P.MOTORS["front_right"], P.MOTORS["rear_left"]
+    assert hypot(x1 - x0, y1 - y0) == pytest.approx(305.4, abs=0.05)
     angle = {q: degrees(atan2(abs(y), abs(x))) for q, (x, y) in P.MOTORS.items()}
     assert angle["front_right"] == angle["front_left"] == pytest.approx(39.1, abs=0.05)
     assert angle["rear_right"] == angle["rear_left"] == pytest.approx(46.2, abs=0.05)
 
 
-def side_view(package) -> np.ndarray:
-    """The canopy and the tail pod as one shape from the side, a pixel each LOOK_PIXEL."""
-    body_, tail_, service_ = (import_module(f"{package}.{m}") for m in ("body", "tail", "service"))
-    tris = np.concatenate([service_._triangles(p) for p in (body_.canopy(), tail_.pod())])
-    return np.isfinite(service_.depth_map(tris, (1.0, 0.0, 0.0), (-150.0, -50.0, 1500, 700)))
+SIDE = (-150.0, -50.0, 1500, 700)  # y, z of the side view's lower corner; its columns and rows
+
+
+def side_view(package) -> tuple[np.ndarray, np.ndarray]:
+    """(the canopy and the tail pod as one shape from the side, what one sees of it past the arms with their motors,
+    boots and shrouds), a pixel each LOOK_PIXEL."""
+    body_, tail_, craft, service_ = (import_module(f"{package}.{m}") for m in ("body", "tail", "aircraft", "service"))
+    solids = craft.world()
+    arms = [solids[f"{kind}_{q}"] for kind in ("arm", "motor", "boot", "shroud") for q in P.QUADS]
+    whole, before = (
+        np.isfinite(service_.depth_map(np.concatenate([service_._triangles(p) for p in parts]), (1.0, 0.0, 0.0), SIDE))
+        for parts in ([body_.canopy(), tail_.pod()], arms)
+    )
+    return whole, whole & ~before
 
 
 def test_the_signature_reads_in_the_silhouette(monkeypatch):
-    """The hooked nose and the falling tail, not only the colour: Eagle's side view leaves Griffin's by 8 mm and more
-    at both ends."""
+    """The hooked brow and the falling tail, not only the colour: what one sees of Eagle's body from the side, past its
+    own arms and motors, leaves Griffin's by 8 mm and more at both ends."""
     monkeypatch.syspath_prepend(str(FRAME.parent / "griffin" / "src"))
-    ours, theirs = side_view(P.SLUG), side_view("griffin")
-    beyond = distance_transform_edt(~theirs) * ours * service.LOOK_PIXEL
-    within = distance_transform_edt(~ours) * theirs * service.LOOK_PIXEL
+    (ours, seen), (theirs, theirs_seen) = side_view(P.SLUG), side_view("griffin")
+    beyond = distance_transform_edt(~theirs) * seen * service.LOOK_PIXEL
+    within = distance_transform_edt(~ours) * theirs_seen * service.LOOK_PIXEL
     middle = ours.shape[1] // 2
-    ends = [np.maximum(beyond, within)[:, half].max() for half in (slice(None, middle), slice(middle, None))]
-    print("side view, mm from Griffin's: tail and nose", ends, "beyond", beyond.max(), "within", within.max())
-    assert min(ends) >= 8.0
+    ends = {n: (d[:, :middle].max(), d[:, middle:].max()) for n, d in (("beyond", beyond), ("within", within))}
+    print("side view past the arms, mm from Griffin's: (tail, nose)", ends)
+    assert ends["within"][0] >= 8.0  # the tail falls away inside Griffin's
+    assert ends["beyond"][1] >= 8.0  # the brow reaches out past Griffin's nose
+    # and what one sees past the front motors is a hook: under its tip the edge runs back, then out to the beak
+    y0, z0 = SIDE[:2]
+    front = lambda z: y0 + np.nonzero(seen[round((z - z0) / service.LOOK_PIXEL)])[0].max() * service.LOOK_PIXEL  # noqa: E731
+    (tip, roof), (under, deep) = body.HOOK
+    print(
+        "the hook from the side: y of its tip, under it, and below", front(roof - 0.4), front(deep), front(deep - 5.0)
+    )
+    assert front(roof - 0.4) == pytest.approx(tip, abs=0.5) and front(deep) == pytest.approx(under, abs=0.5)
+    assert front(roof - 0.4) - front(deep) >= 3.0 and front(deep - 5.0) - front(deep) >= 1.0
+
+
+def test_the_front_edge_is_one_even_curve():
+    """From under the brow to the beak's tip the edge closes in faster and faster: no step and no kink."""
+    y0 = body.HOOK[1][0]
+    ys = np.linspace(y0, body.Y_NOSE - 0.5, 60)
+    x, z = (np.array([f(y) for y in ys]) for f in (lambda y: body._flank(y, body.crest(y)), body.crest))
+    assert (np.diff(x) < 0).all() and (np.diff(x, 2) < 0.012).all()  # the plan's own curve is a spline through points
+    assert (np.diff(z) <= -np.diff(ys) * 0.999).all()  # 45 degrees or steeper: it prints
+    assert (np.diff(z, 2) >= -1e-9).all()
+
+
+def test_the_outlets_stay_inside_the_flat_of_the_tail(monkeypatch):
+    """A wall's width of tail stands beside the outer two, over their whole height: the cut corners begin past it."""
+
+    def room() -> float:
+        xs, w, z0, z1 = tail.OUTLETS
+        flat = min(carbon.half_width(max(tail.tail_y(z), tail.Y_END)) - tail.CORNER for z in np.linspace(z0, z1, 19))
+        return flat - max(xs) - w / 2
+
+    assert room() >= tail.TAIL_WALL
+    xs, w, z0, z1 = tail.OUTLETS
+    for z in (z0 + 1.0, (z0 + z1) / 2, z1 - 1.0):  # and on the solid
+        y, x = tail.tail_y(z), max(xs) + w / 2
+        beside = shapes.box(x + 0.1, y + 0.3, z - 0.2, x + tail.TAIL_WALL - 0.1, y + tail.TAIL_WALL - 0.3, z + 0.2)
+        assert hardware.overlap(tail.pod(), beside) == pytest.approx(beside.volume, rel=1e-3), z
+    monkeypatch.setattr(tail, "OUTLETS", ((-9.9, -3.3, 3.3, 9.9), 4.8, 6.0, 24.0))  # they once cut into the corners
+    assert room() < 0.0
 
 
 def test_props_keep_their_tip_gap():

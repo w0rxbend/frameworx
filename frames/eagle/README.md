@@ -1,8 +1,8 @@
 # Eagle 7"
 
-**A 7-inch stealth deadcat in graphite: a long hooked beak under a level brow, a tail that falls away at 45 degrees, and
-four identical 8 mm carbon arms underneath. The front motors stand wide of the picture, an arm comes off with its motor
-after two screws, and no part of the frame stands in front of the camera.**
+**A 7-inch stealth deadcat in graphite: a level brow that ends in a hook, a long beak below it, a tail that falls away at
+45 degrees, and four identical 8 mm carbon arms underneath. The front motors stand wide of the picture, an arm comes off
+with its motor after two screws, and no part of the frame stands in front of the camera.**
 
 ![Eagle 7", assembled, from the front](exports/renders/hero.png)
 
@@ -11,7 +11,7 @@ takes over the architecture of [Griffin 7"](../griffin/README.md): the same arm,
 trays, jobs and checks, byte for byte. What is its own is the stance, the plates, the canopy and the tail. No plate or
 print of v1.2 fits it.
 
-`eagle check` passes **143 of 143** checks and the test suite has **205 tests**. All of that is geometry and
+`eagle check` passes **143 of 143** checks and the test suite has **207 tests**. All of that is geometry and
 arithmetic. **No Eagle v2.0 has been cut, printed or flown yet:** read [what is not proven](#what-is-not-proven) before
 you order carbon.
 
@@ -20,7 +20,7 @@ you order carbon.
 | | |
 |---|---|
 | Class | 7" long range deadcat, stealth styling, part of the Armor Line |
-| Layout | deadcat: front motors at ±118.7 / +96.6 mm, rear motors at ±105.9 / -110.4 mm, 306 mm across the diagonal |
+| Layout | deadcat: front motors at ±118.7 / +96.6 mm, rear motors at ±105.9 / -110.4 mm; all four 153 mm from the centre, 305.4 mm motor to motor across the diagonal |
 | Arm angles | 39.1 degrees in front, 46.2 behind, from the line across the frame |
 | Props | 7" (177.8 mm), 29.6 mm between tips; the frame stays 2.5 mm outside every disc |
 | Motors | 2806.5 / 2807 (34 mm bell), slots for 16 × 16 and 19 × 19 M3, on M3 × 12 |
@@ -29,7 +29,7 @@ you order carbon.
 | Arms | one cut file, four times, the same as Griffin's; one M4 and one M3 bolt each |
 | Lowest arm mode | **191 Hz** (layers slipping), hover band 125 to 147 Hz; limit 175 Hz and 10 % clear of the band |
 | An arm's joint | **2082 N** sideways and **612 N** up at the motor, by hand, bolts free to tilt; limits 2000 and 600 N |
-| Mass | **458.9 g** with prints solid and hardware (limit 460 g): carbon 263.6, posts 5.7, prints 140.2, screws 49.4 |
+| Mass | **459.9 g** with prints solid and hardware (limit 460 g): carbon 263.6, posts 5.7, prints 141.1, screws 49.4 |
 | Screws | 38 fitted: 36 bought, 2 come with the camera |
 | Prints | 10 designs, 14 pieces on the aircraft, 2 spares, no supports |
 | Camera | 22 mm wide, 20 to 45 degrees; 0 % of the picture hidden by the frame at 20, 30 and 45 degrees |
@@ -41,18 +41,20 @@ you order carbon.
 
 ![From the side](exports/renders/complete_side.png)
 
-- **The beak.** The roof runs level out over the lens as two pointed brows and drops off them. Between the brows a trough
-  falls away under the lens to a long beak that hooks down to the floor. It reaches 12.9 mm further out than Griffin's
-  nose in the side view.
+- **The hooked brow.** The roof's edges run level and straight out past the lens and end in two pointed brows. Under their
+  tips the front edge turns back 4.5 mm and then sweeps down to the beak. From the side the hook stands in the open above
+  the front motors, up to 14.7 mm outside Griffin's nose.
+- **The beak.** Between the brows a trough falls away under the lens to a long beak, 13.5 mm ahead of the brows' tips. It
+  shows from the front and from above. **From straight abeam the front motors and their boots hide it.**
 - **The falling tail.** The pod is level only round the XT60. Behind it the roof falls at 45 degrees, straight through the
   canopy's own roof line, to a low, narrow tail. The video antenna stands square on that slope, the two receiver antennas
-  come out of it on either side. In the side view it lies up to 19.2 mm inside Griffin's tail. A test holds both figures
-  to at least 8 mm.
+  come out of it on either side. In the side view it lies up to 19.2 mm inside Griffin's tail. A test holds this figure
+  and the brow's to at least 8 mm, and counts only what the arms, motors, boots and shrouds leave in sight.
 - **The facets.** One flat facet on each flank leans from a low chine to the roof. The shadow line under the pod's upper
   tier runs on from the roof's edge.
 - **The colours** are graphite with one stroke of gold, the battery's front stop.
 
-The slope of the brows is set by the camera: they stay just outside its picture at every tilt.
+The camera sets how far the brows reach and how far apart they stand: they end just outside its picture at every tilt.
 
 ![The nose: no part of the frame in front of the camera](exports/renders/nose.png)
 
@@ -62,7 +64,7 @@ The slope of the brows is set by the camera: they stay just outside its picture 
 |---|---:|---:|
 | Arms | one 8 mm plate, all four in one piece | four, one cut file, 2 screws each |
 | Carbon | 304.5 g | **263.6 g** |
-| Prints, solid, with the spares | 171.5 g | **147.7 g** |
+| Prints, solid, with the spares | 171.5 g | **148.7 g** |
 | Screws fitted | 70 | **38**, the camera's own 2 included |
 | Lowest arm mode | 251 Hz, on a rigid root | **190 Hz** at the most the checks allow on an arm, from a 3D study with slipping layers |
 | Belly over the ground | 18.2 mm | 13.8 mm |
@@ -190,7 +192,7 @@ Any pack up to **45 mm wide**. The pack always sits against the tail pod; the st
 | 103.3 mm | `front_stop_long` | front |
 
 Checked as solids: 75 × 66 high (430 g), 85 × 45 (300 g) and 103 × 45 (430 g). With them the centre of gravity lies
-between 2.0 mm behind and 2.6 mm ahead of the middle of the four motors, and at most 4.4 mm from the props' plane, inside
+between 1.9 mm behind and 2.6 mm ahead of the middle of the four motors, and at most 4.4 mm from the props' plane, inside
 the limit of 10 mm; the masses of the electronics in that sum are assumed. The stop's front slots are closed by a 0.4 mm
 skin. If you fly one of the two longest packs, cut it out with a knife, and with it the equally thin skin on the inside of
 the two camera cheeks, where the stop's barbs go.
@@ -272,7 +274,7 @@ Three stocks: 2, 4 and 8 mm.
 | Cable tie, 2.5 mm wide | 3 | - | capacitor 1, VTX 2 |
 | Battery strap, **16 mm wide** | 2 | - | through the deck |
 
-Also: contact adhesive or 3M VHB for the saddle, double-sided foam tape, hot glue. The 458.9 g do not include the
+Also: contact adhesive or 3M VHB for the saddle, double-sided foam tape, hot glue. The 459.9 g do not include the
 ties, straps, tape and glue, the camera's own screws, or the shim and the second front stop. Black means black oxide
 or black zinc. For the arm bolts the class matters and not the colour: 10.9 or better, never stainless. For the other
 screws plain steel does the same work.
@@ -283,8 +285,8 @@ The files lie the right way up. **No supports anywhere.** Two materials: PETG or
 
 | Part | Material | Qty | Mass each, solid | On the bed | Longest bridge (limit) |
 |---|---|---:|---:|---|---:|
-| `canopy` | PETG/ASA | 1 | 42.4 g | roof down | 11.1 mm (12) |
-| `tail_pod` | PETG/ASA | 1 | 20.7 g | roof down | 8.7 mm (12) |
+| `canopy` | PETG/ASA | 1 | 43.3 g | roof down | 11.1 mm (12) |
+| `tail_pod` | PETG/ASA | 1 | 20.8 g | roof down | 8.7 mm (12) |
 | `shroud` | PETG/ASA | 4 | 8.0 g | standing on its root end | 4.3 mm (12) |
 | `tray` | PETG/ASA | 1 | 3.3 g | flat | none (12) |
 | `boot` | TPU 95A | 4 | 6.4 g | foot down | 7.7 mm (8) |
@@ -384,8 +386,8 @@ prove these:
 - **The upward load.** 612 N is 12 N over its limit, by hand, with an assumed bearing strength, and a landing on one
   foot loads one arm with what the drop figures share among four.
 - **The side load.** 2082 N is 82 N over its limit, by hand, with an assumed bearing strength. Pull one arm.
-- **The beak.** It is a 1.6 mm shell that stands 10 mm further out than the floor plate. It touches a wall first, and there is
-  no crash test.
+- **The beak and the brows.** The beak is a 1.6 mm shell that stands 10 mm further out than the floor plate. It touches a
+  wall first. The brows' tips stand free beside the lens and are 1.6 mm wide at the end. There is no crash test of either.
 - **A crash.** There is no drop test and no figure for the boot's force or stroke.
 - **The clips.** Pulling a shroud off takes about 41 N by a hand formula, with friction assumed. Not tested: fifty
   cycles, frost, summer heat. The force on the front stop's barbs and on the boot's hooks is not known either.
@@ -400,7 +402,7 @@ prove these:
 - **Heat.** There is no thermal analysis of the VTX in the pod or of the ESC under the lid.
 - **Radio:** receiver range with the antennas behind the pack and beside the video antenna. The two receiver antennas
   stand 50 degrees apart.
-- **Mass.** 1.1 g is left under the limit, from volumes and calculated screw masses. Weigh your parts. Prints with
+- **Mass.** 0.1 g is left under the limit, from volumes and calculated screw masses. Weigh your parts. Prints with
   infill instead of solid walls will be lighter, and weaker.
 
 ## The checks
@@ -410,7 +412,7 @@ stiffness (41), the whole aircraft with every joint, job, view, balance and prin
 They are Griffin's checks, with its limits; the 144th there is the GPS' sky, and Eagle has no GPS. They take about 7
 minutes. The tests run all of them again and then break the frame on purpose. Each time the right check must fail.
 
-The closest calls of the latest run: frame mass 458.9 of 460 g, skeleton 269.4 of 270 g, upward load 612 of 600 N, side
+The closest calls of the latest run: frame mass 459.9 of 460 g, skeleton 269.4 of 270 g, upward load 612 of 600 N, side
 load 2082 of 2000 N, lowest arm mode 191 of 175 Hz (190 with the most mass the checks allow), the deck's web 2.00 of
 2.0 mm beside its strap slots, the core's 2.20, fibres 5.9 of 7 degrees off an arm, the boot's bridge 7.7 of 8 mm, the
 canopy's 11.1 of 12 mm, 5.9 of 6 % thin wall on `front_stop_long`.

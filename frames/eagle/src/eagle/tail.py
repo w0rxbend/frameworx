@@ -59,7 +59,8 @@ SMA_BORE = G.SMA_D + 0.25
 SMA_FACE = 13.0  # round the nut, from its seat outward: room for a thin 8 mm socket, 12 mm outside
 SMA_IN = 1.0  # round the flange inside
 TUBE = (7.0, -4.5, 11.0)  # round a receiver antenna: diameter, from, to
-OUTLETS = ((-9.9, -3.3, 3.3, 9.9), 4.8, 6.0, 24.0)  # centres, width, from z, to z
+OUTLETS = ((-7.95, -2.65, 2.65, 7.95), 4.1, 6.0, 24.0)  # centres, width, from z, to z: they stay a wall's width inside
+# the flat between the tail's cut corners
 
 
 def _smooth(y: float, near: float, far: float) -> float:

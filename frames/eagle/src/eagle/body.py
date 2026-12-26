@@ -1,8 +1,10 @@
 """Eagle's canopy: one print from the beak to the tail pod, roots over all four arms, printed roof down.
 
-  Shape      slab sides: from a chine low on the flank one flat facet leans in to the roof. The roof runs level out
-             over the lens as two brows, then drops off them. Between the brows a trough falls away under the lens to a
-             long beak. The arms' roots grow out of the flanks and end at the seam, flush with the shrouds.
+  Shape      slab sides: from a chine low on the flank one flat facet leans in to the roof. Ahead of the camera the
+             roof's edges run on straight while the flanks below them close in, and end as two hooked brows beside the
+             lens' view: that hook stands clear of the front motors from the side. Between the brows a trough falls away
+             under the lens to a long beak. The arms' roots grow out of the flanks and end at the seam, flush with the
+             shrouds.
   Fixing     two M3 screws come up through the floor plate into bosses in the nose, next to the camera. The tail pod
              holds the rear edge down; ribs beside the plates' ears and ledges on top of them keep it from shifting.
              The lid drops through the opening in the roof.
@@ -49,23 +51,24 @@ UP = (0.0, 0.0, 1.0)
 ROOF = B.ROOF_T
 EDGE = (4.0, 24.0, 1.0)  # the slab side: how far it leans in, from how far below the roof, and straight all the way
 FOOT = 0.8  # chamfer along the lower edge
+BROW_X = 28.0  # the roof is never narrower than this on each side: ahead of y 53 its edges run straight to the brows
 Y_FINE = 62.0  # from here on the nose is lofted in finer steps
 Y_ROUND = 91.0  # and from here on, where it closes in fast, in the finest
 Y_NOSE = 94.0
-CREST = [  # y, height of the roof: level out to the brows' tips, then a steep drop clear of the lens' view, then the
-    (73.8, L.Z_ROOF),  # beak at 45 degrees: nowhere less steep, or it would not print
-    (80.0, 23.4),
-    (84.0, 18.6),
-    (Y_NOSE, 8.6),
-]
-TROUGH = (73.0, 93.8, 5.0, 5.0)  # between the brows, under the lens: starts at this y; its floor lies at this less y,
-# but no lower than this; half the floor's width. Its sides rise at 45 degrees to the brows, and past them to the skin
-KEEL = (85.0, 91.5)  # from here to here the floor closes in to a crease, so that the beak's tip prints as well
+HOOK = ((80.5, L.Z_ROOF), (76.0, 34.0))  # y, z of a brow's tip, and how far back the front edge runs under it. From
+# there the edge falls down the beak to its tip: at 45 degrees or steeper, or it would not print
+CHIN = 8.6  # height of that edge at the beak's tip
+TROUGH = (73.0, 93.8, 5.0)  # between the brows, under the lens: starts at this y; its floor lies at this less y, but no
+# lower than this. Its sides rise at 45 degrees and meet the front edge just inside the flank: see _rim
+TROUGH_FLOOR = (5.0, 1.0)  # half the floor's width where it starts, a bridge in the print, and its growth per mm ahead
 PAST = 0.15  # the lining reaches past the trough's upper edge: no wall stands under it. At 0.1 the kernel loses the cut
-BROW = (1.9, 80.0)  # wall of a brow, and where they end
-TROUGH_WALL = 2.6  # measured upright, 1.5 square to its slopes
-Y_LINING = 90.4  # inside of the beak's front wall
-STEP, STEP_NOSE = 4.0, 1.75  # between the loft's sections
+BROW = 1.9  # wall of a brow, and the width of the beak's edge, which
+BROW_TIP = (87.0, 7.5)  # widens from here on, so that the trough runs out in a point just behind the beak's tip
+VISOR = ((18.2, 73.0), (26.4, 80.5), 1.9)  # the roof runs out to the brows' tips just beside the picture: x, y of its
+# edge from here to here, and its thickness
+TROUGH_WALL = 2.3  # measured upright, 1.6 square to its slopes
+Y_LINING = 91.0  # inside of the beak's front wall
+STEP, STEP_NOSE = 4.0, 1.5  # between the loft's sections
 FAIRING = 7.0  # radius of the hollow between a flank and an arm's root, by the USB window
 FAIRING_NOSE = (  # the same at the nose, by height: it ends short of the seam, passes the key's port well clear of its
     (0.0, 4.8),  # rim, and has run out where the root's own corner does
@@ -93,7 +96,7 @@ CHEEK = (11.5, 1.7)  # inner face, thickness
 CHEEK_Y = (-7.0, 4.2)  # behind and ahead of the pivot
 CHEEK_LOW = 3.8  # below the pivot
 PAD = (6.0, 0.04)  # raised round each screw: diameter, air to the camera
-BLIND = (13.0, 13.5, 1.2)  # walls on from the cheeks to the skin, so that the opening does not show the bay: from
+BLIND = (13.0, 13.5, 1.4)  # walls on from the cheeks to the skin, so that the opening does not show the bay: from
 # the cheek's face, then beside the opening, and their thickness
 BLIND_LOW = (12.0, 26.0)  # their lower edge: height at the pivot, rise in degrees to the nose
 JAMB = (1.3, 24.0)  # what closes the gap between those walls and the brows: thickness, lower edge
@@ -111,13 +114,46 @@ SLOT_SKIN = 0.4  # over the front row of the stop's slots and beside them on the
 GRIP_Y = 12.0  # half the grip's length: the hollows of the arms' roots start beyond it
 
 
-def roof(y: float) -> float:
-    if y <= CREST[0][0]:
-        return CREST[0][1]
-    for (y0, z0), (y1, z1) in zip(CREST, CREST[1:], strict=False):
-        if y <= y1:
-            return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
-    raise ValueError(f"no roof at {y:g}")
+def crest(y: float) -> float:
+    """Height of the front edge at y, from under the brow on."""
+    y0, z0 = HOOK[1]
+    left = Y_NOSE - min(max(y, y0), Y_NOSE)
+    return CHIN + left + (z0 - CHIN - Y_NOSE + y0) * (left / (Y_NOSE - y0)) ** 3
+
+
+def _lean(y: float) -> float:
+    """How far the flank leans in from its chine to the roof; ahead of the camera it leans out to the brows."""
+    return min(EDGE[0], C.half_width(y) - BROW_X)
+
+
+def _chine(y: float) -> float:
+    """Height of the chine, where the flank begins to lean. Under the beak's edge it falls with it and meets it at the
+    tip: the flare the edge has there runs out evenly, without a fold where the two lines would cross."""
+    level, y0 = L.Z_ROOF - EDGE[1], HOOK[1][0]
+    if y <= y0:
+        return level
+    flare = -_lean(y0) * (crest(y0) - level) / EDGE[1] * (max(0.0, Y_NOSE - y) / (Y_NOSE - y0)) ** 1.5
+    slope = (-_lean(y) - flare) / (L.Z_ROOF - crest(y))
+    return crest(y) - flare / slope
+
+
+def _flank(y: float, z: float) -> float:
+    """Half the canopy's width at y and at height z."""
+    low = _chine(y)
+    return C.half_width(y) - _lean(y) * max(0.0, z - low) / (L.Z_ROOF - low)
+
+
+def _side(y: float, inset: float = 0.0, steps: int = 6) -> list:
+    """The flank's facet at y, from the chine to the roof."""
+    half, low = C.half_width(y), _chine(y)
+    zs = [low + (L.Z_ROOF - low) * i / steps for i in range(steps + 1)]
+    return [(half - _lean(y) * i / steps - inset, z - 1.1 * inset) for i, z in enumerate(zs)]
+
+
+def _rim(y: float) -> float:
+    """Width of the front edge at y, from the trough's side to the flank."""
+    y0, wide = BROW_TIP
+    return BROW + (wide - BROW) * max(0.0, y - y0) / (Y_NOSE - y0)
 
 
 def _edge(half: float, top: float, k: float = 1.0, steps: int = 6) -> list:
@@ -127,10 +163,9 @@ def _edge(half: float, top: float, k: float = 1.0, steps: int = 6) -> list:
 
 def _section(y: float, inset: float = 0.0, foot: float = 0.0) -> Wire:
     """The body at y; `inset` draws its lining, open downward."""
-    half, top = C.half_width(y) - inset, roof(y) - 1.1 * inset
-    k = min(1.0, (top - foot) / (EDGE[1] + 2.6))
+    half, top = C.half_width(y) - inset, L.Z_ROOF - 1.1 * inset
     corner = [(half, foot), (half, foot + FOOT)] if inset else [(half - FOOT, foot), (half, foot + FOOT)]
-    right = [*corner, *_edge(half, top, k), (0.0, top)]
+    right = [*corner, *_side(y, inset), (0.0, top)]
     ring = [*right, *((-x, z) for x, z in reversed(right[:-1]))]
     return Wire.make_polygon([Vector(x, y, z) for x, z in ring], close=True)
 
@@ -141,26 +176,54 @@ def _stations(y0: float, y1: float, step: float) -> list[float]:
 
 
 def _nose_stations() -> list[float]:
-    knots = [y for y, _z in CREST if y < Y_ROUND]
-    ys = {*_stations(Y_FINE, Y_ROUND, STEP_NOSE), *_stations(Y_ROUND, Y_NOSE, 0.5)}
-    ys = {y for y in ys if y >= Y_ROUND or all(abs(y - k) > 0.6 for k in knots)}
-    return sorted(ys | {*knots, Y_FINE})
+    knots = (Y_FINE, HOOK[1][0], TROUGH[1] - TROUGH[2], Y_ROUND)  # the front edge bends where the loft has a section
+    out = [Y_FINE]
+    for y0, y1 in zip(knots, knots[1:], strict=False):
+        out += _stations(y0, y1, STEP_NOSE)[1:]
+    return out + _stations(Y_ROUND, Y_NOSE, 0.5)[1:]
+
+
+def _ahead(back: float = 0.0) -> Part:
+    """Everything ahead of the front edge, seen from the side, or of that edge moved `back` square to itself."""
+    edge = [(y, crest(y)) for y in _nose_stations() if y >= HOOK[1][0]]
+    ring = [HOOK[0], *edge, (Y_NOSE + 20.0, CHIN - 20.0), (Y_NOSE + 20.0, 80.0), (HOOK[0][0], 80.0)]
+    face = poly(ring)
+    if back:
+        face = offset(face, back, kind=Kind.INTERSECTION)
+    return extrude(Plane.YZ * face, amount=60.0, both=True)
+
+
+def _visor() -> Part:
+    """What the roof keeps on both sides of the camera's picture, out to the brows."""
+    (x0, y0), (x1, y1), thick = VISOR
+    plan = poly([(x0, y0 - 1.0), (x0, y0), (x1, y1), (60.0, y1), (60.0, y0 - 1.0)])
+    slab = prism(plan, L.Z_ROOF - thick, L.Z_ROOF + 1.0)
+    return slab + mirror(slab, Plane.YZ)
 
 
 def trough(deep: float = 0.0) -> Part:
-    """What is cut out between the brows, or with `deep` what the lining stays out of: that much lower and wider."""
-    start, level, low, b = TROUGH
-    wall, end = BROW
-    first = start + (PAST if deep else 0.0)
+    """What is cut out ahead of the front edge and between the brows, or with `deep` what the lining stays out of: that
+    much lower, and a wall wider."""
+    start, level, low = TROUGH
+    narrow, grow = TROUGH_FLOOR
+    under, wide = HOOK[1][0], L.WALL if deep else 0.0
     rings = []
-    for y in (*_stations(first, end, 2.0), end + 1.0, KEEL[0], level - low, KEEL[1], Y_NOSE + 4.0):
-        z = max(level - y, low) - deep
-        floor = b * min(1.0, max(0.02, (KEEL[1] - y) / (KEEL[1] - KEEL[0])))
-        side = C.half_width(y) - EDGE[0] - wall + (L.WALL if deep else 0.0) if y <= end else floor + 40.0
-        ring = [(floor, z), (side, z + side - floor), (side, z + 50.0)]
-        ring = [*((-x, h) for x, h in reversed(ring)), *ring]
-        rings.append(Wire.make_polygon([Vector(x, y, h) for x, h in ring], close=True))
-    return Part() + Solid.loft(rings, ruled=True)
+    for y in (start + (PAST if deep else 0.0), *(y for y in _nose_stations() if y >= under), Y_NOSE + 6.0):
+        at = min(max(y, under), Y_NOSE)  # behind the hook the floor is as wide as at the hook, or narrower
+        z, edge = max(level - y, low), _flank(at, crest(at)) - _rim(at)
+        floor = min(edge - crest(at) + max(level - at, low), narrow + grow * (y - start))
+        if floor < 0.02:  # near the beak's tip the two sides meet in a crease
+            floor, z, edge = 0.02, crest(at) - edge + 0.02, max(edge, 0.3)
+        x = edge  # up the slope to the brow's inside, and on along it
+        for _ in range(20 if y <= under else 0):
+            x = _flank(y, z + x - floor) - BROW
+        h = z + x - floor
+        slope = _lean(y) / (L.Z_ROOF - _chine(y))
+        ring = [(floor, z - deep), (x + wide, h + wide - deep), (x + wide - slope * (60.0 - h), 60.0)]
+        ring = [*((-a, b) for a, b in reversed(ring)), *ring]
+        rings.append(Wire.make_polygon([Vector(a, y, b) for a, b in ring], close=True))
+    between = Part() + Solid.loft(rings, ruled=True)
+    return between + _ahead(wide) if deep else between - _visor() + _ahead()
 
 
 def _loft(ys, inset: float = 0.0, foot: float = 0.0) -> Solid:
@@ -214,9 +277,9 @@ def _flank_edge(z: float, sy: int) -> list[tuple[float, float]]:
     aft = L.Y_SPLIT - 14.0
     at = []
     for y in _stations(aft, Y_FINE, STEP):
-        w, h = EDGE[:2]
         side = C.half_width(y)
-        low = [(side - FOOT, 0.0), (side, FOOT), *_edge(side, roof(y)), (side - w - 1.0, roof(y) + 1.0)]
+        low = [(side - FOOT, 0.0), (side, FOOT), *_side(y)]
+        low.append((low[-1][0] - 1.0, L.Z_ROOF + 1.0))
         at.append((y, _level(low, z)))
     out = []
     for (y0, x0), (y1, x1) in zip(at, at[1:], strict=False):

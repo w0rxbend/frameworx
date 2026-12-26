@@ -11,18 +11,18 @@
   "package": "eagle",
   "cli": "eagle",
   "role": "7-inch stealth deadcat",
-  "summary": "Graphite stealth deadcat: a hooked beak under a level brow and a tail falling at 45 degrees, over four identical 8 mm carbon arms on a 306 mm deadcat; 459 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
+  "summary": "Graphite stealth deadcat: a level brow that ends in a hook over a long beak, and a tail falling at 45 degrees, over four identical 8 mm carbon arms on a 306 mm motor circle; 459.9 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
   "hero": "exports/renders/hero.png",
   "tagline": "Wide stance, long beak, nothing in the picture.",
   "highlights": [
     "Deadcat stance: front arms at 39.1 degrees, rear arms at 46.2, 29.6 mm between tips. The props' discs cross 9.3, 8.4 and 2.2 % of the picture at 20, 30 and 45 degrees, and no part of the frame or its gear stands in it",
     "Four identical 8 mm carbon arms from one cut file, the same as Griffin's: an arm comes off with its motor after 2 screws, and the stack stays closed",
     "Lowest arm mode 191 Hz on a root fitted to this frame's own 3D study, 30 % above the 125-147 Hz hover band; an arm's joint takes 2082 N sideways and 612 N up at the motor, by hand and with bolts free to tilt",
-    "459 g for the whole frame, prints solid: 264 g carbon, 36 bought screws, 4 heat-set inserts",
+    "459.9 g for the whole frame, prints solid: 264 g carbon, 36 bought screws, 4 heat-set inserts",
     "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model"
   ],
   "specs": {
-    "Wheelbase": "306 mm, deadcat",
+    "Wheelbase": "306 mm motor circle (twice the 153 mm arm), 305.4 mm across the diagonal, deadcat",
     "Props": "7\", 29.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
     "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
@@ -30,9 +30,9 @@
     "Plates + stack": "2 mm floor and deck, 4 mm clamp plate, 8 mm core; 30.5 x 30.5 M3 stack",
     "Video": "Analog VTX (Rush Tank Max Solo class), 22 mm camera at 20-45 deg, one lollipop raked 45 deg",
     "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 16 mm straps",
-    "Frame mass": "459 g with prints solid and hardware, limit 460 g",
+    "Frame mass": "459.9 g with prints solid and hardware, limit 460 g",
     "Carbon mass": "263.6 g + 5.7 g posts",
-    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 147.7 g solid",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 148.7 g solid",
     "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#E0AD2E",
@@ -68,7 +68,7 @@
     },
     {
       "file": "exports/renders/complete_side.png",
-      "caption": "From the side: level brow, hooked beak, falling tail"
+      "caption": "From the side: the level brow with its hook above the front motors, and the falling tail"
     },
     {
       "file": "exports/renders/belly.png",
@@ -142,7 +142,7 @@
   ],
   "verified": {
     "checks": "143/143 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
-    "tests": 205,
+    "tests": 207,
     "date": "2026-12-26"
   },
   "tags": [

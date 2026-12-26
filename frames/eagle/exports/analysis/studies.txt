@@ -23,7 +23,7 @@ load at the motor, by hand, arm bolts of class 10.9, bearing strength assumed:
      sideways 2987 N, first to go: outer bolt, the hole's wall below, the bolt bends twice above
   the bare arm would take 1993 N up: the joint does not
   a flat landing on four feet loads the arms until the outer bolt gives after 77 to 111 mm
-  a flat landing on four feet loads the arms until the joint is used up after 394 to 468 mm
+  a flat landing on four feet loads the arms until the joint is used up after 394 to 467 mm
 
 reached: lowest arm mode 10 % clear of the hover band and at least 175 Hz: opposed slip: 191 Hz; hover 125-147 Hz, +30 % from its top
 reached: an arm twists at 250 Hz or more: 268 Hz
