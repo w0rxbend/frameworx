@@ -31,6 +31,8 @@ WORKER = HERE / "frame_worker.py"
 FCSTD_REOPEN = HERE / "fcstd_reopen.py"
 DEFAULT_FREECAD_APPRUN = Path.home() / ".cache" / "frameworx-freecad" / "squashfs-root" / "AppRun"
 
+WORKER_TIMEOUT_S = 600
+
 COLLECTION_ORDER = ("shell", "armor", "stinger", "tiger", "specials")
 
 
@@ -186,7 +188,17 @@ def audit_one(frame: FrameInfo, *, skip_freecad: bool) -> dict[str, Any]:
     with tempfile.TemporaryDirectory(prefix=f"cad_audit_{frame.slug}_") as td:
         out_json = Path(td) / "worker.json"
         cmd = [str(venv_python), str(WORKER), str(frame.path), frame.package, "--output", str(out_json)]
-        run = subprocess.run(cmd, capture_output=True, text=True, timeout=600, check=False)
+        try:
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=WORKER_TIMEOUT_S, check=False)
+        except subprocess.TimeoutExpired:  # this frame fails, and the others are still audited
+            return {
+                "slug": frame.slug,
+                "package": frame.package,
+                "ok": False,
+                "elapsed_s": round(time.monotonic() - t0, 2),
+                "error": f"frame_worker gave no report within {WORKER_TIMEOUT_S} s",
+                "checks": {},
+            }
         if not out_json.is_file():
             tail = (run.stderr or run.stdout or "").strip().splitlines()[-10:]
             return {
@@ -228,6 +240,9 @@ def _format_check_line(name: str, data: dict[str, Any]) -> list[str]:
         total = data.get("count", 0)
         failed = data.get("failed", 0)
         detail = f"{total - failed}/{total} files valid"
+        placed = [f["solids_in_place"] for f in data.get("files", ()) if f.get("solids_in_place") is not None]
+        if placed:
+            detail += f", {sum(placed)} assembly solids in place"
     elif name == "freecad":
         files = data.get("files", [])
         if files and files[0].get("ok"):
@@ -257,6 +272,8 @@ def _format_check_line(name: str, data: dict[str, Any]) -> list[str]:
             parts.append(f"hw {fresh['live_hardware_mass_g']:.1f}g")
         if "live_arm_freq_hz" in fresh:
             parts.append(f"arm {fresh['live_arm_freq_hz']:.1f}/{fresh['live_arm_torsion_hz']:.1f} Hz")
+        if "live_lowest_mode_hz" in fresh:
+            parts.append(f"arm {fresh['live_lowest_mode_hz']:.1f} Hz lowest, twist {fresh['live_twist_hz']:.1f} Hz")
         detail = ", ".join(parts)
 
     lines = [f"  {status}  {name:20s}  {detail}"]

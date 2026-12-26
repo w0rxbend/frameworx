@@ -7,10 +7,12 @@ standard library so repo-level unit tests stay fast and dependency-free.
 from __future__ import annotations
 
 import math
+import re
 import struct
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -547,6 +549,28 @@ def check_volume_match(
     rel_diff = abs_diff / max(abs(brep_vol), 1e-9)
     ok = abs_diff <= abs_tol or rel_diff <= rel_tol
     return ok, abs_diff, rel_diff
+
+
+def check_carbon_masses(cnc: Path, rows: Iterable[dict[str, Any]], density: float) -> list[str]:
+    """Hold the mass the manifest states for each cut part against the mesh of its cut file, in g and g/mm3.
+
+    The masses come from the CAD kernel's volume, which can be far off on a face with a traced outline; a mesh cannot.
+    """
+    errs: list[str] = []
+    for row in rows:
+        grams = row.get("mass_g", row.get("mass_g_each"))
+        names = row.get("files") or [row.get("file") or ""]
+        stem = re.sub(r"\.(dxf|step|stl)$", "", str(names[0]).rsplit("/", 1)[-1])
+        path = cnc / f"{stem}.stl"
+        if grams is None or not stem or not path.is_file():
+            continue
+        real = analyze_stl_file(path).signed_volume_mm3 * density
+        ok, _, rel = check_volume_match(real / density, float(grams) / density)
+        if not ok and abs(real - float(grams)) > 0.06:  # the manifest rounds to 0.1 g
+            errs.append(
+                f"manifest carbon {row.get('part')}: {grams} g, but its cut file holds {real:.1f} g ({rel:.1%})"
+            )
+    return errs
 
 
 def check_print_bed(

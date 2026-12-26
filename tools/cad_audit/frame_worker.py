@@ -17,11 +17,13 @@ from itertools import combinations, pairwise
 from pathlib import Path
 from typing import Any
 
+import assembly_match
 import mesh_checks
 
 CARBON_DEFAULT = 1.55e-3
 PETG_DEFAULT = 1.27e-3
 TPU_DEFAULT = 1.21e-3
+POLYCARBONATE = 1.2e-3
 OVERLAP_EPS = 1e-3
 DXF_SNAP_MM = 0.01
 DXF_DEGEN_EPS = 1e-6
@@ -35,6 +37,33 @@ def _try_import(name: str) -> Any | None:
         if exc.name == name or (exc.name and name.startswith(exc.name)):
             return None
         raise
+
+
+def _resolve(package: str, engine: str, names: tuple[str, ...], attr: str) -> Any | None:
+    """The first module of the frame, or of the engine it is built on, that has `attr`. A design on the Stinger engine
+    keeps its plates and accessories in the engine's modules; importing the design has configured them by then."""
+    importlib.import_module(package)
+    for pkg in dict.fromkeys((package, engine)):
+        for name in names:
+            module = _try_import(f"{pkg}.{name}")
+            if module is not None and hasattr(module, attr):
+                return module
+    return None
+
+
+def _engine_of(package: str, meta: dict[str, Any]) -> str:
+    """frame.json names the engine's package, or says "standalone" (or "engine", for the engine itself)."""
+    engine = meta.get("engine") or "standalone"
+    return package if engine in ("standalone", "engine") else engine
+
+
+def _cut_face(plate: Any) -> Any:
+    """What the cut file shows: a plate may be turned on the sheet, away from how it sits on the aircraft."""
+    return plate.cut_face if hasattr(plate, "cut_face") else plate.face
+
+
+def _plate_stem(key: str, plate: Any) -> str:
+    return plate.stem if hasattr(plate, "stem") else f"{key}_{plate.thickness:g}mm_x{plate.count}"
 
 
 def _bbox_max_diff_2d(
@@ -82,7 +111,7 @@ def _build_plate_lookup(geo: Any, manifest: dict[str, Any]) -> tuple[dict[str, A
     for key, make in geo.PLATES.items():
         plate = make()
         by_key[key] = plate
-        by_stem[f"{key}_{plate.thickness:g}mm_x{plate.count}"] = plate
+        by_stem[_plate_stem(key, plate)] = plate
     for row in manifest.get("carbon", ()):
         part = row.get("part")
         stem = row.get("file")
@@ -96,7 +125,8 @@ def _build_print_lookup(acc: Any) -> tuple[list[Any], dict[str, Any]]:
     if acc is None or not hasattr(acc, "build_all"):
         return [], {}
     items = list(acc.build_all())
-    lay_on_bed = getattr(getattr(acc, "base", None), "lay_on_bed", None)
+    # some frames keep it in accessories/base.py, the Stinger engine and Tiger Beetle on the module itself
+    lay_on_bed = getattr(getattr(acc, "base", None), "lay_on_bed", None) or getattr(acc, "lay_on_bed", None)
     bedded: dict[str, Any] = {}
     for item in items:
         if lay_on_bed is not None:
@@ -106,12 +136,34 @@ def _build_print_lookup(acc: Any) -> tuple[list[Any], dict[str, Any]]:
     return items, bedded
 
 
+def _bed_frame_parts(geo: Any, exports: Path, bedded: dict[str, Any]) -> dict[str, Any]:
+    """The parts of the frame itself that are printed (an all-printed frame has no plates), lying as they print."""
+    folder = exports / "print" / "step"
+    if geo is None or not hasattr(geo, "parts") or not folder.exists():
+        return {}
+    stems = {p.stem for p in folder.glob("*.step")} - bedded.keys()
+    if not stems:
+        return {}
+    out = {}
+    for name, part in geo.parts().items():
+        if name in stems:
+            low = part.bounding_box().min.Z
+            out[name] = geo.bedded(name, part) if hasattr(geo, "bedded") else part.translate((0, 0, -low))
+    return out
+
+
 def _snap_node(nodes: list[tuple[float, float]], pt: tuple[float, float]) -> int:
     for idx, (nx, ny) in enumerate(nodes):
         if math.hypot(pt[0] - nx, pt[1] - ny) <= DXF_SNAP_MM:
             return idx
     nodes.append(pt)
     return len(nodes) - 1
+
+
+def _cuts_carbon(plates_by_key: dict[str, Any], geo: Any, manifest: dict[str, Any], exports: Path) -> bool:
+    """A frame has no cut files only if nothing says otherwise: not the code, the manifest or the folder."""
+    declared = plates_by_key or getattr(geo, "SHEETS", None) or getattr(geo, "PLATES", None)
+    return bool(declared or not manifest or manifest.get("carbon") or (exports / "cnc").exists())
 
 
 def _check_dxf(exports: Path, plates_by_stem: dict[str, Any]) -> tuple[dict[str, Any], dict[str, int]]:
@@ -253,13 +305,13 @@ def _check_dxf(exports: Path, plates_by_stem: dict[str, Any]) -> tuple[dict[str,
         else:
             plate = plates_by_stem.get(path.stem)
             if plate is not None:
-                pbb = plate.face.bounding_box()
+                pbb = _cut_face(plate).bounding_box()
                 bbox_diff_mm = round(
                     _bbox_max_diff_2d(ext.extmin.x, ext.extmin.y, ext.extmax.x, ext.extmax.y, pbb),
                     4,
                 )
                 if bbox_diff_mm > 0.5:
-                    issues.append(f"bbox diff {bbox_diff_mm:.3f} mm > 0.5 mm vs live Plate.face")
+                    issues.append(f"bbox diff {bbox_diff_mm:.3f} mm > 0.5 mm vs the live plate")
 
         ok = not issues
         all_ok = all_ok and ok
@@ -287,6 +339,94 @@ def _check_dxf(exports: Path, plates_by_stem: dict[str, Any]) -> tuple[dict[str,
     return summary, loops_by_stem
 
 
+def _printed_in_place(acc: Any) -> dict[str, Any]:
+    """Every printed piece of the assembled aircraft, by name."""
+    if acc is None:
+        return {}
+    if hasattr(acc, "placed"):
+        return dict(acc.placed())
+    if not hasattr(acc, "assembly"):
+        return {}
+    return {
+        a.name if i == 0 else f"{a.name}_{i + 1}": part
+        for a in acc.assembly()
+        for i, part in enumerate((a.part, *a.instances))
+    }
+
+
+def _converged(shape: Any) -> tuple[float, tuple[float, float, float]]:
+    """Volume and centre of mass, integrated until they settle.
+
+    The kernel's usual volume samples each face at a fixed number of points. On a flat face with a long spline for an
+    outline that can be wrong by half, and by another amount after a STEP round trip of the very same face. This takes
+    up to a minute for a large free-form skin, so it is used only where two usual volumes disagree.
+    """
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+
+    props = GProp_GProps()
+    if BRepGProp.VolumePropertiesGK_s(shape.wrapped, props, 1e-4, False, True, True, False, False) < 0:
+        raise RuntimeError("the kernel could not integrate the volume")
+    c = props.CentreOfMass()
+    return float(props.Mass()), (c.X(), c.Y(), c.Z())
+
+
+def _solids(parts: dict[str, Any]) -> list[tuple[str, Any]]:
+    out = []
+    for name, part in parts.items():
+        solids = part.solids()
+        out.extend((name if len(solids) == 1 else f"{name} [{i + 1}]", s) for i, s in enumerate(solids))
+    return out
+
+
+def _solid_row(name: str, solid: Any, converged: bool = False) -> assembly_match.SolidRow:
+    from build123d import CenterOf
+
+    if converged:
+        volume, centre = _converged(solid)
+    else:
+        volume, centre = float(solid.volume), tuple(solid.center(CenterOf.MASS))
+    bb = solid.bounding_box()
+    return assembly_match.SolidRow(name, volume, centre, tuple(bb.min), tuple(bb.max))
+
+
+def _compare_solids(live: list[tuple[str, Any]], found: list[tuple[str, Any]]) -> tuple[Any, float, float]:
+    """Pair the solids of a file with the live ones; also the volume of either side. Solids without a partner are
+    measured again, more exactly, before they are called wrong; a file with too few or too many is wrong either way."""
+    a, b = [_solid_row(*s) for s in live], [_solid_row(*s) for s in found]
+    rep = assembly_match.compare(a, b)
+    if rep.issues and len(live) == len(found):
+        for i in rep.live_left:
+            a[i] = _solid_row(*live[i], converged=True)
+        for j in rep.found_left:
+            b[j] = _solid_row(*found[j], converged=True)
+        again = assembly_match.compare([a[i] for i in rep.live_left], [b[j] for j in rep.found_left])
+        rep = assembly_match.MatchReport(rep.matched + again.matched, max(rep.worst_mm, again.worst_mm), again.issues)
+    return rep, sum(r.volume for r in a), sum(r.volume for r in b)
+
+
+def _live_assemblies(geo: Any, acc: Any, gear: Any, fastening: Any, hardware: Any) -> dict[str, list[dict[str, Any]]]:
+    """What each assembly file must hold: "frame" and "complete", each a list of the contents that are allowed.
+
+    A frame with accessories.placed() exports its fitted screws and leaves the electronics out. The older frames have
+    no screws in the file, and their electronics are in it as a whole or not at all.
+    """
+    if geo is None or not hasattr(geo, "parts"):
+        return {}
+    # the groups keep apart what has the same name in two of them: an export that merges the names loses a part
+    frame = dict(geo.parts())
+    complete = {**frame, **{f"print {n}": p for n, p in _printed_in_place(acc).items()}}
+    allowed = [complete]
+    if acc is None or hasattr(acc, "placed"):
+        if hasattr(fastening, "screws") and hasattr(hardware, "body"):
+            screws = {f"screw {s.name}": hardware.body(s) for s in fastening.screws() if not s.alt}
+            allowed = [{**complete, **screws}]
+    elif hasattr(gear, "build"):
+        electronics = {f"gear {n}": e[0] if isinstance(e, tuple) else e for n, e in gear.build().items()}
+        allowed.append({**complete, **electronics})
+    return {"frame": [frame], "complete": allowed}
+
+
 def _check_step(
     exports: Path,
     plates_by_stem: dict[str, Any],
@@ -295,6 +435,7 @@ def _check_step(
     acc: Any,
     fastening: Any,
     hardware: Any,
+    gear: Any = None,
 ) -> dict[str, Any]:
     from build123d import import_step
 
@@ -332,6 +473,10 @@ def _check_step(
             live_vol = float(live_solid.volume)
             abs_diff = abs(imp_vol - live_vol)
             rel_diff = abs_diff / max(abs(live_vol), 1e-9)
+            if abs_diff > 2.0 and rel_diff > 0.005:
+                imp_vol, live_vol = _converged(solids[0])[0], _converged(live_solid)[0]
+                abs_diff = abs(imp_vol - live_vol)
+                rel_diff = abs_diff / max(abs(live_vol), 1e-9)
             vol_diff_pct = round(rel_diff * 100.0, 4)
             if abs_diff > 2.0 and rel_diff > 0.005:
                 issues.append(f"volume diff {abs_diff:.2f} mm^3 ({vol_diff_pct:.3f}%) exceeds 0.5% / 2.0 mm^3")
@@ -367,22 +512,10 @@ def _check_step(
 
     # Assembly STEP files (*_frame.step and *_complete.step)
     asm_dir = exports / "assembly"
-    frame_vol: float | None = None
-    complete_vol: float | None = None
-    if geo is not None and hasattr(geo, "parts"):
-        frame_vol = float(sum(p.volume for p in geo.parts().values()))
-        acc_vol = (
-            float(sum(p.volume for p in acc.placed().values())) if acc is not None and hasattr(acc, "placed") else 0.0
-        )
-        hw_vol = 0.0
-        if (
-            fastening is not None
-            and hardware is not None
-            and hasattr(fastening, "screws")
-            and hasattr(hardware, "body")
-        ):
-            hw_vol = float(sum(hardware.body(s).volume for s in fastening.screws() if not s.alt))
-        complete_vol = frame_vol + acc_vol + hw_vol
+    live = {
+        kind: [_solids(parts) for parts in allowed]
+        for kind, allowed in _live_assemblies(geo, acc, gear, fastening, hardware).items()
+    }
 
     if asm_dir.exists():
         for path in sorted(asm_dir.glob("*.step")):
@@ -405,13 +538,18 @@ def _check_step(
             if invalid > 0:
                 issues.append(f"{invalid} invalid solid(s)")
             imp_vol = float(sum(s.volume for s in solids))
-            expected_vol = frame_vol if path.name.endswith("_frame.step") else complete_vol
+            allowed = live.get("frame" if path.name.endswith("_frame.step") else "complete", [])
             vol_diff_pct: float | None = None
-            if expected_vol is not None and expected_vol > 0:
-                rel_diff = abs(imp_vol - expected_vol) / expected_vol
+            position: assembly_match.MatchReport | None = None
+            if allowed:
+                # the contents with the nearest number of solids; every one of them must then be there, and in place
+                expected = min(allowed, key=lambda rows: abs(len(rows) - len(solids)))
+                position, expected_vol, imp_vol = _compare_solids(expected, _solids({path.stem: imp}))
+                rel_diff = abs(imp_vol - expected_vol) / max(expected_vol, 1e-9)
                 vol_diff_pct = round(rel_diff * 100.0, 4)
                 if rel_diff > 0.005:
                     issues.append(f"assembly volume diff {vol_diff_pct:.3f}% > 0.5%")
+                issues.extend(position.issues)
 
             ok = not issues
             all_ok = all_ok and ok
@@ -422,6 +560,8 @@ def _check_step(
                     "solids": len(solids),
                     "volume_mm3": round(imp_vol, 2),
                     "vol_diff_pct": vol_diff_pct,
+                    "solids_in_place": position.matched if position is not None else None,
+                    "position_diff_mm": round(position.worst_mm, 4) if position is not None else None,
                     "ok": ok,
                     "issues": issues,
                 }
@@ -466,6 +606,9 @@ def _check_meshes(
         if live_solid is not None:
             brep_vol = float(live_solid.volume)
             vol_ok, abs_diff, rel_diff = mesh_checks.check_volume_match(rep.signed_volume_mm3, brep_vol)
+            if not vol_ok:
+                brep_vol = _converged(live_solid)[0]
+                vol_ok, abs_diff, rel_diff = mesh_checks.check_volume_match(rep.signed_volume_mm3, brep_vol)
             vol_diff_pct = round(rel_diff * 100.0, 4)
             if not vol_ok:
                 issues.append(
@@ -567,6 +710,59 @@ def _check_screw_collisions(fastening: Any, hardware: Any, gear: Any, params: An
     }
 
 
+def _bolt_holes(*modules: Any) -> list[float]:
+    """The diameters of the frame's bolt holes, M2 to M4, from whichever of its modules names them."""
+    return sorted({float(getattr(m, a)) for m in modules for a in ("D_M2", "D_M3", "D_M4") if hasattr(m, a)})
+
+
+def _print_density(material: str, petg: float, tpu: float) -> float:
+    """g / mm3 of a printed part, or of an insert that is cut from sheet and listed with the prints."""
+    if material.startswith("Carbon"):
+        return CARBON_DEFAULT
+    if material.startswith("Polycarbonate"):
+        return POLYCARBONATE
+    return tpu if material.startswith("TPU") else petg
+
+
+def _modes_freshness(
+    study: dict[str, Any],
+    analysis: Any,
+    manifest: dict[str, Any],
+    studies_path: Path,
+    spec_mode: Any,
+) -> tuple[dict[str, Any], list[str]]:
+    """The arms of a frame that gives a table of modes (modes_hz) and a hover band instead of one frequency."""
+    issues: list[str] = []
+    modes = {name: float(hz) for name, hz in study["modes_hz"].items()}
+    lowest = min(modes.values())
+    live = {**{f"modes_hz {n}": hz for n, hz in modes.items()}, "twist_hz": float(study["twist_hz"])}
+    gate_ok, gate_text = analysis.mode_ok(lowest, study["hover_frame_g"])
+    if not gate_ok:
+        issues.append(f"live lowest arm mode fails the frame's own gate: {gate_text}")
+    if live["twist_hz"] < float(analysis.TWIST_MIN):
+        issues.append(f"live twist_hz={live['twist_hz']:.1f} Hz < {float(analysis.TWIST_MIN):g} Hz")
+
+    sources = {"manifest": manifest}
+    if studies_path.exists():
+        sources["studies.json"] = json.loads(studies_path.read_text(encoding="utf-8"))
+    else:
+        issues.append("missing exports/analysis/studies.json")
+    for where, data in sources.items():
+        said = {f"modes_hz {n}": float(hz) for n, hz in (data.get("modes_hz") or {}).items()}
+        if "twist_hz" in data:
+            said["twist_hz"] = float(data["twist_hz"])
+        for name in sorted(live.keys() | said.keys()):
+            a, b = said.get(name), live.get(name)
+            if a is None or b is None or abs(a - b) > 0.5:
+                issues.append(f"{where} {name}={a} disagrees with live {b} Hz")
+    if isinstance(spec_mode, str):
+        f_mode = _parse_first_number(spec_mode, "Hz")
+        if f_mode is not None and abs(f_mode - lowest) > 1.0:
+            issues.append(f"frame.json Arm first mode={f_mode:g} Hz disagrees with live {lowest:.1f} Hz")
+    fresh = {"live_modes_hz": modes, "live_lowest_mode_hz": round(lowest, 2), "live_twist_hz": live["twist_hz"]}
+    return fresh, issues
+
+
 def _check_carbon_and_freshness(
     frame_dir: Path,
     exports: Path,
@@ -580,6 +776,8 @@ def _check_carbon_and_freshness(
     analysis: Any,
     acc: Any,
     fastening: Any,
+    carbon: Any = None,
+    study: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     issues: list[str] = []
     plate_rows: list[dict[str, Any]] = []
@@ -592,7 +790,7 @@ def _check_carbon_and_freshness(
         if fastening is not None and hasattr(fastening, "screws")
         else []
     )
-    bolt_ds = [getattr(params, a) for a in ("D_M2", "D_M3") if params is not None and hasattr(params, a)]
+    bolt_ds = _bolt_holes(params, carbon)
 
     for key, plate in plates_by_key.items():
         p_issues: list[str] = []
@@ -605,9 +803,9 @@ def _check_carbon_and_freshness(
         if float(face.area) <= 0.0:
             p_issues.append(f"non-positive area ({face.area})")
 
-        inner_count = len(faces[0].inner_wires()) if faces else 0
-        stem = f"{key}_{plate.thickness:g}mm_x{plate.count}"
-        dxf_loops = dxf_loops_by_stem.get(stem)
+        cut_faces = _cut_face(plate).faces()
+        inner_count = len(cut_faces[0].inner_wires()) if cut_faces else 0
+        dxf_loops = dxf_loops_by_stem.get(_plate_stem(key, plate))
         if dxf_loops is not None and inner_count != dxf_loops - 1:
             p_issues.append(f"inner_wires={inner_count} != dxf_loops - 1 ({dxf_loops - 1})")
 
@@ -661,13 +859,17 @@ def _check_carbon_and_freshness(
             if f_carbon is not None and abs(f_carbon - live_carbon_g) > 0.5:
                 issues.append(f"frame.json Carbon mass={f_carbon} differs from live {live_carbon_g:.2f} g (> 0.5 g)")
 
+    rows = manifest.get("carbon")
+    if isinstance(rows, list):
+        issues.extend(mesh_checks.check_carbon_masses(exports / "cnc", rows, carbon_density))
+
     # Skin mass freshness
     petg_density = float(getattr(checks, "PETG", PETG_DEFAULT)) if checks is not None else PETG_DEFAULT
     tpu_density = float(getattr(checks, "TPU", TPU_DEFAULT)) if checks is not None else TPU_DEFAULT
     if acc_items:
         live_skin_g = round(
             sum(
-                round(float(a.part.volume) * (tpu_density if a.material.startswith("TPU") else petg_density), 1) * a.qty
+                round(float(a.part.volume) * _print_density(a.material, petg_density, tpu_density), 1) * a.qty
                 for a in acc_items
             ),
             1,
@@ -756,6 +958,14 @@ def _check_carbon_and_freshness(
             if f_mode is not None and (f_mode < target_hz or abs(f_mode - live_freq) > 1.0):
                 issues.append(f"frame.json Arm first mode={f_mode:g} Hz disagrees with live {live_freq:.1f} Hz")
 
+    elif study is not None and "modes_hz" in study:
+        spec_mode = meta.get("specs", {}).get("Arm first mode")
+        fresh, stale = _modes_freshness(study, analysis, manifest, exports / "analysis" / "studies.json", spec_mode)
+        freshness.update(fresh)
+        issues.extend(stale)
+    elif "modes_hz" in manifest:
+        issues.append("manifest has modes_hz, but the code gives no live study to compare them with")
+
     if (
         params is not None
         and hasattr(params, "WHEELBASE")
@@ -781,19 +991,29 @@ def audit_frame(frame_dir: Path, package: str) -> dict[str, Any]:
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
 
     params = _try_import(f"{package}.params")
-    geo = _try_import(f"{package}.geometry")
-    acc = _try_import(f"{package}.accessories")
+    engine = _engine_of(package, meta)
+    geo = _resolve(package, engine, ("geometry", "frame"), "parts")
+    acc = _resolve(package, engine, ("accessories",), "build_all")
     gear = _try_import(f"{package}.gear")
     checks = _try_import(f"{package}.checks")
     analysis = _try_import(f"{package}.analysis")
     fastening = _try_import(f"{package}.fastening")
     hardware = _try_import(f"{package}.hardware")
 
-    plates_by_key, plates_by_stem = _build_plate_lookup(geo, manifest)
-    acc_items, bedded_by_name = _build_print_lookup(acc)
+    carbon = _try_import(f"{package}.carbon")
+    aircraft = _try_import(f"{package}.aircraft")
+    study = aircraft.study() if hasattr(aircraft, "study") else None
 
-    dxf_res, dxf_loops = _check_dxf(exports, plates_by_stem)
-    step_res = _check_step(exports, plates_by_stem, bedded_by_name, geo, acc, fastening, hardware)
+    # plate factories live in geometry.py; a frame.py that stands in for it may mean something else by PLATES
+    plates_by_key, plates_by_stem = _build_plate_lookup(_try_import(f"{package}.geometry"), manifest)
+    acc_items, bedded_by_name = _build_print_lookup(acc)
+    bedded_by_name |= _bed_frame_parts(geo, exports, bedded_by_name)
+
+    if _cuts_carbon(plates_by_key, geo, manifest, exports):
+        dxf_res, dxf_loops = _check_dxf(exports, plates_by_stem)
+    else:
+        dxf_res, dxf_loops = {"ok": True, "skipped": "no part of the frame is cut from sheet"}, {}
+    step_res = _check_step(exports, plates_by_stem, bedded_by_name, geo, acc, fastening, hardware, gear)
     mesh_res = _check_meshes(exports, plates_by_stem, bedded_by_name)
     screw_res = _check_screw_collisions(fastening, hardware, gear, params)
     carbon_res = _check_carbon_and_freshness(
@@ -809,6 +1029,8 @@ def audit_frame(frame_dir: Path, package: str) -> dict[str, Any]:
         analysis,
         acc,
         fastening,
+        carbon,
+        study,
     )
 
     sections = {
