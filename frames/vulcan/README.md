@@ -1,428 +1,446 @@
 # Vulcan 7"
 
-**A 7-inch cyber-mech quad: faceted basalt armor, magma-orange gill strakes down both flanks, a tail cowl
-with twin pylons, faceted TPU skis, and 8 mm carbon arms on a 3 mm floor. In v1.2 every piece of that
-armor is finally bolted on, and the arms stopped ringing in the props' band.**
+**A 7-inch quad drawn with a ruler: flat basalt facets, a blunt nose with its corners cut at 45 degrees, and two pylons
+that grow out of the tail on either side of the video antenna. Under the skin are four identical 8 mm carbon arms. One
+comes off with its motor after two screws, and no part of the frame stands in front of the camera.**
 
 ![Vulcan 7", assembled, from the front](exports/renders/hero.png)
 
-Vulcan is the industrial one of the [Armor Line](#the-armor-line): a carbon sandwich (a 3 mm floor, four
-replaceable 8 mm arms, a 2 mm clamp plate) under a basalt-grey PETG/ASA hull with an eight-sided faceted
-section, two magma-orange gill strakes bolted to the flanks, orange TPU collars round the motors, a lofted
-tail cowl with twin antenna pylons, and four thin-walled faceted TPU skis underneath. Every check passes:
-skeleton **40/40**, printed parts **12/12** (each **10/10**), fastening **11/11**, aircraft **2/2**, no
-clashes between printed parts. Tests: **42 passed**.
+Vulcan is the industrial one of the [Armor Line](#the-armor-line). With **v2.0** it takes over the architecture of
+[Griffin 7"](../griffin/README.md): the same true X, the same arm and joint, the same shrouds, boots, trays, jobs and
+checks, byte for byte. What is its own is the plan of the body, the floor plate, the canopy and the tail. No plate or
+print of v1.2 fits it. It is named after the Roman god of the forge: dark metal, and one thing on it that glows.
 
-It is named after Vulcan, the Roman god of fire and the forge: dark metal outside, something hot glowing
-through the vents.
-
-> [!NOTE]
-> **v1.2 is the engineering upgrade.** Fastening, motor screws, arm stiffness and the full unified check
-> set are solved in the model while keeping Vulcan's faceted cyber-mech silhouette, basalt and magma-orange
-> palette, 3 mm floor, gill strakes, twin-pylon tail cowl and TPU skis.
+`vulcan check` passes **144 of 144** checks and the test suite has **216 tests**. All of that is geometry and
+arithmetic. **No Vulcan v2.0 has been cut, printed or flown yet:** read [what is not proven](#what-is-not-proven) before
+you order carbon.
 
 ## At a glance
 
 | | |
 |---|---|
-| Class | 7", industrial cyber-mech styling, part of the Armor Line |
+| Class | 7" long range, industrial cyber-mech styling, part of the Armor Line |
 | Layout | true X, wheelbase 306 mm |
-| Props | 7" (177.8 mm), 38.6 mm between tips, skeleton 2.5 mm outside every disc |
-| Motors | 2806.5 / 2807 (34 mm bell), one slot per corner takes 16 × 16 and 19 × 19 M3, on M3 × 12 |
-| Stack | 30.5 × 30.5 M3: 4-in-1 ESC 46 × 44.5 and FC 42 × 40 |
-| Skeleton | 3 mm carbon floor + four 8 mm carbon arms + 2 mm clamp plate + 2 mm deck on six M3 standoffs |
-| Arms | 28 mm under the clamp, straight taper to 17 mm at the pad, three M3 bolts each |
-| Arm first mode | **254 Hz** with all 93.2 g a pad carries (296 Hz with a motor and a prop only); target 250 Hz |
-| Carbon mass | 290.4 g carbon + 7.5 g aluminium standoffs |
-| Printed armor | 12 part designs, 23 pieces (21 in the assembly), ≤ 183.9 g if printed solid |
-| Hardware | 70 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers: 69.9 g |
-| Video | analog VTX in the tail bay (Rush Tank Max Solo class), **one** SMA, **one** lollipop antenna |
-| GPS | M10 class (25 × 25 × 8) in the roof of the tail cowl, behind the battery |
-| Camera | analog 19-22 mm in the nose, 20-45° tilt |
-| Battery | on the deck: 6S LiPo or 6S2P 21700 Li-ion (45 × 85 × 45 envelope), one strap |
-| Stance | four faceted TPU skis; the belly rides 17.5 mm above the ground |
-| Checks | skeleton 40/40, printed parts 12/12 (10/10 each), fastening 11/11, aircraft 2/2, pytest 42 passed |
+| Props | 7" (177.8 mm), 38.6 mm between tips; the frame stays 2.5 mm outside every disc |
+| Motors | 2806.5 / 2807 (34 mm bell), slots for 16 × 16 and 19 × 19 M3, on M3 × 12 |
+| Stack | 30.5 × 30.5 M3, on real stack bolts (M3 × 35, black): 4-in-1 ESC 46 × 44.5 and FC 42 × 40 |
+| Skeleton | 2 mm floor, 8 mm core and four 8 mm arms, 4 mm clamp plate, four hex posts, 2 mm deck |
+| Arms | one cut file, four times, the same as Griffin's; one M4 and one M3 bolt each |
+| Lowest arm mode | **191 Hz** (layers slipping), hover band 126 to 148 Hz; limit 175 Hz and 10 % clear of the band |
+| An arm's joint | **2082 N** sideways and **612 N** up at the motor, by hand, bolts free to tilt; limits 2000 and 600 N |
+| Mass | **459.5 g** with prints solid and hardware (limit 460 g): carbon 262.9, posts 5.7, prints 141.6, screws 49.4 |
+| Screws | 38 fitted: 36 bought, 2 come with the camera |
+| Prints | 10 designs, 14 pieces on the aircraft, 2 spares, no supports |
+| Camera | 22 mm wide, 20 to 45 degrees; 0 % of the picture hidden by the frame at 20, 30 and 45 degrees |
+| Props in the picture | 15.1 % at 20 degrees, 13.2 % at 30, 4.5 % at 45 |
+| Video | analog VTX (Rush Tank Max Solo class), one lollipop, raked 35° back between the pylons |
+| GPS | M10 class (25 × 25 × 8), flat under the tail pod's roof |
+| Battery | 45 mm wide, 75 to 103 mm long, two 20 mm straps |
 
-## What changed in v1.2, and why
+## The shape
 
-v1.1 was honest about its biggest hole: its README ended with "the model does not say what holds them".
-Four things were wrong, and they are fixed in the model, not in the prose.
+![From the side](exports/renders/complete_side.png)
 
-**1. The armor could not be assembled as drawn.** Only the cradles and the VTX tray had screw holes, the
-capacitor cradle's four screws pointed into solid carbon with no thread, and the gill strakes, tail cowl,
-fairings and skis had nothing holding them. Now every printed part has a real joint, the screws are
-declared one by one in `src/vulcan/fastening.py`, and `vulcan check` proves each has its hole, its thread,
-a seat under its head, room for the head, a straight path for the driver and enough thread. See
-[How it is held together](#how-it-is-held-together).
+- **The pylons.** Under the line of its roof the tail pod runs on past the tail as two square beams, as deep at their
+  ends as at the tail, one on each side of the video antenna's socket. Seen from the side, canopy and pod reach 20.4 mm
+  past Griffin's, 31.5 mm past Eagle's and 13.3 mm past Badger's, whose tail is a wedge; a test holds all three to at
+  least 8 mm. On the whole aircraft the video antenna and the rear motors stand in front of much of the pylons: there
+  7.1 mm are left at the tail against Griffin and 3.4 mm against Badger. The beams end behind the antenna's nut and in
+  front of its head, 21 mm apart: an open spanner on that nut swings below them.
+- **Flat facets, straight lines.** The body's plan is straight runs with creases between them in place of Griffin's
+  curve. One bevel at 45 degrees runs along the roof's edge from the nose to the tail and dies out there, and one flat
+  plane falls over the nose. Flat gussets fill the corners between the flanks and the arms' roots, ahead of the front
+  arms and on both sides of the USB windows. The corners behind the rear arms have none: the tail pod's seam runs there.
+  Only the four roots are round, because they run into Griffin's shrouds.
+- **Cut corners.** The camera's opening, the USB windows, the pylons' ends and the nose have their corners cut, not
+  rounded. The strakes on the flanks rake back at 45 degrees; a hand finds them without looking.
+- **In the pictures** the renderer rounds off every crease under 35 degrees, so the nose and the gussets look softer there
+  than they are in the solids.
+- **The colours** are basalt with one stroke of magma orange, the battery's front stop.
 
-**2. The motor screws were half modelled.** Their heads were drawn, their shanks and lengths were not, and
-nothing said how you reach them. They are screws like the rest now (M3 × 12 socket head, both the 16 × 16
-and the 19 × 19 pattern checked, one set bought), the ski's four blind pockets clear them, and the check
-knows the ski has to come off first.
+The nose falls at 48 degrees from y 62. The camera's picture would allow a little more: 52 degrees from y 65 still hides
+nothing, 54 degrees from y 66.5 stands in it. It stays where it is because a blunter one looks more like Badger's. The
+floor plate runs up to the nose's front wall, so only its drain is open under the camera.
 
-**3. The arms rang where the props sing.** v1.1 put the first bending mode at 181 Hz with a bare 62 g on
-the tip. Counted with what the pad really carried (a 12.4 g ski, a 7.8 g collar, the pad's own carbon), it
-was 146 Hz, right in the middle of the 110-190 Hz once-per-revolution band of a 7" prop between hover and a
-hard cruise. Now it is **254 Hz** with everything counted. See [The arm study](#the-arm-study).
+![The nose: no part of the frame in front of the camera](exports/renders/nose.png)
 
-**4. The checks were uneven and partly blind.** Every printed part now passes ten checks instead of seven
-(it can be put on along its mounting direction, its copies are one print and not mirror images, it is
-fastened with a load path to the carbon), the skeleton gained electronics-vs-electronics and arm cut-file
-matching checks, and the fastening has eleven checks of its own. Nothing warns about a deprecated call.
+![The tail: two pylons with the video antenna between them](exports/renders/tail.png)
 
-What it cost: the carbon went from 232.7 g to 290.4 g (8 mm arms, eight clamp ears on the 3 mm floor and
-2 mm clamp plate, a slightly longer clamp plate), and there are 69.9 g of screws, inserts and nuts that
-v1.1 simply did not count. The printed armor got lighter, 219.8 g down to 183.9 g solid, mostly the
-thin-walled faceted skis, low motor collars and fairings.
+## What changed in v2.0
 
-## What it is
+| | v1.2 | v2.0 |
+|---|---:|---:|
+| Arms | two cut files, three M3 bolts each | one cut file, 2 screws each |
+| Carbon | 290.4 g | **262.9 g** |
+| Prints, solid, with the spares | 183.9 g | **149.1 g** |
+| Screws fitted | 70 | **38**, the camera's own 2 included |
+| Lowest arm mode | 254 Hz, on a rigid root | **190 Hz** at the most the checks allow on an arm, from a 3D study with slipping layers |
+| Belly over the ground | 17.5 mm | 13.8 mm |
 
-- **True X**, wheelbase **306 mm**, props **7"** (38.6 mm between tips), motors **2806.5 / 2807** (slots
-  for 16 × 16 and 19 × 19 M3).
-- A **sandwich**: the 3 mm bottom plate, then four separate **8 mm** arms, then the 2 mm clamp plate. Each
-  arm's root is a quarter of the clamp plate and stops 1 mm short of the centre lines, so neighbouring roots
-  sit 2 mm apart. Both plates reach out along every arm in an **ear**; three M3 bolts per arm clamp all
-  three layers: one through the stack corner, one 36 mm out inside the hull, one 67 mm out in the ears.
-- A **2 mm deck** on six M3 standoffs: four on the 30.5 stack, 28 mm tall from the clamp plate, and two
-  more behind the stack that stand on the floor itself.
-- The armor is printed: a **top shell** and an **open belly skirt** that meet at a parting line through the
-  arms' thickness and clamp onto the ears, four **arm fairings**, four **motor collars**, the **tail cowl**,
-  two **gill strakes** and four **faceted landing skis**.
-- Inside: the 30.5 stack (ESC 46 × 44.5, FC 42 × 40) with the ELRS receiver on top, the VTX in a tray on the
-  floor of the tail bay, the camera (19-22 mm, 20-45° tilt, TPU shims for 19 mm in the kit) in a cradle in
-  the nose, a Ø13 × 27 capacitor across the front of the stack. On top: the battery on a TPU pad, the M10
-  GPS and the raked SMA in the tail cowl, **one** lollipop antenna clear of every prop disc.
+v1.2's 254 Hz is not comparable: it came from the same kind of sum, a beam with a rigid root, that promised Griffin v1.2
+253 Hz where a 3D study found 131. In that sum this frame's arm would have 305 Hz. v1.2 of Vulcan itself was never
+studied in 3D.
 
-## How it is held together
+What got **worse**: the belly sits lower, the orange gill strakes and motor collars are gone (the strakes are cut into
+the canopy now, and each boot is bumper and foot in one), the skis are gone with them, and a 19 mm camera has no shims.
 
-Three kinds of joint, each checked on the solids:
+## How it is built
 
-- **Screws.** 86 positions are declared (70 are fitted: the motors have two patterns and use one). A screw
-  into plastic goes into an M3 heat-set insert with 1.5 mm of wall round its bore, or, for the small M2
-  parts, self-taps into a 1.8 mm pilot with at least 3 mm of thread. A screw into metal goes into a
-  standoff or a nyloc nut.
-- **Trapped parts.** A part that is held by its shape must be unable to move 0.6 mm in any of six
-  directions without running into carbon. The check shakes it and looks.
-- **One glued face:** the battery pad on the deck, 2696 mm² of contact.
+![Exploded: the carbon and the prints lifted apart](exports/renders/frame_exploded.png)
 
-| Part | What holds it | Load path to the carbon |
-|---|---|---|
-| `fuselage_top` | 6x M3 heat-set inserts in its lugs, pressed in from the split | trapped round the carbon ears (hull clamshell) |
-| `belly_tub` | 6x M3 x 10 socket head up through its counterbored lugs into the top shell's inserts | trapped round the carbon ears (hull clamshell) |
-| `tail_unit` | 2x M3 x 10 button head through its lugs and the deck into the rear standoffs | tail/deck_0 > top_deck |
-| `arm_fairing` | 1x M3 heat-set insert in the boss; 1x M3 x 30 button head as a cross pin under the arm | fairing seat front_right > clamp_plate |
-| `motor_pod` | 2x M3 x 14 button head with washers, down through its ears and the ski's into nyloc nuts | pad clamp front_right > arm_front_right |
-| `landing_leg` | 2x M3 nyloc nuts in the hexagonal pockets under its ears | pad clamp front_right > arm_front_right |
-| `side_accent` | 2x M2 x 6 pan head driven horizontally from inside the top shell into its pilots | side/right_0 > fuselage_top > trapped round the carbon ears (hull clamshell) |
-| `camera_cradle` | 2x M2 x 6 from below through the bottom plate into its bosses; 2x M2 x 6 through the cheeks into the camera's pivot threads | cradle/base_0 > bottom_plate |
-| `camera_shim` | the camera's pivot screw passes through it | cradle/pivot_right > camera_cradle > cradle/base_0 > bottom_plate |
-| `vtx_tray` | 4x M2 x 6 from below through the bottom plate, self-tapping into its 3.6 mm floor | vtx/0 > bottom_plate |
-| `cap_cradle` | 4x M2 x 16 from below through the bottom plate, the front arm roots and the clamp plate; one zip tie through the tunnel under the capacitor | cap/0 > bottom_plate |
-| `battery_pad` | contact adhesive or 3M VHB to the top deck | pad glued to the deck > top_deck |
+**A sandwich with loose arms.** The arms butt against an 8 mm core between the floor and the clamp plate. Four bolts
+through the core carry the stack; an arm swap leaves them alone. Each arm hangs on two bolts of its own: M4 far out,
+into a nyloc nut on the carbon, and M3 far in, into the hex post that also carries the deck. Undo those two and the
+arm slides out with its motor and its boot.
 
-How the ideas work:
+**Nothing printed is in a structural grip.** Every screw head and nut that carries load bears on carbon. The prints
+only keep nuts from turning. Every thread has a lock: a nyloc nut, or a screw with a nylon patch.
 
-- **The hull is a clamshell on the ears.** The top shell is lowered over the finished frame and sits, with
-  no gap, on the four clamp-plate ears; the belly comes up from below and bears on the underside of the
-  bottom plate's ears. Six M3 × 10 screws go up through counterbored lugs outside the belly's wall into
-  inserts in the top shell's lugs and pinch the sandwich between the two shells.
-- **The gill strakes bolt from inside.** Each magma-orange strake sits flush against the flat vertical
-  flank of the faceted waist, 3 mm above the middle hull lug and clear below the cooling louvres. Two
-  M2 × 6 pan head screws per side go horizontally out through the hull wall into pilots in the strake on
-  the bench, before the top shell goes on the frame. Both strakes are fore-aft symmetric, so one print
-  rotated 180° serves both flanks.
-- **A fairing sits on its arm.** It drops over the arm, rests on the arm's top face either side of the wire
-  tunnel, stops against the flat tip of the clamp ear inboard and against the motor collar outboard, and
-  one M3 × 30 pin under the arm (through an ear on one side into an insert in a boss on the other) keeps it
-  down. No hole in the carbon.
-- **Collar and ski clamp the motor pad.** The low magma-orange TPU collar goes over the pad from above and
-  lips over its edge; the faceted TPU ski comes up from below. Two M3 × 14 bolts through ears either side
-  of the pad, into nyloc nuts in hexagonal pockets under the ski's ears, pull them together.
-- **The camera goes in last**, through the nose window. Its two pivot screws go in through a 5 mm port in
-  each flank, so the tilt can be set with the shell on.
-- **The motor's wires** run in the fairing's tunnel and enter the hull through a 9 × 5 mm port above each
-  clamp ear. v1.1 had no way in for them.
+**The skin hangs on four screws.** Two come up through the floor into the canopy's nose, two into the tail pod. The
+pod holds the canopy's rear edge down. The shrouds, the boots, both trays and the front stop have no screws at all:
+their shape traps them in all six directions, and they may shake 0.15 mm at most. A
+tongue on each of the canopy's roots closes the 0.5 mm seam to the shroud over its whole width. On both sides of the
+nut's block it also runs on under the shroud's end, so the shrouds go on after the canopy and come off before it.
 
-![Every screw, in magma orange, through the ghosted armor](exports/renders/fastening.png)
+**The deck is a lid.** It drops through the canopy's roof with its TPU saddle glued on. Four screws and the stack is
+open, skin still on.
 
-### Hardware list (from `exports/manifest.json`)
+**The boot** is bumper, foot and vibration pad in one, around the motor pad and hooked at toe and heel. The motor's
+screws are reached through its open leg and bear on carbon.
 
-| Item | Qty | Mass, g | Where |
-|---|---:|---:|---|
-| M2 x 6 pan head screw | 10 | 2.4 | side, cradle, vtx |
-| M2 x 6 socket head screw | 2 | 0.5 | cradle |
-| M2 x 16 pan head screw | 4 | 1.8 | cap |
-| M3 x 6 button head screw | 6 | 3.1 | deck, frame |
-| M3 x 10 button head screw | 2 | 1.4 | tail |
-| M3 x 10 socket head screw | 6 | 5.2 | hull |
-| M3 x 12 socket head screw | 16 | 15.5 | motor |
-| M3 x 14 button head screw | 8 | 7.1 | pod |
-| M3 x 16 button head screw | 4 | 3.9 | frame |
-| M3 x 20 button head screw | 8 | 9.3 | frame |
-| M3 x 30 button head screw | 4 | 6.5 | fairing |
-| M3 heat-set insert, 4 mm long (4 mm bore) | 10 | 2.6 | hull, fairing |
-| M3 nyloc nut | 16 | 9.6 | frame, pod |
-| M3 washer, 7 mm | 8 | 1.0 | pod |
-| contact adhesive or 3M VHB | 1 | 0.0 | battery_pad |
+**The tail pod** carries everything that listens or plugs in: XT60 facing up behind the pack, GPS, receiver, both its
+antennas and the video antenna. The VTX lies under it on the floor plate, over an inlet, with four outlets behind.
 
-A screw that cannot be reached in the finished aircraft says so in the manifest: 34 are reachable as
-built, 48 sit behind a part that comes off first (the motor screws behind the skis, the collar bolts under
-the props, the deck's stack screws under the battery, the four inner arm bolts behind the belly) and 4 are
-bench screws (the gill strakes).
+| Part | What holds it |
+|---|---|
+| Arms | M4 × 20 into a nyloc on the clamp plate, M3 × 20 into a hex post, both through floor and clamp plate |
+| Core, ESC, FC | 4× M3 × 35 from below: one nyloc on the clamp plate, a second on top of the FC with 0.5 mm of thread past it |
+| Deck | 4× M3 × 8 into the hex posts |
+| Canopy | 2× M3 × 8 from below into its inserts at the nose; the tail pod over its rear edge |
+| Tail pod | 2× M3 × 8 from below into its inserts; a lip under the floor's tail edge |
+| Shrouds | four lips under the arm, the clamp plate, the outer bolt, two nubs on the boot |
+| Boots | hooks at toe and heel, round the pad |
+| Stack tray | between the clamp plate and the ESC; it keys 4 nuts and 4 posts and holds the capacitor |
+| VTX tray | under the clamp plate, the pod and its ledges |
+| Front stop | barbs under the canopy's roof |
+| Saddle | contact adhesive or 3M VHB, 1849 mm² of contact |
+| Camera | its own 2 screws, M2 × 6, through the canopy's cheeks |
+| GPS | snaps into the pod |
+| VTX, capacitor | cable ties to their trays |
+| Receiver | double-sided foam tape in the pod |
+| XT60, receiver antennas | their pocket and bores in the pod, and **hot glue** |
 
-## The idea behind the style
+![Every screw, in orange, through the ghosted skin](exports/renders/fastening.png)
 
-Industrial cyber-mech: armor plate on a walking machine, flat facets instead of curves, and hot orange
-showing where the cooling would be.
+## Service
 
-- **A faceted hull.** The top shell's cross-section is eight-sided: the lower rim meets the belly skirt at
-  99 % of the station's half width, a facet flares out to 103 % a quarter of the way up, the wall runs dead
-  vertical to 62 %, then a chamfer cuts in to the roof. Every station has the same eight sides, so the
-  lofted hull reads as machined plates, not a moulding.
-- **Gill strakes.** Two magma-orange strakes, 5.9 mm deep, 48 mm long and 6.5 mm tall, bolted flush onto
-  the hull's vertical flank either side of the stack, each with four gill notches (2.2 mm wide, 1.2 mm
-  deep) cut across its outer face.
-- **A reactor cowl on the tail.** A lofted block, 31 × 31.2 mm at its base, its walls leaning in slightly,
-  with the GPS pocket in its roof, a 14 mm turret for the SMA raked 35° back, two 4 × 8 mm pylons standing
-  up either side of it, and two rear-standoff mounting lugs integrated into its base.
-- **Low magma-orange collars** round the motors, rising 3 mm above the arm and bolting through twin ears to
-  the skis below.
-- **Faceted hollow skis.** Four thin-walled eight-sided TPU ski pods under the motors, symmetric across the
-  arm so all four corners share one print, with ramped ends and a 24.4 × 14.4 mm footprint that holds the
-  belly 17.5 mm off the ground.
-- **Louvres.** Five vent slots, 2.6 × 7 mm, cut through each vertical flank above the gill strakes.
-- **Colours** (from the render palette): basalt `#3D4047` for the shell, fairings and tail cowl;
-  magma orange `#FA570D` for the gill strakes and the motor collars; near-black `#212126` for the belly
-  skirt; dark grey `#2B2B30` skis, pad and cradles.
+Each job is carried out on the model, step by step on the whole aircraft: the key reaches the screw, nothing still
+holds the part, its way out is clear every 2 mm. The count is a limit in `vulcan check`, not a report.
 
-![The armor on its own, without the electronics](exports/renders/skin.png)
+| Job | Screws | Also | Tools |
+|---|---:|---|---|
+| Battery swapped | 0 | straps, 1 plug | none |
+| USB plugged in | 0 | through either flank | none |
+| Front stop changed for another pack | 0 | battery off | none |
+| Boot swapped | 0 | motor stays on | none |
+| Motor screws re-torqued | 4 | through the boot | 2.0 |
+| Motor swapped | 4 | shroud up, 1 motor plug | 2.0 |
+| **Arm swapped with its motor and boot** | **2** | shroud up, 1 motor plug | 2.0, 2.5 |
+| Arm swapped, motor moved over | 6 | shroud up, 1 motor plug | 2.0, 2.5 |
+| Stack opened | 4 | battery off, lid up | 2.0 |
+| Flight controller and ESC lifted | 8 | 4 loose nuts; the ESC's motor wires and power leads stay soldered | 2.0, 5.5 socket |
+| Capacitor swapped | 4 | 2 solder joints, 1 cable tie | 2.0 |
+| Tail pod off: GPS, receiver, antennas, XT60 | 2 | battery off, 3 more plugs | 2.0 |
+| VTX out | 2 | after the tail pod | 2.0 |
+| Skin off | 4 | after the tail pod; the four shrouds unclipped | 2.0 |
+| Camera tilted | 2 | through the ports in the flanks | 1.5 ball end |
+| Camera out | 6 | skin and shrouds off first | 1.5, 2.0 |
+| Stack tray out | 12 | shrouds, skin, lid and boards off first, 4 loose nuts | 2.0, 5.5 socket |
 
-## The Armor Line
-
-Ten durable 7-inch frames share one standalone engine template: params, geometry, gear, shell, accessories,
-checks, print checks, analysis, export, render and gallery, and since v1.2 `hardware.py` (screws, inserts
-and the joint checks, the same file on every frame) and `fastening.py` (this frame's joints). It is a fork
-of the Shell Line code behind [Swift 7"](../swift/README.md). Vulcan's closest siblings:
-
-- [Badger 7"](../badger/README.md): the same 3 mm floor and TPU landing skis, in rally-raid armor with a
-  bull-bar and a roof cage.
-- [Mirage 7"](../mirage/README.md): flank-mounted side parts (panniers there, gill strakes here), on a
-  wide X.
+Tools in mm: hex keys 1.5 (ball end), 2.0 and 2.5, and a 5.5 mm socket for the four nuts on the flight controller. The
+motor and arm counts hold for front and rear arms. The motor jobs need a plug between motor and ESC, see
+[the hardware it is sized for](#the-hardware-it-is-sized-for); without one add three solder joints.
 
 ## The hardware it is sized for
 
-Every envelope below is modelled and clearance-checked against the skeleton, every printed part and every
-screw.
+These are envelopes, not manufacturers' drawings. **Measure your own parts against them before you print.**
 
 | What | Modelled, mm | Notes |
 |---|---|---|
-| FC | 42 × 40 × 8 | 30.5 mounting (SpeedyBee F405 V4 class, as on [Swift 7"](../swift/README.md)) |
+| FC | 42 × 40 × 8 | 30.5 mounting, **USB socket facing right or left**: set the board's yaw in the firmware |
 | 4-in-1 ESC | 46 × 44.5 × 8.5 | 30.5 mounting, under the FC |
-| ELRS receiver | 18 × 13 × 4 | on top of the FC |
-| VTX | 25 × 41 × 12 | Rush Tank Max Solo class, in a printed tray on the floor of the tail bay |
-| Camera | 22 × 22, lens Ø14 | the largest of 19-22 mm; TPU shims for a 19 mm camera |
-| Capacitor | Ø13 × 27 | lying across the frame in front of the stack, in its own cradle |
-| GPS | 25 × 25 × 8 | M10 class, in the pocket in the tail cowl's roof |
-| VTX antenna | stem 30, head Ø26 × 12 | one lollipop on an SMA raked 35° back |
-| Battery | 45 × 85 × 45 | 6S LiPo or 6S2P 21700 Li-ion, on the deck, one strap |
+| Grommets | ESC and FC together 12.5 high | from the lower nut's face at 18 mm to the FC's upper grommet at 30.5 mm above the floor's underside. **12.5 mm is also the most the bolt takes,** see [the stack bolts](#the-stack-bolts) |
+| Capacitor | Ø13 × 27 | lying across, in front of the stack |
+| Motor plug | 28 × 12 × 5, mated | three-way, one per arm, under the shroud. **No product confirmed** |
+| Wires | Ø2.4 motor, Ø4.5 battery | 18 and 12 AWG silicone, assumed |
+| ELRS receiver | 18 × 13 × 4 | taped inside the pod's right flank |
+| Receiver antennas | Ø3 tubes | through two bores in the pod |
+| GPS | 25 × 25 × 8, corners rounded 0.5 | M10 class |
+| VTX | 25 × 41 × 12 | Rush Tank Max Solo class, a class size and not a drawing |
+| Video antenna | SMA, stem 30, head Ø26 × 12 | one lollipop, raked 35° back. The socket's nut takes a socket wrench up to 12 mm across, before the antenna is on. The antenna's own nut takes an open spanner with a head up to 18 mm across, 60° at a time, its handle down and aft |
+| Camera | 22 wide, lens Ø14 | a 19 mm camera has no shims in this version |
+| XT60 | 16.4 × 8.6 × 16.5 | with a finger's room on both sides of the plug |
 
-**Rush Tank Max Solo:** the envelope is a class size, not a manufacturer drawing. **Test-fit your own VTX
-before you print the tray.**
+Not modelled: the coax to the camera and to the SMA, and the thin leads of GPS, receiver and capacitor.
 
-## The arm study
+### The stack bolts
 
-The arm is a cantilever (Euler-Bernoulli, woven carbon, E 60 GPa, 600 MPa) carrying the motor, the prop and
-everything bolted to the pad. A 7" prop turns at 6 500 to 11 500 rpm from hover to a hard cruise: 110 to
-190 Hz once per revolution. The target is **250 Hz**, a third above the top of that band; only a
-full-throttle punch reaches it, and passes through in a moment.
+They are M3 × 35 because the battery straps run right over them. The FC's upper grommet may end **12.5 mm above the nut
+on the clamp plate** at most, and that is what is drawn. If your boards and grommets are taller, press thinner grommets
+in; do not fit a longer bolt. [Griffin's page](../griffin/README.md#the-stack-bolts) has the whole sum.
 
-What one motor pad carries: a 55 g motor, a 9.5 g prop, its 2 g nut, 6.4 g of the pad's own carbon beyond
-the arm's width, a 4.6 g collar and an 8.6 g ski (both counted solid), and 7.1 g of screws, nuts and
-washers: **93.2 g**. The fairing and its pin, 11.7 g, are spread along the arm.
+### Packs
 
-| Arm | Free arm, g | Tip, g | k up, N/mm | k side, N/mm | F up, N | f1, Hz | f1 bare, Hz | Twist, Hz |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| v1.1 as published: 7 mm, bare 62 g tip | 19.7 | 62.0 | 86.6 | 601.2 | 1213 | 183 | 177 | 265 |
-| v1.1 with what its pad carried | 19.7 | 95.5 | 86.6 | 601.2 | 1213 | 146 | 173 | 235 |
-| + 8 mm thick | 22.6 | 93.2 | 129.3 | 687.1 | 1584 | 181 | 211 | 278 |
-| + ears and a bolt at u = 67 | 17.0 | 93.2 | 180.4 | 752.4 | 1346 | 214 | 250 | 295 |
-| **+ straight taper 28 -> 17 mm (Vulcan)** | **23.3** | **93.2** | **256.6** | **2072.6** | **1845** | **254** | **296** | **361** |
+Any pack up to **45 mm wide**. The pack always sits against the tail pod; the stop in front of it moves.
 
-"f1" uses the tip mass in its row; "f1 bare" is the same arm with a motor, a prop and its nut only (66.5 g).
-From `exports/analysis/studies.txt`.
+| Pack length, up to | Stop | Slots in the roof |
+|---:|---|---|
+| 75.3 mm | `front_stop` with `front_shim` behind it | rear |
+| 85.5 mm | `front_stop` (as in the pictures) | rear |
+| 93.3 mm | `front_stop_long` | rear |
+| 95.5 mm | `front_stop` | front |
+| 103.3 mm | `front_stop_long` | front |
 
-What bought the stiffness, in order: **thickness** (7 to 8 mm: stiffness goes with the cube, mass with the
-first power); **a shorter free length** (the ears carry a third clamp bolt 67 mm out, so the arm bends from
-there and not from the hull: 105 mm free became 86 mm); **a straight taper** from the full 28 mm at the ear
-to 17 mm at the pad, instead of one that narrowed early; and **less on the tip** (a thin-walled faceted ski,
-a low collar, four 8 mm holes in the pad between the motor's slots).
+Checked as solids: 75 × 66 high (430 g), 85 × 45 (300 g) and 103 × 45 (430 g). With them the centre of gravity lies
+3.2 to 7.6 mm behind the middle of the four motors and at most 4.2 mm from the props' plane, inside the limit of
+10 mm; the masses of the electronics in that sum are assumed. All up, that is 1181 to 1319 g. The stop's front slots are
+closed by a 0.4 mm skin. If you fly one of the two longest packs, cut it out with a knife, and with it the equally thin
+skin on the inside of the two camera cheeks, where the stop's barbs go. The pack covers 12.2 % of the GPS' sky above
+10 degrees.
 
-What the model assumes, so you can doubt it properly: it is rigid inboard of the hull line; from there to
-the outer bolt the arm and the two ears bend as one bolted section (at vibration amplitudes the bolts'
-preload keeps the faces from slipping); the mode is Rayleigh's quotient on the static shape. It leaves out
-the plates' own flexibility, joint damping and the prop's gyroscopics. Expect the real number 10 to 15 %
-lower, and tap-test the first build. The twisting mode is an estimate with an assumed shear modulus.
+## The arms
 
-## Design decisions and why
+One arm fits every corner, and it is Griffin's: a spare serves both frames. Its fibres run along it, and floor, core and
+clamp plate are cut with theirs along the arms too.
 
-- **A 3 mm floor under 8 mm arms.** The floor is the skid plate and the base everything else stands on, so
-  it gets 3 mm; the clamp plate and the deck only hold things down, so they stay 2 mm.
-- **Replaceable arms, clamped, not bonded.** Each arm is its own cut part, held by three M3 bolts through
-  floor, arm and clamp plate. The honest limit: the arm's root is wider than the notch in the hull, so the
-  hull comes off first (six screws).
-- **Front and rear arms are different parts.** The clamp plate reaches 40.5 mm forward but only 35.5 mm
-  back, each arm's root is a quarter of it, and only the front roots carry the capacitor cradle's screw
-  holes. The cut list says two front arms and two rear arms; flip one of each over for the left side. A
-  check proves every arm on the quad is one of the two cut files.
-- **The floor is the skid plate.** The belly skirt wraps the bottom plate's edge but leaves its middle open
-  (a 38 × 140 mm window), so ground hits land on 3 mm of carbon, and every screw head under the floor
-  except the four inner arm bolts stays reachable with the belly on.
-- **Nothing printed touches a motor screw.** Each ski's flange has four blind pockets for the heads, and
-  the collar's ears sit across the arm, away from the diagonal slots.
-- **Faceted hollow skis.** At Z = −22.0 mm, the belly clears the ground by 17.5 mm while each thin-walled
-  faceted ski weighs only 8.6 g solid, prints flange-down with zero overhang, and uses one identical print
-  rotated about Z on all four corners.
-- **Vents where the heat is.** A 10 mm slot in the bottom plate under the VTX, four roof vents above the
-  tail bay, and five louvres in each vertical flank above the gill strakes. The gill notches themselves are
-  styling: they do not open into the hull.
+A two-bolt sandwich is soft at the root, so the arm model has a spring there. Its stiffness belongs to one set of
+plates, so Vulcan has a 3D study of its own ([`studies/arm_fea.py`](studies/arm_fea.py)): the right half of the frame, a
+front and a rear arm with half of every plate.
 
-![From below: the belly's window, the hull screws and the four TPU skis](exports/renders/belly.png)
+| Arms | Layers | k up, N/mm | Flex in the root | First mode |
+|---|---|---:|---:|---:|
+| in phase | slip | 150.8 | 59 % | 199 Hz |
+| in phase | bonded | 194.0 | 47 % | 225 Hz |
+| **one diagonal pair against the other** | **slip** | **139.1** | **62 %** | **191 Hz** |
+| one diagonal pair against the other | bonded | 179.8 | 51 % | 217 Hz |
 
-## Check results (latest run)
+"Slip" ties the layers only round their bolts, "bonded" over their whole faces; a real joint lies between the two. The
+lowest of the four is the gate. From `exports/analysis/studies.txt`:
 
-`uv run --frozen vulcan check`, everything passes:
+- **The load** is what is really there: 76.0 g on the pad (motor, prop, nut, boot, screws) and 12.9 g along the arm.
+  With the most the checks allow, 10.5 g besides motor and prop and 13 g along the arm, the lowest mode is 190 Hz.
+- **The hover band**, once per revolution, is 126 to 148 Hz for this frame, with an assumed thrust coefficient of 0.12
+  to 0.15. The lowest mode is 29 % above it.
+- **In a fast cruise the props pass through the arms' modes,** as on any 7" frame of this mass. The flight controller's
+  RPM filter is part of this build, not an option.
+- **Twist** is 266 Hz, on a root fitted to the same study.
+- **Up**, the plates give way where the stack bolts' holes narrow them, at 612 to 666 N, and the outer bolt starts to
+  give at 269 to 323 N (bearing strength 300 MPa, assumed). In a flat landing on all four feet, with nothing but the
+  arms to bend, that is a drop of 74 to 108 mm until the outer bolt starts to give, and 385 to 457 mm until the joint is
+  used up.
+- **Sideways**, the joint takes 2082 to 2438 N. In both, the lower figure is with bolts free to tilt, the higher one
+  with heads that stay square; the lower one is the gate.
+- **Stainless arm bolts are too soft.** Order class 10.9 or better.
 
-- **Skeleton 40/40:** every part is one valid solid; no two skeleton parts overlap; every bolt has its hole
-  with carbon all round it; the props clear each other (38.6 mm between tips) and the skeleton stays 2.5 mm
-  outside every disc; the lollipop is clear of every disc; the ESC, FC, receiver, VTX, the camera's 20-45°
-  sweep, the battery, the capacitor and the GPS all fit, and clear each other; each arm is one of the cut
-  files; the narrowest carbon web is 4.12 mm on the floor, 3.28 mm on the clamp plate, 2.40 mm on the deck
-  and 2.50 mm on both arms (limit 2.0); mass 290.3 g carbon + 7.5 g standoffs (limit 305 g).
-- **Printed parts 12/12**, each **10/10**: one valid solid; does not cut into the carbon; clear of the
-  electronics, the motors and the prop discs; lies on a flat face; fits a 220 mm bed; prints without
-  support within its declared limits; no more than the allowed share of walls under 0.9 mm; goes on along
-  its mounting direction; every copy is the same print; fastened, with a load path to the carbon.
-- **No two printed parts clash.**
-- **Fastening 11/11:** every screw has its hole, walled round, and nothing else in its way; its thread; the
-  right length; a seat; room for its head; a straight path for its driver. Every trapped part is trapped in
-  all six directions (9 captures); the glued pad has its contact face (2696 mm²); all 22 printed pieces
-  have a load path to the carbon; the motor screws and their heads clear every printed part in both
-  patterns (32 positions); the hardware list adds up (15 lines, 105 pieces, 69.9 g).
-- **Aircraft 2/2:** it stands level on its four skis (all at Z = −22.0) with everything else at least
-  10 mm higher (the lowest is the belly skirt, 17.5 mm up); the arms' first bending mode is 254 Hz against
-  a 250 Hz target.
-- Tests: `xvfb-run -a uv run --frozen pytest -q`: **42 passed**. Besides the checks above they prove the
-  checks bite: a good screw is moved 2 mm, made too long, too short, robbed of its counterbore or of its
-  cover, and each time the right check must fail; a fairing without its pin must lift off; a mirrored copy
-  must be caught.
-- Lint: `ruff check` and `ruff format --check`: clean.
+> [!NOTE]
+> **Run this frame's study with [`studies/arm_fea_steady.py`](studies/arm_fea_steady.py).** With layers slipping and the
+> body free to move, the matrix in `arm_fea.py` is nearly singular, and on this frame's mesh its solver returned noise:
+> 91 and 222 Hz, in two runs, for the two sides rolling against each other, and up to 191.2 Hz for the gate. The second
+> file solves the same model on a better conditioned matrix and writes nothing unless every mode satisfies its own
+> equation. It gives 243.8 and 189.8 Hz, and those are the figures used here.
 
-## Parts
+The joint is Griffin's, bolt for bolt. Which others were weighed against it is on
+[Griffin's page](../griffin/README.md#the-joint-and-what-else-it-could-have-been).
+
+## What to order
 
 ### Carbon (`exports/cnc/`)
 
-| Part | Thickness | Qty | Mass (each) |
+| File | Thickness | Qty | Mass each |
 |---|---:|---:|---:|
-| `bottom_plate` | 3.0 mm | 1 | 53.3 g |
-| `clamp_plate` | 2.0 mm | 1 | 25.0 g |
-| `top_deck` | 2.0 mm | 1 | 11.1 g |
-| `arm_front` | 8.0 mm | 2 | 51.3 g |
-| `arm_rear` | 8.0 mm | 2 | 49.2 g |
+| `arm_8mm_x4_weave0` | 8 mm | 4 | 36.1 g |
+| `core_8mm_x1_weave0` | 8 mm | 1 | 14.7 g |
+| `floor_2mm_x1_weave0` | 2 mm | 1 | 41.8 g |
+| `clamp_4mm_x1_weave0` | 4 mm | 1 | 52.3 g |
+| `deck_2mm_x1_weave0` | 2 mm | 1 | 9.8 g |
 
-Total 290.4 g. Flip one of each arm pair over for the left side.
+Three stocks: 2, 4 and 8 mm.
 
-### Printed (`exports/print/`)
+> [!IMPORTANT]
+> **Do not let the cutter rotate the parts.** The drawings are already turned: the sheet's 0/90 fibres must run along
+> X and Y of the file. That is what `weave0` in the name means. Turned by 45 degrees for a tighter nest, the arms and
+> plates lose the stiffness that this page promises.
 
-| Part | What it is | Material | Qty | Mass (each, solid) |
-|---|---|---|---:|---:|
-| `fuselage_top` | Top shell | PETG/ASA, basalt | 1 | 38.5 g |
-| `belly_tub` | Belly tub | PETG/ASA, near-black | 1 | 17.4 g |
-| `tail_unit` | Antenna tail unit (GPS and SMA) | PETG/ASA, basalt | 1 | 12.3 g |
-| `arm_fairing` | Arm fairing | PETG/ASA, basalt | 4 | 9.8 g |
-| `motor_pod` | Motor bumper collar | TPU 95A, orange | 4 | 4.6 g |
-| `landing_leg` | Landing ski | TPU 95A, dark grey | 4 | 8.6 g |
-| `side_accent` | Side strake with cooling gills | PETG/ASA, orange | 2 | 2.0 g |
-| `camera_cradle` | Camera cradle | PETG/ASA | 1 | 2.2 g |
-| `camera_shim` | Shim for a 19 mm camera | TPU 95A | 2 | 0.3 g |
-| `vtx_tray` | VTX tray | PETG/ASA | 1 | 5.7 g |
-| `cap_cradle` | Capacitor cradle | PETG/ASA | 1 | 1.0 g |
-| `battery_pad` | Battery pad | TPU 95A | 1 | 10.2 g |
+![Cut sheet: every carbon part](exports/renders/cut_sheet.png)
 
-Solid, the printed parts weigh ≤ 183.9 g: PETG/ASA ≤ 120.3 g and TPU ≤ 63.6 g (including the two camera
-shims, which are not in the assembly). At a real 20-40 % infill they will be lighter.
+### Hardware (from `exports/manifest.json`)
 
-### Print limits, declared honestly
+| Item | Qty | Mass, g | Where |
+|---|---:|---:|---|
+| M4 × 20 button head screw, black, **class 10.9** | 4 | 8.8 | outer arm bolts |
+| M4 nyloc nut, black | 4 | 4.7 | on them |
+| M3 × 35 button head screw, black | 4 | 7.4 | stack bolts |
+| M3 nyloc nut, black | 8 | 4.8 | two on each stack bolt |
+| M3 × 20 button head screw, black, nylon patch, **class 10.9** | 4 | 4.6 | inner arm bolts, into the posts |
+| M3 × 12 button head screw, black, nylon patch | 16 | 12.7 | motors |
+| M3 × 8 button head screw, black, nylon patch | 8 | 4.9 | deck 4, tail pod 2, canopy nose 2 |
+| M3 heat-set insert, 5.7 mm long, for a 4 mm bore | 4 | 1.5 | tail pod 2, canopy nose 2 |
+| M3 × 25 hex post, female-female, 5.5 mm flats, aluminium | 4 | 5.7 | between clamp plate and deck |
+| Cable tie, 2.5 mm wide | 3 | - | capacitor 1, VTX 2 |
+| Battery strap, 20 mm wide | 2 | - | through the deck |
 
-Each printed part declares how much it may bridge and overhang; the check allows +5 mm² over the number in
-the table. "Measured" is what the latest run found, in the print orientation.
+Also: contact adhesive or 3M VHB for the saddle, double-sided foam tape, hot glue. The 459.5 g do not include the
+ties, straps, tape and glue, the camera's own screws, or the shim and the second front stop. Black means black oxide
+or black zinc. For the arm bolts the class matters and not the colour: 10.9 or better, never stainless. For the other
+screws plain steel does the same work.
 
-| Part | Bridges: limit / measured, mm² | Overhang: limit / measured, mm² | Thin walls: limit / measured | On the bed | Goes on |
-|---|---:|---:|---:|---|---|
-| `fuselage_top` | 2800 / 2056 | 600 / 333 | 9 % / 1.0 % | underside down | from above |
-| `belly_tub` | 1500 / 126 | 180 / 0 | 9 % / 3.8 % | underside down | from below |
-| `tail_unit` | 350 / 2 | 220 / 10 | 8 % / 1.1 % | underside down | from above |
-| `arm_fairing` | 40 / 6 | 60 / 13 | 8 % / 0.3 % | top down | from above |
-| `motor_pod` | 260 / 141 | 60 / 0 | 6 % / 0.0 % | underside down | from above |
-| `landing_leg` | 180 / 147 | 240 / 0 | 6 % / 0.5 % | top down | from below |
-| `side_accent` | 80 / 5 | 80 / 0 | 6 % / 0.9 % | inner side down | from above |
-| `camera_cradle` | 15 / 7 | 15 / 6 | 6 % / 0.3 % | underside down | from above |
-| `camera_shim` | 0 / 0 | 0 / 0 | 6 % / 0.3 % | outer side down | from above |
-| `vtx_tray` | 25 / 0 | 15 / 0 | 6 % / 3.3 % | underside down | from above |
-| `cap_cradle` | 60 / 37 | 60 / 0 | 6 % / 2.0 % | underside down | from above |
-| `battery_pad` | 0 / 0 | 0 / 0 | 6 % / 0.0 % | top down | from above |
+### Prints (`exports/print/`)
 
-The top shell is still the one to watch: its roof is a 2056 mm² bridge. Every other part prints cleanly
-with small or zero bridges; the arm fairing now prints roof down (6 mm² bridge, down from 1075 mm² in
-v1.1), and the faceted landing ski prints flange down with zero overhang.
+The files lie the right way up. **No supports anywhere.** Two materials: PETG or ASA, and TPU 95A.
 
-![Exploded: the carbon sandwich and the armor lifted apart](exports/renders/frame_exploded.png)
+| Part | Material | Qty | Mass each, solid | On the bed | Longest bridge (limit) |
+|---|---|---:|---:|---|---:|
+| `canopy` | PETG/ASA | 1 | 39.2 g | roof down | 11.5 mm (12) |
+| `tail_pod` | PETG/ASA | 1 | 25.7 g | roof down | 8.7 mm (12) |
+| `shroud` | PETG/ASA | 4 | 8.0 g | standing on its root end | 4.3 mm (12) |
+| `tray` | PETG/ASA | 1 | 3.3 g | flat | none (12) |
+| `boot` | TPU 95A | 4 | 6.4 g | foot down | 7.7 mm (8) |
+| `saddle` | TPU 95A | 1 | 9.4 g | flat | none (8) |
+| `vtx_tray` | TPU 95A | 1 | 2.8 g | flat | 3.4 mm (8) |
+| `front_stop` | TPU 95A | 1 | 3.5 g | standing on one end, **with a brim** | none (8) |
+| `front_stop_long` | TPU 95A | 1, spare | 3.5 g | standing on one end, **with a brim** | none (8) |
+| `front_shim` | TPU 95A | 1, spare | 4.1 g | standing on one end | none (8) |
 
-## Assembly
-
-1. **Inserts first.** Press the ten M3 heat-set inserts: six into the top shell's lugs from the split, one
-   into each arm fairing's boss from outside.
-2. **On the bottom plate:** the VTX tray (4× M2 × 6 from below) and the camera cradle (2× M2 × 6 from
-   below). The two rear standoffs stand on the floor (M3 × 6 from below).
-3. **The sandwich:** the four arms on the floor, front arms forward, the clamp plate on top. Twelve M3
-   bolts from below: four M3 × 16 through the stack corners into the stack standoffs, eight M3 × 20 with
-   nyloc nuts on top, 36 mm and 67 mm out along each arm.
-4. **The capacitor cradle** on the clamp plate, 4× M2 × 16 from below through all three layers. The
-   capacitor in, one zip tie through the tunnel.
-5. **The stack** on its standoffs, the receiver on top, the VTX into its tray. **Motors** on the pads,
-   4× M3 × 12 each from below; their wires along the arms.
-6. **The fairings** over the arms and the wires, then the M3 × 30 pin under each arm. **The collars** over
-   the pads.
-7. **The deck** on its six standoffs: 4× M3 × 6 into the stack standoffs.
-8. **The gill strakes** onto the top shell's flanks from inside on the bench (4× M2 × 6 pan head), then
-   lower the top shell over the frame, feeding the motor wires through its four ports. **The tail cowl**
-   behind the battery with the GPS in its pocket and the SMA through the raked bore: 2× M3 × 10 through its
-   lugs and the deck into the rear standoffs.
-9. **The belly** from below, six M3 × 10 up through its counterbored lugs.
-10. **The camera** through the nose window into its cradle (a 19 mm camera gets the two shims), its two
-    M2 × 6 pivot screws through the ports in the flanks.
-11. **The skis** under the motors: 2× M3 × 14 with washers down through each collar's ears into the nyloc
-    nuts in the ski's pockets. Snug, not tight: both ears are TPU.
-12. The battery pad on the deck (glued), the strap, the battery.
-
-> [!WARNING]
-> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo and Li-ion
-> packs in a fire-safe bag, never leave them charging unattended, and retire puffy ones. The VTX sits inside
-> the hull and the gills are only styling: do not run it at full power on the ground. Check your local
-> rules before you fly.
+![Every printed part](exports/renders/accessories.png)
 
 ## Printing and cutting notes
 
-- **Carbon:** cut the plates and arms from `exports/cnc/*.dxf` (the STEP and STL files are the same faces,
-  extruded). Two front arms and two rear arms, all 8 mm; flip one of each pair over for the left side. The
-  narrowest web anywhere is 2.40 mm (on the deck).
-- **Print files** in `exports/print/` are already in their print orientation: STL, 3MF and STEP per part.
-  Everything fits a 220 mm bed. No supports anywhere: every bridge and overhang is in the table above,
-  computed from the geometry, not proven on a printer.
-- **Inserts:** M3, 4 mm long, 4.6 mm knurl, into 4.0 mm bores. Check yours against a test print first.
-- **Clearances:** the armor keeps 0.35 mm off the carbon, except where it is meant to sit on it (the hull
-  on the ears, the fairings on the arms); shell walls are 1.8 mm thick.
-- **Materials:** PETG or ASA for the shells, fairings, gill strakes, tail cowl and cradles; TPU 95A for the
-  motor collars, skis, battery pad and camera shims.
+- **Print one shroud, one boot and one front stop first.** They are the parts whose fit nobody has felt yet. Clip the
+  shroud on an arm, pull it off again, swing the boot on and off, then print the rest.
+- **The canopy** is the largest print: 118 × 141 × 43 mm. Its sill under the camera is the longest bridge, 0.5 mm
+  under the limit. The boot's shelf is 0.3 mm under its own.
+- **Both front stops stand on 65 and 62 mm² of first layer.** Use a brim and print slowly.
+- **Clearances** are drawn in: 0.35 mm between the skins and the carbon, 0.1 mm where a print locates on carbon or
+  steel. If your printer runs tight, tune the flow before you scale a part.
+- **Inserts** go in from below, flush with their bosses: those faces touch the floor plate, and a proud insert lifts
+  the skin.
+- **Deburr the carbon** and break the edges of the deck's strap slots. Carbon dust is harmful and conductive: cut and
+  sand it wet, with a mask.
+
+## Assembly
+
+![From below: the bare carbon floor and the four boots](exports/renders/belly.png)
+
+**On the bench**
+
+1. **Inserts:** press four M3 × 5.7 inserts from below, two into the canopy's nose bosses and two into the tail pod's.
+2. **Lid:** glue the saddle to the deck, all eight fastener holes in line, and thread both straps down through the
+   deck's slots and across underneath.
+3. **Tray:** lay the capacitor in its cradle and tie it down, the tie under the cradle's web. It is easier now than
+   with the stack in.
+4. **ESC:** solder the capacitor, the two XT60 leads (long enough to set the tail pod down beside the frame) and one
+   half of a three-way plug on each motor output. The plug lies on the arm from 94 to 122 mm out from the stack's
+   centre: cut the wires for that. Solder the other halves to the motors.
+5. **Canopy:** hang the camera between the cheeks on its own two M2 × 6 screws, set the tilt, and clip the front stop
+   into the rear slots of the roof.
+6. **Tail pod:** GPS up from below until it snaps. Receiver on foam tape on the right flank. The SMA socket through
+   the raked wall between the pylons, its nut outside. The two receiver antennas through their bores, each with a
+   drop of hot glue inside.
+7. **VTX:** into its tray with two cable ties.
+
+**The skeleton**
+
+8. Lay the core and the four arms on the floor plate, the clamp plate on top. The four arms are the same part.
+9. Push the four M3 × 35 bolts up through floor, core and clamp plate. Set the tray on the clamp plate, capacitor to
+   the nose, drop four M3 nylocs into its rings and hold the tray down while you tighten from below.
+10. Stand the four hex posts in the tray's sockets and tighten an M3 × 20 into each from below.
+11. **Motors:** four M3 × 12 each from below. Four millimetres go in: check your motor's thread depth. Then hook each
+    boot over the arm's toe tab and press its heel up over the arm.
+
+**The aircraft**
+
+12. **ESC and FC** on the stack bolts with their grommets, the USB socket facing a flank, and four M3 nylocs on top.
+    At least half a millimetre of thread must show above each nut: see [the stack bolts](#the-stack-bolts).
+13. **VTX:** slide its tray in from behind, under the clamp plate, and connect it.
+14. **Canopy:** plug the camera in, lower the canopy over the stack, the motor wires under its four roots, and fix its
+    nose with two M3 × 8 from below.
+15. **Arms:** close the motor plugs and lay them flat on the arms. Set an M4 nyloc on the clamp plate over each outer
+    hole, turn it until the shroud's pocket goes over it, press the shroud straight down over the canopy's tongue until
+    its lips snap, and run the M4 × 20 in from below. The pocket keeps the nut from turning. Until then each arm hangs
+    on one bolt: handle the frame with care.
+16. **Tail pod:** feed the XT60 leads up through the pod's pocket, solder the socket to them above the roof, seat it
+    and glue it against the pull of the plug. Connect GPS, receiver and video antenna. Lower the pod 8 mm behind its
+    place, push it forward until the lip is under the floor and the cheeks are over the canopy's edge, and fix it with
+    two M3 × 8 from below.
+17. **Lid:** down through the canopy's roof, four M3 × 8 into the posts.
+18. Check that nothing rattles, that the arms are tight, and that every motor turns the right way. **Props last.**
+
+This order follows from the jobs that the model carries out, run backwards. The soldering, the plugs and the cables
+are not in the model.
+
+There are no torque figures here because none has been tested. Stop if a nut starts to turn in its printed pocket. Use
+no liquid thread locker near the prints, it attacks PETG and ASA; that is what the patch screws and nylocs are for.
+Check every screw again after the first flights.
+
+> [!WARNING]
+> Props off on the bench, always. Seven-inch props on 6S do not forgive. Charge and store LiPo and Li-ion packs in a
+> fire-safe bag, never leave them charging unattended, and retire puffy ones. The VTX sits inside the tail pod: do not
+> run it at full power on the ground. Check your local rules for long-range and beyond-line-of-sight flying before you
+> go looking for the horizon.
+
+## What is not proven
+
+Nobody has built this version. The checks prove that the parts fit together as drawn and come apart again. They do not
+prove these:
+
+- **The arms' modes.** 191 Hz rests on assumed laminate constants and leaves out bolt preload, friction and damping.
+  Tap-test the first arm in the finished frame.
+- **One motion stays under the 175 Hz limit in the worst case.** If the body could not turn at all, as on a bench vice,
+  the two nose arms against the two tail arms would swing at **166 Hz** (layers slipping, the most mass the checks
+  allow). A body in the air turns with them: with its inertia added up from the parts, that motion lies at 228 Hz. The
+  gate uses the free aircraft; 166 Hz is the lower bound, 12 % above the hover band.
+- **The upward load.** 612 N is 12 N over its limit, by hand, with an assumed bearing strength, and a landing on one
+  foot loads one arm with what the drop figures share among four.
+- **The side load.** 2082 N is 82 N over its limit, by hand, with an assumed bearing strength. Pull one arm.
+- **The pylons.** Two hollow printed beams beside the antenna, there to take a knock on the tail before its nut does. No
+  crash test says whether they do, or what is left of them. The boots and the antenna's head reach further back.
+- **A crash.** There is no drop test and no figure for the boot's force or stroke.
+- **The clips.** Pulling a shroud off takes about 41 N by a hand formula, with friction assumed. Not tested: fifty
+  cycles, frost, summer heat. The force on the front stop's barbs and on the boot's hooks is not known either.
+- **Plastic pockets that hold nuts and posts from turning:** tray and shroud have no torque test.
+- **The camera's hold.** It hangs in the canopy, which hangs on two inserts at the nose. No pull-out or vibration test.
+- **TPU over time:** the VTX tray's ears and the saddle's edge are pressed all the time and may take a set.
+- **Glue and tape:** the XT60, both receiver antennas, the receiver and the saddle hang on them. The glue only has to
+  take the pull of a plug or the weight of an antenna, but nobody has measured it in summer heat.
+- **Bridges and first layers** are measured on the model, not on a printer. The canopy's sill and the boot's shelf
+  are close to their limits.
+- **The electronics' fit.** Envelopes, not drawings: motor plug, grommet heights, solder pads, antenna tubes, VTX.
+- **Heat.** There is no thermal analysis of the VTX in the pod or of the ESC under the lid.
+- **Radio:** receiver range with the antennas beside the pack, and the GPS above the VTX. The two receiver antennas
+  stand 50 degrees apart, right at the roof's edge: further in the GPS or a finger at the plug is in their way.
+- **Mass.** 0.5 g is left under the limit, from volumes and calculated screw masses. Weigh your parts. Prints with
+  infill instead of solid walls will be lighter, and weaker.
+
+## The checks
+
+`vulcan check` runs four groups, 144 checks in all: the carbon skeleton (25), the arms with shroud, boot, bolts and
+stiffness (41), the whole aircraft with every joint, job, view, balance and print (75), and the lists you order from
+(3). They are Griffin's checks, with its limits. They take about 5 minutes. The tests run all of them again and then
+break the frame on purpose. Each time the right check must fail.
+
+The closest calls of the latest run: frame mass 459.5 of 460 g, skeleton 268.6 of 270 g, upward load 612 of 600 N, side
+load 2082 of 2000 N, lowest arm mode 191 of 175 Hz (190 with the most mass the checks allow), the deck's web 2.00 of
+2.0 mm between its strap slots, the boot's bridge 7.7 of 8 mm, the canopy's 11.5 of 12 mm, 5.9 of 6 % thin wall on
+`front_stop_long`.
+
+What each check replaced since v1.2 is on [Griffin's page](../griffin/README.md#checks-that-v20-replaced).
+
+## The Armor Line
+
+Ten durable 7-inch frames. Vulcan is one of those on v2.0. [Griffin 7"](../griffin/README.md) holds the master of
+everything they share. Four modules draw this frame and no other: `params.py`, `layout.py` (with the root springs of its
+own arm study), `body.py` (the canopy) and `tail.py` (the tail pod). The other modules in `src/vulcan/` are Griffin's,
+byte for byte, and `tests/test_shared.py` fails in both frames when they are not.
 
 ## Rebuild it
 
@@ -430,51 +448,37 @@ Everything is generated from the Python in `src/vulcan/`. From this directory:
 
 ```sh
 uv sync --frozen
-uv run --frozen vulcan check         # skeleton, printed parts, fastening, aircraft: about 45 s
-uv run --frozen vulcan analyse       # the arm study
-FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen vulcan export   # cut, print, assembly files
-xvfb-run -a uv run --frozen vulcan render                                          # renders + GALLERY.md
-xvfb-run -a uv run --frozen pytest -q
+uv run --frozen vulcan check          # all 144 checks: about 5 min
+uv run --frozen vulcan service        # only the jobs and the camera's view
+uv run --frozen vulcan analyse        # the arm study's tables
+FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen vulcan export
+xvfb-run -a uv run --frozen vulcan render                                          # pictures and GALLERY.md
+xvfb-run -a uv run --frozen pytest -q                                             # about 13 min
 ```
 
-`vulcan all` runs check, analyse, export and render in one process. Without `FREECAD_APPRUN` the export
-still writes everything except the `.FCStd` document.
+`vulcan all` runs them all but the tests. Without `FREECAD_APPRUN` the export still writes everything except the
+`.FCStd` document. The studies in `studies/` need a mesher and a solver that are not among the frame's dependencies; the
+command is at the top of each file.
 
 ## Exports
 
 ```
 exports/
-  cnc/          bottom_plate_3mm_x1, clamp_plate_2mm_x1, top_deck_2mm_x1,
-                arm_front_8mm_x2, arm_rear_8mm_x2: DXF + STEP + STL each
-  print/        stl/, 3mf/, step/: all 12 printed parts, in their print orientation
-  assembly/     vulcan_frame.step/.stl, vulcan_complete.step/.stl (armor and screws), Vulcan-7inch.FCStd
+  cnc/          arm, core, floor, clamp, deck: DXF (turned to the sheet's fibres), STEP and STL each
+  print/        stl/, 3mf/, step/: the 10 printed parts, the way they lie on the bed
+  assembly/     vulcan_frame (carbon and posts), vulcan_complete (with prints and screws): STEP and STL;
+                Vulcan-7inch.FCStd: 124 objects in four groups, frame, accessories, hardware and gear
   analysis/     studies.json, studies.txt (the arm study)
   renders/      hero and detail shots, fastening.png, cut_sheet.png, accessories.png, parts/
   GALLERY.md    every render with a caption
-  manifest.json the numbers: motors, heights, arm, carbon and printed parts with mass, size, print face,
-                hardware and load path; the hardware list; every screw, trapped part and glued face
+  manifest.json the numbers: motors, heights, weave, arm modes, masses, balance, every job, the hardware list,
+                and every screw, trapped part and glued face
 ```
 
-The FreeCAD document has 125 objects in four groups: frame, accessories, hardware and gear. See
-[the gallery](exports/GALLERY.md) for every picture.
-
-## Open questions
-
-- **The 30.5 stack is drawn on 5 mm standoffs** that pass through the boards' corners. A real stack hangs
-  on M3 bolts with spacers or grommets; treat the standoffs' positions as right and their diameter inside
-  the stack as a simplification.
-- **The arm study is a beam model**, not a measurement. Tap-test the first build; if the mode sits lower
-  than about 215 Hz, the place to look is the clamp (three bolts, torque, flatness), not the arm.
-- **Screws under TPU heads** (the collar-to-ski bolts) keep their place by nyloc nuts and washers, not by
-  preload. Check them after the first flights.
-- **Heat-set inserts in a 1.8 mm shell's lugs** carry the hull's clamp load. Six of them share it; there is
-  no pull-out test behind the number.
-- **Rush Tank Max Solo:** a class envelope, not a drawing. Test-fit it.
-- **VTX heat** inside the hull: there is no thermal analysis. Do not run full power on the ground.
-- **Bridges** are computed from the geometry, not yet proven on a printer.
+See [the gallery](exports/GALLERY.md) for every picture.
 
 ## Licence
 
-Code (`src/`, `tests/`) is GPL-3.0-or-later ([LICENSE](../../LICENSE)). The design files and exports
+Code (`src/`, `tests/`, `studies/`) is GPL-3.0-or-later ([LICENSE](../../LICENSE)). The design files and exports
 (DXF, STEP, STL, 3MF, FCStd, renders) are CERN-OHL-S-2.0 ([LICENSE-HARDWARE](../../LICENSE-HARDWARE)).
 Part of [frameworx](../../README.md): code in, carbon out.

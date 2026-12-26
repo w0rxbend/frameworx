@@ -8,9 +8,17 @@
 
 ![From behind](renders/complete_rear.png)
 
-### The nose and the camera window
+### Straight from the front
 
-![The nose and the camera window](renders/nose.png)
+![Straight from the front](renders/complete_front.png)
+
+### Straight from behind
+
+![Straight from behind](renders/complete_back.png)
+
+### The nose and the camera's window
+
+![The nose and the camera's window](renders/nose.png)
 
 ### From above
 
@@ -24,29 +32,29 @@
 
 ![Low angle](renders/low.png)
 
-### From below: the belly tub and the four landing skis
+### From below: the bare floor plate and the four boots it stands on
 
-![From below: the belly tub and the four landing skis](renders/belly.png)
+![From below: the bare floor plate and the four boots it stands on](renders/belly.png)
 
-### Without the electronics: the armor on its own
+### Without the electronics: the frame on its own
 
-![Without the electronics: the armor on its own](renders/skin.png)
+![Without the electronics: the frame on its own](renders/skin.png)
 
-### Through the armor: the carbon skeleton inside
+### Through the skin: the carbon skeleton inside
 
-![Through the armor: the carbon skeleton inside](renders/xray.png)
+![Through the skin: the carbon skeleton inside](renders/xray.png)
 
-### Every screw, in magma orange, through the ghosted armor
+### Every screw, in the accent colour, through the ghosted skin
 
-![Every screw, in magma orange, through the ghosted armor](renders/fastening.png)
+![Every screw, in the accent colour, through the ghosted skin](renders/fastening.png)
 
-### The same from below: the hull screws, the cradle screws, the motor screws
+### The same from below: the bare floor, and the screws that come up through it
 
-![The same from below: the hull screws, the cradle screws, the motor screws](renders/fastening_under.png)
+![The same from below: the bare floor, and the screws that come up through it](renders/fastening_under.png)
 
-### The tail: GPS, SMA antenna and the VTX bay
+### The tail pod: the XT60, the receiver's antennas and the raked video antenna
 
-![The tail: GPS, SMA antenna and the VTX bay](renders/tail.png)
+![The tail pod: the XT60, the receiver's antennas and the raked video antenna](renders/tail.png)
 
 ### The carbon skeleton
 
@@ -56,9 +64,9 @@
 
 ![The skeleton from above](renders/frame_top.png)
 
-### Exploded: carbon sandwich and armor lifted apart
+### Exploded: the carbon and the prints lifted apart
 
-![Exploded: carbon sandwich and armor lifted apart](renders/frame_exploded.png)
+![Exploded: the carbon and the prints lifted apart](renders/frame_exploded.png)
 
 ### Carbon cut sheet
 
@@ -70,50 +78,42 @@
 
 ## Every printed part, on the bed
 
-### Top shell (`fuselage_top`, PETG/ASA, x1)
+### Arm shroud (`shroud`, PETG/ASA, x4)
 
-![Top shell (`fuselage_top`, PETG/ASA, x1)](renders/parts/fuselage_top.png)
+![Arm shroud (`shroud`, PETG/ASA, x4)](renders/parts/shroud.png)
 
-### Belly tub (`belly_tub`, PETG/ASA, x1)
+### Motor boot (`boot`, TPU 95A, x4)
 
-![Belly tub (`belly_tub`, PETG/ASA, x1)](renders/parts/belly_tub.png)
+![Motor boot (`boot`, TPU 95A, x4)](renders/parts/boot.png)
 
-### Antenna tail unit (GPS and SMA) (`tail_unit`, PETG/ASA, x1)
+### Canopy (`canopy`, PETG/ASA, x1)
 
-![Antenna tail unit (GPS and SMA) (`tail_unit`, PETG/ASA, x1)](renders/parts/tail_unit.png)
+![Canopy (`canopy`, PETG/ASA, x1)](renders/parts/canopy.png)
 
-### Arm fairing (`arm_fairing`, PETG/ASA, x4)
+### Tail pod (`tail_pod`, PETG/ASA, x1)
 
-![Arm fairing (`arm_fairing`, PETG/ASA, x4)](renders/parts/arm_fairing.png)
+![Tail pod (`tail_pod`, PETG/ASA, x1)](renders/parts/tail_pod.png)
 
-### Motor bumper collar (`motor_pod`, TPU 95A, x4)
+### Stack tray (`tray`, PETG/ASA, x1)
 
-![Motor bumper collar (`motor_pod`, TPU 95A, x4)](renders/parts/motor_pod.png)
+![Stack tray (`tray`, PETG/ASA, x1)](renders/parts/tray.png)
 
-### Landing ski (`landing_leg`, TPU 95A, x4)
+### VTX tray (`vtx_tray`, TPU 95A, x1)
 
-![Landing ski (`landing_leg`, TPU 95A, x4)](renders/parts/landing_leg.png)
+![VTX tray (`vtx_tray`, TPU 95A, x1)](renders/parts/vtx_tray.png)
 
-### Side strake with cooling gills (`side_accent`, PETG/ASA, x2)
+### Battery saddle (`saddle`, TPU 95A, x1)
 
-![Side strake with cooling gills (`side_accent`, PETG/ASA, x2)](renders/parts/side_accent.png)
+![Battery saddle (`saddle`, TPU 95A, x1)](renders/parts/saddle.png)
 
-### Camera cradle (`camera_cradle`, PETG/ASA, x1)
+### Front stop (`front_stop`, TPU 95A, x1)
 
-![Camera cradle (`camera_cradle`, PETG/ASA, x1)](renders/parts/camera_cradle.png)
+![Front stop (`front_stop`, TPU 95A, x1)](renders/parts/front_stop.png)
 
-### Shim for a 19 mm camera (`camera_shim`, TPU 95A, x2)
+### Front stop, long pack (`front_stop_long`, TPU 95A, x1)
 
-![Shim for a 19 mm camera (`camera_shim`, TPU 95A, x2)](renders/parts/camera_shim.png)
+![Front stop, long pack (`front_stop_long`, TPU 95A, x1)](renders/parts/front_stop_long.png)
 
-### VTX tray (`vtx_tray`, PETG/ASA, x1)
+### Pack shim (`front_shim`, TPU 95A, x1)
 
-![VTX tray (`vtx_tray`, PETG/ASA, x1)](renders/parts/vtx_tray.png)
-
-### Capacitor cradle (`cap_cradle`, PETG/ASA, x1)
-
-![Capacitor cradle (`cap_cradle`, PETG/ASA, x1)](renders/parts/cap_cradle.png)
-
-### Battery pad (`battery_pad`, TPU 95A, x1)
-
-![Battery pad (`battery_pad`, TPU 95A, x1)](renders/parts/battery_pad.png)
+![Pack shim (`front_shim`, TPU 95A, x1)](renders/parts/front_shim.png)

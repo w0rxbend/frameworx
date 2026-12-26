@@ -1,98 +1,73 @@
 {
- "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, arm and ears as one section out to the outer clamp bolt, the arm alone from there to the motor; first mode by Rayleigh's quotient on the static shape",
- "E_MPa": 60000.0,
- "strength_MPa": 600.0,
- "target_Hz": 250.0,
- "prop_band_Hz": [
-  110.0,
-  190.0
- ],
- "tip_mass_g": {
-  "motor": 55.0,
-  "prop": 9.5,
-  "prop nut": 2.0,
-  "pad beyond the arm's width (carbon)": 6.4,
-  "collar (TPU, solid)": 4.6,
-  "ski (TPU, solid)": 8.6,
-  "screws, nuts, washers": 7.1
+ "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
+ "tip_g": 76.0,
+ "line_g": 12.9,
+ "modes_hz": {
+  "in_phase/slip": 198.6,
+  "in_phase/bonded": 225.0,
+  "opposed/slip": 190.8,
+  "opposed/bonded": 216.7
  },
- "tip_mass_total_g": 93.2,
- "fairing_and_pin_g": 11.7,
- "arms": [
-  {
-   "name": "v1.1 as published: 7 mm, bare 62 g tip",
-   "mass": 19.74306569132767,
-   "tip_mass": 62.0,
-   "k_vertical": 86.6063157916117,
-   "k_side": 601.243897578673,
-   "f_vertical": 1213.126438099615,
-   "f_side": 4505.898198655712,
-   "freq": 182.58357623846214,
-   "freq_bare": 176.64375585397198,
-   "torsion": 264.5944064777413
-  },
-  {
-   "name": "v1.1 with what its pad carried",
-   "mass": 19.74306569132767,
-   "tip_mass": 95.5,
-   "k_vertical": 86.6063157916117,
-   "k_side": 601.243897578673,
-   "f_vertical": 1213.126438099615,
-   "f_side": 4505.898198655712,
-   "freq": 146.49792463221542,
-   "freq_bare": 173.0957199373755,
-   "torsion": 235.48169067109876
-  },
-  {
-   "name": "  + 8 mm thick",
-   "mass": 22.56350364723162,
-   "tip_mass": 93.2,
-   "k_vertical": 129.27823231867404,
-   "k_side": 687.1358829470548,
-   "f_vertical": 1584.4916742525581,
-   "f_side": 5149.597941320814,
-   "freq": 180.8254498677851,
-   "freq_bare": 211.1494378682576,
-   "torsion": 278.2896138569976
-  },
-  {
-   "name": "  + ears and a bolt at u = 67",
-   "mass": 16.99029334645863,
-   "tip_mass": 93.2,
-   "k_vertical": 180.40783242645293,
-   "k_side": 752.3700692932692,
-   "f_vertical": 1346.383509762028,
-   "f_side": 3045.2522436394033,
-   "freq": 213.89974233176048,
-   "freq_bare": 249.8929171055211,
-   "torsion": 295.4844184303743
-  },
-  {
-   "name": "  + straight taper 28 -> 17 mm (Vulcan)",
-   "mass": 23.314712413385738,
-   "tip_mass": 93.2,
-   "k_vertical": 256.6365181397456,
-   "k_side": 2072.5503565758254,
-   "f_vertical": 1845.3382748016086,
-   "f_side": 5720.5486518849875,
-   "freq": 254.11285770275444,
-   "freq_bare": 296.44757101171297,
-   "torsion": 361.21571504805024
-  }
+ "twist_hz": 266.1,
+ "hover_hz": [
+  125.5,
+  148.1
  ],
- "chosen_arm": {
-  "name": "  + straight taper 28 -> 17 mm (Vulcan)",
-  "mass": 23.314712413385738,
-  "tip_mass": 93.2,
-  "k_vertical": 256.6365181397456,
-  "k_side": 2072.5503565758254,
-  "f_vertical": 1845.3382748016086,
-  "f_side": 5720.5486518849875,
-  "freq": 254.11285770275444,
-  "freq_bare": 296.44757101171297,
-  "torsion": 361.21571504805024
+ "hover_frame_g": 459.5009736269054,
+ "k_up_n_mm": {
+  "in_phase/slip": 150.8,
+  "in_phase/bonded": 194.0,
+  "opposed/slip": 139.1,
+  "opposed/bonded": 179.8
  },
- "target_reached": true,
- "verdict": "254 Hz with the 93.2 g the pad carries (296 Hz with a motor and a prop only), twisting 361 Hz; target 250 Hz, prop band 110-190 Hz",
- "min_tip_gap_mm": 38.6
+ "k_up_rigid_root_n_mm": 367.4,
+ "root_nm_rad": {
+  "in_phase/slip": 2820.0,
+  "in_phase/bonded": 4531.0,
+  "opposed/slip": 2467.0,
+  "opposed/bonded": 3883.0
+ },
+ "arm_bolts_class": "10.9",
+ "f_up_joint": {
+  "300 MPa": [
+   612,
+   666
+  ],
+  "400 MPa": [
+   682,
+   773
+  ]
+ },
+ "f_up_outer_bolt_gives": {
+  "300 MPa": [
+   269,
+   323
+  ],
+  "400 MPa": [
+   358,
+   431
+  ]
+ },
+ "f_up_bare_arm_n": 1993,
+ "landing_mm": {
+  "outer bolt gives": [
+   74,
+   108
+  ],
+  "joint used up": [
+   385,
+   457
+  ]
+ },
+ "f_side_joint": {
+  "300 MPa": [
+   2082,
+   2438
+  ],
+  "400 MPa": [
+   2553,
+   2987
+  ]
+ },
+ "tip_gap_mm": 38.6
 }

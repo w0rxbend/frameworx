@@ -1,23 +1,24 @@
-"""Off-screen VTK renderer for Vulcan 7" (Industrial Cyber-Mech)."""
+"""Off-screen VTK renderer. Shared: a frame's own colours come from params.py."""
 
 from dataclasses import dataclass
 from pathlib import Path
 
 from build123d import Part
 
+from . import params as P
+
 PALETTE = {
     "carbon": (0.14, 0.145, 0.16),
     "aluminium": (0.74, 0.76, 0.79),
-    "hardware": (0.80, 0.82, 0.85),
-    "shell": (0.24, 0.25, 0.28),
-    "dark": (0.13, 0.13, 0.15),
-    "accent": (0.98, 0.34, 0.05),
-    "soft": (0.17, 0.17, 0.19),
+    "hardware": (0.20, 0.205, 0.22),  # black screws and nuts, as fastening.py orders them
+    "dark": (0.17, 0.18, 0.2),
+    "soft": (0.19, 0.2, 0.22),
     "pcb": (0.13, 0.42, 0.30),
     "motor": (0.36, 0.38, 0.42),
     "prop": (0.60, 0.80, 0.98),
     "battery": (0.28, 0.30, 0.36),
     "camera": (0.18, 0.19, 0.22),
+    **P.COLORS,  # "shell" and "accent"
 }
 
 VIEWS = {
@@ -27,6 +28,8 @@ VIEWS = {
     "under": ((0.9, -1.0, -0.8), (0, 0, 1), False),
     "top": ((0, 0, 1), (0, 1, 0), True),
     "side": ((1, 0, 0), (0, 0, 1), True),
+    "front": ((0, 1, 0), (0, 0, 1), True),
+    "rear": ((0, -1, 0), (0, 0, 1), True),
     "tail": ((0.4, -1.0, 0.4), (0, 0, 1), False),
     "iso": ((1.0, -1.2, 0.9), (0, 0, 1), False),
 }
