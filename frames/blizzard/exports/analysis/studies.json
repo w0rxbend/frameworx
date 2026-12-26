@@ -1,125 +1,73 @@
 {
- "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, arm and ears as one section out to the outer clamp bolt, the arm alone from there to the motor; first mode by Rayleigh's quotient on the static shape; prop discs against fuselage slices",
- "E_MPa": 60000.0,
- "strength_MPa": 600.0,
- "target_Hz": 250.0,
- "prop_band_Hz": [
-  110.0,
-  190.0
- ],
- "tip_mass_g": {
-  "motor": 55.0,
-  "prop": 9.5,
-  "prop nut": 2.0,
-  "pad beyond the arm's width (carbon)": 6.4,
-  "collar (TPU, solid)": 4.6,
-  "skid (TPU, solid)": 11.2,
-  "screws, nuts, washers": 7.1
+ "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
+ "tip_g": 76.0,
+ "line_g": 12.9,
+ "modes_hz": {
+  "in_phase/slip": 198.5,
+  "in_phase/bonded": 225.0,
+  "opposed/slip": 190.6,
+  "opposed/bonded": 216.7
  },
- "tip_mass_total_g": 95.8,
- "fairing_and_pin_g": 11.2,
- "arms": [
-  {
-   "name": "v1.1 as published: 6 mm, bare 62 g tip",
-   "mass": 16.126201979548057,
-   "tip_mass": 62.0,
-   "k_vertical": 57.82432080944032,
-   "k_side": 523.2589575128674,
-   "f_vertical": 882.3529411764706,
-   "f_side": 3676.470588235294,
-   "freq": 149.90214593531562,
-   "freq_bare": 144.98117896914277,
-   "torsion": 220.690482845788
-  },
-  {
-   "name": "v1.1 with what its pad carried",
-   "mass": 16.126201979548057,
-   "tip_mass": 89.6,
-   "k_vertical": 57.82432080944032,
-   "k_side": 523.2589575128674,
-   "f_vertical": 882.3529411764706,
-   "f_side": 3676.470588235294,
-   "freq": 124.3480467435967,
-   "freq_bare": 143.00052313582216,
-   "torsion": 200.09791762233547
-  },
-  {
-   "name": "  + 8 mm thick",
-   "mass": 21.50160263939741,
-   "tip_mass": 95.8,
-   "k_vertical": 137.06505673348818,
-   "k_side": 697.6786100171565,
-   "f_vertical": 1568.6274509803923,
-   "f_side": 4901.9607843137255,
-   "freq": 183.99481716924328,
-   "freq_bare": 217.7035815875098,
-   "torsion": 277.4051475932336
-  },
-  {
-   "name": "  + ears and a bolt at u = 67",
-   "mass": 16.14608983716641,
-   "tip_mass": 95.8,
-   "k_vertical": 191.2866660646694,
-   "k_side": 764.9780835112138,
-   "f_vertical": 1321.7142282554048,
-   "f_side": 2830.0282696783943,
-   "freq": 217.6019461366133,
-   "freq_bare": 257.5812976312902,
-   "torsion": 295.90028321496237
-  },
-  {
-   "name": "  + straight taper 28 -> 17 mm (Blizzard)",
-   "mass": 22.455598183777763,
-   "tip_mass": 95.8,
-   "k_vertical": 278.7865395310407,
-   "k_side": 2254.7754935695516,
-   "f_vertical": 1913.5774761186524,
-   "f_side": 5932.090175967824,
-   "freq": 261.75212009121043,
-   "freq_bare": 309.39734235738877,
-   "torsion": 364.0940986384322
-  }
+ "twist_hz": 265.6,
+ "hover_hz": [
+  125.5,
+  148.1
  ],
- "wheelbase": [
-  {
-   "wheelbase": 284.0,
-   "tip_gap": 23.01832585697946,
-   "body_clearance": -4.156729837750916
-  },
-  {
-   "wheelbase": 290.0,
-   "tip_gap": 27.26096654409875,
-   "body_clearance": -1.4694719998851014
-  },
-  {
-   "wheelbase": 300.0,
-   "tip_gap": 34.332034355964225,
-   "body_clearance": 3.052285855348728
-  },
-  {
-   "wheelbase": 304.0,
-   "tip_gap": 37.16046148071041,
-   "body_clearance": 4.874586819040275
-  },
-  {
-   "wheelbase": 312.0,
-   "tip_gap": 42.81731573020281,
-   "body_clearance": 8.54010288991715
-  }
- ],
- "chosen_arm": {
-  "name": "  + straight taper 28 -> 17 mm (Blizzard)",
-  "mass": 22.455598183777763,
-  "tip_mass": 95.8,
-  "k_vertical": 278.7865395310407,
-  "k_side": 2254.7754935695516,
-  "f_vertical": 1913.5774761186524,
-  "f_side": 5932.090175967824,
-  "freq": 261.75212009121043,
-  "freq_bare": 309.39734235738877,
-  "torsion": 364.0940986384322
+ "hover_frame_g": 459.3072904065066,
+ "k_up_n_mm": {
+  "in_phase/slip": 150.6,
+  "in_phase/bonded": 194.0,
+  "opposed/slip": 138.7,
+  "opposed/bonded": 179.8
  },
- "target_reached": true,
- "verdict": "262 Hz with the 95.8 g the pad carries (309 Hz with a motor and a prop only), twisting 364 Hz; target 250 Hz, prop band 110-190 Hz",
- "min_tip_gap_mm": 34.3
+ "k_up_rigid_root_n_mm": 367.4,
+ "root_nm_rad": {
+  "in_phase/slip": 2815.0,
+  "in_phase/bonded": 4531.0,
+  "opposed/slip": 2458.0,
+  "opposed/bonded": 3883.0
+ },
+ "arm_bolts_class": "10.9",
+ "f_up_joint": {
+  "300 MPa": [
+   612,
+   666
+  ],
+  "400 MPa": [
+   682,
+   773
+  ]
+ },
+ "f_up_outer_bolt_gives": {
+  "300 MPa": [
+   269,
+   324
+  ],
+  "400 MPa": [
+   359,
+   432
+  ]
+ },
+ "f_up_bare_arm_n": 1993,
+ "landing_mm": {
+  "outer bolt gives": [
+   75,
+   108
+  ],
+  "joint used up": [
+   386,
+   458
+  ]
+ },
+ "f_side_joint": {
+  "300 MPa": [
+   2082,
+   2438
+  ],
+  "400 MPa": [
+   2553,
+   2987
+  ]
+ },
+ "tip_gap_mm": 38.6
 }

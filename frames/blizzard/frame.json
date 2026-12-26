@@ -5,60 +5,70 @@
   "display_name": "Blizzard 7\"",
   "size_in": 7,
   "props_in": 7,
-  "wheelbase_mm": 300.0,
+  "wheelbase_mm": 306.0,
   "collection": "armor",
   "engine": "standalone",
   "package": "blizzard",
   "cli": "blizzard",
-  "role": "7-inch long range, aerospace-orbiter armor",
-  "summary": "An arctic-white faceted orbiter shell, an obsidian heat-shield belly, vermilion thermal stripes and a GPS dorsal fin bolted over four replaceable 8 mm carbon arms on a 300 mm true X; every printed part is screwed, pinned or trapped, and the arms ring at 262 Hz.",
-  "hero": "exports/renders/hero.png",
-  "tagline": "A spaceplane suit bolted over 8 mm carbon arms",
+  "role": "7-inch long range, orbiter armor",
+  "summary": "Arctic-white orbiter: a soft shell with the lens in one round port, a low snout and a tall fin that overhangs the tail, over four identical 8 mm carbon arms on a 306 mm true X; 459 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
+  "hero": "exports/renders/skin.png",
+  "tagline": "Arctic-white orbiter, 8 mm carbon. Built for cold cruises.",
   "highlights": [
-    "300 mm true X: the smallest round wheelbase whose props clear the orbiter fuselage by 2.5 mm (3.1 mm clearance)",
-    "Four replaceable 8 mm carbon arms clamped in a 2.5 mm / 2 mm sandwich by three M3 bolts each, with clamp ears carrying the outer bolt at u = 67 mm",
-    "First bending mode 262 Hz with all 95.8 g a motor pad carries (309 Hz bare), twisting 364 Hz, against 124 Hz for v1.1 counted the same way",
-    "Every printed part is fastened and checked: 70 fitted screws, 10 M3 heat-set inserts and 16 M3 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
-    "Arctic-white orbiter fuselage, obsidian heat-shield belly, vermilion thermal stripes, GPS/SMA dorsal fin and four radial TPU orbiter skids (14 mm belly clearance); 40/40 skeleton, 12/12 printed at 10/10, 11/11 fastening, 2/2 aircraft"
+    "Orbiter body: one round port for the lens, a low snout with a rising chin, a hollow-flanked fin 19 mm over the roof with its round tip over the tail. The outline differs from Griffin's in the side and top views, not from straight ahead, straight behind or a rear three-quarter. No part of the frame or its gear stands in the camera's view at 20, 30 and 45 degrees (the props' discs cross 17, 14 and 6.7 % of the picture)",
+    "Four identical 8 mm carbon arms from one cut file, the same as Griffin's: an arm comes off with its motor after 2 screws, and the stack stays closed",
+    "Lowest arm mode 191 Hz on a root fitted to this frame's own 3D study, 29 % above the 126-148 Hz hover band; an arm's joint takes 2082 N sideways and 612 N up at the motor, by hand and with bolts free to tilt",
+    "459 g for the whole frame, prints solid: 262 g carbon, 36 bought screws, 4 heat-set inserts",
+    "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model"
   ],
   "specs": {
-    "Wheelbase": "300 mm, true X",
-    "Props": "7\", 34.3 mm tip gap",
+    "Wheelbase": "306 mm, true X",
+    "Props": "7\", 38.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4, three M3 bolts each",
-    "Arm first mode": "262 Hz with all the pad carries (309 Hz bare), target 250 Hz",
-    "Plates + stack": "2.5 mm bottom, 2 mm clamp, 2 mm deck; 30.5 x 30.5 M3 stack",
-    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS in the dorsal fin",
-    "Camera": "19-22 mm analog, 20-45 deg",
-    "Battery": "6S LiPo or 6S2P 21700, on the deck",
-    "Carbon mass": "278.1 g + 7.5 g standoffs",
-    "Printed shell": "12 parts, 23 pieces, <= 185.4 g solid (14 mm belly clearance)",
-    "Hardware": "70 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers, 69.1 g"
+    "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
+    "Arm first mode": "191 Hz, layers slipping; hover 126-148 Hz, limit 175 Hz",
+    "Plates + stack": "2 mm floor and deck, 4 mm clamp plate, 8 mm core; 30.5 x 30.5 M3 stack",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), 22 mm camera at 20-45 deg, M10 GPS",
+    "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 20 mm straps",
+    "Frame mass": "459 g (459.3) with prints solid and hardware, limit 460 g",
+    "Carbon mass": "261.7 g + 5.7 g posts",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 150.1 g solid",
+    "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#EB3D1F",
   "materials": [
-    "Carbon fibre 8 mm arms (2 front + 2 rear)",
-    "Carbon fibre 2.5 mm bottom plate",
-    "Carbon fibre 2 mm clamp plate and top deck",
-    "Aluminium M3 standoffs (6)",
-    "PETG/ASA arctic-white orbiter fuselage, dorsal fin and arm fairings",
-    "PETG/ASA obsidian heat-shield belly tub",
-    "PETG/ASA vermilion side thermal stripes",
-    "TPU 95A motor bumper collars, orbiter landing skids, battery pad and camera shims",
-    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
+    "Carbon fibre 8 mm arms (4, all the same) and core",
+    "Carbon fibre 4 mm clamp plate",
+    "Carbon fibre 2 mm floor and deck",
+    "Aluminium M3 x 25 hex posts (4)",
+    "PETG/ASA canopy, tail pod, arm shrouds and stack tray",
+    "TPU 95A motor boots, battery saddle, front stops and VTX tray",
+    "Black steel M3 and M4 screws, nyloc nuts, brass M3 heat-set inserts"
   ],
   "gallery": [
+    {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the fin, the round port, the low snout"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "From the side: the windshield, the flat roof, the fin with its tip over the tail"
+    },
     {
       "file": "exports/renders/hero.png",
       "caption": "Assembled, from the front"
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the dorsal fin, the GPS and the SMA"
+      "caption": "From behind: the fin over the raked SMA, the four outlets, the XT60"
+    },
+    {
+      "file": "exports/renders/complete_front.png",
+      "caption": "Straight from the front: the round port and the low snout"
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose and the camera window"
+      "caption": "The nose: no part of the frame in front of the camera"
     },
     {
       "file": "exports/renders/complete_top.png",
@@ -66,63 +76,49 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the thermal belly tub, the six hull screws and the four orbiter skids"
-    },
-    {
-      "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the orbiter shell"
+      "caption": "From below: the bare carbon floor and the four TPU boots"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 8 mm sandwich skeleton"
+      "caption": "Through the skin: the carbon skeleton inside"
     },
     {
       "file": "exports/renders/fastening.png",
-      "caption": "Every screw, in vermilion, through the ghosted orbiter shell"
-    },
-    {
-      "file": "exports/renders/tail.png",
-      "caption": "The tail: the dorsal fin with the GPS, the SMA and the RX channels"
+      "caption": "Every screw, in orange, through the ghosted skin"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: carbon sandwich and orbiter shell lifted apart"
+      "caption": "Exploded: the carbon and the prints lifted apart"
     },
     {
       "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton"
-    },
-    {
-      "file": "exports/renders/cut_sheet.png",
-      "caption": "The carbon cut sheet: plates, two front arms, two rear arms"
+      "caption": "The carbon skeleton: floor, core, four arms, clamp plate, deck"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
-      "exports/cnc/clamp_plate_2mm_x1.dxf",
-      "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/arm_front_8mm_x2.dxf",
-      "exports/cnc/arm_rear_8mm_x2.dxf",
-      "exports/cnc/bottom_plate_2.5mm_x1.step",
-      "exports/cnc/clamp_plate_2mm_x1.step",
-      "exports/cnc/top_deck_2mm_x1.step",
-      "exports/cnc/arm_front_8mm_x2.step",
-      "exports/cnc/arm_rear_8mm_x2.step"
+      "exports/cnc/arm_8mm_x4_weave0.dxf",
+      "exports/cnc/core_8mm_x1_weave0.dxf",
+      "exports/cnc/floor_2mm_x1_weave0.dxf",
+      "exports/cnc/clamp_4mm_x1_weave0.dxf",
+      "exports/cnc/deck_2mm_x1_weave0.dxf",
+      "exports/cnc/arm_8mm_x4_weave0.step",
+      "exports/cnc/core_8mm_x1_weave0.step",
+      "exports/cnc/floor_2mm_x1_weave0.step",
+      "exports/cnc/clamp_4mm_x1_weave0.step",
+      "exports/cnc/deck_2mm_x1_weave0.step"
     ],
     "print": [
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/thermal_belly.3mf",
-      "exports/print/3mf/thermal_stripe.3mf",
-      "exports/print/3mf/dorsal_fin.3mf",
-      "exports/print/3mf/arm_fairing.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/orbiter_skid.3mf",
-      "exports/print/3mf/camera_cradle.3mf",
-      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/shroud.3mf",
+      "exports/print/3mf/boot.3mf",
+      "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/tail_pod.3mf",
+      "exports/print/3mf/tray.3mf",
       "exports/print/3mf/vtx_tray.3mf",
-      "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/battery_pad.3mf"
+      "exports/print/3mf/saddle.3mf",
+      "exports/print/3mf/front_stop.3mf",
+      "exports/print/3mf/front_stop_long.3mf",
+      "exports/print/3mf/front_shim.3mf"
     ],
     "assembly": [
       "exports/assembly/Blizzard-7inch.FCStd",
@@ -132,31 +128,31 @@
   },
   "lineage": [
     {
+      "slug": "griffin",
+      "relation": "Armor Line reference for v2.0: the same arm, joint, shrouds, boots, trays and checks"
+    },
+    {
+      "slug": "badger",
+      "relation": "Armor Line sibling: same 306 mm true X"
+    },
+    {
       "slug": "swift",
-      "relation": "module layout, print checks and renderer derived from"
-    },
-    {
-      "slug": "hawk",
-      "relation": "sandwich skeleton and checks generalised into the Armor template behind"
-    },
-    {
-      "slug": "fastback",
-      "relation": "sandwich skeleton and checks generalised into the Armor template behind"
+      "relation": "engine template forked from the Shell Line code of"
     }
   ],
   "verified": {
-    "checks": "40/40 frame checks, 12/12 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
-    "tests": 44,
-    "date": "2026-12-19"
+    "checks": "144/144 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
+    "tests": 221,
+    "date": "2026-12-26"
   },
   "tags": [
-    "long-range",
+    "armor-line",
+    "7-inch",
+    "true-x",
+    "sandwich-floor",
+    "6s",
     "analog",
-    "printed-shell",
-    "armor",
-    "aerospace",
-    "replaceable-arms",
     "gps",
-    "landing-skids"
+    "one-arm-file"
   ]
 }
