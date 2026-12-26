@@ -33,8 +33,8 @@ from catalog import ROOT, Frame, dependents, load
 
 EVERYTHING = (".github/workflows/ci.yml", "tools/ci/")
 # Minutes per frame job, heavy (Shell Line) vs. the rest. Swift alone needs ~80 min of check + pytest on a
-# fast desktop and hosted runners are slower; Hawk (Armor Line) did both in 24 s on the same desktop.
-TIMEOUT_MIN = {True: 180, False: 45}
+# fast desktop and hosted runners are slower. The Armor v2.0 frames need about 28 min (Griffin, cloud container).
+TIMEOUT_MIN = {True: 180, False: 90}
 
 
 def inert(p: PurePosixPath) -> bool:

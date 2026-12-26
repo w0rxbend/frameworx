@@ -7,7 +7,7 @@
 #                        tools/ci runs everything
 #   main, weekly, manual all frames (manual runs can name a subset)
 # The Shell Line frames start first with a 180 minute timeout; every other frame (Armor, Stinger, Tiger,
-# Specials) gets 45 minutes.
+# Specials) gets 90 minutes.
 # Branch protection should require the single "ci-ok" check.
 name: CI
 
