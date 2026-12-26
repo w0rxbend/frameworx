@@ -4,49 +4,57 @@
 
 ![Assembled, from the front](renders/hero.png)
 
-### From behind: the rear wing and the SMA turret
+### From behind
 
-![From behind: the rear wing and the SMA turret](renders/complete_rear.png)
+![From behind](renders/complete_rear.png)
 
-### The nose: the camera window over the bolted chin splitter
+### Straight from the front
 
-![The nose: the camera window over the bolted chin splitter](renders/nose.png)
+![Straight from the front](renders/complete_front.png)
 
-### From above: the wide-X stance
+### Straight from behind
 
-![From above: the wide-X stance](renders/complete_top.png)
+![Straight from behind](renders/complete_back.png)
+
+### The nose and the camera's window
+
+![The nose and the camera's window](renders/nose.png)
+
+### From above
+
+![From above](renders/complete_top.png)
 
 ### From the side
 
 ![From the side](renders/complete_side.png)
 
-### A low angle
+### Low angle
 
-![A low angle](renders/low.png)
+![Low angle](renders/low.png)
 
-### From below: the belly tub, six hull screws and four landing pods
+### From below: the bare floor plate and the four boots it stands on
 
-![From below: the belly tub, six hull screws and four landing pods](renders/belly.png)
+![From below: the bare floor plate and the four boots it stands on](renders/belly.png)
 
-### Without the electronics: the crimson GT body
+### Without the electronics: the frame on its own
 
-![Without the electronics: the crimson GT body](renders/skin.png)
+![Without the electronics: the frame on its own](renders/skin.png)
 
-### Through the body: the 8 mm sandwich skeleton inside
+### Through the skin: the carbon skeleton inside
 
-![Through the body: the 8 mm sandwich skeleton inside](renders/xray.png)
+![Through the skin: the carbon skeleton inside](renders/xray.png)
 
-### Every screw, in crimson, through the ghosted GT body
+### Every screw, in the accent colour, through the ghosted skin
 
-![Every screw, in crimson, through the ghosted GT body](renders/fastening.png)
+![Every screw, in the accent colour, through the ghosted skin](renders/fastening.png)
 
-### The same from below: the hull screws, the cradle screws, the motor screws
+### The same from below: the bare floor, and the screws that come up through it
 
-![The same from below: the hull screws, the cradle screws, the motor screws](renders/fastening_under.png)
+![The same from below: the bare floor, and the screws that come up through it](renders/fastening_under.png)
 
-### The tail: the rear wing on its twin pylons, the SMA turret between them
+### The tail pod: the XT60, the receiver's antennas and the raked video antenna
 
-![The tail: the rear wing on its twin pylons, the SMA turret between them](renders/tail.png)
+![The tail pod: the XT60, the receiver's antennas and the raked video antenna](renders/tail.png)
 
 ### The carbon skeleton
 
@@ -56,13 +64,13 @@
 
 ![The skeleton from above](renders/frame_top.png)
 
-### Exploded: carbon sandwich and GT body lifted apart
+### Exploded: the carbon and the prints lifted apart
 
-![Exploded: carbon sandwich and GT body lifted apart](renders/frame_exploded.png)
+![Exploded: the carbon and the prints lifted apart](renders/frame_exploded.png)
 
-### The carbon cut sheet
+### Carbon cut sheet
 
-![The carbon cut sheet](renders/cut_sheet.png)
+![Carbon cut sheet](renders/cut_sheet.png)
 
 ### Every printed part
 
@@ -70,50 +78,42 @@
 
 ## Every printed part, on the bed
 
-### Upper fuselage (`fuselage_top`, PETG/ASA, x1)
+### Arm shroud (`shroud`, PETG/ASA, x4)
 
-![Upper fuselage (`fuselage_top`, PETG/ASA, x1)](renders/parts/fuselage_top.png)
+![Arm shroud (`shroud`, PETG/ASA, x4)](renders/parts/shroud.png)
 
-### Belly tub (`belly_tub`, PETG/ASA, x1)
+### Motor boot (`boot`, TPU 95A, x4)
 
-![Belly tub (`belly_tub`, PETG/ASA, x1)](renders/parts/belly_tub.png)
+![Motor boot (`boot`, TPU 95A, x4)](renders/parts/boot.png)
 
-### Rear wing (SMA turret) (`tail_unit`, PETG/ASA, x1)
+### Canopy (`canopy`, PETG/ASA, x1)
 
-![Rear wing (SMA turret) (`tail_unit`, PETG/ASA, x1)](renders/parts/tail_unit.png)
+![Canopy (`canopy`, PETG/ASA, x1)](renders/parts/canopy.png)
 
-### Arm fairing (`arm_fairing`, PETG/ASA, x4)
+### Tail pod (`tail_pod`, PETG/ASA, x1)
 
-![Arm fairing (`arm_fairing`, PETG/ASA, x4)](renders/parts/arm_fairing.png)
+![Tail pod (`tail_pod`, PETG/ASA, x1)](renders/parts/tail_pod.png)
 
-### Motor bumper collar (`motor_pod`, TPU 95A, x4)
+### Stack tray (`tray`, PETG/ASA, x1)
 
-![Motor bumper collar (`motor_pod`, TPU 95A, x4)](renders/parts/motor_pod.png)
+![Stack tray (`tray`, PETG/ASA, x1)](renders/parts/tray.png)
 
-### Landing pod (`landing_leg`, TPU 95A, x4)
+### VTX tray (`vtx_tray`, TPU 95A, x1)
 
-![Landing pod (`landing_leg`, TPU 95A, x4)](renders/parts/landing_leg.png)
+![VTX tray (`vtx_tray`, TPU 95A, x1)](renders/parts/vtx_tray.png)
 
-### Front splitter (`front_splitter`, PETG/ASA, x1)
+### Battery saddle (`saddle`, TPU 95A, x1)
 
-![Front splitter (`front_splitter`, PETG/ASA, x1)](renders/parts/front_splitter.png)
+![Battery saddle (`saddle`, TPU 95A, x1)](renders/parts/saddle.png)
 
-### Camera cradle (`camera_cradle`, PETG/ASA, x1)
+### Front stop (`front_stop`, TPU 95A, x1)
 
-![Camera cradle (`camera_cradle`, PETG/ASA, x1)](renders/parts/camera_cradle.png)
+![Front stop (`front_stop`, TPU 95A, x1)](renders/parts/front_stop.png)
 
-### Shim for a 19 mm camera (`camera_shim`, TPU 95A, x2)
+### Front stop, long pack (`front_stop_long`, TPU 95A, x1)
 
-![Shim for a 19 mm camera (`camera_shim`, TPU 95A, x2)](renders/parts/camera_shim.png)
+![Front stop, long pack (`front_stop_long`, TPU 95A, x1)](renders/parts/front_stop_long.png)
 
-### VTX tray (`vtx_tray`, PETG/ASA, x1)
+### Pack shim (`front_shim`, TPU 95A, x1)
 
-![VTX tray (`vtx_tray`, PETG/ASA, x1)](renders/parts/vtx_tray.png)
-
-### Capacitor cradle (`cap_cradle`, PETG/ASA, x1)
-
-![Capacitor cradle (`cap_cradle`, PETG/ASA, x1)](renders/parts/cap_cradle.png)
-
-### Battery pad (`battery_pad`, TPU 95A, x1)
-
-![Battery pad (`battery_pad`, TPU 95A, x1)](renders/parts/battery_pad.png)
+![Pack shim (`front_shim`, TPU 95A, x1)](renders/parts/front_shim.png)

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fastback"
 version = "0.1.0"
-description = "Fastback 7-inch: GT supercar fastback shell, front chin splitter, rear wing over 6 mm replaceable arms"
+description = "Fastback 7-inch (Armor Line): crimson grand tourer on a wide X, a boat-tailed roof under a rear wing, a chin splitter, clip-on arm shrouds over four identical, replaceable 8 mm carbon arms"
 requires-python = ">=3.12,<3.13"
 dependencies = ["build123d>=0.9", "numpy>=1.26", "ezdxf>=1.3"]
 
