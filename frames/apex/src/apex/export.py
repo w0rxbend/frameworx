@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, export_stl
@@ -78,6 +79,17 @@ def print_files() -> list[dict]:
     return rows
 
 
+def assembled(parts: dict[str, Part]) -> Compound:
+    """The parts where they already are, each under its own name. They are full copies: a STEP file keeps one name for
+    all the copies that share a shape, and a part put into a compound would remember it."""
+    children = []
+    for name, part in parts.items():
+        child = deepcopy(part)
+        child.label = name
+        children.append(child)
+    return Compound(children=children)
+
+
 def assemblies() -> dict[str, Path]:
     frame = GEO.parts()
     acc = {}
@@ -89,8 +101,7 @@ def assemblies() -> dict[str, Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, parts in (("apex_frame", frame), ("apex_complete", {**frame, **acc})):
-        comp = Compound(children=[p.moved(p.location) for p in parts.values()])
-        _solid_files(comp, out / name)
+        _solid_files(assembled(parts), out / name)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
     tmp = Path(tempfile.mkdtemp(prefix="apex_parts_"))

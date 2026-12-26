@@ -4,9 +4,10 @@ import json
 import os
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
-from build123d import Compound, Mesher, Part, Unit, export_step, export_stl
+from build123d import Compound, Part, export_step, export_stl
 
 from coral import accessories as ACC
 from coral import analysis as AN
@@ -14,6 +15,7 @@ from coral import checks as CH
 from coral import gear as G
 from coral import geometry as GEO
 from coral import params as P
+from coral.printmesh import CHORD, TURN, mesh_finely, solid_mesh, write_3mf, write_stl
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
@@ -22,12 +24,15 @@ FREECAD = os.environ.get("FREECAD_APPRUN", "")
 def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
     stem.parent.mkdir(parents=True, exist_ok=True)
     export_step(part, str(stem.with_suffix(".step")))
-    export_stl(part, str(stem.with_suffix(".stl")), tolerance=0.02, angular_tolerance=0.2)
-    if three_mf is not None:
-        three_mf.parent.mkdir(parents=True, exist_ok=True)
-        m = Mesher(unit=Unit.MM)
-        m.add_shape(part, linear_deflection=0.02, angular_deflection=0.2)
-        m.write(str(three_mf))
+    if three_mf is None:
+        mesh_finely(part)
+        export_stl(part, str(stem.with_suffix(".stl")), tolerance=CHORD, angular_tolerance=TURN)
+        return
+    # a print: both files hold the same mesh, checked for whatever a slicer would stumble over
+    mesh = solid_mesh(part)
+    write_stl(*mesh, stem.with_suffix(".stl"))
+    three_mf.parent.mkdir(parents=True, exist_ok=True)
+    write_3mf(*mesh, three_mf)
 
 
 def frame_files() -> list[dict]:
@@ -77,6 +82,17 @@ def print_files() -> list[dict]:
     return rows
 
 
+def assembled(parts: dict[str, Part]) -> Compound:
+    """The parts where they already are, each under its own name. They are full copies: a STEP file keeps one name for
+    all the copies that share a shape, and a part put into a compound would remember it."""
+    children = []
+    for name, part in parts.items():
+        child = deepcopy(part)
+        child.label = name
+        children.append(child)
+    return Compound(children=children)
+
+
 def assemblies() -> dict[str, Path]:
     frame = GEO.parts()
     acc = {}
@@ -88,8 +104,7 @@ def assemblies() -> dict[str, Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, parts in (("coral_frame", frame), ("coral_complete", {**frame, **acc, **gear})):
-        comp = Compound(children=[p.moved(p.location) for p in parts.values()])
-        _solid_files(comp, out / name)
+        _solid_files(assembled(parts), out / name)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
     tmp = Path(tempfile.mkdtemp(prefix="coral_parts_"))
