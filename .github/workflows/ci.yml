@@ -158,13 +158,34 @@ jobs:
       SLUG: ${{ matrix.slug }}
       MPLBACKEND: Agg
     steps:
-      - name: Check out (this frame and the Stinger engine)
+      # The Armor frames share modules with Griffin and compare their outlines with each other in their tests.
+      - name: Check out (this frame, the Stinger engine and the Armor Line's code)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
             frames/${{ matrix.slug }}
             frames/stinger
+            frames/badger/src
+            frames/badger/tests
+            frames/blizzard/src
+            frames/blizzard/tests
+            frames/comet/src
+            frames/comet/tests
+            frames/eagle/src
+            frames/eagle/tests
+            frames/fastback/src
+            frames/fastback/tests
+            frames/griffin/src
+            frames/griffin/tests
+            frames/hawk/src
+            frames/hawk/tests
+            frames/mirage/src
+            frames/mirage/tests
+            frames/valkyrie/src
+            frames/valkyrie/tests
+            frames/vulcan/src
+            frames/vulcan/tests
             tools
 
       - name: System libraries for VTK, gmsh and the virtual display
