@@ -2,10 +2,22 @@
 
 from pearl import params as P
 from pearl import shell as S
-from pearl.accessories.base import Accessory
+from pearl.accessories.base import ARM_TURNS, HALF_TURN, Accessory
 
 FIRST = P.QUADS[0]
-REST = P.QUADS[1:]
+# a sleeve's root follows the body, so the left and the right arms need mirror images: two prints of each sleeve,
+# and each of them goes on two arms across from each other, a half turn apart
+HANDS = {"a": ("front_right", "rear_left"), "b": ("front_left", "rear_right")}
+
+
+def spots(quads: tuple) -> str:
+    return " and ".join(quads).replace("_", " ")
+
+
+def sleeve_at(kind: str, quad: str) -> str:
+    """The name of the sleeve ("top" or "bottom") that sits on this arm."""
+    hand = next(h for h, quads in HANDS.items() if quad in quads)
+    return f"sleeve_{kind}_{hand}:{quad}"
 
 
 def build() -> list[Accessory]:
@@ -15,7 +27,7 @@ def build() -> list[Accessory]:
             "Top shell",
             S.shell_top(),
             bridges=2000.0,
-            overhang=230.0,
+            overhang=240.0,
             thin_share=0.06,
             notes="prints standing on its rim; the bridges are the ceiling's flat terraces; camera window, vent holes",
         ),
@@ -23,36 +35,47 @@ def build() -> list[Accessory]:
             "shell_belly",
             "Belly shell",
             S.shell_belly(),
+            bridges=95.0,  # the ceilings of the four screw-head recesses, 6.4 mm across
             overhang=20.0,
             thin_share=0.06,
+            hardware="4x M3x12 button head from below, through the plate, into nyloc nuts held by the camera cradle "
+            "and the VTX tray",
             notes="prints sole-down: a flat sole, a 45 degree chamfer, a straight skirt",
         ),
-        Accessory(
-            "sleeve_top",
-            "Arm sleeve, top",
-            S.sleeve(FIRST, False),
-            qty=4,
-            instances=tuple(S.sleeve(q, False) for q in REST),
-            bridges=1000.0,
-            overhang=40.0,
-            notes="a channel inside carries the motor wires",
+        *(
+            Accessory(
+                f"sleeve_top_{hand}",
+                f"Arm sleeve, top, {hand.upper()}: {spots(quads)}",
+                S.sleeve(quads[0], False),
+                qty=2,
+                moves=(HALF_TURN,),
+                places=quads,
+                bridges=1000.0,
+                overhang=40.0,
+                notes="a channel inside carries the motor wires",
+            )
+            for hand, quads in HANDS.items()
         ),
-        Accessory(
-            "sleeve_bottom",
-            "Arm sleeve, bottom",
-            S.sleeve(FIRST, True),
-            bed=(0, 0, 1),
-            qty=4,
-            instances=tuple(S.sleeve(q, True) for q in REST),
-            bridges=1150.0,
-            overhang=40.0,
+        *(
+            Accessory(
+                f"sleeve_bottom_{hand}",
+                f"Arm sleeve, bottom, {hand.upper()}: {spots(quads)}",
+                S.sleeve(quads[0], True),
+                bed=(0, 0, 1),
+                qty=2,
+                moves=(HALF_TURN,),
+                places=quads,
+                bridges=1150.0,
+                overhang=40.0,
+            )
+            for hand, quads in HANDS.items()
         ),
         Accessory(
             "pod_top",
             "Motor cup",
             S.pod_top(FIRST),
             qty=4,
-            instances=tuple(S.pod_top(q) for q in REST),
+            moves=ARM_TURNS,
             bridges=140.0,
             overhang=20.0,
         ),
@@ -61,8 +84,23 @@ def build() -> list[Accessory]:
             "Motor foot",
             S.pod_foot(FIRST),
             qty=4,
-            instances=tuple(S.pod_foot(q) for q in REST),
+            moves=ARM_TURNS,
+            bridges=190.0,  # the ceilings of the four open recesses, 7.6 mm across
             overhang=20.0,
-            notes="prints foot-down: a 45 degree chamfer",
+            material="PETG-CF or PA-CF",
+            hardware="the motor's own 4x M3x10 button head with M3 washers clamp it; 2x M2x6 from the cup's lugs",
+            notes="prints foot-down. It carries the motor screws' preload: do not print it in plain PETG or PLA",
+        ),
+        Accessory(
+            "usb_plug",
+            "USB window plug",
+            S.usb_plug(1),
+            bed=tuple(S.usb_plane(1).z_dir),
+            qty=2,
+            moves=(HALF_TURN,),
+            material="TPU 95A",
+            color="soft",
+            bridges=12.0,  # the two beads behind the wall
+            notes="one for each flank's window; pull it out for the USB plug",
         ),
     ]

@@ -10,17 +10,21 @@ from swift import params as P
 from swift.geometry import MIN_Z, box, cyl
 
 ESC = (46.0, 44.5, 8.5)  # SpeedyBee BLS 55A class 4-in-1 (45.6 x 44 x 8.1), 30.5 holes, on gummies
-ESC_Z = P.T_PLATE + 2.0
+ESC_Z = P.T_PLATE + P.LOCK_NUT[1]  # on the nuts that lock the stack's bolts to the plate
 FC = (42.0, 40.0, 8.0)  # SpeedyBee F405 V4 class FC (41.6 x 39.4 x 7.8)
-FC_Z = ESC_Z + ESC[2] + 2.0
+FC_Z = ESC_Z + P.ESC_HOLE + P.BOARD_GAP  # grommet on washer on grommet
 RX = (18.0, 13.0, 4.0)  # an ELRS receiver, on top of the FC
 RX_Y = -6.0
 RX_Z = FC_Z + FC[2] + 0.5
 VTX = (25.0, 41.0, 12.0)  # Rush Tank Max Solo (40 x 24 x 10.5 listed) with its fan, lengthwise, in its tray
 VTX_Z = P.T_PLATE + 1.5
-BATTERY = (45.0, 80.0, 45.0)  # 6S2P 21700 Li-ion or 6S 2200-3000 LiPo
-BATTERY_Y = P.STRAP_Y
-PAD_T = 2.8  # thick enough to cover the deck screws: 1.7 mm pockets, 1.1 mm of mat over them
+PACKS = {  # what the deck is checked with: across, along, up
+    "6S LiPo up to 45 x 80 x 45": (45.0, 80.0, 45.0),
+    "6S1P 21700 Li-ion, 3 x 2 cells": (66.0, 72.0, 45.0),  # 21.5 mm cells lying along the frame, plus wrap
+}
+BATTERY = PACKS["6S LiPo up to 45 x 80 x 45"]
+BATTERY_Y = 0.0
+PAD_T = 2.8  # thicker than the deck screws' heads, which stay reachable through the mat's holes
 CAP = (13.0, 27.0, 31.0)  # the ESC's low-ESR capacitor (1000 uF 35 V / 680 uF 50 V, 12.5 x 25): d, length, y
 CAP_Z = P.T_PLATE + 1.5  # it lies across the frame in front of the stack, in its cradle
 
@@ -87,6 +91,29 @@ def led_strip() -> Part:
     return box(-length / 2, y0, zc - h / 2, length / 2, y0 + t, zc + h / 2)
 
 
+WIRE_D = 4.5  # a 12 AWG silicone wire over its insulation; the lead is two of them
+LEAD_D = 10.0  # the room the pair needs inside, slack and all
+LEAD_START = (-25.5, 18.7, 25.7)  # y and z where it comes up behind the boards, z of its run over the VTX
+XT60 = (16.4, 8.6, 34.0)  # a mated pair: across, along, up; it stands behind the pack, tied to its strap
+
+
+def lead() -> Part:
+    """The battery lead: up from the ESC's back edge, aft over the VTX, up through the deck's tail."""
+    y0, z0, z1 = LEAD_START
+    y1, r = P.LEAD[2], LEAD_D / 2
+    out = cyl(0, y0, z0, z1, LEAD_D)
+    out += Pos(0, y0, z1) * Cylinder(r, y0 - y1, rotation=(90, 0, 0), align=MIN_Z)
+    for sx in (1, -1):
+        out += cyl(sx * WIRE_D / 2, y1, z1, P.Z_FLAT + 8.0, WIRE_D)
+    return out
+
+
+def xt60() -> Part:
+    w, t, h = XT60
+    y, z = P.LEAD[2], P.Z_FLAT + 8.0
+    return box(-w / 2, y - t / 2 - 1.5, z, w / 2, y + t / 2 - 1.5, z + h)
+
+
 def motor(xy) -> Part:
     top = P.T_PLATE + P.MOTOR_H
     return cyl(*xy, P.T_PLATE, top, P.MOTOR_D) + cyl(*xy, top, top + 12, 5.0)
@@ -104,27 +131,33 @@ def keepout(xy) -> Part:
     return cyl(*xy, P.PROP_Z[0], P.PROP_Z[1], 2 * P.PROP_KEEPOUT)
 
 
-def battery() -> Part:
-    w, length, h = BATTERY
+def battery(size=None) -> Part:
+    w, length, h = size or BATTERY
     z = P.Z_FLAT + PAD_T
     return box(-w / 2, BATTERY_Y - length / 2, z, w / 2, BATTERY_Y + length / 2, z + h)
 
 
-def _board(size, z, y=0.0, holes: bool = False) -> Part:
-    out = box(-size[0] / 2, y - size[1] / 2, z, size[0] / 2, y + size[1] / 2, z + size[2])
-    if holes:  # the stack's 30.5 holes with their grommets: the deck's standoffs pass through them
-        h = P.STACK / 2
-        for sx in (1, -1):
-            for sy in (1, -1):
-                out = out - cyl(sx * h, sy * h, z - 1, z + size[2] + 1, P.STANDOFF_D + 0.6)
+def _board(size, z, y=0.0) -> Part:
+    return box(-size[0] / 2, y - size[1] / 2, z, size[0] / 2, y + size[1] / 2, z + size[2])
+
+
+def stacked(size, z, at_hole: float) -> Part:
+    """A board of the stack: its envelope with the four corners open, and in each the silicone grommet, `at_hole`
+    high, that the bolt really clamps. The board's own holes are BOARD_HOLE: nothing wider than a bolt passes them."""
+    out, h = _board(size, z), P.STACK / 2
+    for x, y in ((sx * h, sy * h) for sx in (1, -1) for sy in (1, -1)):
+        out = out - cyl(x, y, z - 1, z + size[2] + 1, P.GROMMET_D + 1.0)
+        out = out + cyl(x, y, z, z + at_hole, P.GROMMET_D)
+    for x, y in ((sx * h, sy * h) for sx in (1, -1) for sy in (1, -1)):
+        out = out - cyl(x, y, z - 1, z + at_hole + 1, P.D_M3)
     return out
 
 
 @lru_cache(maxsize=1)
 def build() -> dict[str, tuple[Part, str, float]]:
     out = {
-        "esc": (_board(ESC, ESC_Z, holes=True), "pcb", 1.0),
-        "fc": (_board(FC, FC_Z, holes=True), "pcb", 1.0),
+        "esc": (stacked(ESC, ESC_Z, P.ESC_HOLE), "pcb", 1.0),
+        "fc": (stacked(FC, FC_Z, P.FC_HOLE), "pcb", 1.0),
         "rx": (_board(RX, RX_Z, RX_Y), "pcb", 1.0),
         "vtx": (_board(VTX, VTX_Z, P.VTX_Y), "pcb", 1.0),
         "camera": (camera(), "camera", 1.0),
@@ -132,6 +165,8 @@ def build() -> dict[str, tuple[Part, str, float]]:
         "led": (led_strip(), "pcb", 1.0),
         "battery": (battery(), "battery", 1.0),
         "lollipop": (lollipop(), "camera", 1.0),
+        "lead": (lead(), "battery", 1.0),
+        "xt60": (xt60(), "accent", 1.0),
     }
     for q, xy in P.MOTORS.items():
         out[f"motor_{q}"] = (motor(xy), "motor", 1.0)

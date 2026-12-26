@@ -14,3 +14,9 @@ uniform 16 mm                         10.0   57.5   588.9    497    1590    185
 uniform 20 mm                         12.5   71.9  1150.2    621    2484    206
 taper 20 -> 12 mm, 4 mm thick          6.8   27.9   363.3    398    1195    130
 taper 20 -> 12 mm (Pearl)              8.5   54.5   454.2    621    1493    181
+
+first bending mode with all the arm carries
+-------------------------------------------
+at the tip: motor, prop, nut 40.0 + pad 4.7 + cup, foot 6.7 + screws 3.8 = 55.2 g; sleeves along the arm 8.3 g
+f1 = 153 Hz: MISSES the 250 Hz target
+a prop shakes it once per turn at 9154 rpm: inside the 9126-13473 rpm (152-225 Hz) estimated for a hover

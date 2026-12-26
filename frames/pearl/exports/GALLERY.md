@@ -74,13 +74,21 @@
 
 ![Belly shell](renders/installed/shell_belly.png)
 
-### Arm sleeve, top
+### Arm sleeve, top, A: front right and rear left
 
-![Arm sleeve, top](renders/installed/sleeve_top.png)
+![Arm sleeve, top, A: front right and rear left](renders/installed/sleeve_top_a.png)
 
-### Arm sleeve, bottom
+### Arm sleeve, top, B: front left and rear right
 
-![Arm sleeve, bottom](renders/installed/sleeve_bottom.png)
+![Arm sleeve, top, B: front left and rear right](renders/installed/sleeve_top_b.png)
+
+### Arm sleeve, bottom, A: front right and rear left
+
+![Arm sleeve, bottom, A: front right and rear left](renders/installed/sleeve_bottom_a.png)
+
+### Arm sleeve, bottom, B: front left and rear right
+
+![Arm sleeve, bottom, B: front left and rear right](renders/installed/sleeve_bottom_b.png)
 
 ### Motor cup
 
@@ -89,6 +97,10 @@
 ### Motor foot
 
 ![Motor foot](renders/installed/pod_foot.png)
+
+### USB window plug
+
+![USB window plug](renders/installed/usb_plug.png)
 
 ### Camera cradle
 
@@ -101,6 +113,10 @@
 ### Battery mat
 
 ![Battery mat](renders/installed/battery_pad.png)
+
+### Battery lead grommet
+
+![Battery lead grommet](renders/installed/lead_grommet.png)
 
 ### Receiver antenna tube
 

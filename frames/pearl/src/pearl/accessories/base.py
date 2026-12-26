@@ -5,13 +5,16 @@ comes out right on a 0.4 mm nozzle.
 """
 
 from dataclasses import dataclass, field
+from functools import cached_property
+from math import atan2, degrees
 
-from build123d import Axis, Part, Plane, Pos, Vector, extrude
+from build123d import Axis, Location, Part, Plane, Pos, RegularPolygon, Rot, Vector, extrude
 
 from pearl import gear as G
 from pearl import geometry as GEO
 from pearl import params as P
 from pearl.checks import overlap
+from pearl.hardware import SIZES
 
 FIT = 0.2
 WALL = 1.6
@@ -26,7 +29,8 @@ class Accessory:
     part: Part
     bed: tuple = (0, 0, -1)  # outward normal of the face that lies on the bed
     qty: int = 1
-    instances: tuple = ()
+    moves: tuple = ()  # how the one printed solid gets from where it is drawn to each further place
+    places: tuple = ()  # the places' names, `part`'s own first; by default the four arms, or right and left
     material: str = "PETG"
     color: str = "shell"
     holds: tuple = ()
@@ -37,6 +41,34 @@ class Accessory:
     in_assembly: bool = True
     thin_share: float = 0.02  # share of the ray samples allowed under THIN (cut edges read as thin)
     checks: list = field(default_factory=list)
+
+    @cached_property
+    def instances(self) -> tuple:
+        """The further copies: the printed solid itself, moved, so every check of an assembled part is a check of
+        the file that gets printed. Nothing here can be a mirror image."""
+        return tuple(self.part.moved(m) for m in self.moves)
+
+    def placed(self) -> dict:
+        """Every copy where it goes on the aircraft, by name: the four at the arms by quadrant, pairs by side."""
+        parts = (self.part, *self.instances)
+        names = self.places or {1: ("",), 2: ("right", "left"), 4: P.QUADS}[len(parts)]
+        return {f"{self.name}:{n}" if n else self.name: p for n, p in zip(names, parts, strict=True)}
+
+
+def arm_turn(quad: str) -> Location:
+    """The turn about the stack's middle that takes the front right arm onto another one."""
+    return Rot(0, 0, {"front_right": 0.0, "front_left": 90.0, "rear_left": 180.0, "rear_right": -90.0}[quad])
+
+
+ARM_TURNS = tuple(arm_turn(q) for q in P.QUADS[1:])
+HALF_TURN = arm_turn("rear_left")
+
+
+def onto(line0, line1) -> Location:
+    """The move that takes one line (point, direction) onto another equally steep: a turn about Z and a shift."""
+    (p0, d0), (p1, d1) = line0, line1
+    turn = degrees(atan2(d1[1], d1[0]) - atan2(d0[1], d0[0]))
+    return Pos(*p1) * Rot(0, 0, turn) * Pos(*(-c for c in p0))
 
 
 def prism(face, z0: float, z1: float) -> Part:
@@ -58,6 +90,23 @@ box, cyl, poly, disc = GEO.box, GEO.cyl, GEO.poly, GEO.disc
 
 def mirror_x(part: Part) -> Part:
     return part.mirror(Plane.YZ)
+
+
+# a belly screw's nyloc nut sits on the plate, inside a pocket of whatever is bolted down beside it: a flat on
+# each side stops it turning, the roof stops it lifting while the screw finds the thread from below
+NUT_ROOM, NUT_ROOF = 0.2, 1.2
+
+
+def nut_ear(xy) -> Part:
+    flats, h = SIZES["M3"].nut
+    return cyl(*xy, P.T_PLATE, P.T_PLATE + h + NUT_ROOM + NUT_ROOF, flats + 3.6)
+
+
+def nut_pocket(xy) -> Part:
+    flats, h = SIZES["M3"].nut
+    hexagon = Pos(*xy) * RegularPolygon((flats + NUT_ROOM) / 2, 6, major_radius=False, rotation=30)
+    pocket = prism(hexagon, P.T_PLATE - 1, P.T_PLATE + h + NUT_ROOM)
+    return pocket + cyl(*xy, P.T_PLATE, P.T_PLATE + 20, SIZES["M3"].clear)
 
 
 def lay_on_bed(part: Part, bed) -> Part:
@@ -82,6 +131,26 @@ def obstacles() -> dict:
 
 
 _OBST = None
+
+
+def one_print(acc: Accessory, others: dict | None = None) -> tuple[bool, str]:
+    """The printed solid itself, set down at every place the parts list gives it: enough places for its quantity,
+    and nothing of the frame or of another printed part in its way at any of them."""
+    from pearl import accessories as ACC
+
+    copies = acc.placed()
+    if len(copies) != acc.qty:
+        return False, f"{acc.qty} to print, {len(copies)} places to put them"
+    if others is None:
+        others = {n: p for n, p in ACC.placed().items() if n not in copies}
+    around = {**GEO.parts(), **others}
+    hits = {}
+    for name, solid in copies.items():
+        rest = {**around, **{n: p for n, p in copies.items() if n != name}}
+        for n, p in rest.items():
+            if (v := overlap(solid, p)) > 1e-3:
+                hits[f"{name} / {n}"] = round(v, 2)
+    return not hits, str(hits or f"clear at {len(copies)} places")
 
 
 def check(acc: Accessory) -> list:
@@ -135,4 +204,6 @@ def check(acc: Accessory) -> list:
             f"{share:.1%} of the surface (allowed {acc.thin_share:.0%})",
         )
     )
+    if acc.qty > 1 and acc.in_assembly:
+        rows.append(("the one print fits at every place it goes", *one_print(acc)))
     return rows + list(acc.checks)

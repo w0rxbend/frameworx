@@ -8,6 +8,7 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.13, 0.135, 0.15),
     "aluminium": (0.72, 0.74, 0.77),
+    "steel": (0.42, 0.43, 0.46),
     "shell": (0.27, 0.28, 0.30),  # the skin: graphite, the way a camera drone's body is one dark colour
     "accent": (0.95, 0.42, 0.08),  # orange: the top arm sleeves
     "clear": (0.90, 0.95, 1.0),  # the clear PETG light pipe

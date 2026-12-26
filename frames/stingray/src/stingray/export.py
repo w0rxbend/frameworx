@@ -3,11 +3,13 @@
 import copy
 import json
 import os
+import struct
 import subprocess
 import tempfile
-from collections import Counter
-from itertools import product
-from math import dist, floor
+from collections import Counter, defaultdict
+from heapq import heappop, heappush
+from itertools import count, product
+from math import dist, floor, hypot
 from pathlib import Path
 
 from build123d import Compound, ExportDXF, Location, Mesher, Part, Unit, export_step, export_stl
@@ -19,30 +21,31 @@ from stingray import gear as G
 from stingray import geometry as GEO
 from stingray import params as P
 from stingray import shell as S
-from stingray.checks import CARBON, PETG, TPU, arm_mode
+from stingray.checks import CARBON, PETG, TPU, arm_mode, exact_volume
 from stingray.hardware import body
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
 
 
-WELDS = (0.0003, 0.001)  # mm: points of neighbouring faces' meshes this close are one point
+WELDS = (0.0002, 0.0003, 0.001)  # mm: points of neighbouring faces' meshes this close are one point
 
 
 def welded(points: list, triangles: list, weld: float) -> tuple[list, list]:
     """The mesh with its near-coincident points merged. OCCT meshes face by face, and where two faces meet in a
     sliver their points can miss each other by a micron: a crack that lib3mf refuses. Once merged, such a sliver may
     be left as two triangles back to back, which cancel out."""
-    cells: dict[tuple, int] = {}
+    cells: dict[tuple, list] = defaultdict(list)
+    steps = tuple(product((0, 1, -1), repeat=3))
     keep, index = [], []
     for p in points:
         c = tuple(floor(v / weld) for v in p)
-        near = (cells.get((c[0] + i, c[1] + j, c[2] + k)) for i in (0, 1, -1) for j in (0, 1, -1) for k in (0, 1, -1))
-        n = next((n for n in near if n is not None and dist(keep[n], p) <= weld), None)
+        near = (n for i, j, k in steps for n in cells.get((c[0] + i, c[1] + j, c[2] + k), ()))
+        n = next((n for n in near if dist(keep[n], p) <= weld), None)
         if n is None:
             n = len(keep)
             keep.append(p)
-            cells.setdefault(c, n)
+            cells[c].append(n)
         index.append(n)
     out: dict[tuple, list] = {}
     for t in triangles:
@@ -57,37 +60,193 @@ def welded(points: list, triangles: list, weld: float) -> tuple[list, list]:
     return keep, [t for same in out.values() for t in same]
 
 
+FLAT = 0.000001  # mm: a triangle this low has no area
+SLIVER = 0.00002  # mm: a triangle lower than this is turned away
+TOUCH = 0.001  # mm: how far the surface may move where two sheets that share an edge are parted
+MESHES = ((0.01, 0.1), (0.007, 0.07), (0.005, 0.05), (0.015, 0.15), (0.02, 0.2))  # chord, mm, and angle, rad
+VOLUME_TOL = 0.01  # how far a mesh's volume may be off the solid's: 0.02 mm of chord alone takes 1.5 % off a thin skin
+
+
+def _height(a, b, c) -> tuple[float, int, float]:
+    """A triangle's height over its longest side, which corner stands opposite that side, and its length."""
+    sides = (dist(b, c), dist(c, a), dist(a, b))
+    k = sides.index(max(sides))
+    return hypot(*_cross(a, b, a, c)) / (sides[k] or 1.0), k, sides[k]
+
+
+def _cross(a, b, c, d) -> tuple[float, float, float]:
+    """The cross product of a-b and c-d."""
+    ux, uy, uz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    vx, vy, vz = d[0] - c[0], d[1] - c[1], d[2] - c[2]
+    return uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+
+
+def _normal(a, b, c) -> tuple:
+    n = _cross(a, b, a, c)
+    return tuple(v / hypot(*n) for v in n)
+
+
+def mended(points: list, triangles: list) -> list:
+    """The mesh without its flat triangles. A flat one has a corner on its own longest side: the triangle across that
+    side is cut in two at the corner, and the flat one is gone. No point moves."""
+    tris: dict[int, tuple] = {}
+    owners, heap, turns = defaultdict(set), [], 0
+    number = count()
+
+    def add(t):
+        i = next(number)
+        tris[i] = t
+        for k in range(3):
+            owners[(t[k], t[(k + 1) % 3])].add(i)
+        height, _k, longest = _height(*(points[p] for p in t))
+        if height <= SLIVER:
+            heappush(heap, (-longest, i))
+
+    def drop(i):
+        t = tris.pop(i)
+        for k in range(3):
+            owners[(t[k], t[(k + 1) % 3])].discard(i)
+
+    for t in triangles:
+        add(tuple(t))
+    while heap and turns < 100000:
+        i, turns = heappop(heap)[1], turns + 1
+        if i not in tris:
+            continue
+        t = tris[i]
+        height, k, longest = _height(*(points[p] for p in t))
+        b, c, a = t[k], t[(k + 1) % 3], t[(k + 2) % 3]
+        across = owners[(a, c)]
+        if not across:
+            continue
+        j = next((j for j in across if b in tris[j]), min(across))
+        d = next(p for p in tris[j] if p not in (a, c))
+        if d != b:  # only for the better, or two thin ones would be turned to and fro for ever
+            now = (round(min(height, _height(*(points[p] for p in tris[j]))[0]), 8), -longest)
+            then = min(_height(*(points[p] for p in t))[0] for t in ((a, b, d), (b, c, d)))
+            if (round(then, 8), -dist(points[b], points[d])) <= now:
+                continue
+        drop(i)
+        drop(j)
+        if d != b:  # two flat ones back to back just go
+            add((a, b, d))
+            add((b, c, d))
+    return [list(t) for t in tris.values()]
+
+
+def unfolded(triangles: list) -> list:
+    """The mesh without its folds: two triangles back to back on the same three points enclose nothing."""
+    waiting, gone = defaultdict(list), set()
+    for i, (p, q, r) in enumerate(triangles):
+        a, b, c = min((p, q, r), (q, r, p), (r, p, q))
+        if waiting[(a, c, b)]:
+            gone |= {i, waiting[(a, c, b)].pop()}
+        else:
+            waiting[(a, b, c)].append(i)
+    return [t for i, t in enumerate(triangles) if i not in gone]
+
+
+def parted(points: list, triangles: list) -> list:
+    """The mesh with two sheets that share an edge parted: where a face is so thin that its two long sides are one,
+    four triangles meet there. In one of the sheets the edge is turned to join the other two corners."""
+    tris = [tuple(t) for t in triangles]
+    for _ in range(20):
+        owners = defaultdict(list)
+        for i, t in enumerate(tris):
+            for k in range(3):
+                owners[(t[k], t[(k + 1) % 3])].append(i)
+        busy: set[int] = set()
+        for a, b in [e for e, o in owners.items() if len(o) > 1 and e[0] < e[1]]:
+            best = None
+            for i, j in product(owners[(a, b)], owners.get((b, a), ())):
+                x, y = (next(p for p in tris[n] if p not in (a, b)) for n in (i, j))
+                if x == y or busy & {i, j} or (x, y) in owners or (y, x) in owners:
+                    continue
+                turned = (a, y, x), (y, b, x)
+                if min(_height(*(points[p] for p in t))[0] for t in turned) <= SLIVER:
+                    continue
+                gap = _gap(*(points[p] for p in (a, b, x, y)))
+                if gap <= TOUCH and (best is None or gap < best[0]):
+                    best = gap, i, j, turned
+            if best:
+                _gap_mm, i, j, (tris[i], tris[j]) = best
+                busy |= {i, j}
+        if not busy:
+            break
+    return [list(t) for t in tris]
+
+
+def _gap(a, b, x, y) -> float:
+    """How far apart the lines a-b and x-y pass."""
+    n = _cross(a, b, x, y)
+    return abs(sum(k * (q - p) for k, p, q in zip(n, a, x, strict=True))) / (hypot(*n) or 1e-12)
+
+
 def closed(triangles: list) -> bool:
     """Whether the mesh is watertight: every edge is used by two triangles, once each way."""
     edges = Counter((t[i], t[(i + 1) % 3]) for t in triangles for i in range(3))
     return all(n == 1 and edges.get((b, a)) == 1 for (a, b), n in edges.items())
 
 
-def _write_3mf(part: Part, path: Path):
-    # now and then OCCT's mesher leaves a broken triangle on a spline face: a finer, then a coarser mesh is tried
-    meshes = ((0.02, 0.2), (0.01, 0.1), (0.05, 0.3), (0.03, 0.15))
-    for (lin, ang), weld in product(meshes, WELDS):
-        points, triangles = welded(*Mesher._mesh_shape(copy.deepcopy(part), lin, ang), weld)
-        if not closed(triangles):
-            continue
-        m = Mesher(unit=Unit.MM)
-        mesh = m.model.AddMeshObject()
-        mesh.SetGeometry(*Mesher._create_3mf_mesh(points, triangles))
-        if mesh.IsValid():
-            mesh.SetName(path.stem)
-            m.model.AddBuildItem(mesh, m.wrapper.GetIdentityTransform())
-            m.write(str(path))
-            return
-    raise RuntimeError(f"no valid 3mf mesh for {path.name}")
+def mesh_volume(points: list, triangles: list) -> float:
+    total = 0.0
+    for t in triangles:
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = (points[p] for p in t)
+        total += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx)
+    return total / 6
+
+
+def fault(points: list, triangles: list, volume: float) -> str:
+    """What is wrong with a mesh of a solid this big; empty when nothing is."""
+    if not closed(triangles):
+        return "open edges, or edges with more than two triangles"
+    if any(_height(*(points[p] for p in t))[0] <= FLAT for t in triangles):
+        return "a triangle without area"
+    off = mesh_volume(points, triangles) / volume - 1
+    return f"volume {100 * off:+.2f} %" if abs(off) > VOLUME_TOL else ""
+
+
+def sound_mesh(part: Part) -> tuple[list, list]:
+    """The part's mesh, for its STL and its 3MF alike: watertight, no triangle without area, the solid's volume.
+    Its points are as an STL holds them, so what passes here is what the file says."""
+    volume, faults = exact_volume(part), []
+    for (lin, ang), weld in product(MESHES, WELDS):
+        points, triangles = Mesher._mesh_shape(copy.deepcopy(part), lin, ang)
+        points, triangles = welded([struct.unpack("<3f", struct.pack("<3f", *p)) for p in points], triangles, weld)
+        triangles = parted(points, unfolded(mended(points, triangles)))
+        if not (wrong := fault(points, triangles, volume)):
+            return points, triangles
+        faults.append(f"{lin}/{ang}/{weld}: {wrong}")
+    raise RuntimeError("no sound mesh: " + "; ".join(faults))
+
+
+def _write_stl(points: list, triangles: list, path: Path):
+    """A binary STL."""
+    with path.open("wb") as f:
+        f.write(path.stem.encode("ascii").ljust(80)[:80] + struct.pack("<I", len(triangles)))
+        for t in triangles:
+            f.write(struct.pack("<12fH", *_normal(*(points[p] for p in t)), *(v for p in t for v in points[p]), 0))
+
+
+def _write_3mf(points: list, triangles: list, path: Path):
+    m = Mesher(unit=Unit.MM)
+    mesh = m.model.AddMeshObject()
+    mesh.SetGeometry(*Mesher._create_3mf_mesh(points, triangles))
+    if not mesh.IsValid():
+        raise RuntimeError(f"no valid 3mf mesh for {path.name}")
+    mesh.SetName(path.stem)
+    m.model.AddBuildItem(mesh, m.wrapper.GetIdentityTransform())
+    m.write(str(path))
 
 
 def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
     stem.parent.mkdir(parents=True, exist_ok=True)
     export_step(part, str(stem.with_suffix(".step")))
-    export_stl(part, str(stem.with_suffix(".stl")), tolerance=0.02, angular_tolerance=0.2)
+    mesh = sound_mesh(part)
+    _write_stl(*mesh, stem.with_suffix(".stl"))
     if three_mf is not None:
         three_mf.parent.mkdir(parents=True, exist_ok=True)
-        _write_3mf(part, three_mf)
+        _write_3mf(*mesh, three_mf)
 
 
 def cut_files() -> list[dict]:
@@ -154,7 +313,9 @@ def assemblies() -> dict[str, Path]:
     files = {}
     for name, parts in (("stingray_frame", frame), ("stingray_complete", {**frame, **acc, **screws})):
         comp = together(parts)
-        _solid_files(comp, out / name)
+        # to look at, not to print: touching parts share faces, so the STL is not one closed mesh
+        export_step(comp, str(out / f"{name}.step"))
+        export_stl(comp, str(out / f"{name}.stl"), tolerance=0.02, angular_tolerance=0.2)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
     tmp = Path(tempfile.mkdtemp(prefix="stingray_parts_"))

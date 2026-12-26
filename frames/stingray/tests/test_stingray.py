@@ -293,3 +293,83 @@ def test_a_cracked_mesh_is_welded_shut_and_a_real_hole_is_not():
     assert not closed(cracked)
     assert closed(welded(corners, cracked, 0.002)[1])
     assert not closed(welded(corners, cracked[:3], 0.002)[1])
+
+
+def test_flat_triangles_and_shared_edges_are_mended():
+    from stingray.export import FLAT, _height, closed, mended, mesh_volume, parted, welded
+
+    # a corner cube whose floor has a corner on its own edge: 0-4-1 is a triangle without area
+    points = [(0.0, 0.0, 0.0), (8.0, 0.0, 0.0), (0.0, 8.0, 0.0), (0.0, 0.0, 8.0), (3.0, 0.0, 0.0)]
+    tris = [[0, 2, 1], [0, 1, 4], [0, 4, 3], [4, 1, 3], [1, 2, 3], [0, 3, 2]]
+    assert closed(tris)
+    assert min(_height(*(points[p] for p in t))[0] for t in tris) <= FLAT
+    out = mended(points, tris)
+    assert closed(out)
+    assert min(_height(*(points[p] for p in t))[0] for t in out) > 1.0
+    assert mesh_volume(points, out) == pytest.approx(8**3 / 6)
+
+    # two wedges that touch along one edge, 0-1: four triangles meet there
+    points = [(0, 0, 0), (0, 0, 9), (5, -2, 4), (5, 2, 4), (-5, -2, 4), (-5, 2, 4)]
+    wedge = [[0, 2, 1], [0, 3, 2], [1, 2, 3], [0, 1, 3]]
+    other = [[0, 1, 4], [0, 4, 5], [1, 5, 4], [0, 5, 1]]
+    assert closed(wedge) and closed(other)
+    assert not closed(wedge + other)
+    assert parted(points, wedge + other) == [list(t) for t in wedge + other]  # parting them would move the surface
+
+    # three points in one row of cells: the second must be found by the third
+    assert len(welded([(0.0, 0.0, 0.0), (0.9, 0.9, 0.0), (0.95, 0.95, 0.0)], [], 1.0)[0]) == 2
+
+
+def test_the_top_shell_makes_small_sound_files(tmp_path):
+    import struct
+
+    from stingray import shell as S
+    from stingray.export import FLAT, _height, _solid_files, closed, exact_volume, mesh_volume
+
+    top = S.shell_top()
+    _solid_files(top, tmp_path / "top", tmp_path / "top.3mf")
+    assert (tmp_path / "top.step").stat().st_size < 25e6  # GitHub refuses 100
+    data = (tmp_path / "top.stl").read_bytes()
+    rows = [r[3:12] for r in struct.iter_unpack("<12fH", data[84:])]
+    corners = [tuple(r[k : k + 3]) for r in rows for k in (0, 3, 6)]
+    index = {p: i for i, p in enumerate(dict.fromkeys(corners))}
+    points, triangles = list(index), [[index[p] for p in corners[k : k + 3]] for k in range(0, len(corners), 3)]
+    assert len(rows) == struct.unpack_from("<I", data, 80)[0]
+    assert closed(triangles)
+    assert min(_height(*(points[p] for p in t))[0] for t in triangles) > FLAT
+    assert mesh_volume(points, triangles) == pytest.approx(exact_volume(top), rel=0.01)
+    assert top.volume == pytest.approx(exact_volume(top), rel=0.005)  # the masses are worked out from this one
+
+
+def test_a_ring_round_the_top_shell_moves_nothing():
+    from stingray import shell as S
+    from stingray.checks import exact_volume
+
+    whole = S.TOP.cavity()
+    ringed = S.ringed(whole, S.RING_Z)
+    assert ringed.is_valid and len(ringed.faces()) > len(whole.faces())
+    assert exact_volume(ringed) == pytest.approx(exact_volume(whole), rel=1e-4)
+
+
+def test_the_wall_check_measures_a_known_share():
+    from build123d import Box, Pos
+
+    from stingray.printcheck import thinnest
+
+    assert thinnest(Box(20, 20, 1.0), 0.9) < 0.002  # only a ray through a corner's rounding could read thin
+    slab = Box(20, 20, 0.8)
+    assert thinnest(slab, 0.9) == pytest.approx(800 / slab.area, abs=0.005)
+    both = slab + Pos(0, 0, 20) * Box(20, 20, 10)  # the slab's two faces are thin, all the rest is not
+    assert thinnest(both, 0.9) == pytest.approx(800 / both.area, abs=0.005)
+
+
+def test_a_fold_goes_and_the_rest_stays():
+    from stingray.export import closed, unfolded
+
+    solid = [[0, 2, 1], [0, 1, 3], [1, 2, 3], [2, 0, 3]]
+    assert unfolded(solid) == solid
+    folded = [*solid, [0, 1, 2], [1, 0, 2]]
+    assert not closed(folded)
+    left = unfolded(folded)
+    assert closed(left)
+    assert len(left) == 4

@@ -2,6 +2,9 @@
 
 from itertools import combinations
 from math import hypot
+from weakref import WeakKeyDictionary
+
+from build123d import Box, Keep, Plane, Pos, Vector
 
 from pebble import gear as G
 from pebble import geometry as GEO
@@ -17,22 +20,118 @@ MIN_WEB = 2.0
 MASS_LIMIT = 100.0  # g of carbon and standoffs: a 5 mm unibody 5" class frame
 
 
-def overlap(a, b) -> float:
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
-        return 0.0
+# The skin's shells have up to a thousand faces, and a boolean against one meets them all. Each big part is cut
+# once into blocks of a few dozen faces, and an overlap with a small part is the sum over the few blocks near it.
+_BOXES: WeakKeyDictionary = WeakKeyDictionary()
+_BLOCKS: WeakKeyDictionary = WeakKeyDictionary()
+BLOCK_FACES, FEW = 60, 3
+
+
+def _corners(shape) -> tuple:
+    b, m = shape.bounding_box(optimal=False), 0.1
+    return (b.min.X - m, b.min.Y - m, b.min.Z - m, b.max.X + m, b.max.Y + m, b.max.Z + m)
+
+
+def box_of(shape) -> tuple:
+    """A box round a shape, loose by 0.1 mm at least and measured once: an exact one round the top shell takes
+    seconds, and this one only sorts out the pairs that cannot meet."""
+    if shape not in _BOXES:
+        _BOXES[shape] = _corners(shape)
+    return _BOXES[shape]
+
+
+def _apart(A: tuple, B: tuple) -> bool:
+    return any(A[i + 3] < B[i] or B[i + 3] < A[i] for i in range(3))
+
+
+def _split(solid, depth: int = 6) -> list:
+    """Halved across the longer way, then again, until the pieces are small."""
+    if depth == 0 or len(solid.faces()) <= BLOCK_FACES:
+        return [solid]
+    x0, y0, _z0, x1, y1, _z1 = _corners(solid)
+    planes = [  # a hair off the middle, where the model has faces of its own
+        (x1 - x0, Plane(origin=((x0 + x1) / 2 + 0.0137, 0, 0), z_dir=(1, 0, 0))),
+        (y1 - y0, Plane(origin=(0, (y0 + y1) / 2 + 0.0137, 0), z_dir=(0, 1, 0))),
+    ]
+    for size, plane in sorted(planes, key=lambda p: -p[0]):
+        if size > 6.0 and len(pieces := solid.split(plane, Keep.ALL)) > 1:
+            return [b for piece in pieces for b in _split(piece, depth - 1)]
+    return [solid]
+
+
+def blocks(shape) -> list:
+    """The part as a list of solids with few faces each. Their volumes must add up to the part's own, to the
+    0.5 % OCCT's volume of a trimmed spline face is good for; if they do not, the part stays whole."""
+    if shape not in _BLOCKS:
+        cut = [shape]
+        if len(shape.faces()) > 2 * BLOCK_FACES:
+            cut = [b for s in shape.solids() for b in _split(s)]
+            if abs(sum(b.volume for b in cut) - shape.volume) >= 5e-3 * shape.volume:
+                cut = [shape]
+        _BLOCKS[shape] = [None if b is shape else b for b in cut]  # a weak dictionary must not hold its own key
+    return [shape if b is None else b for b in _BLOCKS[shape]]
+
+
+def _near(part, box: tuple) -> list:
+    """The part's blocks inside a box, or the whole part when the box takes in most of it."""
+    if _apart(box_of(part), box):
+        return []
+    near = [p for p in blocks(part) if not _apart(box_of(p), box)]
+    return near if len(near) <= FEW else [part]
+
+
+def _common(a, b) -> float:
     try:
         r = a & b
-        return float(r.volume) if r is not None else 0.0
     except Exception:  # noqa: BLE001 - OCCT throws on some touching-only contacts
         return 0.0
+    v = float(r.volume) if r is not None else 0.0
+    if v <= EPS:
+        return 0.0
+    # now and then OCCT hands back the whole of the smaller part for two that do not even touch: a part that
+    # is all inside the other one has its skin there too
+    small, big = sorted((a, b), key=lambda p: p.volume)
+    return 0.0 if v > 0.99 * small.volume and skin_inside(small, big) < 0.25 else v
+
+
+def skin_inside(small, big) -> float:
+    """The share of a part's surface that lies inside another one, by nine points on each face. One point alone
+    proves nothing: OCCT now and then takes a single corner far outside for one inside."""
+    solids, inside, total = big.solids(), 0.0, 0.0
+    for face in small.faces():
+        points = [face.position_at(u, v) for u in (0.2, 0.5, 0.8) for v in (0.2, 0.5, 0.8)]
+        inside += face.area * sum(any(s.is_inside(p) for s in solids) for p in points) / len(points)
+        total += face.area
+    return inside / total
+
+
+def overlap(a, b) -> float:
+    """Shared volume, mm3."""
+    A = _near(a, box_of(b))
+    B = _near(b, box_of(a)) if A else []
+    return sum(_common(p, q) for p in A for q in B if not _apart(box_of(p), box_of(q)))
+
+
+def moved(shape, step: tuple):
+    """The shape moved by a step, and its blocks with it."""
+    out = shape.translate(step)
+    if len(cut := blocks(shape)) > 1:
+        _BLOCKS[out] = [b.translate(step) for b in cut]
+    return out
+
+
+def bites(a, b, least: float) -> bool:
+    """Whether two parts share at least this much volume: block by block, and no further than it takes."""
+    got = 0.0
+    if _apart(box_of(a), box_of(b)):
+        return False
+    for p in blocks(a):
+        if _apart(box_of(p), box_of(b)):
+            continue
+        for q in blocks(b):
+            if not _apart(box_of(p), box_of(q)) and (got := got + _common(p, q)) >= least:
+                return True
+    return False
 
 
 def bore(part, xy, d: float, z0: float, z1: float) -> tuple[bool, str]:
@@ -72,8 +171,9 @@ def frame_checks() -> list[Row]:
 
     plate, deck = parts["plate"], parts["deck"]
     bad = []
-    for xy in GEO.stack_holes() + GEO.vtx_holes() + list(P.CRADLE_HOLES):
-        d = 2.0 if xy in GEO.vtx_holes() + list(P.CRADLE_HOLES) else 3.0
+    small = GEO.vtx_holes() + list(P.CRADLE_HOLES)
+    for xy in GEO.stack_holes() + list(P.BELLY_SCREWS) + small:
+        d = 2.0 if xy in small else 3.0
         ok, det = bore(plate, xy, d, 0.01, P.T_PLATE - 0.01)
         bad += [] if ok else [f"plate {xy}: {det}"]
     for xy in P.STANDOFFS:
@@ -84,7 +184,13 @@ def frame_checks() -> list[Row]:
         for xy in GEO.motor_holes(q):
             ok, det = bore(plate, xy, 3.0, 0.01, P.T_PLATE - 0.01)
             bad += [] if ok else [f"motor {q} {xy}: {det}"]
-    rows.append(("every bolt has its hole, walled round", not bad, "; ".join(bad) or "stack, standoffs, motors, VTX"))
+    rows.append(
+        (
+            "every bolt has its hole, walled round",
+            not bad,
+            "; ".join(bad) or "stack, standoffs, belly, motors, camera cradle, VTX",
+        )
+    )
 
     gaps = [hypot(a[0] - b[0], a[1] - b[1]) - P.PROP_D for a, b in combinations(P.MOTORS.values(), 2)]
     rows.append(("props clear each other", min(gaps) >= P.TIP_GAP_MIN, f"{min(gaps):.1f} mm between tips"))
@@ -100,7 +206,9 @@ def frame_checks() -> list[Row]:
         "receiver": gear["rx"][0],
         "digital VTX in the tail": gear["vtx"][0],
         f"camera {G.TILT[0]:g}-{G.TILT[1]:g} deg": G.camera_sweep(),
-        "battery on the deck": gear["battery"][0],
+        **{f"{name} on the deck": G.battery(size) for name, size in G.PACKS.items()},
+        "battery lead": gear["lead"][0],
+        "mated XT60 behind the pack": gear["xt60"][0],
     }
     for label, probe in probes.items():
         inside = {n: round(v, 2) for n, p in parts.items() if (v := overlap(p, probe)) > EPS}
@@ -116,6 +224,24 @@ def frame_checks() -> list[Row]:
     return rows
 
 
+def wall_cuts(part, y: float, z: float) -> list[tuple[float, float]]:
+    """Where a thin line along x at (y, z) runs inside the part: [(x0, x1)], joined up across the blocks."""
+    line = Pos(0, y, z) * Box(90, 0.01, 0.01)
+    spans = []
+    for block in blocks(part):
+        if not _apart(box_of(block), box_of(line)):
+            hit = block & line
+            boxes = [sol.bounding_box() for sol in hit.solids()] if hit is not None else []
+            spans += [(b.min.X, b.max.X) for b in boxes]
+    out: list[tuple[float, float]] = []
+    for x0, x1 in sorted(spans):
+        if out and x0 - out[-1][1] < 1e-3:
+            out[-1] = (out[-1][0], max(x1, out[-1][1]))
+        else:
+            out.append((x0, x1))
+    return out
+
+
 def skin_checks() -> list[Row]:
     """The printed parts together: does the skin hide the carbon, and is it clear of what it covers?"""
     from pebble import accessories as ACC
@@ -123,36 +249,33 @@ def skin_checks() -> list[Row]:
     rows: list[Row] = []
     skin = [p for a in ACC.assembly() for p in (a.part, *a.instances)]
     # the plate's edge, all the way round: is there skin in the middle of the skirt just outside it?
-    from build123d import Vector
-
     pts = GEO.offset(GEO.outline(), P.GAP + P.T_SHELL / 2, kind=GEO.Kind.ARC).edges()
     samples = []
     for e in pts:
         for k in range(max(1, int(e.length / 3.0))):
             p = e.position_at((k + 0.5) / max(1, int(e.length / 3.0)))
             samples += [Vector(p.X, p.Y, P.Z_MID + 0.4), Vector(p.X, p.Y, P.Z_MID - 0.4)]  # upper and lower skirts
+    near = [(box_of(b), b) for part in skin for b in blocks(part)]
     covered = 0
     for s in samples:
-        if any(part.bounding_box().min.X <= s.X <= part.bounding_box().max.X and part.is_inside(s) for part in skin):
+        at = (s.X, s.Y, s.Z)
+        if any(all(box[i] <= at[i] <= box[i + 3] for i in range(3)) and b.is_inside(s) for box, b in near):
             covered += 1
     share = covered / len(samples)
     rows.append(("the skin hides the plate's edge all round", share >= 0.97, f"{covered}/{len(samples)} points"))
     # the ray test reads cut edges as thin; this measures the body shells' walls exactly, by line cuts
-    from build123d import Box, Pos
-
     from pebble import shell as S
 
     worst = {}
-    for name, part, zs in (
-        ("shell_top", S.shell_top(), (6.0, 12.0, 18.0, 24.0)),
-        ("shell_belly", S.shell_belly(), (0.5, -1.0)),
+    # the belly's probes stay off the arms' roots, where its wall gives way to the sleeves
+    for name, part, ys, zs in (
+        ("shell_top", S.shell_top(), (-40.0, -30.0, 25.0, 35.0), (6.0, 12.0, 18.0, 24.0)),
+        ("shell_belly", S.shell_belly(), (-55.0, -5.0, 5.0, 50.0), (0.5, -1.0)),
     ):
         best = float("inf")
-        for y in (-40.0, -30.0, 25.0, 35.0):
+        for y in ys:
             for z in zs:
-                hit = part & (Pos(0, y, z) * Box(90, 0.01, 0.01))
-                for sol in hit.solids() if hit is not None else []:
-                    best = min(best, sol.bounding_box().size.X)
+                best = min([best, *(x1 - x0 for x0, x1 in wall_cuts(part, y, z))])
         worst[name] = best
     rows.append(
         (
@@ -162,6 +285,32 @@ def skin_checks() -> list[Row]:
         )
     )
     return rows
+
+
+def arm_mode(f: float | None = None, accepted: float | None = -1.0) -> tuple[str, str]:
+    """The arm's first bending mode against its target, as (state, text). MET; or OPEN, a miss written down as an
+    accepted defect (analysis.F_ACCEPTED); or FAIL: a miss nobody wrote down, an arm worse than what was written
+    down, or a record left standing after the arm was fixed."""
+    from pebble import analysis as AN
+
+    f = AN.resonance() if f is None else f
+    accepted = AN.F_ACCEPTED if accepted == -1.0 else accepted
+    text = f"arm's first bending mode {f:.0f} Hz ({60 * f:.0f} rpm), target {AN.F_TARGET:g} Hz"
+    if f >= AN.F_TARGET:
+        return ("MET", text) if accepted is None else ("FAIL", f"{text}: met, so take F_ACCEPTED out")
+    if accepted is None:
+        return "FAIL", f"{text}: missed"
+    if f < accepted - 0.5:
+        return "FAIL", f"{text}: missed, and worse than the {accepted:g} Hz accepted"
+    return "OPEN", f"{text}: missed by {AN.F_TARGET - f:.0f} Hz. Accepted for this revision, not fixed"
+
+
+def report_arm() -> bool:
+    state, text = arm_mode()
+    print(f"{state}  {text}")
+    if state == "OPEN":
+        print("1 OPEN DEFECT: the checks above are green, this is not")
+    return state != "FAIL"
 
 
 def report(rows: list[Row]) -> bool:

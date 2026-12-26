@@ -45,7 +45,7 @@ PROP_KEEPOUT = PROP_D / 2 + PROP_MARGIN
 T_PLATE = 5.0
 Z_MID = T_PLATE / 2  # the parting line of every shell
 T_DECK = 2.0
-Z_DECK = 30.0  # underside of the deck; standoffs from the plate's top to here
+Z_DECK = 30.0  # underside of the deck
 Z_FLAT = Z_DECK + T_DECK  # the top shell is flush with the deck
 PROP_Z = (T_PLATE + MOTOR_H + 0.5, T_PLATE + MOTOR_H + 8.5)
 
@@ -82,21 +82,42 @@ def arm_width(u: float) -> float:
 
 
 STACK = 30.5  # M3
-STANDOFFS = [(13.0, 25.0), (-13.0, 25.0), (13.0, -27.0), (-13.0, -27.0)]
-STANDOFF_D = 5.0
+# One M3 line at each corner of the stack does both jobs. From below: the bolt, the plate, a plain nut that
+# locks the bolt to the carbon (the battery's load goes through it, not through the boards), the ESC, a nylon
+# washer, the FC, shims, then a hex female standoff on the bolt's end, with the deck screwed down onto it. The
+# standoff's top carries the deck, so its height is fixed and the shims fill the grip under it:
+# fastening.stack_rows() fails if they do not
+STANDOFFS = [(15.25, 15.25), (-15.25, 15.25), (15.25, -15.25), (-15.25, -15.25)]
+STANDOFF_AF = 5.0  # across flats: a 5 mm spanner holds it while the deck's screw turns
+STANDOFF_D = 2 * STANDOFF_AF / sqrt(3)  # across corners: the room the prints leave it
+STANDOFF_L = 10.0
+STACK_BOLT = 25.0
+LOCK_NUT = (5.5, 2.4)  # plain M3 nut: across flats, height
+# What a bolt clamps at a board's hole is not the board but the silicone grommet pressed into it. No product is
+# named for this frame, so these two heights are an assumption: measure your own boards
+ESC_HOLE, FC_HOLE = 6.0, 6.0
+BOARD_GAP = 0.5  # a 0.5 mm nylon washer between the two boards' grommets
+SHIM = 0.1  # M3 shims (3 x 6 mm, DIN 988) on the FC's grommets take up what is left
+GROMMET_D = 7.0  # the grommets' flange, assumed
+BOARD_HOLE = 4.0  # the FC's and the ESC's own holes, for M3 through a grommet
 D_M3 = 3.2
 D_M2 = 2.2
+BELLY_SCREWS = [(13.9, 39.5), (-13.9, 39.5), (14.45, -40.0), (-14.45, -40.0)]  # the belly, M3 from below
 VTX_Y = -43.0
-VTX_HOLES = 20.0  # M2, a 'lite' digital air unit (25 x 25) on nylon spacers on the plate's tail
-CRADLE_HOLES = [(6.0, 42.0), (-6.0, 42.0)]  # the camera cradle, M2
+VTX_HOLES = 20.0  # M2, a 'lite' digital air unit (25 x 25) on its printed seat on the plate's tail
+CRADLE_HOLES = [(6.0, 39.0), (-6.0, 39.0)]  # the camera cradle, M2
 
 # --- deck ----------------------------------------------------------------------------------------
 DECK_INSET = 1.8  # the deck is the top shell's flat, this far in (GAP + the rebate's wall)
 DECK_MIN = 8.0  # half width below which the deck stops: the shell closes over nose and tail
 DECK_Y1 = 37.0  # and it stops short of the camera's sweep
+AIR = ((0.0, -28.0), (0.0, 14.0))  # a slot over the stack, for its air
+AIR_W = 10.0
 STRAP_X = 14.0
-STRAP = (24.0, 2.6)  # slot length, width
-STRAP_Y = -5.0
+STRAP = (22.0, 2.6)  # slot length, width: a 20 mm strap, clear of the deck's screws
+STRAP_YS = (0.0,)
+LEAD = (12.0, 7.4, -39.6)  # the battery lead's way out: a slot across the deck's tail (x, y size, y), behind
+# the pack; a TPU grommet lines it
 
 # --- shells --------------------------------------------------------------------------------------
 GAP = 0.3  # shell to carbon
@@ -104,12 +125,22 @@ T_SHELL = 1.3
 FULLNESS = 2.8  # superellipse exponent of the body shells' cross-sections
 SKIRT = 3.0  # the shells rise straight this far from the parting line: over the plate's edge
 # crest of the top shell along its length before it is cut flat at Z_FLAT: high, so the flat is wide
-CREST = [(-66.6, 7.0), (-62.0, 18.0), (-54.0, 28.0), (-42.0, 36.0), (-24.0, 40.5), (22.0, 40.5), (40.0, 35.5),
+CREST = [(-66.6, 7.0), (-62.0, 18.0), (-54.0, 28.0), (-42.0, 36.0), (-24.0, 42.5), (22.0, 42.5), (40.0, 35.5),
          (52.0, 28.0), (60.0, 19.0), (65.6, 7.0)]  # fmt: skip
 BELLY_DEPTH = 7.0  # the belly's crest below the parting line (mirrored), before its pad window
-BELLY_WINDOW = 8.0  # the TPU pad's window: the body outline this far in
+BELLY_WINDOW = 4.6  # the TPU pad's window: the body outline this far in
 Z_FOOT = -4.4  # the belly pad's and the motor feet's underside: the quad stands on five points
+FOOT_FLOOR = 1.5  # the foot's floor under the motor pad: the motor's screws clamp it to the carbon
+FOOT_BORE = 5.0  # radius of the hole in its middle, for the motor's shaft clip
+FOOT_SEAT = 7.6  # width of the open recess round each motor screw's washer
+MOTOR_SCREW = 10.0  # M3: floor + plate + 3.5 mm, less the washer
+BELLY_SEAT = -2.2  # where the belly screws' heads bear, up inside its bosses
+BELLY_SCREW = 12.0
+POD_EAR = {"out": 2.0, "d": 5.2, "top": 2.2, "screw": 6.0}  # the lugs that tie a motor's cup to its foot
+SLEEVE_LIP = {"z": 8.2, "half": 5.0, "foot": 3.0}  # the cup's wedge over the top sleeve's end (from z up, this
+# half width) and the foot's shelf under the bottom sleeve's end (this far out)
 SLEEVE = {"wire": 2.6, "crest_root": 11.5, "crest_tip": 10.5, "fullness": 3.4}  # top sleeves: wires inside
 SLEEVE_LOW = {"wire": 0.0, "crest_root": 7.6, "crest_tip": 7.0, "fullness": 3.4}  # bottom sleeves, unmirrored
 U_SLEEVE = 26.0  # sleeves start inside the body: each is trimmed back to the body shell's inside
 POD = {"r_in": 15.2, "z_top": 10.5, "round": 1.6}  # the cup round each motor's base
+USB = (14.0, 7.0, 17.5)  # a window in each flank for the FC's USB plug: length, height, z of its middle

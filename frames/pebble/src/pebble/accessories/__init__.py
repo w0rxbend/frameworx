@@ -6,7 +6,7 @@ from functools import lru_cache
 from pebble.accessories.base import Accessory, check  # noqa: F401
 from pebble.checks import overlap
 
-MODULES = ("shells", "camera_cradle", "pads")
+MODULES = ("shells", "camera_cradle", "pads", "vtx_seat")
 
 
 @lru_cache(maxsize=1)
@@ -23,13 +23,17 @@ def assembly() -> list:
     return [a for a in build_all() if a.in_assembly]
 
 
-def clashes() -> list:
-    placed = []
-    for a in assembly():
-        placed += [(a.name if i == 0 else f"{a.name}#{i + 1}", p) for i, p in enumerate((a.part, *a.instances))]
-    return [
-        [na, nb, round(v, 2)]
-        for i, (na, pa) in enumerate(placed)
-        for nb, pb in placed[i + 1 :]
+def placed() -> dict:
+    """Every printed piece of the assembled aircraft by name."""
+    return {name: part for a in assembly() for name, part in a.placed().items()}
+
+
+@lru_cache(maxsize=1)
+def clashes() -> tuple:
+    placed_ = list(placed().items())
+    return tuple(
+        (na, nb, round(v, 2))
+        for i, (na, pa) in enumerate(placed_)
+        for nb, pb in placed_[i + 1 :]
         if (v := overlap(pa, pb)) > 1e-3
-    ]
+    )

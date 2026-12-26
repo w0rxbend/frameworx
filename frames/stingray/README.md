@@ -32,7 +32,7 @@ anything gets cut or printed, and the latest run passed all of them, with one de
 | Battery | on the deck, two straps: a 6S LiPo up to 45 x 80 x 45 mm, or a 6S1P 21700 Li-ion pack (3 x 2 cells, 66 x 72 x 45 mm) |
 | Stance | four printed legs; the belly rides 27.2 mm off the ground |
 | Arm first mode | **88 Hz, target 250 Hz: missed**; a prop shakes it once per turn at 5,302 rpm |
-| Verified | skeleton 42/42, joints 17/17, printed parts 18/18 (7/7 each, 8/8 for the ones printed more than once), skin 5/5, no clashes, 38 tests passed; **1 open defect**: the arms' first mode |
+| Verified | skeleton 42/42, joints 17/17, printed parts 18/18 (7/7 each, 8/8 for the ones printed more than once), skin 5/5, no clashes, 43 tests passed; **1 open defect**: the arms' first mode |
 
 ## What it is
 
@@ -283,8 +283,17 @@ The checks changed too:
   test covers all three cases: outside, inside and poking out.
 - **Side walls** are measured with the same line cuts at the same limit; touching pieces of one wall now count as
   one wall instead of two thin ones.
-- **3MF files** are now refused unless the mesh is watertight. The skin's meshes had micron cracks where two faces
-  meet; they are welded shut first, and a test covers both ways: a crack closes, a real hole does not.
+- **The thin-wall check** shoots 40,000 rays into each part instead of 1,200, at the same limits. With 1,200 the share of
+  thin surface was only good to 0.7 points, so one shell could pass or fail with its triangulation. The top shell has
+  2.4 % of its surface under 0.9 mm, against a limit of 6 %.
+- **STL and 3MF files** are now written from one mesh, and only if it is sound: every edge shared by two triangles, no
+  triangle without area, and a volume within 1 % of the solid's. The skin's meshes had micron cracks where two faces
+  meet; they are welded shut first, and a test covers both ways: a crack closes, a real hole does not. Triangles without
+  area are turned away, and the mesh is twice as fine as before: at 0.02 mm some sleeves were 1.9 % off in volume.
+  The two assembly STLs are for looking at, not for printing: touching parts share faces there.
+- **The top shell's volume**, and so its mass, came out 1.6 % too big: the geometry kernel integrates along whole
+  edges, and those ran up the cavity's wall and over its ceiling in one go. The faces are now split at one height. The
+  shape is the same.
 
 These print limits moved, because the parts grew features. All the others are as they were:
 
@@ -323,7 +332,7 @@ These print limits moved, because the parts grew features. All the others are as
   - it stands level on its four boots;
   - nothing but the legs comes within 20 mm of the ground;
   - the centre of the stack lies inside the four legs.
-- **Tests: 38 passed** (`xvfb-run -a uv run pytest -q`). Lint: `ruff check` and `ruff format --check` are clean.
+- **Tests: 43 passed** (`xvfb-run -a uv run pytest -q`). Lint: `ruff check` and `ruff format --check` are clean.
 
 ## Print limits, declared honestly
 
@@ -361,7 +370,7 @@ From `exports/manifest.json`:
 |---|---:|
 | Carbon (plate 119.6 + deck 8.4) | 128.0 |
 | Screws, nuts, washers and standoffs | 35 |
-| Skin and TPU, if printed solid | up to 152.0 |
+| Skin and TPU, if printed solid | up to 151.7 |
 
 That is up to 129.4 g of PETG/ASA and up to 22.6 g of TPU (including the two camera shims, which are not in the
 assembly). The heaviest TPU part is the belly pad at 11.6 g; print it at 20-30 % infill. With 20-40 % infill the

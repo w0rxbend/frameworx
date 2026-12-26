@@ -1,4 +1,4 @@
-"""The carbon skeleton: the 5 mm plate, the 2 mm deck and four standoffs.
+"""The skeleton: the 5 mm carbon plate, the 2 mm carbon deck and the stack's four bolt lines between them.
 
 Each carbon part is a `Plate`: one face (outline, holes, windows) and a thickness. The same face goes to
 the DXF and is extruded for the model. The plate's outline is the body's spline, the four tapered arms
@@ -9,7 +9,22 @@ from dataclasses import dataclass
 from functools import lru_cache
 from math import hypot
 
-from build123d import Align, Box, Circle, Cylinder, Edge, Kind, Part, Polygon, Pos, Sketch, Vector, extrude, offset
+from build123d import (
+    Align,
+    Box,
+    Circle,
+    Cylinder,
+    Edge,
+    Kind,
+    Part,
+    Polygon,
+    Pos,
+    RegularPolygon,
+    Sketch,
+    Vector,
+    extrude,
+    offset,
+)
 
 from pebble import params as P
 
@@ -146,21 +161,29 @@ def vtx_holes() -> list:
     return [(sx * v, P.VTX_Y + sy * v) for sx in (1, -1) for sy in (1, -1)]
 
 
+SIDE_WINDOW = (14.5, 7.0)  # beside the stack's middle: x, half length; the belly pad's plugs snap into them
+
+
+def side_window(sx: int) -> Sketch:
+    x, h = SIDE_WINDOW
+    return slot((sx * x, -h), (sx * x, h), 6.0)
+
+
 def plate_windows() -> list[Sketch]:
     """Weight out of the body where no bolt and no shell needs it; nobody sees them."""
     return [
         soften(rect(-9.0, -9.0, 9.0, 9.0), 3.0),  # inside the stack
         slot((0.0, 24.0), (0.0, 31.0), 12.0),
         slot((0.0, -19.0), (0.0, -30.0), 12.0),
-        slot((14.5, -7.0), (14.5, 7.0), 6.0),
-        slot((-14.5, -7.0), (-14.5, 7.0), 6.0),
+        side_window(1),
+        side_window(-1),
     ]
 
 
 @lru_cache
 def plate() -> Plate:
     face = outline()
-    for xy in stack_holes() + list(P.STANDOFFS):
+    for xy in sorted(set(stack_holes()) | set(P.STANDOFFS)) + list(P.BELLY_SCREWS):
         face -= disc(xy, P.D_M3)
     for xy in vtx_holes() + list(P.CRADLE_HOLES):
         face -= disc(xy, P.D_M2)
@@ -173,20 +196,20 @@ def plate() -> Plate:
     return Plate("plate", face, P.T_PLATE, 0.0)
 
 
+DECK_STEP = 6.0
+
+
 @lru_cache
 def deck_outline() -> Sketch:
-    """The deck follows the top shell's flat top, DECK_INSET in: a pebble-shaped inlay, flush."""
+    """The deck follows the top shell's flat top, DECK_INSET in: a pebble-shaped inlay, flush. Its sides are chords
+    of about DECK_STEP: 0.05 mm off the true curve, and a tenth of the faces to cut the shell's rebate with."""
     from pebble import shell as S
 
-    pts = []
-    y = -70.0
-    while y <= 70.0:
-        d = S.flat_half(y) - P.DECK_INSET
-        if d >= P.DECK_MIN and y <= P.DECK_Y1:
-            pts.append((d, y))
-        y += 1.0
-    right = pts
-    left = [(-x, yy) for x, yy in reversed(pts)]
+    ys = [y for y in range(-70, 71) if S.flat_half(y) - P.DECK_INSET >= P.DECK_MIN and y <= P.DECK_Y1]
+    y0, y1 = ys[0], ys[-1]
+    n = round((y1 - y0) / DECK_STEP)
+    right = [(S.flat_half(y) - P.DECK_INSET, y) for y in (y0 + (y1 - y0) * i / n for i in range(n + 1))]
+    left = [(-x, yy) for x, yy in reversed(right)]
     return soften(poly(right + left), 3.0)
 
 
@@ -196,24 +219,45 @@ def deck() -> Plate:
     for xy in P.STANDOFFS:
         face -= disc(xy, P.D_M3)
     length, w = P.STRAP
-    for sx in (1, -1):
-        face -= slot(
-            (sx * P.STRAP_X, P.STRAP_Y - length / 2 + w / 2), (sx * P.STRAP_X, P.STRAP_Y + length / 2 - w / 2), w
-        )
-    face -= slot((0.0, -28.0), (0.0, 14.0), 10.0)  # the battery lead and the air down to the stack
+    for y in P.STRAP_YS:
+        for sx in (1, -1):
+            face -= slot((sx * P.STRAP_X, y - length / 2 + w / 2), (sx * P.STRAP_X, y + length / 2 - w / 2), w)
+    face -= slot(*P.AIR, P.AIR_W)  # air to the stack, open through the battery mat
+    face -= lead_slot(0.0)
     return Plate("deck", face, P.T_DECK, P.Z_DECK)
 
 
+def lead_slot(grow: float) -> Sketch:
+    """The battery lead's rounded slot through the deck's tail, grown by `grow` all round."""
+    x, h, y = P.LEAD
+    r = (x - h) / 2
+    return slot((-r, y), (r, y), h + 2 * grow)
+
+
 def standoff() -> Part:
-    h = P.Z_DECK - P.T_PLATE
-    return Cylinder(P.STANDOFF_D / 2, h, align=MIN_Z) - Cylinder(1.25, h, align=MIN_Z)
+    hexagon = RegularPolygon(P.STANDOFF_AF / 2, 6, major_radius=False) - Circle(1.25)
+    return extrude(hexagon, amount=P.STANDOFF_L)
+
+
+def lock_nut() -> Part:
+    flats, h = P.LOCK_NUT
+    return extrude(RegularPolygon(flats / 2, 6, major_radius=False) - Circle(P.D_M3 / 2), amount=h)
 
 
 @lru_cache
 def build() -> dict[str, tuple[Part, str]]:
+    """The carbon and the stack's bolt lines: a lock nut on the plate, a washer between the boards, a shim on
+    them and a standoff under the deck at each corner. The boards themselves are gear, the bolts are in fastening.py."""
+    from pebble import gear as G
+
     out = {"plate": (plate().placed(), "carbon"), "deck": (deck().placed(), "carbon")}
+    washer = Cylinder(3.0, P.BOARD_GAP, align=MIN_Z) - Cylinder(P.D_M3 / 2, P.BOARD_GAP, align=MIN_Z)
+    shim = Cylinder(3.0, P.SHIM, align=MIN_Z) - Cylinder(P.D_M3 / 2, P.SHIM, align=MIN_Z)
     for i, (x, y) in enumerate(P.STANDOFFS):
-        out[f"standoff_{i}"] = (Pos(x, y, P.T_PLATE) * standoff(), "aluminium")
+        out[f"standoff_{i}"] = (Pos(x, y, P.Z_DECK - P.STANDOFF_L) * standoff(), "aluminium")
+        out[f"stack_nut_{i}"] = (Pos(x, y, P.T_PLATE) * lock_nut(), "steel")
+        out[f"stack_washer_{i}"] = (Pos(x, y, G.FC_Z - P.BOARD_GAP) * washer, "nylon")
+        out[f"stack_shim_{i}"] = (Pos(x, y, G.FC_Z + P.FC_HOLE) * shim, "steel")
     for name, (part, _m) in out.items():
         part.label = name
     return out

@@ -28,7 +28,7 @@
     "Stack": "30.5 x 30.5 M3",
     "Carbon": "5 mm plate + 2 mm deck",
     "Carbon mass": "128.0 g + 35 g hardware",
-    "Printed skin": "18 designs, 32 pieces, up to 152.0 g solid",
+    "Printed skin": "18 designs, 32 pieces, up to 151.7 g solid",
     "Video": "Analog, Rush Tank Max Solo class",
     "Camera": "19-22 mm analog, 20-45 deg tilt",
     "Battery": "6S LiPo up to 45 x 80 x 45 mm, or 6S1P 21700 (3 x 2 cells)",
@@ -133,7 +133,7 @@
   ],
   "verified": {
     "checks": "42/42 frame checks, 17/17 joint checks, 18/18 printed parts (7/7 each, 8/8 for the ones printed more than once), 5/5 skin checks, no clashes; 1 open defect: the arms' first mode, 88 Hz against a 250 Hz target",
-    "tests": 38,
+    "tests": 43,
     "date": "2026-12-25"
   },
   "tags": [

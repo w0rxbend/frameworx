@@ -5,9 +5,11 @@ import sys
 
 def check() -> bool:
     from droplet import accessories as ACC
-    from droplet.checks import frame_checks, report, skin_checks
+    from droplet.checks import frame_checks, report, report_arm, skin_checks
+    from droplet.fastening import fastening_checks
 
     ok = report(frame_checks())
+    fastened = report(fastening_checks())
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)
@@ -19,7 +21,8 @@ def check() -> bool:
     clashes = ACC.clashes()
     print("printed parts clash:", clashes or "none")
     skin = report(skin_checks())
-    return ok and not bad and not clashes and skin
+    arm = report_arm()  # last, so that it is the line in view
+    return ok and fastened and not bad and not clashes and skin and arm
 
 
 def main() -> int:

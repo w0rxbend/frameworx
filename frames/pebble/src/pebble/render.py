@@ -8,6 +8,8 @@ from build123d import Part
 PALETTE = {
     "carbon": (0.13, 0.135, 0.15),
     "aluminium": (0.72, 0.74, 0.77),
+    "steel": (0.42, 0.43, 0.46),
+    "accent": (0.95, 0.42, 0.08),  # the battery's connector
     "shell": (0.95, 0.95, 0.955),  # the skin: one soft white, the way a phone's back is one colour
     "soft": (0.70, 0.71, 0.73),  # TPU: a quiet grey for what touches the ground or the battery
     "pcb": (0.13, 0.40, 0.30),

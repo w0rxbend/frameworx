@@ -18,7 +18,7 @@
     "One parting line: every printed part meets on the carbon plate's mid-plane",
     "Every shell prints without supports: flat-terrace ceilings, walls never past 45°",
     "Tapered 20 -> 12 mm arms: as strong upwards as a full 20 mm arm at 32 % less mass",
-    "Carbon shows only as the flush 2 mm deck; the battery hides its screws",
+    "Every joint is modelled and checked: motor screws and USB stay in reach with the skin on",
     "Stands level on five points: the TPU belly pad and four motor feet share one plane"
   ],
   "specs": {
@@ -29,20 +29,21 @@
     "Stack": "30.5 x 30.5 M3",
     "Plate": "5 mm carbon, arms tapered 20 -> 12 mm",
     "Deck": "2 mm carbon, flush with the shell",
-    "Carbon mass": "88.6 g + 4.0 g standoffs",
-    "Skin mass": "88.4 g max (PETG/ASA 71 g + TPU 17.5 g)",
+    "Carbon mass": "88.7 g + 34 g hardware",
+    "Skin mass": "98.3 g max (PETG/ASA 81.1 g + TPU 17.2 g)",
     "Battery": "6S 1100-1300 mAh on the deck",
     "Video": "\"lite\" digital VTX 25 x 25, 19 mm camera, 20-45° tilt",
-    "Print bed": "180 x 180"
+    "Arm first mode": "159 Hz by calculation: misses the 250 Hz target (open defect)"
   },
   "accent": "#B2B5BA",
   "materials": [
     "Carbon fibre 5 mm plate",
     "Carbon fibre 2 mm deck",
-    "Aluminium standoffs",
-    "PETG or ASA shells, sleeves, motor cups and feet",
-    "PETG camera cradle",
-    "TPU 95A belly pad and battery mat"
+    "Steel screws and nuts, short aluminium standoffs",
+    "PETG or ASA shells, sleeves and motor cups",
+    "PETG-CF or PA-CF motor feet",
+    "PETG camera cradle and VTX seat",
+    "TPU 95A belly pad, battery mat, grommet and USB plugs"
   ],
   "gallery": [
     {
@@ -88,6 +89,10 @@
     {
       "file": "exports/renders/accessories.png",
       "caption": "Every printed part"
+    },
+    {
+      "file": "exports/renders/foot.png",
+      "caption": "Under a motor: its four screws clamp the foot and stay in reach"
     }
   ],
   "downloads": {
@@ -98,15 +103,20 @@
       "exports/cnc/deck_2mm_x1.step"
     ],
     "print": [
-      "exports/print/3mf/shell_top.3mf",
-      "exports/print/3mf/shell_belly.3mf",
-      "exports/print/3mf/sleeve_top.3mf",
-      "exports/print/3mf/sleeve_bottom.3mf",
-      "exports/print/3mf/pod_top.3mf",
-      "exports/print/3mf/pod_foot.3mf",
-      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/battery_pad.3mf",
       "exports/print/3mf/belly_pad.3mf",
-      "exports/print/3mf/battery_pad.3mf"
+      "exports/print/3mf/camera_cradle.3mf",
+      "exports/print/3mf/lead_grommet.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/pod_top.3mf",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/sleeve_bottom_a.3mf",
+      "exports/print/3mf/sleeve_bottom_b.3mf",
+      "exports/print/3mf/sleeve_top_a.3mf",
+      "exports/print/3mf/sleeve_top_b.3mf",
+      "exports/print/3mf/usb_plug.3mf",
+      "exports/print/3mf/vtx_seat.3mf"
     ],
     "assembly": [
       "exports/assembly/Pebble-5inch.FCStd",
@@ -125,9 +135,9 @@
     }
   ],
   "verified": {
-    "checks": "22/22 frame checks, 9/9 printed parts (7/7 each), 2/2 skin checks, no clashes",
-    "tests": 8,
-    "date": "2026-12-18"
+    "checks": "36/36 frame checks, 16/16 joint checks, 14/14 printed parts (7/7 each, 8/8 for the ones printed more than once), 2/2 skin checks, no clashes; 1 open defect: the arms' first mode, 159 Hz against a 250 Hz target",
+    "tests": 40,
+    "date": "2026-12-25"
   },
   "tags": [
     "5-inch",

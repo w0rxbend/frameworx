@@ -161,8 +161,8 @@
    "title": "Top shell",
    "qty": 1,
    "material": "PETG",
-   "volume_cm3": 15.65,
-   "mass_g_solid": 19.9,
+   "volume_cm3": 15.41,
+   "mass_g_solid": 19.6,
    "size_mm": [
     69.3,
     147.6,
@@ -445,7 +445,7 @@
    "in_assembly": true
   }
  ],
- "skin_mass_g": 152.0,
+ "skin_mass_g": 151.7,
  "printed_clashes": [],
  "arm_first_mode": {
   "state": "OPEN",

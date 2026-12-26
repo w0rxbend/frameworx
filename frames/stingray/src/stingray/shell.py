@@ -51,6 +51,7 @@ MIRROR = Plane.XY.offset(P.Z_MID)
 # intersected with all of it, and cutting the cavity out took a quarter of an hour. Two things make it a
 # minute, on the same surfaces: the outside is split into patches, so a cutter only meets the patches near
 # it, and the cavity, which never touches the outside, is joined to it by its rim instead of subtracted.
+RING_Z = 16.0  # clear of every flat in the cavity
 PATCH_Y = (-60.0, -40.0, -25.0, -12.0, 0.0, 12.0, 25.0, 40.0, 55.0)
 
 
@@ -72,6 +73,17 @@ def patched(solid: Part) -> Solid:
     def cut_face(f) -> bool:
         b, c = f.bounding_box(), f.center()
         return (b.size.X < 1e-5 and abs(c.X) < 1e-5) or (b.size.Y < 1e-5 and any(abs(c.Y - y) < 1e-5 for y in PATCH_Y))
+
+    return _sewn([f for p in pieces for f in p.faces() if not cut_face(f)])
+
+
+def ringed(solid: Solid, z: float) -> Solid:
+    """The same solid, its faces split at one height. OCCT integrates a volume along whole edges: up the cavity's
+    ribbed wall and over its ceiling in one go it came out 1.6 % too big, in halves it is right."""
+    pieces = solid.split(Plane.XY.offset(z), Keep.ALL)
+
+    def cut_face(f) -> bool:
+        return f.bounding_box().size.Z < 1e-5 and abs(f.center().Z - z) < 1e-5
 
     return _sewn([f for p in pieces for f in p.faces() if not cut_face(f)])
 
@@ -701,7 +713,8 @@ def shell_top() -> Part:
         small += [GEO.cyl(x, y, 12.0, 60.0, P.GRILLE[3]) for x, y in grille_holes()]  # over the VTX's fan
         small += [usb_prism(sx, 0.0, -8.0, 8.0) for sx in (1, -1)]
         out = out - small
-    return Part(Compound(out.solids()).wrapped)
+        solids = [ringed(s, RING_Z) for s in out.solids()]
+    return Part(Compound(solids).wrapped)
 
 
 # --- the USB windows -----------------------------------------------------------------------------------

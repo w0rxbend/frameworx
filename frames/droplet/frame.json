@@ -11,15 +11,15 @@
   "package": "droplet",
   "cli": "droplet",
   "role": "7-inch long-range shell, droplet style",
-  "summary": "Pearl scaled up to seven inches: a carbon skeleton inside a smooth white printed pebble with not one screw in sight; analog VTX, one lollipop antenna, 19-22 mm camera.",
+  "summary": "Pearl scaled up to seven inches: a carbon skeleton inside a smooth white printed pebble; analog VTX, one lollipop antenna, 19-22 mm camera.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Seven inches of long range. Zero screws on show.",
+  "tagline": "Seven inches of long range. Hardly a screw on show.",
   "highlights": [
-    "One parting line on the plate's mid-plane and not a single screw in view",
+    "One parting line on the plate's mid-plane; from above only two small screws show at each motor",
     "290 mm: the smallest round wheelbase whose prop discs clear the skin (+2.2 mm)",
     "Arms taper 24 to 14 mm: 571 N upward like a full 24 mm arm, 6.4 g lighter each",
     "One lollipop on an SMA raked 45 degrees up, clear of all four prop discs",
-    "Every printed part prints support-free and fits a 180 x 180 mm bed"
+    "Every joint is modelled and checked: motor screws and USB stay in reach with the skin on"
   ],
   "specs": {
     "Wheelbase": "290 mm, true X",
@@ -27,25 +27,27 @@
     "Motors": "2806.5 / 2807, 16x16 and 19x19 M3",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V4 + BLS 55A class)",
     "Skeleton": "5 mm carbon plate + 2 mm carbon deck",
-    "Carbon": "128.0 g + 4.3 g aluminium standoffs",
-    "Printed skin": "<= 134.9 g solid (PETG 104.8 g, TPU 30.1 g)",
+    "Carbon": "127.8 g + 35 g hardware",
+    "Printed skin": "<= 137.8 g solid (PETG 117.3 g, TPU 20.5 g)",
     "VTX": "Analog, Rush Tank Max Solo class, one SMA lollipop",
     "Camera": "19-22 mm analog, 20-45 deg tilt",
-    "Battery": "6S2P 21700 Li-ion or 6S 2200-3000 mAh LiPo",
-    "Print bed": "180 x 180 mm"
+    "Battery": "6S LiPo up to 45 x 80 x 45 mm, or 6S1P 21700 (3 x 2 cells)",
+    "Print bed": "180 x 180 mm",
+    "Arm first mode": "90 Hz by calculation: misses the 250 Hz target (open defect)"
   },
   "accent": "#99CCFA",
   "materials": [
     "Carbon fibre 5 mm plate",
     "Carbon fibre 2 mm deck",
-    "PETG or ASA shells, sleeves and motor pods",
-    "TPU 95A belly pad, battery mat, camera shims and antenna tubes",
-    "Aluminium standoffs"
+    "PETG or ASA shells, sleeves and motor cups",
+    "PETG-CF or PA-CF motor feet",
+    "TPU 95A belly pad, battery mat, grommet, plugs, camera shims and antenna tubes",
+    "Steel screws and nuts, short aluminium standoffs"
   ],
   "gallery": [
     {"file": "exports/renders/hero.png", "caption": "Assembled, from the front"},
     {"file": "exports/renders/complete_rear.png", "caption": "From the rear: the lollipop rakes back and up"},
-    {"file": "exports/renders/nose.png", "caption": "Nose: the camera window, and no screws anywhere"},
+    {"file": "exports/renders/nose.png", "caption": "Nose: the camera window"},
     {"file": "exports/renders/tail.png", "caption": "Tail: the video SMA, two receiver antenna tubes, the grille over the VTX fan"},
     {"file": "exports/renders/complete_top.png", "caption": "From above: the carbon deck sits flush with the shell"},
     {"file": "exports/renders/belly.png", "caption": "From below: the belly pad and four motor feet, five points in one plane"},
@@ -53,8 +55,8 @@
     {"file": "exports/renders/xray.png", "caption": "X-ray: the carbon skeleton inside the skin"},
     {"file": "exports/renders/frame_exploded.png", "caption": "Exploded: the skin parts up and down from the parting line"},
     {"file": "exports/renders/frame.png", "caption": "The carbon skeleton: 5 mm plate, 2 mm deck, four standoffs"},
-    {"file": "exports/renders/cut_sheet.png", "caption": "Cut sheet: the plate and the deck"},
-    {"file": "exports/renders/accessories.png", "caption": "Every printed part, in its print pose"}
+    {"file": "exports/renders/accessories.png", "caption": "Every printed part, in its print pose"},
+    {"file": "exports/renders/foot.png", "caption": "Under a motor: its four screws clamp the foot and stay in reach"}
   ],
   "downloads": {
     "cnc": [
@@ -64,32 +66,40 @@
       "exports/cnc/deck_2mm_x1.step"
     ],
     "print": [
-      "exports/print/3mf/shell_top.3mf",
-      "exports/print/3mf/shell_belly.3mf",
-      "exports/print/3mf/sleeve_top.3mf",
-      "exports/print/3mf/sleeve_bottom.3mf",
-      "exports/print/3mf/pod_top.3mf",
-      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/belly_pad.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
-      "exports/print/3mf/vtx_tray.3mf",
       "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/belly_pad.3mf",
-      "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/lead_grommet.3mf",
+      "exports/print/3mf/pod_foot.3mf",
+      "exports/print/3mf/pod_top.3mf",
       "exports/print/3mf/rx_tube.3mf",
-      "exports/print/stl/shell_top.stl",
-      "exports/print/stl/shell_belly.stl",
-      "exports/print/stl/sleeve_top.stl",
-      "exports/print/stl/sleeve_bottom.stl",
-      "exports/print/stl/pod_top.stl",
-      "exports/print/stl/pod_foot.stl",
+      "exports/print/3mf/shell_belly.3mf",
+      "exports/print/3mf/shell_top.3mf",
+      "exports/print/3mf/sleeve_bottom_a.3mf",
+      "exports/print/3mf/sleeve_bottom_b.3mf",
+      "exports/print/3mf/sleeve_top_a.3mf",
+      "exports/print/3mf/sleeve_top_b.3mf",
+      "exports/print/3mf/usb_plug.3mf",
+      "exports/print/3mf/vtx_tray.3mf",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/belly_pad.stl",
       "exports/print/stl/camera_cradle.stl",
       "exports/print/stl/camera_shim.stl",
-      "exports/print/stl/vtx_tray.stl",
       "exports/print/stl/cap_cradle.stl",
-      "exports/print/stl/belly_pad.stl",
-      "exports/print/stl/battery_pad.stl",
-      "exports/print/stl/rx_tube.stl"
+      "exports/print/stl/lead_grommet.stl",
+      "exports/print/stl/pod_foot.stl",
+      "exports/print/stl/pod_top.stl",
+      "exports/print/stl/rx_tube.stl",
+      "exports/print/stl/shell_belly.stl",
+      "exports/print/stl/shell_top.stl",
+      "exports/print/stl/sleeve_bottom_a.stl",
+      "exports/print/stl/sleeve_bottom_b.stl",
+      "exports/print/stl/sleeve_top_a.stl",
+      "exports/print/stl/sleeve_top_b.stl",
+      "exports/print/stl/usb_plug.stl",
+      "exports/print/stl/vtx_tray.stl"
     ],
     "assembly": [
       "exports/assembly/Droplet-7inch.FCStd",
@@ -102,9 +112,9 @@
     {"slug": "stingray", "relation": "lends its carbon skeleton to"}
   ],
   "verified": {
-    "checks": "27/27 frame checks, 13/13 printed parts (7/7 each), 2/2 skin checks, no clashes",
-    "tests": 9,
-    "date": "2026-12-18"
+    "checks": "42/42 frame checks, 17/17 joint checks, 17/17 printed parts (7/7 each, 8/8 for the ones printed more than once), 2/2 skin checks, no clashes; 1 open defect: the arms' first mode, 90 Hz against a 250 Hz target",
+    "tests": 42,
+    "date": "2026-12-25"
   },
-  "tags": ["long-range", "analog", "printed-shell", "7-inch", "6s", "no-visible-screws"]
+  "tags": ["long-range", "analog", "printed-shell", "7-inch", "6s"]
 }

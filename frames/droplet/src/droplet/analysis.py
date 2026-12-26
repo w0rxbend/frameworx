@@ -2,11 +2,14 @@
 
 wheelbase_study()  how small the quad can be: the props' tip gap, and how far each prop disc stays from
                    the body (the top shell's widest outline, wherever it is inside the props' band).
+resonance()        the same arm's first bending mode with everything that really rides on it: the bare tip mass
+                   flatters it, and even so it misses the target.
 arm_study()        the 5 mm arm as a cantilever from the body to the motor: uniform widths against the
                    fully stressed taper. Beam theory (Euler-Bernoulli), woven carbon: E 60 GPa, 600 MPa.
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from math import hypot, pi, sqrt
 
 import numpy as np
@@ -17,7 +20,12 @@ from droplet import params as P
 E = P.E_CARBON
 STRENGTH = P.STRENGTH
 RHO = 1.55e-3
-TIP_MASS = 60.0  # g: a 2806.5 motor and a 7" prop
+TIP_MASS = 60.0  # g: a 2806.5 motor and a 7" prop, light ones
+TIP_GEAR = 55.0 + 9.5 + 2.0  # g: a 2806.5 with its leads, a three-blade 7" prop, its nut
+F_TARGET = 250.0  # Hz: above the props' first harmonic band at any throttle
+F_ACCEPTED = 90.0  # Hz: an open defect, accepted for this revision. The arms miss the target and need a new
+# skeleton; checks.arm_mode() reports it on every run and fails if the arm gets worse, or if this line goes stale
+F_BAND = (110.0, 190.0)  # Hz: where a 7" prop's once-per-turn shake sits between hover and full throttle
 
 
 @dataclass
@@ -45,6 +53,43 @@ def beam(name: str, width, t: float = P.T_PLATE, n: int = 400) -> Arm:
     mass = RHO * t * np.trapezoid(b, dx=du)
     freq = sqrt(k_v * 1000 / ((TIP_MASS + 0.24 * mass) / 1000)) / (2 * pi)
     return Arm(name, mass, k_v, k_s, float(fv[:-1].min()), float(fs[:-1].min()), freq)
+
+
+@dataclass
+class Carried:
+    """What one arm really carries, g; the prints as solid, the way the mass table counts them."""
+
+    gear: float  # motor, prop, nut
+    pad: float  # the carbon round the motor beyond the arm's own strip
+    prints: float  # the cup and the foot
+    screws: float
+    sleeves: float  # spread along the arm
+
+    @property
+    def tip(self) -> float:
+        return self.gear + self.pad + self.prints + self.screws
+
+
+@lru_cache(maxsize=1)
+def carried() -> Carried:
+    from droplet import accessories as ACC
+    from droplet.checks import PETG, TPU
+    from droplet.fastening import tip_hardware_mass
+
+    grams = {
+        a.name: a.part.volume * (TPU if a.material.startswith("TPU") else PETG)
+        for a in ACC.assembly()
+        if a.name in ("pod_top", "pod_foot", "sleeve_top_a", "sleeve_bottom_a")
+    }
+    pad = (pi / 4 * P.PAD_D**2 - P.W_MIN * P.PAD_D / 2) * P.T_PLATE * RHO
+    sleeves = grams.pop("sleeve_top_a") + grams.pop("sleeve_bottom_a")
+    return Carried(TIP_GEAR, pad, sum(grams.values()), tip_hardware_mass(), sleeves)
+
+
+def resonance() -> float:
+    """First bending mode of the arm, Hz, with the full tip mass, and the sleeves as mass along the arm."""
+    a, c = chosen(), carried()
+    return sqrt(a.k_vertical * 1000 / ((c.tip + 0.24 * (a.mass + c.sleeves)) / 1000)) / (2 * pi)
 
 
 def arm_study() -> list[Arm]:
@@ -95,4 +140,16 @@ def tables() -> str:
             f"{a.name:36s} {a.mass:5.1f} {a.k_vertical:6.1f} {a.k_side:7.1f} {a.f_vertical:6.0f} {a.f_side:7.0f}"
             f" {a.freq:6.0f}"
         )
+    c, f = carried(), resonance()
+    where = "inside" if F_BAND[0] <= f <= F_BAND[1] else "below" if f < F_BAND[0] else "above"
+    out += [
+        "",
+        "first bending mode with all the arm carries",
+        "-" * 43,
+        f"at the tip: motor, prop, nut {c.gear:.1f} + pad {c.pad:.1f} + cup, foot {c.prints:.1f}"
+        f" + screws {c.screws:.1f} = {c.tip:.1f} g; sleeves along the arm {c.sleeves:.1f} g",
+        f"f1 = {f:.0f} Hz: {'meets' if f >= F_TARGET else 'MISSES'} the {F_TARGET:g} Hz target;"
+        f" {where} the props' {F_BAND[0]:g}-{F_BAND[1]:g} Hz band",
+        f"a prop shakes it once per turn at {60 * f:.0f} rpm",
+    ]
     return "\n".join(out)

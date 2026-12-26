@@ -5,8 +5,10 @@ from pathlib import Path
 from build123d import Pos
 
 from pearl import accessories as ACC
+from pearl import fastening as FS
 from pearl import gear as G
 from pearl import geometry as GEO
+from pearl.hardware import body
 from pearl.render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
@@ -14,11 +16,11 @@ OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
 
 def _frame(explode: float = 0.0) -> list[Item]:
     items = []
-    lift = {"plate": 0, "standoff": 1, "deck": 2}
+    lift = {"plate": 0, "stack_nut": 0.5, "stack_washer": 0.8, "stack_shim": 1.0, "standoff": 1.2, "deck": 2}
     for name, (part, mat) in GEO.build().items():
         k = next(v for key, v in lift.items() if name.startswith(key))
         p = part.translate((0, 0, k * explode)) if explode else part
-        items.append(Item(p, "carbon" if mat == "carbon" else "aluminium"))
+        items.append(Item(p, mat if mat in ("carbon", "steel") else "aluminium"))
     return items
 
 
@@ -27,15 +29,30 @@ LIFT = {
     "rx_tube": 1.6,
     "vtx_tray": 0.6,
     "cap_cradle": 0.6,
-    "sleeve_top": 1.0,
+    "sleeve_top_a": 1.0,
+    "sleeve_top_b": 1.0,
     "pod_top": 1.0,
     "battery_pad": 2.6,
     "camera_cradle": 0.6,
     "shell_belly": -1.6,
-    "sleeve_bottom": -1.0,
+    "sleeve_bottom_a": -1.0,
+    "sleeve_bottom_b": -1.0,
     "pod_foot": -1.0,
     "belly_pad": -2.6,
+    "lead_grommet": 2.6,
+    "usb_plug": 1.6,
 }
+SCREW_LIFT = {"stack/bolt": -1.4, "stack/deck": 3.2, "motor": -2.6, "cup": 1.6, "belly": -2.2}
+
+
+def _screws(explode: float = 0.0) -> list[Item]:
+    """Every screw that is fitted (one motor pattern, not both)."""
+    items = []
+    for s in FS.screws():
+        if not s.alt:
+            k = next((v for key, v in SCREW_LIFT.items() if s.name.startswith(key)), -0.6 if s.axis[2] > 0 else 0.6)
+            items.append(Item(body(s).translate((0, 0, k * explode)) if explode else body(s), "steel"))
+    return items
 
 
 def _accessories(explode: float = 0.0, faded: bool = False) -> list[Item]:
@@ -57,18 +74,18 @@ def _gear(props: bool = True) -> list[Item]:
 
 
 def frame_renders() -> list[Path]:
-    full = _frame() + _accessories() + _gear()
+    full = _frame() + _accessories() + _gear() + _screws()
     shots = [
         (full, "hero.png", "front_iso", 1.0),
         (full, "complete_rear.png", "rear_iso", 1.0),
         (full, "complete_top.png", "top", 1.0),
         (full, "complete_side.png", "side", 1.0),
         (full, "low.png", "low", 1.0),
-        (_frame() + _accessories() + _gear(False), "belly.png", "under", 1.0),
+        (_frame() + _accessories() + _gear(False) + _screws(), "belly.png", "under", 1.0),
         (_frame() + _accessories(), "skin.png", "front_iso", 1.0),
         (_frame(), "frame.png", "iso", 1.0),
         (_frame(), "frame_top.png", "top", 1.0),
-        (_frame(14.0) + _accessories(14.0), "frame_exploded.png", "iso", 1.0),
+        (_frame(14.0) + _accessories(14.0) + _screws(14.0), "frame_exploded.png", "iso", 1.0),
         ([Item(p, "shell", 0.35, False) for i in _accessories() for p in (i.part,)] + _frame(), "xray.png", "iso", 1.0),
     ]
     out = [render(items, OUT / name, view, zoom=zoom) for items, name, view, zoom in shots]
@@ -78,7 +95,9 @@ def frame_renders() -> list[Path]:
     tail = [a.part for a in ACC.assembly() if a.name == "rx_tube"]
     out.append(render(full, OUT / "tail.png", "tail", zoom=1.0, focus=tail))
     pod = [a.part for a in ACC.assembly() if a.name in ("pod_top", "pod_foot")]
-    out.append(render(_frame() + _accessories() + _gear(False), OUT / "pod.png", "front_iso", zoom=1.0, focus=pod))
+    bare = _frame() + _accessories() + _gear(False) + _screws()
+    out.append(render(bare, OUT / "pod.png", "front_iso", zoom=1.0, focus=pod))
+    out.append(render(bare, OUT / "foot.png", "under", zoom=1.0, focus=pod))
     return out
 
 
