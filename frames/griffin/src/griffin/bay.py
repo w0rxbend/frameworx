@@ -29,9 +29,9 @@ FIT = M.FIT  # between a print and the carbon or steel that locates it
 # ---- the boss that a screw from below goes into --------------------------------------------------------------------
 BOSS_D = 8.0
 INSERT = SIZES["M3"].inserts["5.7"]  # bore, length, wall
-BOSS_H = 13.0  # its straight part ends here; a 45 degree cap runs on into its rib
-BORE_TOP = L.Z_ARM + INSERT[1] + 1.0  # the screw's tip stays 0.8 mm short of it
-RIB_T = 2.4
+BOSS_H = L.Z_ARM + 10.5  # its straight part ends here; a 45 degree cap runs on into its rib
+BORE_TOP = L.Z_ARM + INSERT[1] + 1.0  # the tip of an M3 x 8 stays short of it
+RIB_T, RIB_RUN = 2.4, 15.0
 
 # ---- the tray ------------------------------------------------------------------------------------------------------
 TRAY_T = 1.4
@@ -49,6 +49,7 @@ VTX_WALL = 1.5
 VTX_WALL_TOP = L.Z_ARM + 7.0
 VTX_TIES = (-16.5, 14.5)  # from the module's centre, along Y: clear of the pod's rib
 EAR_X = 27.4  # the front ears reach this far out, under the pod's ribs
+EAR_AIR = 0.3  # between them and an arm
 EAR_TOP = L.Z_ARM + 3.0  # underside of the pod's ribs
 TOUCH = 0.03  # between the tray's two fingers and the arms' edges: TPU may lie close
 EAR_PRESS = 0.1  # TPU squeezed between the pod and the floor plate
@@ -75,17 +76,18 @@ ROOF_T = 1.1 * L.WALL  # the canopy's roof, as the linings in body.py leave it
 SHIM = 10.2  # what the shim takes off the stop's length: a 75 mm pack
 
 
-def column(x: float, y: float) -> tuple[Part, Part]:
+def column(x: float, y: float, run: tuple[float, float] | None = None) -> tuple[Part, Part]:
     """(boss, rib) on the floor plate at (x, y). The boss' face touches the floor, so the insert in it pulls against
     carbon; the rib grows out of the flank at 45 degrees and carries it when it is printed roof down. The caller
-    trims the rib to the inside of its own skin, joins both and drills them with `bores`."""
-    s = copysign(1.0, x)
+    trims the rib to the inside of its own skin, joins both and drills them with `bores`. `run` is the rib's way in
+    plan, straight out unless an arm's root is there."""
+    dx, dy = run or (copysign(1.0, x), 0.0)
+    n = hypot(dx, dy)
     r = BOSS_D / 2
     boss = cyl(x, y, L.Z_ARM, BOSS_H, BOSS_D) + Pos(x, y, BOSS_H) * Cone(r, 0.4, r - 0.4, align=MIN_Z)
-    ax, out = abs(x), abs(x) + 15.0
-    side = [(ax, EAR_TOP), (out, EAR_TOP), (out, BOSS_H + 4.5 + 15.0), (ax, BOSS_H + 4.5)]
-    face = Polygon(*[(s * a, z) for a, z in side][:: int(s)], align=None)
-    across = Plane(origin=(0.0, y, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    side = [(0.0, EAR_TOP), (RIB_RUN, EAR_TOP), (RIB_RUN, BOSS_H + 4.5 + RIB_RUN), (0.0, BOSS_H + 4.5)]
+    face = Polygon(*side, align=None)
+    across = Plane(origin=(x, y, 0.0), x_dir=(dx / n, dy / n, 0.0), z_dir=(dy / n, -dx / n, 0.0))
     return boss, extrude(across * face, amount=RIB_T / 2, both=True)
 
 
@@ -162,8 +164,9 @@ def vtx_tray() -> Part:
         cx, cy = _arm_corner(q, side)
         ring = [(cx, cy), (s * (side - 2.0), cy + 2.0), (s * (side - 4.0), cy + 2.0)]
         out = out + prism(poly([*ring, (s * (side - 4.0), front - 8.0), (cx, front - 8.0)]), z0, z1)
-        # the front ear, under the pod's rib, and round the pod's boss, open to the rear
-        out = out + prism(_bar(s * (hx + 0.5), s * EAR_X, by - 1.0, by + 5.5), z0, z1)
+        # the front ear, under the pod's rib, and round the pod's boss, open to the rear; it stops short of the arm
+        ear = min(by + 5.5, _arm_corner(q, EAR_X)[1] - EAR_AIR)
+        out = out + prism(_bar(s * (hx + 0.5), s * EAR_X, by - 1.0, ear), z0, z1)
         out = out + prism(_bar(s * (EAR_X - 3.8), s * EAR_X, by - 1.0, by + 2.0), z0, EAR_TOP + EAR_PRESS)
         r = BOSS_D / 2 + FIT
         out = (
@@ -195,12 +198,12 @@ def roof_opening(grow: float = 0.0):
 def saddle() -> Part:
     z0, z1 = L.Z_TOP, L.Z_PACK
     out = prism(roof_opening(EDGE_PRESS), z0, z1)
-    run = max(L.STRAP_Y) + L.STRAP_SLOT[0] / 2
+    y0, y1 = min(L.STRAP_Y) - L.STRAP_SLOT[0] / 2, max(L.STRAP_Y) + L.STRAP_SLOT[0] / 2
     x0, t, h = LIP
     strap = L.STRAP_X + G.STRAP_T / 2 + 0.9
     for s in (1, -1):
-        out = out - prism(_bar(s * (x0 + t - 0.3), s * strap, -run - 0.2, run + 0.2), z0 - 1.0, z1 + 1.0)
-        out = out + prism(_bar(s * x0, s * (x0 + t), -run + 0.3, run - 0.3), z0, z0 + h)
+        out = out - prism(_bar(s * (x0 + t - 0.3), s * strap, y0 - 0.2, y1 + 0.2), z0 - 1.0, z1 + 1.0)
+        out = out + prism(_bar(s * x0, s * (x0 + t), y0 + 0.3, y1 - 0.3), z0, z0 + h)
     wx0, wy0, wx1, _wy1 = L.DECK_WINDOW
     out = out - prism(soften(rect(-20.3, 2.0, 20.3, 33.0), 3.0), z0 - 1.0, z1 + 1.0)
     out = out - prism(soften(rect(wx0 + 4.3, wy0 + 5.0, wx1 - 4.3, -5.0), 3.0), z0 - 1.0, z1 + 1.0)

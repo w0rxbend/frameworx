@@ -67,7 +67,7 @@ def test_an_arm_has_six_screws_and_its_clothes_have_none():
 
 def test_the_masses_stay_inside_what_the_arms_study_allows():
     m = M.masses()
-    assert m["shroud"] == pytest.approx(7.3, abs=0.2) and m["boot"] == pytest.approx(6.5, abs=0.2)
+    assert m["shroud"] == pytest.approx(8.0, abs=0.2) and m["boot"] == pytest.approx(6.4, abs=0.2)
     assert m["pad"] == pytest.approx(m["boot"] + m["motor screws"]) and m["pad"] <= A.TIP_EXTRA_MAX
     assert m["shroud"] < m["line"] <= A.LINE_MAX
 
@@ -180,7 +180,7 @@ def test_a_worn_nut_pocket_bites(near):
 def test_a_strap_under_the_arm_keeps_the_shroud_on(near, monkeypatch):
     names = {name for name, _ok, _d in M.clip_rows(near)}
     assert bad(M.clip_rows(near)) == set()
-    strapped = M.shroud_part(False) + SH.box(100.0, -14.0, 1.0, 104.0, 14.0, 2.3)
+    strapped = M.shroud_part(False) + SH.box(107.0, -14.0, 0.5, 111.0, 14.0, 1.8)
     monkeypatch.setattr(M, "shroud_part", lambda lips=True: strapped)
     assert bad(M.clip_rows(near)) == {n for n in names if "rubs on nothing" in n}
 
@@ -208,7 +208,8 @@ def test_the_fit_rows_bite(near, monkeypatch):
     clean = bad(M.fit_rows(near))
     assert clean == set()
     x, y = P.arm_dir(FR)
-    plug = M.G.arm_box(FR, 87.0, -6.0, 10.7, 115.0, 6.0, 21.0)  # a plug twice as high
+    z = L.Z_CLAMP + M.G.PLUG_Z
+    plug = M.G.arm_box(FR, M.G.PLUG_U[0], -6.0, z, M.G.PLUG_U[1], 6.0, z + 10.3)  # a plug twice as high
     tall = bad(M.fit_rows({**near, f"motor_plug_{FR}": plug}))
     assert len(tall) == 1 and "cut into nothing" in tall.pop()
     high = near[f"shroud_{FR}"].translate((20.0 * x, 20.0 * y, 12.0))

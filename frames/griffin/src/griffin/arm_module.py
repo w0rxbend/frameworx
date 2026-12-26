@@ -66,9 +66,9 @@ FLOW = [  # u, height of the roof, half the width of its flat
     (55.0, 36.27, 7.4),
     (62.0, 30.04, 8.6),
     (U_SEAM, 24.7, 9.4),
-    (72.0, 23.3, 9.2),  # and from the seam on it levels out in steps, so that no kink sits on the seam
-    (78.0, 22.1, 8.9),
-    (88.0, 20.9, 8.4),
+    (72.0, 23.5, 9.2),  # and from the seam on it levels out in steps, so that no kink sits on the seam
+    (78.0, 22.8, 8.9),
+    (90.0, 21.45, 8.3),
     (136.0, 16.3, 5.8),
 ]
 TONGUE = (1.5, 0.75, 0.15)  # under the shroud's end, from the canopy's root: reach past the seam, wall, air
@@ -80,7 +80,7 @@ SHOULDER_POWER = 1.45
 # ---- the shroud ----------------------------------------------------------------------------------------------------
 U_END = 136.0  # its roof, over the motor's wires
 U_FOOT = 130.0  # its flanks end here, ahead of the boot's heel
-Z_FOOT = 12.3  # above this the shroud runs on over the heel
+Z_FOOT = L.Z_CLAMP + 1.8  # above this the shroud runs on over the heel
 RIM_GAP = 0.6  # between the end of its roof and the boot's sleeve, all the way round the sleeve's curve
 BOSS_W = 12.0  # the block over the outer bolt's nut
 NUT_POCKET = 7.3  # across flats, for a 7.0 mm nut
@@ -89,9 +89,9 @@ NUT_DEPTH = 5.6
 BOLT_ROOM = (4.8, 0.7)  # over the bolt's tip: diameter, air beyond it
 LEDGE_Z = L.Z_CLAMP + 1.9  # top of the ledges that rest on the arm: under the wires
 LEDGE = (1.5, 1.0)  # how far they reach over the arm: at the clamp plate's ear, and beyond it
-LEDGE_U = (76.5, 84.0, 88.0, 129.0)  # start, end of the ear's part, start of the rest, end
+LEDGE_U = (83.5, 91.0, 95.0, 129.0)  # start, end of the ear's part, start of the rest, end
 EAR_FIT = 0.08  # to the ear's rounded corner
-LIPS = ((90.0, 100.0), (119.0, 129.0))
+LIPS = ((97.0, 107.0), (119.0, 129.0))
 LIP = 0.7  # reach under the arm
 LIP_TIP = 0.3  # height of its blunt tip
 LIP_FIT = 0.05  # under the arm's edge
@@ -114,7 +114,7 @@ TOE_ROOF = 1.5  # over it
 TOE_CUT = 0.4  # the slot's upper corners are cut at 45 degrees, so its roof is a shorter bridge
 TOE_OUT = 3.6  # the toe's reach beyond the pad
 TOE_RAMP = 27.0  # degrees at which its sides run out into the sleeve
-NUB = (4.0, 8.0, 0.15)  # the pads that press on the shroud's flanks: z0, z1, squeeze
+NUB = (L.Z_ARM + 1.5, L.Z_ARM + 5.5, 0.15)  # the pads that press on the shroud's flanks: z0, z1, squeeze
 NUB_W = 0.65  # they stay behind the inner half of the flank's wall, out of sight
 
 BOOT_SWING = 28.0  # degrees about the toe on its way off

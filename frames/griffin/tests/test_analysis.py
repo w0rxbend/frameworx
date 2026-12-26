@@ -2,6 +2,8 @@
 whose arm and study figures are kept here and in the study), and each of its parts is shown to matter."""
 
 import json
+import runpy
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -12,12 +14,18 @@ from griffin import aircraft as X
 from griffin import analysis as AN
 from griffin import fastening as F
 from griffin import gear as G
+from griffin import hardware as HW
 from griffin import layout as L
 from griffin.hardware import GRADES
 
-STUDY = json.loads((Path(__file__).resolve().parents[1] / "studies" / "arm_fea.json").read_text(encoding="utf-8"))
+STUDIES = Path(__file__).resolve().parents[1] / "studies"
+STUDY = json.loads((STUDIES / "arm_fea.json").read_text(encoding="utf-8"))
 V2, V12 = STUDY["cases"]["v2.0"], STUDY["cases"]["v1.2"]
 KEYS = [(m, h) for m in AN.MOTIONS for h in AN.HOLDS]
+
+
+README = STUDIES.parent / "README.md"
+OPTIONS = runpy.run_path(str(STUDIES / "joint_options.py"))
 
 
 def of(case: dict, key) -> dict:
@@ -86,7 +94,7 @@ def test_the_study_used_this_frame():
 
 def test_the_studys_inputs_notice_a_changed_plate(monkeypatch):
     kept = (AN.C.arm_outline, AN.C.arm)
-    monkeypatch.setattr(AN.C, "WEIGHT_SLOT", (46.5, 65.5, 9.0))
+    monkeypatch.setattr(AN.C, "WEIGHT_SLOT", (47.5, 65.5, 9.0))
     try:
         for f in kept:
             f.cache_clear()
@@ -152,39 +160,41 @@ def test_the_hover_follows_from_the_mass():
     assert AN.hover(1264.0, 0.12) == pytest.approx(145, abs=1) and AN.hover(1264.0, 0.15) == pytest.approx(130, abs=1)
 
 
-def test_the_root_matters_more_than_the_arm():
-    for (motion, hold), root in AN.ROOT.items():
-        share = 1 - AN.k_up(root) / AN.k_beam()
-        assert (share > 0.5) == (hold == "slip"), (motion, hold, share)
+def test_the_root_matters_as_much_as_the_arm():
+    """More than half of the flex once the layers slip, and about half of it as long as they hold together."""
+    share = {key: 1 - AN.k_up(root) / AN.k_beam() for key, root in AN.ROOT.items()}
+    for motion in AN.MOTIONS:
+        assert share[motion, "slip"] > 0.55 > share[motion, "bonded"] > 0.45, share
     assert AN.fit_root(AN.k_up(2000.0)) == pytest.approx(2000.0)
 
 
 # ---- strength -------------------------------------------------------------------------------------------
-def by_equilibrium(size: str, side: bool, clamped: bool, bearing: float) -> float:
+def by_equilibrium(size: str, side: bool, clamped: bool, bearing: float, plates: tuple, arm: float = L.T_ARM) -> float:
     """What analysis.bolt() gives in closed form, found in another way: the bolt is cut into slices, the pressure on
     each may be anything up to the bearing strength, and a linear programme looks for the largest load that still
-    balances without more bending or shear than the bolt takes."""
+    balances without more bending or shear than the bolt takes. For a load sideways that is what both plates take
+    together, each as much as it can; for one upwards they take the same, opposite ways."""
     d, area = AN.BOLTS[size]
     stretch, breaks = GRADES[AN.ARM_GRADE]
-    t, arm, cells = L.T_CLAMP, L.T_ARM, 220
-    h = (2 * t + arm) / cells
+    (below, above), cells = plates, 224
+    h = (below + arm + above) / cells
     z = (np.arange(cells) + 0.5) * h
-    low, high = z < t, z > t + arm
+    low, high = z < below, z > below + arm
     # the unknowns: the force on every slice, the moment at the bolt's lower end, the load
     shear = np.tril(np.ones((cells, cells)))
     bend = np.maximum(np.arange(1, cells + 1)[:, None] * h - z[None, :], 0.0) * shear
     zero, one = np.zeros((cells, 1)), np.ones((cells, 1))
     moment, slide = np.hstack([bend, one, zero]), np.hstack([shear, zero, zero])
     bends, shears = stretch * np.sqrt(4 * area / np.pi) ** 3 / 6, AN.BOLT_SHEAR * breaks * area
-    other = -1.0 if side else 1.0
-    even = [[*low.astype(float), 0.0, -1.0], [*high.astype(float), 0.0, other], [*np.ones(cells), 0.0, 0.0]]
+    pulled, balance = [*np.ones(cells), 0.0, 0.0], [*(low | high).astype(float), 0.0, -1.0]
+    even = [balance, pulled] if side else [[*low.astype(float), 0.0, -1.0], [*high.astype(float), 0.0, 1.0], pulled]
     end = bends if clamped else 0.0
     found = linprog(
         [0.0] * (cells + 1) + [-1.0],
         A_ub=np.vstack([moment[:-1], -moment[:-1], moment[-1:], -moment[-1:], slide, -slide]),
         b_ub=[bends] * (2 * cells - 2) + [end] * 2 + [shears] * (2 * cells),
         A_eq=even,
-        b_eq=[0.0] * 3,
+        b_eq=[0.0] * len(even),
         bounds=[(-d * bearing * h, d * bearing * h)] * cells + [(-end, end), (0.0, None)],
     )
     assert found.success, found.message
@@ -196,29 +206,98 @@ def by_equilibrium(size: str, side: bool, clamped: bool, bearing: float) -> floa
 @pytest.mark.parametrize("size", ("M3", "M4"))
 def test_a_bolts_limit_is_the_largest_load_that_balances(size, side, clamped):
     for bearing in AN.BEARING:
-        load, first = AN.bolt(size, side, clamped, bearing)
-        assert load == pytest.approx(by_equilibrium(size, side, clamped, bearing), rel=0.02), (bearing, first)
+        for t in (2.0, 2.5, 3.0, 4.0, 5.0):
+            load, first = AN.bolt(size, side, clamped, bearing, t)
+            found = by_equilibrium(size, side, clamped, bearing, (t, t))
+            assert (2 if side else 1) * load == pytest.approx(found, rel=0.02), (bearing, t, first)
+
+
+@pytest.mark.parametrize("clamped", (False, True), ids=("free", "clamped"))
+@pytest.mark.parametrize("size", ("M3", "M4"))
+def test_plates_of_two_thicknesses_take_what_the_model_says_or_more(size, clamped):
+    """Sideways each plate gives its own share. Upwards both take the same, and the model counts the thinner one."""
+    plates = (L.T_BOTTOM, L.T_CLAMP)
+    assert plates[0] != plates[1]
+    for bearing in AN.BEARING:
+        side = sum(AN.bolt(size, True, clamped, bearing, t)[0] for t in plates)
+        assert side == pytest.approx(by_equilibrium(size, True, clamped, bearing, plates), rel=0.02)
+        up = AN.bolt(size, False, clamped, bearing)[0]
+        assert up == AN.bolt(size, False, clamped, bearing, min(plates))[0]
+        assert up <= 1.02 * by_equilibrium(size, False, clamped, bearing, plates)
+
+
+def test_a_row_of_bolts_turns_about_the_worst_of_them():
+    """Three bolts by the model's own rule and by force and moment balance."""
+    held = OPTIONS["V12"]
+    takes = [sum(AN.bolt(size, True, False, 300.0, t, held.arm)[0] for t in held.plates) for _u, size in held.bolts]
+    us = [u for u, _size in held.bolts]
+    found = linprog(  # the force on every bolt and the load
+        [0.0] * len(us) + [-1.0],
+        A_eq=[[1.0] * len(us) + [1.0], [*us, held.u_motor]],
+        b_eq=[0.0, 0.0],
+        bounds=[*((-n, n) for n in takes), (0.0, None)],
+    )
+    assert AN.f_side_joint(held=held)[0] == pytest.approx(-found.fun, rel=1e-6)
 
 
 def test_the_joints_figures_are_the_ones_we_publish():
-    assert AN.f_side_joint() == (pytest.approx(1583, abs=2), "inner bolt, the bolt bends once")
-    assert AN.f_side_joint(clamped=True) == (pytest.approx(2051, abs=2), "outer bolt, the hole's wall")
-    assert AN.f_up_joint() == (pytest.approx(477, abs=2), "plates at the stack bolts")
-    assert AN.f_up_joint(clamped=True) == (pytest.approx(572, abs=2), "plates at the stack bolts")
-    assert AN.f_up() == pytest.approx(1812, abs=2) and AN.f_up() > 3 * AN.f_up_joint(clamped=True)[0]
+    outer = "outer bolt, the hole's wall below, the bolt bends"
+    assert AN.f_side_joint() == (pytest.approx(2082, abs=2), f"{outer} once above")
+    assert AN.f_side_joint(clamped=True) == (pytest.approx(2438, abs=2), f"{outer} twice above")
+    assert AN.f_up_joint() == (pytest.approx(612, abs=2), "plates at the stack bolts")
+    assert AN.f_up_joint(clamped=True) == (pytest.approx(666, abs=2), "plates at the stack bolts")
+    assert AN.f_up() == pytest.approx(1993, abs=2) == AN.up_joint()["bare arm at the outer bolt"]
+    assert min(v for k, v in AN.up_joint(clamped=True).items() if k.startswith("bare arm")) > 1.4 * AN.f_up_joint()[0]
     assert AN.f_up_give() < AN.f_up_joint()[0] < AN.f_up_joint(AN.BEARING[1])[0]
     assert AN.checks()[2][1] and AN.checks()[3][1]
 
 
-def test_a_shorter_joint_bites(monkeypatch):
-    monkeypatch.setattr(L, "U_BOLT2", 67.0)  # the bolts as close together as in v1.2
-    assert AN.f_side_joint()[0] < AN.SIDE_MIN and not AN.checks()[2][1]
+def test_the_limits_are_the_ones_the_frame_was_asked_for():
+    assert (AN.SIDE_MIN, AN.UP_MIN) == (2000.0, 600.0)
 
 
-def test_thinner_plates_bite(monkeypatch):
-    monkeypatch.setattr(L, "T_CLAMP", 2.0)
-    monkeypatch.setattr(L, "T_BOTTOM", 2.0)
-    assert AN.f_up_joint()[0] < AN.UP_MIN and not AN.checks()[3][1]
+def test_the_joints_before_this_one_fail_both_limits():
+    """v1.2's three bolts, and v2.0's first joint: 2.5 mm plates, bolts at 36 and 76 mm. The README gives these."""
+    for name, side, up in (("V12", 1183, 571), ("FIRST", 1583, 477)):
+        held = OPTIONS[name]
+        assert AN.f_side_joint(held=held)[0] == pytest.approx(side, abs=2), name
+        assert AN.f_up_joint(held=held)[0] == pytest.approx(up, abs=2), name
+        rows = AN.checks(held=held)
+        assert not rows[2][1] and not rows[3][1], name
+
+
+def test_the_options_that_the_readme_compares():
+    rows = {r["name"]: r for r in OPTIONS["table"]()}
+    assert OPTIONS["OPTIONS"]["2 / 4 mm, outer bolt out"] == AN.joint()
+    passing = {n: r["grams"] for n, r in rows.items() if r["ok"]}
+    assert min(passing, key=passing.get) == "2 / 4 mm, outer bolt out" and len(passing) == 4
+    text = README.read_text(encoding="utf-8")
+    for name, r in rows.items():
+        for a, b in (r["side"], r["up"]):
+            assert f"{a:.0f} to {b:.0f}" in text, name
+
+
+def test_washers_and_bushings_do_not_save_the_first_joint():
+    """Only sleeves through all three layers would, and they leave the nut, the post and the heads no carbon to stand
+    on. The README gives these figures. The model is as it was afterwards."""
+    before = AN.f_side_joint(), AN.f_up_joint()
+    found, text = OPTIONS["helped"](), " ".join(README.read_text(encoding="utf-8").split())
+    washers, bushings, sleeves = found.values()
+    assert max(washers[1], bushings[1]) < AN.UP_MIN < sleeves[1] and AN.SIDE_MIN < sleeves[0]
+    assert all(f"{side:.0f} N sideways and {up:.0f} N up" in text for side, up in found.values()), found
+    size = HW.SIZES
+    assert size["M3"].post[0] - OPTIONS["SLEEVES"]["M3"] < 1.0 > size["M4"].nut[0] - OPTIONS["SLEEVES"]["M4"]
+    assert (AN.f_side_joint(), AN.f_up_joint()) == before
+
+
+def test_a_shorter_joint_bites():
+    near = replace(AN.joint(), bolts=((L.U_BOLT, "M3"), (76.0, "M4")))
+    assert AN.f_side_joint(held=near)[0] < AN.SIDE_MIN and not AN.checks(held=near)[2][1]
+
+
+def test_thinner_plates_bite():
+    thin = replace(AN.joint(), plates=(2.0, 3.0))
+    assert AN.f_up_joint(held=thin)[0] < AN.UP_MIN and not AN.checks(held=thin)[3][1]
 
 
 def test_softer_arm_bolts_bite(monkeypatch):

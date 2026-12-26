@@ -5,7 +5,7 @@ tail pod come from the frame's own body.py and tail.py, the numbers from layout.
   Joints     which screw goes where, what is held by its shape alone, what is glued, what a cable tie holds. Every
              item, bought or printed, must hang on the carbon by one of them.
   Tasks      the owner's jobs on the body, step by step, with the most screws each may take (arms: arm_module.py).
-  Checks     clashes, joints, load paths, the camera's view, the GPS' sky, balance, mass, printing layer by layer."""
+  Checks     clashes, joints, load paths, the camera's view, a GPS' sky, balance, mass, printing layer by layer."""
 
 from dataclasses import replace
 from functools import lru_cache
@@ -39,6 +39,7 @@ from .hardware import (
     check_post,
     check_rattle,
     check_screw,
+    distance,
     driver,
     fixings,
     load_paths,
@@ -189,17 +190,19 @@ def captures() -> tuple[Capture, ...]:
         Capture("front stop", ("front_stop",), ("canopy",)),
         Capture("tray", ("tray",), ("clamp", "esc", "post_", f"{SCREW}stack/")),
         Capture("VTX tray", ("vtx_tray",), ("floor", "arm_", "tail_pod")),
-        Capture("GPS", ("gps",), ("tail_pod",)),
         Capture("video antenna", ("lollipop",), ("tail_pod",)),
         Capture("capacitor", ("capacitor", "tie_capacitor"), ("tray", "clamp")),
         Capture("VTX", ("vtx", "tie_vtx_0", "tie_vtx_1"), ("vtx_tray", "floor")),
         Capture("battery", ("battery",), ("saddle", "strap_", "front_stop", "tail_pod"), play=1.0),
     ]
+    if P.HAS_GPS:
+        out.append(Capture("GPS", ("gps",), ("tail_pod",)))
     out += [Capture(f"strap {i}", (f"strap_{i}",), ("deck", "battery"), play=3.5) for i in range(len(L.STRAP_Y))]
     return (*M.captures(), *out)
 
 
-TIGHT = ("canopy's rear edge", "front stop", "tray", "VTX tray", "GPS")  # the captures of prints: they may not rattle
+TIGHT = ("canopy's rear edge", "front stop", "tray", "VTX tray")  # the captures of prints: they may not rattle
+TIGHT += ("GPS",) if P.HAS_GPS else ()
 
 
 @lru_cache(maxsize=1)
@@ -231,14 +234,16 @@ LID_OFF = Step(
     path=((0.0, 0.0, 45.0),),
     snaps=(("canopy", L.Z_PACK - L.Z_TOP),),  # the saddle's edge rubs in the roof's opening
 )
-POD_PARTS = ("tail_pod", "gps", "rx", "rx_antenna_right", "rx_antenna_left", "xt60", "lollipop")
+POD_PARTS = ("tail_pod", "rx", "rx_antenna_right", "rx_antenna_left", "xt60", "lollipop")
+POD_PARTS += ("gps",) if P.HAS_GPS else ()
+IN_THE_POD = f"{'GPS, ' if P.HAS_GPS else ''}receiver, antennas, XT60"
 POD_OFF = Step(
     "two screws from below, pod back and up",
     undo=("pod/",),
     off=POD_PARTS,
     path=((0.0, -8.0, 0.0), (0.0, -8.0, 60.0)),
     snaps=(("vtx_tray", 3.0),),  # its ears are squeezed under the pod's ribs
-    unplug=3,
+    unplug=3 if P.HAS_GPS else 2,  # the receiver, the video antenna and the GPS
 )
 CANOPY_UP = Step(
     "two screws from below, canopy up with its camera",
@@ -283,7 +288,7 @@ def tasks(pack: str = "standard") -> tuple[Task, ...]:
         ("usb", "USB plugged in", (Step("through the flank", clear=room("usb_"), unplug=0),)),
         ("lid", "Stack opened", (pack_off, LID_OFF)),
         ("boards", "Flight controller and ESC lifted", (pack_off, LID_OFF, boards)),
-        ("tail", "Tail pod off: GPS, receiver, antennas, XT60", (pack_off, POD_OFF)),
+        ("tail", f"Tail pod off: {IN_THE_POD}", (pack_off, POD_OFF)),
         ("vtx", "VTX out", (pack_off, POD_OFF, tray_out)),
         ("skin", "Skin off", (pack_off, POD_OFF, *CANOPY_OFF)),
         ("tilt", "Camera tilted", (Step("through the ports in the flanks", undo=("camera/",)),)),
@@ -304,7 +309,13 @@ ASIDE = ("prop_", "strap_", "power_lead_")  # a hand bends or swings these out o
 
 
 def bench(solids: dict) -> Bench:
-    return Bench(solids, screws(), bonds(), aside=ASIDE)
+    """The aircraft's bench. The one for world() is kept: the checks, the lists and the exports prove the same steps."""
+    return _bench() if solids is world() else Bench(solids, screws(), bonds(), aside=ASIDE)
+
+
+@lru_cache(maxsize=1)
+def _bench() -> Bench:
+    return Bench(world(), screws(), bonds(), aside=ASIDE)
 
 
 # ---- numbers -------------------------------------------------------------------------------------------------------
@@ -565,10 +576,10 @@ def gap_row(solids: dict) -> Row:
     the hard skins on the carbon: a rib that touches a plate's sharp edge is cut or lifts its part."""
     prints = {n: p for n, p in solids.items() if n.startswith((*BODY_PRINTS, "shroud_", "boot_"))}
     plates = {n: p for n, p in solids.items() if n.startswith(CARBON)}
-    skins = {n: prints[n] for n in ("canopy", "tail_pod") if n in prints}
-    for x, y in (*L.NOSE_SCREWS, *L.POD_SCREWS):  # their bosses stand on the floor plate, on purpose
-        foot = cyl(x, y, L.Z_ARM - 0.5, L.Z_ARM + 0.5, B.BOSS_D + 0.5)
-        skins = {n: p - foot for n, p in skins.items()}
+    feet = [  # their bosses stand on the floor plate, on purpose
+        cyl(x, y, L.Z_ARM - 0.5, L.Z_ARM + 0.5, B.BOSS_D + 0.5) for x, y in (*L.NOSE_SCREWS, *L.POD_SCREWS)
+    ]
+    skins = {n: prints[n] - feet for n in ("canopy", "tail_pod") if n in prints}
     close = {}
     pairs = [*combinations(prints.items(), 2), *((s, c) for s in skins.items() for c in plates.items())]
     for (a, x), (b, y) in pairs:
@@ -578,7 +589,7 @@ def gap_row(solids: dict) -> Row:
             continue
         if ("front_stop" in (a, b)) and "canopy" in (a, b):
             continue  # it snaps into the canopy: its own capture says how tightly
-        close[f"{a} to {b}"] = round(x.distance_to(y), 2)
+        close[f"{a} to {b}"] = round(distance(x, y), 2)
     tight = {k: v for k, v in close.items() if v < GAP_MIN}
     text = _join(tight) or f"{len(close)} pairs, the closest {min(close.values(), default=0.0):g} mm"
     return f"prints that do not press keep {GAP_MIN:g} mm apart, and the skins from the carbon", not tight, text
@@ -691,10 +702,13 @@ def number_rows(solids: dict) -> list[Row]:
     cover = prop_cover()
     text = f"{cover:.1f} %"
     rows.append((f"an arm covers at most {PROP_COVER_MAX:g} % of its prop's ring", cover <= PROP_COVER_MAX, text))
+    middle = sum(y for _x, y in L.MOTORS.values()) / len(L.MOTORS)
     for name in G.PACKS:
         total, (x, y, z) = balance(name)
+        y -= middle
         ok = abs(x) <= 1.0 and abs(y) <= BALANCE and abs(z - G.prop_plane()) <= BALANCE
-        text = f"{y:+.1f} mm fore and aft, {z - G.prop_plane():+.1f} to the props' plane, {total:.0f} g all-up, assumed"
+        text = f"{y:+.1f} mm fore and aft of the motors' centre, {z - G.prop_plane():+.1f} to the props' plane"
+        text += f", {total:.0f} g all-up, assumed"
         rows.append((f"balance within {BALANCE:g} mm with the {name} pack", ok, text))
     m = masses()
     text = ", ".join(f"{k} {v:.1f}" for k, v in m.items() if k != "frame")

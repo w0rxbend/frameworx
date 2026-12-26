@@ -34,9 +34,9 @@ def test_every_check_of_the_skeleton_passes(report):
 
 def test_the_plates_weigh_what_the_specification_says():
     m = C.masses()
-    for name, grams in {"arm": 37.0, "core": 18.3, "floor": 49.2, "clamp": 29.8, "deck": 12.1}.items():
+    for name, grams in {"arm": 36.1, "core": 14.7, "floor": 41.8, "clamp": 52.3, "deck": 9.8}.items():
         assert m[name] == pytest.approx(grams, abs=1.0), name
-    assert m["carbon"] == pytest.approx(257.6, abs=1.0)
+    assert m["carbon"] == pytest.approx(262.8, abs=1.0)
     assert m["carbon"] == pytest.approx(sum(p.volume for n, p in C.parts().items() if "post" not in n) * C.RHO)
     assert L.SKELETON_LIMIT < 300.0  # tighter than the limit of v1.2
 
@@ -87,14 +87,15 @@ def test_the_arms_lie_along_the_fibres_of_every_cut_file():
             for xy in ((u, 0.0), (0.0, u), (-u, 0.0), (0.0, -u)):  # on the sheet's own axes, not on its diagonals
                 assert (plate.cut_face & SH.disc(xy, d - 0.02)).area < 1e-6, (plate.name, xy)
                 assert (plate.cut_face & SH.disc(xy, d + 2)).area > 1.0
+    assert len({make().thickness for make in C.PLATES.values()}) == 3  # stocks to buy
     assert C.arm().cut_face.bounding_box().size.Y == pytest.approx(C.PAD_D)
     assert C.deck().cut_face.bounding_box().size.X == pytest.approx(60.4)
     assert [make().stem for make in C.PLATES.values()] == [
         "arm_8mm_x4_weave0",
         "core_8mm_x1_weave0",
-        "floor_2.5mm_x1_weave0",
-        "clamp_2.5mm_x1_weave0",
-        "deck_2.5mm_x1_weave0",
+        "floor_2mm_x1_weave0",
+        "clamp_4mm_x1_weave0",
+        "deck_2mm_x1_weave0",
     ]
 
 

@@ -7,6 +7,7 @@ from math import cos, radians, sin
 import pytest
 from build123d import Axis
 
+from griffin import hardware
 from griffin import shapes as SH
 from griffin.hardware import (
     CLOSED,
@@ -22,6 +23,7 @@ from griffin.hardware import (
     check_post,
     check_rattle,
     check_screw,
+    distance,
     fixings,
     gap_in_grip,
     hardware_list,
@@ -32,6 +34,7 @@ from griffin.hardware import (
     overlap,
     post_body,
     post_mass,
+    pushed,
     tilt,
 )
 
@@ -251,21 +254,55 @@ def test_a_rattle_bites():
     assert len(check_rattle(c, sleeve(0.6), [], MATERIALS)) == 6
 
 
-def test_a_kernel_error_is_not_taken_for_no_overlap():
-    """A boolean that fails must fail the check that asked for it, not pass it."""
+def test_a_kernel_error_is_not_taken_for_no_overlap(monkeypatch):
+    """A boolean that fails must fail the check that asked for it, not pass it, however often it is asked."""
 
-    class Broken:
-        def bounding_box(self):
-            return SH.box(0, 0, 0, 1, 1, 1).bounding_box()
+    class Broken(hardware.BRepAlgoAPI_Common):
+        def IsDone(self):  # noqa: N802
+            return False
 
-        def __deepcopy__(self, _memo):
-            return self
+    a, b = SH.box(0, 0, 0, 1, 1, 1), SH.box(0.5, 0, 0, 2, 1, 1)
+    monkeypatch.setattr(hardware, "BRepAlgoAPI_Common", Broken)
+    for _ in range(2):
+        with pytest.raises(RuntimeError):
+            overlap(a, b)
 
-        def __and__(self, _other):
-            raise RuntimeError("the kernel gave up")
 
-    with pytest.raises(RuntimeError):
-        overlap(Broken(), SH.box(0, 0, 0, 1, 1, 1))
+def test_an_overlap_is_measured_once_and_again_when_a_part_moves():
+    a, b = SH.box(0, 0, 0, 10, 10, 10), SH.box(8, 0, 0, 20, 10, 10)
+    assert overlap(a, b) == overlap(a, b) == pytest.approx(200.0)
+    assert overlap(b, a) == pytest.approx(200.0)
+    b.position += (3.0, 0.0, 0.0)  # the same object, somewhere else
+    assert overlap(a, b) == 0.0
+    b.position -= (4.0, 0.0, 0.0)
+    assert overlap(a, b) == pytest.approx(300.0)
+
+
+def test_a_part_inside_another_is_an_overlap_though_no_faces_are_near():
+    shell = SH.box(0, 0, 0, 30, 30, 30) - SH.box(5, 5, 5, 25, 25, 25)
+    assert overlap(SH.box(0, 0, 0, 30, 30, 30), SH.box(10, 10, 10, 12, 12, 12)) == pytest.approx(8.0)
+    assert overlap(SH.box(10, 10, 10, 12, 12, 12), SH.box(0, 0, 0, 30, 30, 30)) == pytest.approx(8.0)
+    assert overlap(shell, SH.box(10, 10, 10, 12, 12, 12)) == 0.0  # in its hollow
+    assert overlap(shell, SH.box(2, 2, 2, 3, 3, 3)) == pytest.approx(1.0)  # in its wall
+    assert overlap(shell, SH.box(-5, -5, -5, 35, 35, 35)) == pytest.approx(shell.volume)
+
+
+def test_pushing_a_part_or_its_wall_is_the_same():
+    plain, holed = SH.box(0, 0, 0, 10, 10, 10), SH.box(9, 0, 0, 30, 10, 10) - SH.cyl(20, 5, -1, 11, 4)
+    for step in ((0.5, 0.0, 0.0), (-0.5, 0.0, 0.0), (0.0, 2.0, 0.0)):
+        want = overlap(plain.translate(step), holed)
+        assert pushed(plain, step, holed) == pytest.approx(want)
+        assert pushed(holed, tuple(-s for s in step), plain) == pytest.approx(want)
+
+
+def test_the_distance_is_the_kernels():
+    ball = SH.cyl(0, 0, 0, 8, 6) + SH.box(-1, -1, 7, 1, 9, 9)
+    for shift in ((12.0, 0.0, 0.0), (5.0, 9.5, 3.0), (0.0, 0.0, 9.4), (-7.0, 6.0, -11.0)):
+        other = (SH.cyl(0, 0, 0, 8, 6) - SH.cyl(0, 0, -1, 9, 3)).translate(shift)
+        assert distance(ball, other) == pytest.approx(ball.distance_to(other), abs=1e-6), shift
+        assert distance(other, ball) == pytest.approx(ball.distance_to(other), abs=1e-6), shift
+    assert distance(ball, SH.box(-1, -1, 1, 1, 1, 2)) == 0.0  # one inside the other
+    assert distance(ball, SH.box(2, -1, 1, 9, 1, 2)) == pytest.approx(0.0, abs=1e-9)  # and halfway in
 
 
 def test_a_squeeze_that_is_only_declared_bites():

@@ -11,7 +11,7 @@
 
 This module is Griffin's own: a sibling draws another body on the same places. Millimetres, same datum as params."""
 
-from functools import lru_cache
+from functools import cache, lru_cache
 from math import atan2, cos, hypot, pi, radians, sin, tan
 
 import numpy as np
@@ -59,7 +59,7 @@ FAIRING_NOSE = (  # the same at the nose, by height: it ends short of the seam, 
     (0.0, 4.8),  # rim, and has run out where the root's own corner does
     (13.0, 4.8),
     (27.5, 0.7),
-    (36.0, 0.3),
+    (36.5, 0.3),
 )
 
 # ---- on the carbon -------------------------------------------------------------------------------------------------
@@ -163,10 +163,15 @@ def _root_edge(z: float) -> list[tuple[float, float]]:
     for i in range(201):
         u = M.FLOW[0][0] + (M.U_SEAM - 0.2 - M.FLOW[0][0]) * i / 200
         if M.roof(u)[0] > z:
-            ring = M._corners(M.section(u, _root_side(u)))
-            right = sorted({(round(p.Z, 6), round(p.Y, 6)) for p in ring if p.Y > 0.0})
-            out.append((u, _level([(y, zz) for zz, y in right], z)))
+            out.append((u, _level(_root_ring(u), z)))
     return out
+
+
+@cache
+def _root_ring(u: float) -> list[tuple[float, float]]:
+    """(half the width, height) of the root's section at u, from its foot to its roof."""
+    ring = M._corners(M.section(u, _root_side(u)))
+    return [(y, z) for z, y in sorted({(round(p.Z, 6), round(p.Y, 6)) for p in ring if p.Y > 0.0})]
 
 
 @lru_cache
@@ -278,11 +283,7 @@ def add_ribs(part: Part, ribs) -> Part:
     for plate in (C.floor(), C.clamp(), *(C.arm(q) for q in P.QUADS)):
         room = offset(plate.face, B.FIT, kind=Kind.ARC)
         plates.append(prism(room, plate.z - B.FIT, plate.z + plate.thickness + B.FIT))
-    for rib in ribs:
-        for plate in plates:
-            rib = rib - plate
-        part = part + rib
-    return part
+    return part + [rib - plates for rib in ribs]
 
 
 def _across(u0: float, u1: float, points) -> Part:
@@ -415,10 +416,7 @@ def _outside() -> Part:
     keep = box(-60.0, L.Y_SPLIT, -5.0, 60.0, 90.0, 60.0) + rear[0] + rear[1]
     aft = L.Y_SPLIT - 14.0  # the rear roots start on the flank behind the seam
     nose = _nose_stations()
-    out = _loft(_stations(aft, Y_BROW, STEP) + nose[1:]) & keep
-    for r in _roots()[0] + _fairings():
-        out = out + r
-    return out
+    return (_loft(_stations(aft, Y_BROW, STEP) + nose[1:]) & keep) + [*_roots()[0], *_fairings()]
 
 
 def openings() -> list[Part]:
@@ -447,16 +445,11 @@ def _canopy() -> Part:
     lining = _loft(
         [aft - 1.0, *_stations(aft, Y_BROW, STEP), *(y for y in nose[1:] if y < Y_LINING - 0.5), Y_LINING], L.WALL, -1.0
     )
-    out = out - lining
-    for r in _roots()[1] + carbon_room():
-        out = out - r
+    out = out - [lining, *_roots()[1], *carbon_room()]  # in one go: the kernel looks at the whole skin every time
     # on the carbon: the nose's bosses, the ribs and ledges at the ears
     inside = _loft(_stations(-20.0, Y_BROW, STEP) + nose[1:], 0.4, -0.5)
-    for x, y in L.NOSE_SCREWS:
-        boss, rib = B.column(x, y)
-        out = out + boss + (rib & inside)
-    for hole in B.bores(L.NOSE_SCREWS):
-        out = out - hole
+    columns = [B.column(x, y) for x, y in L.NOSE_SCREWS]
+    out = out + [part for boss, rib in columns for part in (boss, rib & inside)] - B.bores(L.NOSE_SCREWS)
     ribs = [M.turned(_on_the_ears(), q) for q in P.QUADS]
     edge = C.half_width(0.0) - L.WALL
     for s in (1, -1):
@@ -472,12 +465,11 @@ def _canopy() -> Part:
     out = add_ribs(out, ribs)
     # the nose: the camera's opening first, then its cheeks
     out = out - eye() + _cheeks()
+    cuts = _flank_openings()
     for s in (1, -1):
-        out = out - key_way(s, PORT_D, PORT_S, 60.0)
-        out = out - _stop_room(s, 0, L.Z_ROOF + 1.0)
-        out = out - (_stop_room(s, 1, L.Z_ROOF - SLOT_SKIN) - _cheek_skin(s))
-    for hole in _flank_openings():
-        out = out - hole
+        cuts += [key_way(s, PORT_D, PORT_S, 60.0), _stop_room(s, 0, L.Z_ROOF + 1.0)]
+        cuts.append(_stop_room(s, 1, L.Z_ROOF - SLOT_SKIN) - _cheek_skin(s))
+    out = out - cuts
     out.label = "canopy"
     return out
 

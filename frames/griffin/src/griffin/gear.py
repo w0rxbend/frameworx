@@ -94,7 +94,7 @@ PACKS = {
 WIRE_D = 2.4  # an 18 AWG silicone wire
 LEAD_D = 4.5  # a 12 AWG silicone wire
 PLUG = (28.0, 12.0, 5.0)  # a three-way motor plug, mated: length, width, height. No drawing confirmed
-PLUG_U = (87.0, 115.0)
+PLUG_U = (94.0, 122.0)
 PLUG_Z = 0.2  # above the arm
 WIRE_PITCH = 3.2  # between the plug's wires
 XT60 = (16.4, 8.6, 16.5)
@@ -187,8 +187,8 @@ def motor_wires(quad: str) -> list[Part]:
     esc_x, esc_y = ESC[0] / 2 + WIRE_D / 2 + gap, ESC[1] / 2 + WIRE_D / 2 + gap
     u0 = PLUG_U[0] - gap
     lanes = [  # v at the plug, u of the bend, u and v of the lane, u where it leaves the lane, x and y at the ESC
-        (WIRE_PITCH, u0 - 1.3, u0 - 5.0, 10.2, L.U_BOLT, (15.3, esc_y)),
-        (0.0, u0 - 2.6, u0 - 6.6, 7.6, L.U_BOLT + 1.0, (17.9, esc_y)),
+        (WIRE_PITCH, u0 - 1.3, u0 - 5.0, 10.2, L.U_BOLT, (15.0, esc_y)),
+        (0.0, u0 - 2.6, u0 - 6.6, 7.6, L.U_BOLT + 1.0, (18.3, esc_y)),
         (-WIRE_PITCH, u0 - 1.3, u0 - 5.7, -7.6, L.U_BOLT + 12.0, (esc_x, 12.0)),
     ]
     for v0, u1, u2, v2, u3, (x, y) in lanes:

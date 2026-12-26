@@ -17,7 +17,7 @@ from math import ceil, cos, dist, radians, sin, tan
 import numpy as np
 from build123d import Axis
 
-from .hardware import KEYS, SIZES, body, driver, nut_faces, nut_hex, nut_socket, overlap, stopped
+from .hardware import KEYS, SIZES, body, driver, keep, nut_faces, nut_hex, nut_socket, overlap, stopped
 
 Row = tuple[str, bool, str]
 TOUCH = 0.05  # mm3 of overlap that counts as running into something
@@ -126,8 +126,13 @@ def _moved(part, m: Move):
 
 
 def _triangles(part, tol: float = 0.05, angular: float = 0.2) -> np.ndarray:
-    v, t = part.tessellate(tol, angular)
-    return np.array([(p.X, p.Y, p.Z) for p in v])[np.array(t, dtype=int)]
+    """A solid's surface, worked out once: nobody may write into it."""
+
+    def cut() -> np.ndarray:
+        v, t = part.tessellate(tol, angular)
+        return np.array([(p.X, p.Y, p.Z) for p in v])[np.array(t, dtype=int)]
+
+    return keep(part, ("triangles", tol, angular), cut)
 
 
 def _apart(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -156,8 +161,11 @@ class Skin:
 
     @classmethod
     def of(cls, part) -> "Skin":
-        solids = [_triangles(s) for s in part.solids()]
-        return cls(np.concatenate(solids), np.array([t[0].mean(axis=0) for t in solids]))
+        def cut() -> Skin:
+            solids = [_triangles(s) for s in part.solids()]
+            return cls(np.concatenate(solids), np.array([t[0].mean(axis=0) for t in solids]))
+
+        return keep(part, "skin", cut)
 
     def corners(self) -> list:
         return [

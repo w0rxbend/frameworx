@@ -1,10 +1,10 @@
 """How an Armor Line arm rings, and what breaks it.
 
 A 7" prop shakes the frame once per revolution. In a hover that is a fixed band of frequencies, and no arm may
-ring in it. A beam with a rigid root promises too much: the 3D study in frames/griffin/studies/arm_fea.py shows
+ring in it. A beam with a rigid root promises too much: the 3D study in the frame's own studies/arm_fea.py shows
 that about half of an arm's flex, and more when the layers slip, is in that root: in the plates between the four
-arms. So the root here is a spring, and its stiffness comes from the study, which was made for arms at 45
-degrees.
+arms. So the root here is a spring, and its stiffness comes from that study. It belongs to one frame, with its own
+plates and its own angles between the arms: the numbers are in layout.py. Shared, but for them.
 
   The beam    rigid as far as U_ROOT; from there to the outer bolt the arm and both plates bend as one bolted
               section; from the outer bolt to the motor the arm bends alone.
@@ -13,9 +13,9 @@ degrees.
   The mode    Rayleigh's quotient on the static shape under a load at the motor. The motor and the prop stand high
               above the pad, so they rock as well as rise when the arm bends: both are counted.
   The joint   what the plates and the bolts take when the motor is pushed up or sideways. It gives way long before
-              the bare arm does. The bolts cross an 8 mm arm between two thin plates, so they tilt and bend before
+              the bare arm does. The bolts cross a thick arm between two thinner plates, so they tilt and bend before
               they shear. How well a tightened head keeps its end from tilting is not known: both ends are given, free
-              and clamped, and the gates use the lower one.
+              and clamped, and the gates use the lower one. The two plates need not be equally thick.
 
 The arms do not all move together in the lowest mode: one diagonal pair goes up while the other goes down, and
 the plates twist between them. The gate uses that mode with slipping layers, the lowest of the four figures.
@@ -46,6 +46,7 @@ BEARING = (300.0, 400.0)  # MPa on a bolt hole's wall: the range assumed for a w
 ARM_GRADE = "10.9"  # the strength class of the two arm bolts: arm_module.py orders what is counted here
 BOLT_SHEAR = 0.6  # of the tensile strength
 BOLTS = {"M3": (3.0, 5.03), "M4": (4.0, 8.78)}  # diameter, stressed area of the thread, which runs up to the head
+BORES = {"M3": C.D_M3, "M4": C.D_M4}
 
 # ---- what hangs on an arm, grams ---------------------------------------------------------------------------------
 MOTOR_G = 55.0  # a 2807 / 2806.5 with its wires
@@ -63,21 +64,48 @@ AIR = 1.225  # kg/m3
 BLOCKED = 0.10  # no mode within a tenth of the hover band
 MODE_MIN = 175.0  # Hz, and never below this, however light the aircraft
 TWIST_MIN = 250.0  # Hz, one arm twisting about its own axis
-SIDE_MIN = 1_500.0  # N, sideways at the motor, with bolts whose heads may tilt
-UP_MIN = 450.0  # N, up at the motor, the same way: about 35 times the weight of the whole aircraft on one foot
+SIDE_MIN = 2_000.0  # N, sideways at the motor, with bolts whose heads may tilt
+UP_MIN = 600.0  # N, up at the motor, the same way: more than 45 times the weight of the whole aircraft on one arm
 
 # ---- the root ---------------------------------------------------------------------------------------------------
 U_ROOT = 48.0  # where the spring sits. The springs below belong to this station and to the beam above
 MOTIONS = ("in_phase", "opposed")
 HOLDS = ("slip", "bonded")
-ROOT = {  # N m/rad, by fit_mode from studies/arm_fea.json
-    ("in_phase", "slip"): 2530.0,
-    ("in_phase", "bonded"): 3970.0,
-    ("opposed", "slip"): 2255.0,
-    ("opposed", "bonded"): 3410.0,
-}
-TWIST_ROOT = 277.0  # N m/rad about the arm's axis, by fit_twist from the same study: the lowest of the four
-PULL = 7.0  # N along each plate at the outer bolt for 1 N up at the motor, from the same study: the highest
+ROOT = dict(zip(((m, h) for m in MOTIONS for h in HOLDS), L.ARM_ROOT, strict=True))  # N m/rad, by fit_mode
+TWIST_ROOT = L.ARM_TWIST_ROOT  # N m/rad about the arm's axis, by fit_twist from the same study
+PULL = L.ARM_PULL  # N along each plate at the outer bolt for 1 N up at the motor, from the same study
+
+
+@dataclass(frozen=True)
+class Joint:
+    """What holds an arm in the middle of a frame, along the arm: two plates, the arm between them, a row of bolts."""
+
+    plates: tuple[float, float]  # mm, below and above the arm
+    arm: float  # mm thick
+    width: float  # of the arm there, and of the strips of the plates that are counted
+    bolts: tuple[tuple[float, str], ...]  # station and size, from the inside out
+    alone: tuple[tuple[str, float, float], ...]  # where the plates carry without the arm: name, station, hole
+    u_motor: float
+    slot: tuple[float, float] | None = None  # the arm's own slot: the station of its inner end, and its width
+
+    def names(self) -> list[str]:
+        """The bolts in words, from the inside out."""
+        n = len(self.bolts)
+        return ["inner bolt", "outer bolt"] if n == 2 else [f"{size} bolt at {u:.0f} mm" for u, size in self.bolts]
+
+
+def joint() -> Joint:
+    """The line's own."""
+    w = C.WEIGHT_SLOT
+    return Joint(
+        (L.T_BOTTOM, L.T_CLAMP),
+        L.T_ARM,
+        C.W_CLAMP,
+        ((L.U_BOLT, "M3"), (L.U_BOLT2, "M4")),
+        (("stack bolts", L.STACK / sqrt(2), C.D_M3), ("core's end", C.U_ROOT, 0.0)),
+        L.U_MOTOR,
+        (w[0] - w[2] / 2, w[2]),
+    )
 
 
 @dataclass(frozen=True)
@@ -254,15 +282,18 @@ def _reach(a: float, b: float, c: float) -> float:
     return (sqrt(b * b + 4 * a * c) - b) / (2 * a)
 
 
-def bolt(size: str, side: bool, clamped: bool, bearing: float = BEARING[0]) -> tuple[float, str]:
-    """(N that one bolt passes into one of the two plates, what gives way first), with every material at its limit:
-    the bolt lies in the arm between the plates, and each hole's wall presses on it with `bearing`. `side`: both plates
+def bolt(
+    size: str, side: bool, clamped: bool, bearing: float = BEARING[0], t: float | None = None, arm: float | None = None
+) -> tuple[float, str]:
+    """(N that one bolt passes into one plate `t` thick, what gives way first), with every material at its limit: the
+    bolt lies in the arm between two plates, and each hole's wall presses on it with `bearing`. `side`: both plates
     pull the same way, as under a load sideways. Otherwise they pull opposite ways, as when the arm bends up, and the
     bolt can also tilt as a whole. `clamped`: a tightened head and nut hold the bolt's ends square until they bend.
-    Friction between the layers is left out."""
+    Friction between the layers is left out. Without `t` it is the thinner of the line's two plates."""
     d, area = BOLTS[size]
     stretch, breaks = GRADES[ARM_GRADE]
-    t, a = min(L.T_BOTTOM, L.T_CLAMP), L.T_ARM / 2
+    own = joint()
+    t, a = min(own.plates) if t is None else t, (own.arm if arm is None else arm) / 2
     wall = d * bearing  # N for each mm of depth
     bends = stretch * sqrt(4 * area / pi) ** 3 / 6 / wall  # the bolt's own bending strength, over that
     end = bends if clamped else 0.0
@@ -274,36 +305,43 @@ def bolt(size: str, side: bool, clamped: bool, bearing: float = BEARING[0]) -> t
     }
     if not side:
         deep["the bolt tilts"] = _reach(0.25, a + t / 2, a**2 / 2 + t**2 / 4 + end)
+        deep["the bolt tilts and bends in the plate"] = _reach(0.5, a, a**2 / 2 + bends)
     first = min(deep, key=deep.get)
     return deep[first] * wall, first
 
 
-def up_joint(bearing: float = BEARING[0], clamped: bool = False) -> dict[str, float]:
+def up_joint(bearing: float = BEARING[0], clamped: bool = False, held: Joint | None = None) -> dict[str, float]:
     """N upwards at the motor at which each section of the arm's joint is used up. The arm ends at the core, so from
     there inward the two plates carry everything: they bend, and one is pulled while the other is pushed. That pull can
-    only come in through the two arm bolts. The weakest place is where the stack bolts' holes narrow the plates; only
-    the strips along the arm are counted there. Further out the arm helps. By hand, and on the assumption that a hole or
-    a bolt which gives still carries its load."""
-    apart = L.T_ARM + (L.T_BOTTOM + L.T_CLAMP) / 2
-    m3, m4 = (bolt(size, False, clamped, bearing)[0] for size in ("M3", "M4"))
+    only come in through the arm bolts, and each passes no more than it can into the thinner plate. The weakest place
+    is where the stack bolts' holes narrow the plates; only the strips along the arm are counted there. Further out the
+    arm helps. By hand, and on the assumption that a hole or a bolt which gives still carries its load."""
+    j = held or joint()
+    apart = j.arm + sum(j.plates) / 2
+    passes = [(u, bolt(size, False, clamped, bearing, min(j.plates), j.arm)[0]) for u, size in j.bolts]
 
-    def plates(pull: float, width: float) -> float:
-        """N mm that both plates take while they pass `pull`."""
-        bend = sum((STRENGTH - pull / (width * t)) * width * t**2 / 6 for t in (L.T_BOTTOM, L.T_CLAMP))
+    def plates(u: float, width: float, own: bool = False) -> float:
+        """N mm that both plates take at u while they pass what comes in further out, with `own` at u as well."""
+        pull = sum(n for at, n in passes if at > u or own and at == u)
+        bend = sum((STRENGTH - pull / (width * t)) * width * t**2 / 6 for t in j.plates)
         return pull * apart + bend
 
-    w = C.W_CLAMP
-    arm = STRENGTH * (w - C.D_M3) * L.T_ARM**2 / 6
-    return {
-        "plates at the stack bolts": plates(m3 + m4, w - C.D_M3) / (L.U_MOTOR - L.STACK / sqrt(2)),
-        "plates at the core's end": plates(m3 + m4, w) / (L.U_MOTOR - C.U_ROOT),
-        "arm and plates at the inner bolt": (arm + plates(m4, w - C.D_M3)) / (L.U_MOTOR - L.U_BOLT),
-        "bare arm at the outer bolt": f_up(),
-    }
+    def arm(width: float) -> float:
+        return STRENGTH * width * j.arm**2 / 6
+
+    w = j.width
+    out = {f"plates at the {n}": plates(u, w - hole, True) / (j.u_motor - u) for n, u, hole in j.alone}
+    for name, (u, size) in list(zip(j.names(), j.bolts, strict=True))[:-1]:
+        net = w - BORES[size]
+        out[f"arm and plates at the {name}"] = (arm(net) + plates(u, net)) / (j.u_motor - u)
+    if j.slot:
+        out["bare arm at its slot"] = arm(w - j.slot[1]) / (j.u_motor - j.slot[0])
+    u, size = j.bolts[-1]
+    return out | {"bare arm at the outer bolt": arm(w - BORES[size]) / (j.u_motor - u)}
 
 
-def f_up_joint(bearing: float = BEARING[0], clamped: bool = False) -> tuple[float, str]:
-    limits = up_joint(bearing, clamped)
+def f_up_joint(bearing: float = BEARING[0], clamped: bool = False, held: Joint | None = None) -> tuple[float, str]:
+    limits = up_joint(bearing, clamped, held)
     first = min(limits, key=limits.get)
     return limits[first], first
 
@@ -321,20 +359,26 @@ def landing(force: float, frame_g: float = L.FRAME_LIMIT) -> float:
     return stored / (max(all_up(frame_g, n) for n in G.PACKS) * 9.81e-3)
 
 
-def side_joint(bearing: float = BEARING[0], clamped: bool = False) -> dict[str, float]:
-    """N sideways at the motor at which each part of the arm's joint gives way. The two bolts are the only things
-    that hold the arm sideways; the outer one is the pivot's near side and takes more than the load itself."""
-    span = L.U_BOLT2 - L.U_BOLT
-    share = {"outer": ("M4", (L.U_MOTOR - L.U_BOLT) / span), "inner": ("M3", (L.U_MOTOR - L.U_BOLT2) / span)}
+def side_joint(bearing: float = BEARING[0], clamped: bool = False, held: Joint | None = None) -> dict[str, float]:
+    """N sideways at the motor at which the arm turns about each of its bolts, while the others give way. The bolts are
+    the only things that hold the arm sideways; with two of them the outer one is the pivot's near side and takes more
+    than the load itself. Each plate takes what a bolt passes into it at its own thickness."""
+    j = held or joint()
+    gives = []
+    for name, (u, size) in zip(j.names(), j.bolts, strict=True):
+        found = [bolt(size, True, clamped, bearing, t, j.arm) for t in j.plates]
+        how = list(dict.fromkeys(first for _n, first in found))
+        text = how[0] if len(how) == 1 else f"{how[0]} below, {how[1]} above"
+        gives.append((u, sum(n for n, _first in found), f"{name}, {text}"))
     out = {}
-    for where, (size, times) in share.items():
-        force, first = bolt(size, True, clamped, bearing)
-        out[f"{where} bolt, {first}"] = 2 * force / times
+    for u0, _n, _text in gives:
+        others = [(abs(u - u0), n, text) for u, n, text in gives if u != u0]
+        out["; ".join(text for _a, _n, text in others)] = sum(a * n for a, n, _t in others) / (j.u_motor - u0)
     return out
 
 
-def f_side_joint(bearing: float = BEARING[0], clamped: bool = False) -> tuple[float, str]:
-    limits = side_joint(bearing, clamped)
+def f_side_joint(bearing: float = BEARING[0], clamped: bool = False, held: Joint | None = None) -> tuple[float, str]:
+    limits = side_joint(bearing, clamped, held)
     first = min(limits, key=limits.get)
     return limits[first], first
 
@@ -349,15 +393,20 @@ def mode_ok(lowest: float, frame_g: float = L.FRAME_LIMIT) -> tuple[bool, str]:
 
 
 def checks(
-    extra: float = TIP_EXTRA_MAX, line: float = LINE_MAX, frame_g: float = L.FRAME_LIMIT, shape=None, root=None
+    extra: float = TIP_EXTRA_MAX,
+    line: float = LINE_MAX,
+    frame_g: float = L.FRAME_LIMIT,
+    shape: Shape | None = None,
+    root: dict | None = None,
+    held: Joint | None = None,
 ) -> list[Row]:
     """The arms' own gates. Without arguments: every load at its limit, so a frame inside its limits passes."""
     found = modes(extra, line, shape, root)
     lowest = min(found, key=found.get)
     ok, text = mode_ok(found[lowest], frame_g)
     twisting = twist(extra, shape)
-    side, first = f_side_joint()
-    up, first_up = f_up_joint()
+    side, first = f_side_joint(held=held)
+    up, first_up = f_up_joint(held=held)
     return [
         (
             f"lowest arm mode {100 * BLOCKED:.0f} % clear of the hover band and at least {MODE_MIN:g} Hz",
@@ -368,12 +417,12 @@ def checks(
         (
             f"the arm's joint takes {SIDE_MIN:g} N sideways, its bolts free to tilt",
             side >= SIDE_MIN,
-            f"{side:.0f} N, first to go: {first}; {f_side_joint(clamped=True)[0]:.0f} N with clamped heads",
+            f"{side:.0f} N, first to go: {first}; {f_side_joint(clamped=True, held=held)[0]:.0f} N with clamped heads",
         ),
         (
             f"the arm's joint takes {UP_MIN:g} N up at the motor, its bolts free to tilt",
             up >= UP_MIN,
-            f"{up:.0f} N, first to go: {first_up}; {f_up_joint(clamped=True)[0]:.0f} N with clamped heads",
+            f"{up:.0f} N, first to go: {first_up}; {f_up_joint(clamped=True, held=held)[0]:.0f} N with clamped heads",
         ),
         (
             f"a pad carries at most {TIP_EXTRA_MAX:g} g besides motor and prop, an arm {LINE_MAX:g} g along it",

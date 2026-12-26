@@ -8,21 +8,21 @@ underside of the floor plate at Z 0, +Y to the nose. In an arm's own axes `u` ru
 from . import params as P
 
 # ---- the Z stack ---------------------------------------------------------------------------------------------
-T_BOTTOM, T_ARM, T_CLAMP, T_DECK = 2.5, 8.0, 2.5, 2.5
+T_BOTTOM, T_ARM, T_CLAMP, T_DECK = 2.0, 8.0, 4.0, 2.0  # three stocks: 2, 4 and 8 mm
 BAY_H = 25.0  # the hex posts between the clamp plate and the deck
 Z_ARM = T_BOTTOM
 Z_CLAMP = Z_ARM + T_ARM
 Z_FLOOR = Z_CLAMP + T_CLAMP  # the bay's floor: top of the clamp plate
 Z_DECK = Z_FLOOR + BAY_H
 Z_TOP = Z_DECK + T_DECK
-Z_ROOF = 42.3  # the canopy's roof, flush round the lid
+Z_ROOF = 42.8  # the canopy's roof, flush round the lid
 Z_PACK = Z_TOP + 2.6  # the pack lies on the TPU saddle
-Z_POD = 52.0  # the tail pod's roof: the XT60's mouth
+Z_POD = 52.5  # the tail pod's roof: the XT60's mouth
 Z_GROUND = -16.0
 
 # ---- along an arm: the same on every Armor Line frame, so one spare arm fits them all (its shape: carbon.py) -----
 U_BOLT = 36.0  # the inner arm bolt, into a hex post
-U_BOLT2 = 76.0  # the outer arm bolt, M4 into a nyloc on the clamp plate
+U_BOLT2 = 83.0  # the outer arm bolt, M4 into a nyloc on the clamp plate
 U_MOTOR = P.U_MOTOR
 MOTORS = P.MOTORS
 
@@ -76,14 +76,14 @@ DECK_WINDOW = (-14.0, -39.0, 14.0, 0.0)  # x0, y0, x1, y1
 
 # ---- the stack -----------------------------------------------------------------------------------------------
 STACK = 30.5
-ESC_Z = 15.5  # underside of the ESC's envelope
-ESC_FEET = (17.0, 24.0)  # its grommets, from the M3 nylocs on the clamp plate to the FC's grommets
-FC_Z = 25.5
-FC_FEET = (24.0, 30.0)  # the FC's; the second nut of each stack bolt sits on top of them, at most 0.5 mm higher
-STACK_BOLT = 35.0  # M3 x 35: 1 mm of thread past that nut, and the pack's straps pass between it and the deck
+ESC_Z = 16.0  # underside of the ESC's envelope
+ESC_FEET = (18.0, 24.5)  # its grommets, from the M3 nylocs on the clamp plate to the FC's grommets
+FC_Z = 26.0
+FC_FEET = (24.5, 30.5)  # the FC's; the second nut of each stack bolt sits on top of them, and may sit no higher
+STACK_BOLT = 35.0  # M3 x 35: 0.5 mm of thread past that nut, and the pack's straps pass between it and the deck
 CAP_POS = (0.0, 31.0, Z_FLOOR + 8.0)  # the capacitor's centre, lying across
 USB_SIDES = (1, -1)  # a window in both flanks
-USB_POS = (0.0, 29.5)  # y, z of the USB socket at the FC's edge
+USB_POS = (0.0, 30.0)  # y, z of the USB socket at the FC's edge
 
 # ---- nose ----------------------------------------------------------------------------------------------------
 CAM_PIVOT = (0.0, 52.5, 24.5)
@@ -92,8 +92,8 @@ STOP_X, STOP_Y = 14.0, (43.5, 53.5)  # the roof's slots for the pack's front sto
 STOP_SLOT = (10.2, 2.1)  # across, along
 
 # ---- tail ----------------------------------------------------------------------------------------------------
-VTX_POS = (0.0, -58.5, 4.3)  # centre of its underside
-GPS_POS = (0.0, -82.8, 41.8)  # centre of its underside; it lies flat under the pod's roof
+VTX_POS = (0.0, -58.5, 3.8)  # centre of its underside
+GPS_POS = (0.0, -82.8, 42.3)  # centre of its underside; it lies flat under the pod's roof
 RX_SIZE = (4.0, 18.0, 13.0)
 RX_POS = (21.3, -67.2, 20.5)  # centre of its underside; it stands on its long edge, taped to the pod's flank
 RX_TURN = -19.4  # degrees about Z: along that flank
@@ -111,6 +111,11 @@ STRAP_W = 20.0
 STRAP_Y = (11.4, -11.4)
 STRAP_SLOT = (20.8, 3.2)  # length, width of the deck's slots for them
 
+# ---- the arms' roots: from studies/arm_fea.json, for these plates and these angles (analysis.py says how) --------
+ARM_ROOT = (2820.0, 4550.0, 2470.0, 3905.0)  # N m/rad: in phase, slipping and bonded; opposed, the same two
+ARM_TWIST_ROOT = 254.0  # N m/rad: the lowest of the four cases
+ARM_PULL = 7.38  # N along a plate for 1 N up at the motor: the highest
+
 # ---- limits --------------------------------------------------------------------------------------------------
 SKELETON_LIMIT = 270.0  # g, the carbon with its four posts
-FRAME_LIMIT = 450.0  # g, carbon, prints and hardware
+FRAME_LIMIT = 460.0  # g, carbon, prints and hardware. It was 450 before the arms' joint was made stronger

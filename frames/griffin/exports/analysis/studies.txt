@@ -1,32 +1,32 @@
-arm: 27.3 to 153 mm, 26 -> 15 mm wide, 8 mm thick, 36.9 g; tip gap 38.6 mm
-on the pad 76.1 g, along the arm 12.4 g
+arm: 27.3 to 153 mm, 26 -> 15 mm wide, 8 mm thick, 36.1 g; tip gap 38.6 mm
+on the pad 76.0 g, along the arm 12.9 g
 
 arms       layers    root N m/rad  k up N/mm  flex in root  mode Hz
-in phase   slip              2530      128.5          56 %      184
-in phase   bonded            3970      161.3          45 %      206
-opposed    slip              2255      120.3          59 %      178
-opposed    bonded            3410      150.2          49 %      199
-a rigid root would give 292 N/mm and 274 Hz
+in phase   slip              2820      150.8          59 %      199
+in phase   bonded            4550      194.4          47 %      225
+opposed    slip              2470      139.2          62 %      191
+opposed    bonded            3905      180.3          51 %      217
+a rigid root would give 367 N/mm and 305 Hz
 
 load at the motor, by hand, arm bolts of class 10.9, bearing strength assumed:
   300 MPa bearing, bolts free to tilt:
-     up 477 N, first to go: plates at the stack bolts; the outer bolt gives at 289 N
-     sideways 1583 N, first to go: inner bolt, the bolt bends once
+     up 612 N, first to go: plates at the stack bolts; the outer bolt gives at 270 N
+     sideways 2082 N, first to go: outer bolt, the hole's wall below, the bolt bends once above
   300 MPa bearing, bolts clamped at their heads:
-     up 572 N, first to go: plates at the stack bolts; the outer bolt gives at 417 N
-     sideways 2051 N, first to go: outer bolt, the hole's wall
+     up 666 N, first to go: plates at the stack bolts; the outer bolt gives at 325 N
+     sideways 2438 N, first to go: outer bolt, the hole's wall below, the bolt bends twice above
   400 MPa bearing, bolts free to tilt:
-     up 548 N, first to go: plates at the stack bolts; the outer bolt gives at 385 N
-     sideways 1879 N, first to go: inner bolt, the bolt bends once
+     up 682 N, first to go: plates at the stack bolts; the outer bolt gives at 360 N
+     sideways 2553 N, first to go: outer bolt, the bolt bends once
   400 MPa bearing, bolts clamped at their heads:
-     up 659 N, first to go: plates at the stack bolts; the outer bolt gives at 514 N
-     sideways 2510 N, first to go: inner bolt, the bolt bends twice
-  the bare arm would take 1812 N up: the joint does not
-  a flat landing on four feet loads the arms until the outer bolt gives after 102 to 211 mm
-  a flat landing on four feet loads the arms until the joint is used up after 277 to 398 mm
+     up 773 N, first to go: plates at the stack bolts; the outer bolt gives at 434 N
+     sideways 2987 N, first to go: outer bolt, the hole's wall below, the bolt bends twice above
+  the bare arm would take 1993 N up: the joint does not
+  a flat landing on four feet loads the arms until the outer bolt gives after 75 to 109 mm
+  a flat landing on four feet loads the arms until the joint is used up after 386 to 458 mm
 
-reached: lowest arm mode 10 % clear of the hover band and at least 175 Hz: opposed slip: 178 Hz; hover 125-147 Hz, +21 % from its top
-reached: an arm twists at 250 Hz or more: 263 Hz
-reached: the arm's joint takes 1500 N sideways, its bolts free to tilt: 1583 N, first to go: inner bolt, the bolt bends once; 2051 N with clamped heads
-reached: the arm's joint takes 450 N up at the motor, its bolts free to tilt: 477 N, first to go: plates at the stack bolts; 572 N with clamped heads
-reached: a pad carries at most 10.5 g besides motor and prop, an arm 13 g along it: 9.6 g and 12.4 g
+reached: lowest arm mode 10 % clear of the hover band and at least 175 Hz: opposed slip: 191 Hz; hover 125-148 Hz, +29 % from its top
+reached: an arm twists at 250 Hz or more: 266 Hz
+reached: the arm's joint takes 2000 N sideways, its bolts free to tilt: 2082 N, first to go: outer bolt, the hole's wall below, the bolt bends once above; 2438 N with clamped heads
+reached: the arm's joint takes 600 N up at the motor, its bolts free to tilt: 612 N, first to go: plates at the stack bolts; 666 N with clamped heads
+reached: a pad carries at most 10.5 g besides motor and prop, an arm 13 g along it: 9.5 g and 12.9 g

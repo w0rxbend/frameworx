@@ -36,7 +36,8 @@ TEXT = {  # title, colour, note
     "tail_pod": (
         "Tail pod",
         "shell",
-        "carries the GPS, the receiver, all three antennas and the XT60. Press the two inserts in from below",
+        f"carries {'the GPS, ' if P.HAS_GPS else ''}the receiver, all three antennas and the XT60. "
+        "Press the two inserts in from below",
     ),
     "tray": (
         "Stack tray",

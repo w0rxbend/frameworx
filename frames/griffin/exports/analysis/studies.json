@@ -1,72 +1,72 @@
 {
  "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
- "tip_g": 76.1,
- "line_g": 12.4,
+ "tip_g": 76.0,
+ "line_g": 12.9,
  "modes_hz": {
-  "in_phase/slip": 184.0,
-  "in_phase/bonded": 205.9,
-  "opposed/slip": 178.1,
-  "opposed/bonded": 198.8
+  "in_phase/slip": 198.6,
+  "in_phase/bonded": 225.2,
+  "opposed/slip": 190.9,
+  "opposed/bonded": 217.0
  },
- "twist_hz": 262.6,
+ "twist_hz": 266.3,
  "hover_hz": [
-  124.9,
-  147.5
+  125.4,
+  147.9
  ],
- "hover_frame_g": 448.219238736133,
+ "hover_frame_g": 456.4651212595565,
  "k_up_n_mm": {
-  "in_phase/slip": 128.5,
-  "in_phase/bonded": 161.3,
-  "opposed/slip": 120.3,
-  "opposed/bonded": 150.2
+  "in_phase/slip": 150.8,
+  "in_phase/bonded": 194.4,
+  "opposed/slip": 139.2,
+  "opposed/bonded": 180.3
  },
- "k_up_rigid_root_n_mm": 292.1,
+ "k_up_rigid_root_n_mm": 367.4,
  "root_nm_rad": {
-  "in_phase/slip": 2530.0,
-  "in_phase/bonded": 3970.0,
-  "opposed/slip": 2255.0,
-  "opposed/bonded": 3410.0
+  "in_phase/slip": 2820.0,
+  "in_phase/bonded": 4550.0,
+  "opposed/slip": 2470.0,
+  "opposed/bonded": 3905.0
  },
  "arm_bolts_class": "10.9",
  "f_up_joint": {
   "300 MPa": [
-   477,
-   572
+   612,
+   666
   ],
   "400 MPa": [
-   548,
-   659
+   682,
+   773
   ]
  },
  "f_up_outer_bolt_gives": {
   "300 MPa": [
-   289,
-   417
+   270,
+   325
   ],
   "400 MPa": [
-   385,
-   514
+   360,
+   434
   ]
  },
- "f_up_bare_arm_n": 1812,
+ "f_up_bare_arm_n": 1993,
  "landing_mm": {
   "outer bolt gives": [
-   102,
-   211
+   75,
+   109
   ],
   "joint used up": [
-   277,
-   398
+   386,
+   458
   ]
  },
  "f_side_joint": {
   "300 MPa": [
-   1583,
-   2051
+   2082,
+   2438
   ],
   "400 MPa": [
-   1879,
-   2510
+   2553,
+   2987
   ]
  },
  "tip_gap_mm": 38.6

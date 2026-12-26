@@ -1,4 +1,4 @@
-"""Everything the frame promises, in the order it is built up. `griffin check` prints every line, and one failure
+"""Everything the frame promises, in the order it is built up. The `check` command prints every line, and one failure
 fails the whole. Shared: the checks themselves stand beside what they check, in carbon.py, arm_module.py,
 analysis.py, aircraft.py, printcheck.py and fastening.py."""
 

@@ -286,10 +286,7 @@ def _seat() -> Part:
 @lru_cache(maxsize=1)
 def outside() -> Part:
     """The pod as a full block, with the seat for the antenna's nut cut into it."""
-    out = _loft(_stations()) + _cheeks() - behind()
-    for cut in (*corners(CORNER), _roof_edge(), *_root_rooms(), _seat()):
-        out = out - cut
-    return out
+    return _loft(_stations()) + _cheeks() - [behind(), *corners(CORNER), _roof_edge(), *_root_rooms(), _seat()]
 
 
 def openings() -> list[Part]:
@@ -314,65 +311,53 @@ def openings() -> list[Part]:
 def pod() -> Part:
     ys = _stations()
     outer = _loft(ys)
-    lining = _loft([*ys, Y_FRONT + 1.0], WALL, -1.0) - behind(TAIL_WALL)
-    for c in corners(CORNER + 1.4142 * WALL):
-        lining = lining - c
+    lining = _loft([*ys, Y_FRONT + 1.0], WALL, -1.0) - [behind(TAIL_WALL), *corners(CORNER + 1.4142 * WALL)]
     out = outer - lining
     inside = _loft(ys, 0.4, -0.5)
-    # the pack's rear stop, and the cheeks over the canopy's edge
-    out = out + (outer & box(-40.0, Y_FRONT - FRONT_WALL, L.Z_ROOF - 1.6, 40.0, Y_FRONT, 60.0))
-    out = out + _cheeks()
-    # what it carries
+    # the pack's rear stop, the cheeks over the canopy's edge, and what it carries. All of it goes on in one step, and
+    # all that is cut out is cut in one: the kernel looks at the whole pod every time
     walls, well = _well()
-    out = out + walls - well
     shelf, relief = _shelf()
-    out = out + (shelf & inside)
-    out = out + (_receiver_pad() & inside)
     d = P.sma_dir()
     s0, s1 = L.SMA_WALL
-    out = out + (_sma_boss() & outer)
-    for i in range(2):
-        out = out + (antenna_way(i, TUBE[1], TUBE[2], TUBE[0]) & outer)
-    out = out - relief - well - behind()
-    for c in corners(CORNER):
-        out = out - c
-    out = out - _roof_edge()
+    out = out + [
+        outer & box(-40.0, Y_FRONT - FRONT_WALL, L.Z_ROOF - 1.6, 40.0, Y_FRONT, 60.0),
+        _cheeks(),
+        walls,
+        shelf & inside,
+        _receiver_pad() & inside,
+        _sma_boss() & outer,
+        *(antenna_way(i, TUBE[1], TUBE[2], TUBE[0]) & outer for i in range(2)),
+    ]
+    out = out - [relief, well, behind(), *corners(CORNER), _roof_edge()]
     # the nut's seat stands proud of the raked tail, so that the nut bears all the way round. It reaches further in than
     # the seat is thick: where the flange's room cuts through the tail wall below, it closes that slit
     out = out + (G.along(L.SMA_SEAT, d, s0 - SMA_RIM, s1, SMA_FACE) & behind(TAIL_WALL / 2))
-    out = out - G.along(L.SMA_SEAT, d, s0 - 12.0, 20.0, SMA_BORE)
-    out = out - _seat() - G.along(L.SMA_SEAT, d, s0 - 8.0, s0, G.SMA_NUT[0] + SMA_IN)
-    for i in range(2):
-        out = out - antenna_way(i, TUBE[1] - 4.0, 20.0, G.ANTENNA_D)
+    cuts = [
+        G.along(L.SMA_SEAT, d, s0 - 12.0, 20.0, SMA_BORE),
+        _seat(),
+        G.along(L.SMA_SEAT, d, s0 - 8.0, s0, G.SMA_NUT[0] + SMA_IN),
+        *(antenna_way(i, TUBE[1] - 4.0, 20.0, G.ANTENNA_D) for i in range(2)),
+    ]
     xs, w, z0, z1 = OUTLETS
-    for x in xs:
-        out = out - box(x - w / 2, -110.0, z0, x + w / 2, -88.0, z1)
+    cuts += [box(x - w / 2, -110.0, z0, x + w / 2, -88.0, z1) for x in xs]
     # round the canopy's rear roots and the carbon
     roots = _root_rooms()
-    for room in roots:
-        out = out - room
+    cuts += roots
     # over the roots nothing is left of the lower tier but a feather's edge
     ys = [Y_FRONT + 6.0, *reversed(BODY._stations(Y_FRONT - 24.0, Y_FRONT, 2.0))]
     upper = [(_upper(y), y) for y in ys]
     upper = prism(poly([*upper, *((-x, y) for x, y in reversed(upper))]), 0.0, 60.0)
-    for room in roots:
-        out = out - (room.translate((0.0, 0.0, TIER - B.FIT + 0.01)) - upper)
+    cuts += [room.translate((0.0, 0.0, TIER - B.FIT + 0.01)) - upper for room in roots]
     for plate in (C.floor(), C.clamp()):
         room = offset(plate.face, L.GAP, kind=Kind.ARC)
-        out = out - prism(room, plate.z - L.GAP, plate.z + plate.thickness + L.GAP)
+        cuts.append(prism(room, plate.z - L.GAP, plate.z + plate.thickness + L.GAP))
+    out = out - cuts
     # on the carbon: the lip, ribs beside the plate, the bosses, and ledges over the VTX tray
-    lip = _lip() - behind()
-    for c in corners(CORNER):
-        lip = lip - c
-    out = out + lip
+    more = [_lip() - [behind(), *corners(CORNER)]]
     for x, y in L.POD_SCREWS:
         boss, rib = B.column(x, y)
-        rib = rib & inside
-        for room in roots:
-            rib = rib - room
-        out = out + boss + rib
-    for hole in B.bores(L.POD_SCREWS):
-        out = out - hole
+        more += [boss, (rib & inside) - roots]
     _reach, t0, t1 = B.TAB
     x0, h = LEDGE
     ribs = []
@@ -382,7 +367,7 @@ def pod() -> Part:
             rib = [(edge, 0.6), (edge, 3.0), (edge + 2.5, 5.5), (edge + 2.5, 0.0), (edge + 0.6, 0.0)]
             ribs.append(_across(y - 1.0, y + 1.0, [(s * x, z) for x, z in rib]) & outer)
         ledge = [(x0, B.TAB_TOP), (x0, B.TAB_TOP + 0.8), (x0 + 20.0, B.TAB_TOP + 20.8), (x0 + 20.0, B.TAB_TOP)]
-        out = out + (_across(t0, t1, [(s * x, z) for x, z in ledge]) & inside)
-    out = BODY.add_ribs(out, ribs)
+        more.append(_across(t0, t1, [(s * x, z) for x, z in ledge]) & inside)
+    out = BODY.add_ribs(out + more - B.bores(L.POD_SCREWS), ribs)
     out.label = "tail_pod"
     return out

@@ -112,6 +112,6 @@ def test_a_prop_disc_is_the_prop_and_its_margin():
 
 
 def test_the_layout_stacks_up():
-    assert (L.Z_ARM, L.Z_CLAMP, L.Z_FLOOR, L.Z_DECK, L.Z_TOP) == (2.5, 10.5, 13.0, 38.0, 40.5)
-    assert L.Z_PACK == pytest.approx(43.1)
+    assert (L.Z_ARM, L.Z_CLAMP, L.Z_FLOOR, L.Z_DECK, L.Z_TOP) == (2.0, 10.0, 14.0, 39.0, 41.0)
+    assert L.Z_PACK == pytest.approx(43.6)
     assert L.ESC_FEET[1] == L.FC_FEET[0] and L.FC_FEET[1] + 4.0 + 0.5 <= L.STACK_BOLT  # the second nut and a thread

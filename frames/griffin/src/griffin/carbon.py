@@ -17,7 +17,7 @@ from functools import lru_cache
 from itertools import combinations
 from math import atan2, degrees, hypot
 
-from build123d import Part, Plane, Rot, Sketch, extrude, mirror
+from build123d import Kind, Part, Plane, Rot, Sketch, extrude, mirror, offset
 
 from . import gear as G
 from . import layout as L
@@ -33,7 +33,7 @@ EPS = 1e-3
 # ---- the arm, along its own axis -----------------------------------------------------------------------------
 U_ROOT = 27.0  # the core's end; the arm starts ROOT_GAP further out
 ROOT_GAP = 0.3
-U_CLAMP = 82.0  # tips of the floor's and the clamp plate's ears; the arm tapers from here
+U_CLAMP = 89.0  # tips of the floor's and the clamp plate's ears; the arm tapers from here
 U_PAD = 16.0  # the taper ends this far short of the motor
 W_CLAMP = 26.0
 W_MIN = 15.0
@@ -43,11 +43,12 @@ ARM_ROUND = 1.6
 MOTOR_SLOT = (8.0, 9.5)  # half the motor's hole pattern: 16 x 16 to 19 x 19
 MOTOR_BORE = 8.4
 PAD_WINDOWS = (11.0, 9.0)  # four lightening holes: radius, diameter. A gram here counts whole in the arm's mode
-WEIGHT_SLOT = (46.5, 65.5, 7.0)  # between the two arm bolts, on the neutral line: ends of its centre line, width
+WEIGHT_SLOT = (47.5, 71.5, 9.0)  # between the two arm bolts, on the neutral line: ends of its centre line, width
 
 # ---- the plates ------------------------------------------------------------------------------------------------
 CORE_IN = -2.0  # the strips along the arms start this far past the centre, so the four of them join
-CORE_BORE = 28.0
+CORE_BORE = 34.0
+CORE_RIM = 2.2  # carbon left round the bore: where two arms point far apart, the core is narrower than that
 CORE_ROUND, FLOOR_ROUND, CLAMP_ROUND, DECK_ROUND = 3.0, 3.0, 6.0, 3.0
 DECK_WINDOW_ROUND = 4.0
 D_M3, D_M4 = 3.2, 4.2
@@ -239,7 +240,11 @@ def arm(quad: str = "front_right") -> Plate:
 @lru_cache(maxsize=1)
 def core() -> Plate:
     """Fills the sandwich between the arms' roots, and stays clear of every root where the arms are not in line."""
-    f = soften(strips(U_ROOT), CORE_ROUND) - disc((0.0, 0.0), CORE_BORE)
+    f = soften(strips(U_ROOT), CORE_ROUND)
+    bore, room = disc((0.0, 0.0), CORE_BORE), offset(f, -CORE_RIM, kind=Kind.ARC)
+    if (bore - room).area > EPS:
+        bore = soften(bore & room, 1.0)
+    f -= bore
     side = W_CLAMP / 2 + ROOT_GAP
     for q in P.QUADS:
         f -= Rot(0, 0, axis(q)) * rect(U_ROOT, -side, U_ROOT + 30.0, side)

@@ -98,15 +98,13 @@ def test_the_skin_is_mirror_symmetric():
 
 
 def test_cut_file_names_keep_the_decimal_thickness():
-    stem = GEO.PLATES["floor"]().stem
+    stem = replace(GEO.PLATES["floor"](), thickness=2.5).stem
     assert _with(Path("cnc") / stem, ".dxf").name == "floor_2.5mm_x1_weave0.dxf"
 
 
 def test_only_the_frames_own_modules_know_its_name():
-    """Everything else is one file for the whole Armor Line. (analysis.py names the folder its study lies in.)"""
-    named = {m.__name__ for m in SHARED if P.SLUG in inspect.getsource(m).lower().replace("frames/griffin/", "")}
-    named -= {checks.__name__}  # its docstring names the command
-    assert not named
+    """Everything else is one file for the whole Armor Line: see test_shared.py."""
+    assert not {m.__name__ for m in SHARED if P.SLUG in inspect.getsource(m).lower()}
     absolute = [m.__name__ for m in SHARED if f"from {P.SLUG}" in inspect.getsource(m)]
     assert not absolute
 

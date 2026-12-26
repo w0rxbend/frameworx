@@ -11,34 +11,35 @@
   "package": "griffin",
   "cli": "griffin",
   "role": "7-inch tactical exo-armor",
-  "summary": "One-piece olive canopy, tail pod and clip-on arm shrouds over four identical 8 mm carbon arms on a 306 mm true X; 448 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 178 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
+  "summary": "One-piece olive canopy, tail pod and clip-on arm shrouds over four identical 8 mm carbon arms on a 306 mm true X; 456 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
   "hero": "exports/renders/hero.png",
   "tagline": "Two screws and the arm is off. Bring the rocks.",
   "highlights": [
     "Four identical 8 mm carbon arms from one cut file, fibres along the arm: an arm comes off with its motor after 2 screws, and the stack stays closed",
-    "Lowest arm mode 178 Hz on a root fitted to a 3D study, 21 % above the 125-147 Hz hover band. A beam with a rigid root would have promised 274 Hz",
-    "448 g for the whole frame, prints solid: 258 g carbon, 36 bought screws, 4 heat-set inserts",
+    "Lowest arm mode 191 Hz on a root fitted to a 3D study, 29 % above the 125-148 Hz hover band; an arm's joint takes 2082 N sideways and 612 N up at the motor, by hand and with bolts free to tilt",
+    "456 g for the whole frame, prints solid: 263 g carbon, 36 bought screws, 4 heat-set inserts",
     "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model",
-    "No part of the frame or its gear stands in the camera's view at 20, 30 and 45 degrees (the props' discs cross 16, 14 and 6 % of the picture), and nothing printed is clamped in a structural joint"
+    "No part of the frame or its gear stands in the camera's view at 20, 30 and 45 degrees (the props' discs cross 15, 13 and 4.5 % of the picture), and nothing printed is clamped in a structural joint"
   ],
   "specs": {
     "Wheelbase": "306 mm, true X",
     "Props": "7\", 38.6 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
     "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
-    "Arm first mode": "178 Hz, layers slipping; hover 125-147 Hz, limit 175 Hz",
-    "Plates + stack": "2.5 mm floor, clamp and deck, 8 mm core; 30.5 x 30.5 M3 stack",
+    "Arm first mode": "191 Hz, layers slipping; hover 125-148 Hz, limit 175 Hz",
+    "Plates + stack": "2 mm floor and deck, 4 mm clamp plate, 8 mm core; 30.5 x 30.5 M3 stack",
     "Video + GPS": "Analog VTX (Rush Tank Max Solo class), 22 mm camera at 20-45 deg, M10 GPS",
     "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 20 mm straps",
-    "Frame mass": "448 g with prints solid and hardware, limit 450 g",
-    "Carbon mass": "257.5 g + 5.7 g posts",
-    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 143.3 g solid",
+    "Frame mass": "456 g with prints solid and hardware, limit 460 g",
+    "Carbon mass": "262.8 g + 5.7 g posts",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 146.2 g solid",
     "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#F29E14",
   "materials": [
     "Carbon fibre 8 mm arms (4, all the same) and core",
-    "Carbon fibre 2.5 mm floor, clamp plate and deck",
+    "Carbon fibre 4 mm clamp plate",
+    "Carbon fibre 2 mm floor and deck",
     "Aluminium M3 x 25 hex posts (4)",
     "PETG/ASA canopy, tail pod, arm shrouds and stack tray",
     "TPU 95A motor boots, battery saddle, front stops and VTX tray",
@@ -98,14 +99,14 @@
     "cnc": [
       "exports/cnc/arm_8mm_x4_weave0.dxf",
       "exports/cnc/core_8mm_x1_weave0.dxf",
-      "exports/cnc/floor_2.5mm_x1_weave0.dxf",
-      "exports/cnc/clamp_2.5mm_x1_weave0.dxf",
-      "exports/cnc/deck_2.5mm_x1_weave0.dxf",
+      "exports/cnc/floor_2mm_x1_weave0.dxf",
+      "exports/cnc/clamp_4mm_x1_weave0.dxf",
+      "exports/cnc/deck_2mm_x1_weave0.dxf",
       "exports/cnc/arm_8mm_x4_weave0.step",
       "exports/cnc/core_8mm_x1_weave0.step",
-      "exports/cnc/floor_2.5mm_x1_weave0.step",
-      "exports/cnc/clamp_2.5mm_x1_weave0.step",
-      "exports/cnc/deck_2.5mm_x1_weave0.step"
+      "exports/cnc/floor_2mm_x1_weave0.step",
+      "exports/cnc/clamp_4mm_x1_weave0.step",
+      "exports/cnc/deck_2mm_x1_weave0.step"
     ],
     "print": [
       "exports/print/3mf/shroud.3mf",
@@ -145,8 +146,8 @@
   ],
   "verified": {
     "checks": "144/144 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
-    "tests": 198,
-    "date": "2026-12-25"
+    "tests": 216,
+    "date": "2026-12-26"
   },
   "tags": [
     "armor-line",

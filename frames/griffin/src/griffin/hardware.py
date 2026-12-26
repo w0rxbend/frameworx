@@ -9,16 +9,34 @@ is keyed or can be reached with a socket, posts that cannot turn, and trapped pa
 This module knows nothing about one frame: it is the same file on every Armor Line frame. The joints
 themselves (which screw goes where) are declared in fastening.py."""
 
+import weakref
 from collections import deque
-from copy import deepcopy
 from dataclasses import dataclass, field, replace
+from functools import cached_property, lru_cache
 from itertools import combinations
 from math import acos, cos, degrees, pi, radians, sin
 from statistics import median
+from weakref import WeakKeyDictionary
 
-from build123d import Axis, Circle, Part, Plane, RegularPolygon, extrude
+import numpy as np
+from build123d import Axis, Circle, Part, Plane, RegularPolygon, Solid, Vector, extrude
+from OCP.Bnd import Bnd_Box
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+from OCP.BRepBndLib import BRepBndLib
+from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+from OCP.BRepGProp import BRepGProp
+from OCP.GProp import GProp_GProps
+from OCP.TopAbs import TopAbs_OUT
+
+try:  # the kernel's list of shapes: its name depends on the version
+    from OCP.collections import List_TopoDS_Shape as Shapes
+except ImportError:
+    from OCP.TopTools import TopTools_ListOfShape as Shapes
 
 EPS = 1e-3
+CLOSE = 1e-4  # mm by which the boxes round two faces are widened before they are called apart
 STEEL = 7.85e-3  # g/mm3
 BRASS = 8.5e-3
 ALUMINIUM = 2.7e-3
@@ -186,33 +204,200 @@ class Bond:
     glue: str = "contact adhesive or 3M VHB"
 
 
+class Known:
+    """What the checks ask of a solid again and again, worked out once: its box, a box for every face, a point on every
+    closed shell, and what else a caller has it `keep`. All of it is exact and belongs to one shape in one place."""
+
+    def __init__(self, part):
+        self.shape = part.wrapped
+        self.place = self.shape.Location()
+        self.met: WeakKeyDictionary[Known, float] = WeakKeyDictionary()  # the overlap with others, once it is known
+        self.kept: dict = {}
+        self._part = weakref.ref(part)
+
+    def piece(self, low: tuple, high: tuple):
+        """The shape, or from the second time on what of it lies in this box."""
+        if self.faces.shape[1] < MANY or np.all(self.box[0] >= low) and np.all(self.box[1] <= high):
+            return self.shape
+        key = ("piece", low, high)
+        if key not in self.kept:
+            self.kept[key] = None
+            return self.shape
+        if self.kept[key] is None:
+            tile = Solid.make_box(*(b - a for a, b in zip(low, high, strict=True))).translate(low)
+            cut = _intersect(self.shape, tile.wrapped)
+            self.kept[key] = cut if BRepCheck_Analyzer(cut).IsValid() else self.shape
+        return self.kept[key]
+
+    def fits(self, part) -> bool:
+        return part.wrapped is self.shape and self.shape.Location().IsEqual(self.place)
+
+    @cached_property
+    def box(self) -> np.ndarray:
+        """Its lowest and its highest corner."""
+        box = self._part().bounding_box()
+        return np.array([[*box.min], [*box.max]])
+
+    @cached_property
+    def faces(self) -> np.ndarray:
+        """(2, n, 3): the lowest and the highest corners of a box round every face, none of them too small."""
+        out = []
+        for f in self._part().faces():
+            box = Bnd_Box()
+            BRepBndLib.Add_s(f.wrapped, box, False)
+            out.append([(p.X(), p.Y(), p.Z()) for p in (box.CornerMin(), box.CornerMax())])
+        return np.array(out).reshape(-1, 2, 3).transpose(1, 0, 2)
+
+    @cached_property
+    def points(self) -> list:
+        """One point of every shell."""
+        return [Vector(s.vertices()[0]).to_pnt() for s in self._part().shells()]
+
+    @cached_property
+    def solids(self) -> list:
+        return [BRepClass3d_SolidClassifier(s.wrapped) for s in self._part().solids()]
+
+    def holds(self, points) -> bool:
+        """Is one of these points inside or on it?"""
+        lo, hi = self.box[0] - CLOSE, self.box[1] + CLOSE
+        points = [p for p in points if all(a <= c <= b for a, c, b in zip(lo, (p.X(), p.Y(), p.Z()), hi, strict=True))]
+        for solid in self.solids:
+            for p in points:
+                solid.Perform(p, 1e-7)
+                if solid.State() != TopAbs_OUT:
+                    return True
+        return False
+
+
+_KNOWN: dict[int, tuple] = {}
+
+
+def known(part) -> Known:
+    """The record of this very object. It is gone with the object, and made anew if the object is moved."""
+    ref, found = _KNOWN.get(id(part), (None, None))
+    if found is None or ref() is not part or not found.fits(part):
+        key = id(part)
+        found = Known(part)
+        _KNOWN[key] = (weakref.ref(part, lambda gone: _forget(key, gone)), found)
+    return found
+
+
+def _forget(key: int, gone) -> None:
+    if key in _KNOWN and _KNOWN[key][0] is gone:
+        del _KNOWN[key]
+
+
+def keep(part, what, make):
+    """`make()`, once for this solid and this `what`: something that depends on nothing else."""
+    kept = known(part).kept
+    if what not in kept:
+        kept[what] = make()
+    return kept[what]
+
+
+def _apart(a: Known, b: Known) -> bool:
+    """True if no two of their faces come near each other and neither lies inside the other: then they share nothing.
+    The kernel need not be asked. False says nothing."""
+    (lo, hi), (low, high) = a.faces, b.faces
+    near = np.all((lo <= b.box[1] + CLOSE) & (hi >= b.box[0] - CLOSE), axis=1)
+    lo, hi = lo[near], hi[near]
+    near = np.all((low <= a.box[1] + CLOSE) & (high >= a.box[0] - CLOSE), axis=1)
+    low, high = low[near], high[near]
+    if len(lo) and len(low) and np.any(np.all((lo[:, None] <= high + CLOSE) & (hi[:, None] >= low - CLOSE), axis=2)):
+        return False
+    return not a.holds(b.points) and not b.holds(a.points)
+
+
 def overlap(a, b) -> float:
-    """mm3 the two solids share. It works on copies: where faces almost coincide, the kernel loosens the tolerances
-    of the solids it is given, and a part that many checks share would end up invalid. If the kernel fails, so does the
+    """mm3 the two solids share. The kernel is asked once for every pair, and only where two of their faces come near
+    each other or one lies in the other. It must not touch the solids it is given: where faces almost coincide it would
+    loosen their tolerances, and a part that many checks share would end up invalid. If the kernel fails, so does the
     check that asked: an error is not the same as no overlap."""
-    A, B = a.bounding_box(), b.bounding_box()
-    if (
-        A.max.X < B.min.X
-        or B.max.X < A.min.X
-        or A.max.Y < B.min.Y
-        or B.max.Y < A.min.Y
-        or A.max.Z < B.min.Z
-        or B.max.Z < A.min.Z
-    ):
+    x, y = known(a), known(b)
+    if np.any(x.box[1] < y.box[0]) or np.any(y.box[1] < x.box[0]):
         return 0.0
-    r = deepcopy(a) & deepcopy(b)
-    return float(r.volume) if r is not None else 0.0
+    if y not in x.met:
+        x.met[y] = 0.0 if _apart(x, y) else _common(*_near(x, y))
+    return x.met[y]
+
+
+def distance(a, b) -> float:
+    """mm of air between two solids, 0 if they meet: what the kernel says of the two as a whole, but asked face by face,
+    the pairs with the nearest boxes first, until no box left is nearer than the best answer."""
+    x, y = known(a), known(b)
+    if x.holds(y.points) or y.holds(x.points):
+        return 0.0
+    ends = [np.array([[*v.center()] for v in part.vertices()]) for part in (a, b)]
+    best = min(float(np.linalg.norm(ends[1] - p, axis=1).min()) for p in ends[0])
+    (lo, hi), (low, high) = x.faces, y.faces
+    air = np.linalg.norm(np.maximum(0.0, np.maximum(lo[:, None] - high, low - hi[:, None])), axis=2)
+    mine, others = a.faces(), b.faces()
+    i, j = np.nonzero(air <= best)
+    for k in np.argsort(air[i, j], kind="stable"):
+        if air[i[k], j[k]] >= best:
+            break
+        ask = BRepExtrema_DistShapeShape(mine[int(i[k])].wrapped, others[int(j[k])].wrapped)
+        if not ask.IsDone():
+            raise RuntimeError("the kernel could not measure between two faces")
+        best = min(best, ask.Value())
+    return best
+
+
+TILE = 20.0  # mm: the grid that the pieces below are cut on
+TILE_AIR = 1.37  # and how far they reach past it: no part has a face there
+MANY = 100  # faces, from which on a piece is worth cutting
+
+
+def _near(a: Known, b: Known) -> list:
+    """The two shapes, each cut down to where they can meet if that has been asked for before: most questions come from
+    small probes, a dozen round every screw, and the kernel works through every face of a skin each time."""
+    low, high = np.maximum(a.box[0], b.box[0]), np.minimum(a.box[1], b.box[1])
+    low, high = np.floor(low / TILE) * TILE, np.ceil(high / TILE) * TILE
+    return [part.piece(tuple(low - air), tuple(high + air)) for part, air in ((a, TILE_AIR), (b, 2 * TILE_AIR))]
+
+
+def _common(a, b) -> float:
+    found = GProp_GProps()
+    BRepGProp.VolumeProperties_s(_intersect(a, b), found)
+    return float(found.Mass())
+
+
+def _intersect(a, b):
+    one, other = Shapes(), Shapes()
+    one.Append(a)
+    other.Append(b)
+    ask = BRepAlgoAPI_Common()
+    ask.SetArguments(one)
+    ask.SetTools(other)
+    ask.SetNonDestructive(True)
+    ask.SetRunParallel(True)
+    ask.Build()
+    if not ask.IsDone():
+        raise RuntimeError("the kernel could not intersect two solids")
+    return ask.Shape()
 
 
 def rod(origin, axis, s0: float, s1: float, d: float, d_in: float = 0.0) -> Part:
-    """A cylinder (or a tube, with `d_in`) along `axis`, from s0 to s1 mm past `origin`."""
+    """A cylinder (or a tube, with `d_in`) along `axis`, from s0 to s1 mm past `origin`. The same object for the same
+    numbers: the checks ask with the same probes over and over."""
+    return _rod(tuple(origin), tuple(axis), s0, s1, d, d_in)
+
+
+@lru_cache(maxsize=4096)
+def _rod(origin, axis, s0: float, s1: float, d: float, d_in: float) -> Part:
     o = tuple(origin[i] + s0 * axis[i] for i in range(3))
     face = Circle(d / 2) - Circle(d_in / 2) if d_in > 0 else Circle(d / 2)
     return extrude(Plane(origin=o, z_dir=axis) * face, amount=s1 - s0)
 
 
 def hexagon(origin, axis, s0: float, s1: float, flats: float, turn: float = 0.0, d_in: float = 0.0) -> Part:
-    """A hexagonal prism (or a tube) along `axis`, `flats` across flats, turned `turn` degrees about it."""
+    """A hexagonal prism (or a tube) along `axis`, `flats` across flats, turned `turn` degrees about it. Like a rod it
+    is the same object for the same numbers."""
+    return _hexagon(tuple(origin), tuple(axis), s0, s1, flats, turn, d_in)
+
+
+@lru_cache(maxsize=1024)
+def _hexagon(origin, axis, s0: float, s1: float, flats: float, turn: float, d_in: float) -> Part:
     o = tuple(origin[i] + s0 * axis[i] for i in range(3))
     face = RegularPolygon(flats / 2, 6, major_radius=False, rotation=turn)
     return extrude(Plane(origin=o, z_dir=axis) * (face - Circle(d_in / 2) if d_in > 0 else face), amount=s1 - s0)
@@ -287,7 +472,13 @@ def driver(s: Screw) -> Part:
 
 
 def body(s: Screw) -> Part:
-    """The screw as it is drawn in the assembly: head, shank, and its nut (or two) if it has one."""
+    """The screw as it is drawn in the assembly: head, shank, and its nut (or two) if it has one. The same object for
+    the same screw."""
+    return _body(s)
+
+
+@lru_cache(maxsize=1024)
+def _body(s: Screw) -> Part:
     out = head(s) + shank(s)
     if s.thread == "nut":
         out = out + nut(s)
@@ -445,6 +636,23 @@ def check_screw(s: Screw, world: dict) -> list[tuple[str, str]]:
     return out
 
 
+def shifted(part, step: tuple):
+    """The part moved by `step`: the same object each time."""
+    return keep(part, ("shifted", step), lambda: part.translate(step))
+
+
+def _faces(part) -> int:
+    return known(part).faces.shape[1]
+
+
+def pushed(part, step: tuple, other) -> float:
+    """mm3 that `part` shares with `other` once it is moved by `step`. The simpler of the two is moved, the other way
+    round if it is `other`: what is known of a skin with its thousand faces then stays true."""
+    if _faces(part) <= _faces(other):
+        return overlap(shifted(part, step), other)
+    return overlap(part, shifted(other, tuple(-s for s in step)))
+
+
 def check_capture(c: Capture, world: dict, screws: list[Screw]) -> list[str]:
     """Directions in which a trapped body can still leave: an empty list is a body that cannot move."""
     missing = [n for n in c.parts if n not in world]
@@ -456,7 +664,9 @@ def check_capture(c: Capture, world: dict, screws: list[Screw]) -> list[str]:
     walls = [p for n, p in world.items() if n not in group and _matches(n, c.by)]
     if not walls:
         return [f"nothing matches {c.by}"]
-    pairs = [(m, w) for m in moving for w in walls]
+    pairs = sorted(
+        ((m, w) for m in moving for w in walls), key=lambda p: _faces(p[0]) * _faces(p[1])
+    )  # quick ones first
     rest: dict[int, float] = {}
     loose = []
     for axis, label in zip(c.frame, ("first", "second", "third"), strict=True):
@@ -466,7 +676,7 @@ def check_capture(c: Capture, world: dict, screws: list[Screw]) -> list[str]:
             for i, (m, w) in enumerate(pairs):
                 if hit >= 0.02:
                     break
-                if v := overlap(m.translate(step), w):
+                if v := pushed(m, step, w):
                     # parts drawn with a squeeze overlap where they sit: only what the shift adds is a stop
                     if i not in rest:
                         rest[i] = overlap(m, w)
@@ -480,7 +690,7 @@ def check_bond(b: Bond, world: dict) -> tuple[bool, float]:
     if b.part not in world or b.to not in world:
         return False, 0.0
     step = tuple(0.1 * n for n in b.normal)
-    area = overlap(world[b.part].translate(step), world[b.to]) / 0.1
+    area = pushed(world[b.part], step, world[b.to]) / 0.1
     return area >= b.area_min, area
 
 
@@ -588,7 +798,10 @@ def material_of(name: str, materials: dict) -> str | None:
 def stopped(solid, at, axis, world: dict, turn: float = KEY_TURN) -> bool:
     """Does something in `world` stop this hexagon within `turn` degrees, whichever way it is turned?"""
     pivot = Axis(at, axis)
-    return all(sum(overlap(solid.rotate(pivot, a), p) for p in world.values()) > 0.05 for a in (turn, -turn))
+    turned = (
+        keep(solid, ("turned", tuple(at), tuple(axis), a), lambda a=a: solid.rotate(pivot, a)) for a in (turn, -turn)
+    )
+    return all(sum(overlap(t, p) for p in world.values()) > 0.05 for t in turned)
 
 
 def gap_in_grip(s: Screw, world: dict, pins: int = 12) -> float:
@@ -604,7 +817,9 @@ def gap_in_grip(s: Screw, world: dict, pins: int = 12) -> float:
             r = max(r, insert_of(s)[0] / 2 + 0.25)
     names = [n for n in (*s.clamps, s.into) if n != "nut"]
     near = rod(s.at, s.axis, -0.5, reach + 0.5, 2 * r + 1.0)
-    local = [q for n in dict.fromkeys(names) if overlap(world[n], near) > 0 and (q := deepcopy(world[n]) & near)]
+    touching = [world[n] for n in dict.fromkeys(names) if overlap(world[n], near) > 0]
+    cut = lambda p: Part(_intersect(*_near(known(p), known(near))))  # noqa: E731
+    local = [keep(p, ("near", id(near)), lambda p=p: (cut(p), near))[0] for p in touching]
     frame = Plane(origin=s.at, z_dir=s.axis)
     gaps = []
     for i in range(pins):
@@ -704,7 +919,7 @@ def check_post(p: Post, world: dict, screws: list[Screw]) -> list[str]:
         out.append(f"cuts into {cuts}")
     face = 0.866 * flats**2 - pi * bore**2 / 4
     for end, sign in (("first", -1), ("second", 1)):
-        moved = solid.translate(tuple(sign * CLOSED * a for a in p.axis))
+        moved = shifted(solid, tuple(sign * CLOSED * a for a in p.axis))
         area = sum(overlap(q, moved) - overlap(q, solid) for q in rest.values()) / CLOSED
         if area < SEAT * face:
             out.append(f"its {end} face bears on {100 * area / face:.0f}% of its area")

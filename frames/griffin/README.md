@@ -10,7 +10,7 @@ Griffin is the tactical one of the [Armor Line](#the-armor-line), and the first 
 new frame and not an update: no plate, arm or print of v1.2 fits it. It is named after the griffin: half eagle, half
 lion, all armor. It is built to be dropped, kicked over, repaired on a tailgate and flown again, not to win a race.
 
-`griffin check` passes **144 of 144** checks and the test suite has **198 tests**. All of that is geometry and
+`griffin check` passes **144 of 144** checks and the test suite has **216 tests**. All of that is geometry and
 arithmetic. **No Griffin v2.0 has been cut, printed or flown yet:** read
 [what is not proven](#what-is-not-proven) before you order carbon.
 
@@ -23,18 +23,18 @@ arithmetic. **No Griffin v2.0 has been cut, printed or flown yet:** read
 | Props | 7" (177.8 mm), 38.6 mm between tips; the frame stays 2.5 mm outside every disc |
 | Motors | 2806.5 / 2807 (34 mm bell), slots for 16 × 16 and 19 × 19 M3, on M3 × 12 |
 | Stack | 30.5 × 30.5 M3, on real stack bolts (M3 × 35, black): 4-in-1 ESC 46 × 44.5 and FC 42 × 40 |
-| Skeleton | 2.5 mm floor, 8 mm core and four 8 mm arms, 2.5 mm clamp plate, four hex posts, 2.5 mm deck |
+| Skeleton | 2 mm floor, 8 mm core and four 8 mm arms, 4 mm clamp plate, four hex posts, 2 mm deck |
 | Arms | one cut file, four times; 26 mm wide to the outer bolt, taper to 15 mm; one M4 and one M3 bolt each |
-| Lowest arm mode | **178 Hz** (layers slipping), hover band 125 to 147 Hz; limit 175 Hz and 10 % clear of the band |
-| Upward load on an arm | **477 to 572 N** at the motor before the plates at the stack bolts give way; the outer bolt starts to give at 289 to 417 N. By hand, with class 10.9 arm bolts and an assumed bearing strength; the lower figure counts on no help from the bolts' heads |
-| Side load on an arm | **1583 to 2051 N** at the motor before the joint gives way, the same way |
-| Frame mass | **448.2 g**: 257.5 g carbon, 5.7 g posts, 135.7 g prints (solid), 49.4 g screws, nuts, inserts. Limit 450 g |
-| All-up mass | 1170 to 1308 g with the three packs below, from assumed masses of the electronics |
+| Lowest arm mode | **191 Hz** (layers slipping), hover band 125 to 148 Hz; limit 175 Hz and 10 % clear of the band |
+| Upward load on an arm | **612 to 666 N** at the motor before the plates at the stack bolts give way, limit 600 N; the outer bolt starts to give at 270 to 325 N. By hand, with class 10.9 arm bolts and an assumed bearing strength; the lower figure counts on no help from the bolts' heads |
+| Side load on an arm | **2082 to 2438 N** at the motor before the joint gives way, the same way; limit 2000 N |
+| Frame mass | **456.5 g**: 262.8 g carbon, 5.7 g posts, 138.6 g prints (solid), 49.4 g screws, nuts, inserts. Limit 460 g |
+| All-up mass | 1178 to 1316 g with the three packs below, from assumed masses of the electronics |
 | Printed parts | 10 designs; 14 pieces on the aircraft and 2 spares for other packs |
 | Hardware | 36 screws of 5 kinds, 12 nyloc nuts, 4 heat-set inserts, 4 posts; the camera brings its own 2 screws |
 | Video | analog VTX in the tail (Rush Tank Max Solo class), **one** SMA, **one** lollipop antenna |
 | GPS | M10 class (25 × 25 × 8), flat under the tail pod's roof |
-| Camera | analog, 22 mm wide, 20 to 45 degrees; no part of the frame or its gear in its view at 20, 30 and 45. The props' discs cross 16 % of the picture at 20 degrees, 13.7 % at 30 and 5.6 % at 45 |
+| Camera | analog, 22 mm wide, 20 to 45 degrees; no part of the frame or its gear in its view at 20, 30 and 45. The props' discs cross 15.1 % of the picture at 20 degrees, 13.2 % at 30 and 4.5 % at 45 |
 | Battery | 45 mm wide, 75 to 103 mm long, on two 20 mm straps |
 | Stance | four TPU boots, 16 mm under the floor plate, 13.8 mm under the lowest screw head |
 
@@ -42,11 +42,13 @@ arithmetic. **No Griffin v2.0 has been cut, printed or flown yet:** read
 
 | | v1.2 | v2.0 |
 |---|---:|---:|
-| Frame, prints solid | 567.8 g | **448.2 g** |
+| Frame, prints solid | 567.8 g | **456.5 g** |
 | Screws fitted | 72 | **38**, the camera's own 2 included |
 | Printed pieces | 24 | **14** |
-| Lowest arm mode, layers slipping, 3D study | 131 Hz, motor's height left out | **177 Hz** at the most the checks allow on an arm, height counted (183 without it) |
-| View blocked at 30 degrees by the frame and its gear | 40 % | **0 %** (props: 13.7 %) |
+| Lowest arm mode, layers slipping, 3D study | 131 Hz, motor's height left out | **190 Hz** at the most the checks allow on an arm, height counted (196 without it) |
+| Side load on an arm's joint, bolts free to tilt | 1183 N | **2082 N** |
+| Upward load on an arm's joint, bolts free to tilt | 571 N | **612 N** |
+| View blocked at 30 degrees by the frame and its gear | 40 % | **0 %** (props: 13.2 %) |
 | Screws to a USB plug | 8 | **0** |
 | Screws to a broken arm, motor moved over | 20 front, 18 rear | **6** |
 | Screws to a motor | 15, and 3 solder joints | **4**, and a plug |
@@ -62,8 +64,11 @@ Three things in v1.2 were wrong, not only heavy:
   with eight screws and the hull off.
 - **Plastic sat in the grip of load-carrying screws,** and many threads had no lock.
 
-What got **worse**: an arm is softer sideways (488 N/mm at the motor against 857 in the 3D study, layers slipping), the
-camera takes 6 screws to come out instead of 2, and the belly sits lower, 13.8 mm over the ground instead of 23.5.
+The two joints are judged by the same sum, see [the joint and what else it could have been](#the-joint-and-what-else-it-could-have-been).
+
+What got **worse**: an arm is softer sideways (510 N/mm at the motor against 857 in the 3D study, layers slipping), the
+camera takes 6 screws to come out instead of 2, the belly sits lower, 13.8 mm over the ground instead of 23.5, and
+the floor plate and the deck are thinner, 2 mm instead of 2.5.
 A 19 mm camera had shims in v1.2 and has none here.
 
 ## How it is built
@@ -96,7 +101,7 @@ antennas and the video antenna. The VTX lies under it on the floor plate, over a
 | Part | What holds it |
 |---|---|
 | Arms | M4 × 20 into a nyloc on the clamp plate, M3 × 20 into a hex post, both through floor and clamp plate |
-| Core, ESC, FC | 4× M3 × 35 from below: one nyloc on the clamp plate, a second on top of the FC with 1 mm of thread past it |
+| Core, ESC, FC | 4× M3 × 35 from below: one nyloc on the clamp plate, a second on top of the FC with 0.5 mm of thread past it |
 | Deck | 4× M3 × 8 into the hex posts |
 | Canopy | 2× M3 × 8 from below into its inserts at the nose; the tail pod over its rear edge |
 | Tail pod | 2× M3 × 8 from below into its inserts; a lip under the floor's tail edge |
@@ -151,7 +156,7 @@ These are envelopes, not manufacturers' drawings. **Measure your own parts again
 |---|---|---|
 | FC | 42 × 40 × 8 | 30.5 mounting, **USB socket facing right or left**: set the board's yaw in the firmware |
 | 4-in-1 ESC | 46 × 44.5 × 8.5 | 30.5 mounting, under the FC |
-| Grommets | ESC and FC together 13 high | from the lower nut's face at 17 mm to the FC's upper grommet at 30 mm above the floor's underside. **13.5 mm is the most the bolt takes,** see [the stack bolts](#the-stack-bolts) |
+| Grommets | ESC and FC together 12.5 high | from the lower nut's face at 18 mm to the FC's upper grommet at 30.5 mm above the floor's underside. **12.5 mm is also the most the bolt takes,** see [the stack bolts](#the-stack-bolts) |
 | Capacitor | Ø13 × 27 | lying across, in front of the stack |
 | Motor plug | 28 × 12 × 5, mated | three-way, one per arm, under the shroud. **No product confirmed** |
 | Wires | Ø2.4 motor, Ø4.5 battery | 18 and 12 AWG silicone, assumed |
@@ -167,12 +172,13 @@ Not modelled: the coax to the camera and to the SMA, and the thin leads of GPS, 
 
 ### The stack bolts
 
-The first plan of v2.0 had M3 × 40 bolts. They are M3 × 35 because the battery straps run 36 to 38 mm above the floor's
-underside, right over them under the deck: a 40 mm bolt would stand in the straps. What that costs is reserve. A nyloc
-nut is 4 mm high and the check wants 0.5 mm of thread past it, so the FC's upper grommet may end 30.5 mm above the
-floor's underside at most: **13.5 mm from the nut on the clamp plate to the top of the FC's grommet.** As drawn it is
-13 mm. If your boards and grommets are taller, press thinner grommets in, or use a plain M3 nut (2.4 mm) with a drop of
-threadlocker kept off the plastic: that reaches 32.1 mm. Do not fit a longer bolt.
+The first plan of v2.0 had M3 × 40 bolts. They are M3 × 35 because the battery straps run 37 to 39 mm above the floor's
+underside, right over them under the deck: a 40 mm bolt would stand in the straps. What that costs is reserve, and the
+thicker clamp plate has used up the rest of it. A nyloc nut is 4 mm high and the check wants 0.5 mm of thread past it,
+so the FC's upper grommet may end 30.5 mm above the floor's underside at most: **12.5 mm from the nut on the clamp plate
+to the top of the FC's grommet,** and that is what is drawn. If your boards and grommets are taller, press thinner
+grommets in, or use a plain M3 nut (2.4 mm) with a drop of threadlocker kept off the plastic: that reaches 32.1 mm. Do
+not fit a longer bolt.
 
 ### Packs
 
@@ -187,7 +193,7 @@ Any pack up to **45 mm wide**. The pack always sits against the tail pod; the st
 | 103.3 mm | `front_stop_long` | front |
 
 Checked as solids: 75 × 66 high (430 g), 85 × 45 (300 g) and 103 × 45 (430 g). With them the centre of gravity lies
-3.1 to 7.7 mm behind the middle and at most 4.6 mm from the props' plane, inside the limit of 10 mm; the masses of the
+3.1 to 7.6 mm behind the middle and at most 4.1 mm from the props' plane, inside the limit of 10 mm; the masses of the
 electronics in that sum are assumed. The stop's front slots are closed by a 0.4 mm skin, so that no hole is left open
 in the roof. If you fly one of the two longest packs, cut it out with a knife, and with it the equally thin skin on the
 inside of the two camera cheeks, where the stop's barbs go. The pack covers 12.2 % of the GPS' sky
@@ -200,40 +206,78 @@ arms too. A two-bolt sandwich is soft at the root, so the model has a spring the
 
 | Arms | Layers | k up, N/mm | Flex in the root | First mode |
 |---|---|---:|---:|---:|
-| in phase | slip | 128.5 | 56 % | 184 Hz |
-| in phase | bonded | 161.3 | 45 % | 206 Hz |
-| **one diagonal pair against the other** | **slip** | **120.3** | **59 %** | **178 Hz** |
-| one diagonal pair against the other | bonded | 150.2 | 49 % | 199 Hz |
+| in phase | slip | 150.8 | 59 % | 199 Hz |
+| in phase | bonded | 194.4 | 47 % | 225 Hz |
+| **one diagonal pair against the other** | **slip** | **139.2** | **62 %** | **191 Hz** |
+| one diagonal pair against the other | bonded | 180.3 | 51 % | 217 Hz |
 
 "Slip" ties the layers only round their bolts, "bonded" over their whole faces; a real joint lies between the two.
-The lowest of the four is the gate. A rigid root would have promised 274 Hz. From `exports/analysis/studies.txt`:
+The lowest of the four is the gate. A rigid root would have promised 305 Hz. From `exports/analysis/studies.txt`:
 
-- **The load** is what is really there: 76.2 g on the pad (motor, prop, nut, boot, screws) and 12.4 g along the arm.
-  With the most the checks allow, 10.5 g besides motor and prop and 13 g along the arm, the lowest mode is 177 Hz.
+- **The load** is what is really there: 76.0 g on the pad (motor, prop, nut, boot, screws) and 12.9 g along the arm.
+  With the most the checks allow, 10.5 g besides motor and prop and 13 g along the arm, the lowest mode is 190 Hz.
 - **The motor stands on the arm, not in it.** Its mass sits above the arm's middle and swings as the arm bends. That
-  costs 5.5 Hz on the lowest mode and up to 8.6 Hz on the others, and both the study and the model count it.
+  costs 6.0 Hz on the lowest mode and up to 10.4 Hz on the others, and both the study and the model count it.
 - **The arm was cut leaner to pay for that.** The first plan of v2.0 had a 7 mm bore under the motor, 8 mm windows in
-  the pad, a 9 mm wide slot along the arm and 14 g allowed on the pad besides motor and prop. The motor's height was
-  not counted then. To win the frequency back, the bore is now 8.4 mm, the windows 9.0 mm, the slot only 7.0 mm wide,
-  and 10.5 g are allowed. The arm's narrowest web went from 2.76 to 2.30 mm with it.
-- **The hover band**, once per revolution, is 125 to 147 Hz for this frame, with an assumed thrust coefficient of 0.12
-  to 0.15. The lowest mode is 21 % above it.
+  the pad and 14 g allowed on the pad besides motor and prop. The motor's height was not counted then. To win the
+  frequency back, the bore is now 8.4 mm, the windows 9.0 mm, and 10.5 g are allowed. The arm's narrowest web is
+  2.30 mm.
+- **The hover band**, once per revolution, is 125 to 148 Hz for this frame, with an assumed thrust coefficient of 0.12
+  to 0.15. The lowest mode is 29 % above it.
 - **In a fast cruise the props pass through the arms' modes,** as on any 7" frame of this mass. The flight
   controller's RPM filter is part of this build, not an option.
-- **Twist** is 263 Hz, on a root fitted to the same study.
+- **Twist** is 266 Hz, on a root fitted to the same study.
 - **The two arm bolts bend before anything shears.** The hand model lets them: each hole's wall presses with its bearing
   strength, 300 or 400 MPa, both assumed, and the bolt with the strength of class 10.9. For each load there are two
   figures. In the lower one the bolts' heads and nuts are free to tilt. In the higher one they stay square on the
   carbon, as they do while the bolts are tight. The truth lies between them, and **the lower one is the gate.**
-- **Up**, the joint is the limit, not the arm. The bare arm would take 1812 N at the motor. The plates give way where
-  the stack bolts' holes narrow them, at 477 to 572 N (548 to 659 N with 400 MPa), and the outer bolt starts to give at
-  289 to 417 N (385 to 514 N). In a flat landing on all four feet, with nothing but the arms to bend, that is a drop of
-  102 to 211 mm until the outer bolt starts to give, and 277 to 398 mm until the joint is used up. The boots' cushion
+- **Up**, the joint is the limit, not the arm. The bare arm would take 1993 N at the motor. The plates give way where
+  the stack bolts' holes narrow them, at 612 to 666 N (682 to 773 N with 400 MPa), and the outer bolt starts to give at
+  270 to 325 N (360 to 434 N). In a flat landing on all four feet, with nothing but the arms to bend, that is a drop of
+  75 to 109 mm until the outer bolt starts to give, and 386 to 458 mm until the joint is used up. The boots' cushion
   is not counted.
-- **Sideways**, the joint takes 1583 to 2051 N (1879 to 2510 N with 400 MPa). The inner bolt bends first, or, with its
-  ends held square, the outer bolt's hole gives.
-- **Stainless arm bolts are too soft.** With class A2-70 the lower figures are 444 N up and 1222 N sideways, under both
+- **Sideways**, the joint takes 2082 to 2438 N (2553 to 2987 N with 400 MPa). The outer bolt's hole gives in the floor
+  while the bolt bends in the thicker clamp plate.
+- **Stainless arm bolts are too soft.** With class A2-70 the lower figures are 572 N up and 1644 N sideways, under both
   limits. Order the class in the list below.
+
+### The joint, and what else it could have been
+
+An arm's joint must take **2000 N sideways and 600 N up** at the motor, with bolts free to tilt. v2.0's first joint,
+two 2.5 mm plates with the bolts 40 mm apart, took 1583 and 477 N: it had been drawn with a sum that left out how a bolt
+bends and how narrow the plates are at the stack bolts. The limits stayed and the joint was changed. These are the ways
+that were compared, all by the same sum ([`studies/joint_options.py`](studies/joint_options.py)). The lower figure is
+with bolts free to tilt, the higher one with clamped heads. The grams are the joint's alone, against v2.0's first one:
+
+| Joint | Sideways, N | Up, N | Grams more | Both limits |
+|---|---:|---:|---:|---|
+| v1.2: 28 mm wide, three M3 bolts | 1183 to 1624 | 571 to 656 | - | no |
+| v2.0 at first: plates 2.5 and 2.5 mm | 1583 to 2051 | 477 to 571 | 0 | no |
+| an M4 inner bolt | 1779 to 2051 | 514 to 646 | 7.6 | no |
+| both plates 3 mm | 1643 to 2173 | 588 to 679 | 15.8 | no |
+| both plates 3 mm, M4 inner bolt | 1804 to 2462 | 628 to 756 | 23.4 | no |
+| outer bolt 7 mm further out | 2045 to 2410 | 477 to 571 | 5.6 | no |
+| ears and arms 30 mm wide | 1583 to 2051 | 515 to 609 | 35.2 | no |
+| both plates 3 mm, outer bolt out | 2119 to 2809 | 588 to 679 | 22.6 | no |
+| both plates 3 mm, outer bolt out, M4 inner bolt | 2119 to 2892 | 628 to 756 | 30.2 | yes |
+| both plates 3.5 mm, outer bolt out | 2169 to 2809 | 720 to 804 | 39.6 | yes |
+| floor 2.5, clamp plate 4 mm, outer bolt out | 2163 to 2679 | 660 to 759 | 25.2 | yes |
+| **floor 2, clamp plate 4 mm, outer bolt out** | **2082 to 2438** | **612 to 666** | **14.8** | **yes** |
+
+- **The last one is built in:** it is the lightest that passes, and it has the same number of parts, the same one arm
+  file and the same steps of service. With the outer bolt further out, two plates of 3 mm reach 588 N up where these
+  reach 612 N, and weigh 7.8 g more: the floor is the larger plate.
+- **Washers and bushings do not save the first joint.** Washers can at best hold every bolt's head square: 2051 N
+  sideways and 571 N up. Bushings bonded into the arm, as hard as can be, give 2051 N sideways and 592 N up. Metal
+  sleeves of 5 and 7 mm through both plates and the arm would do it on paper, 2165 N sideways and 630 N up, but they
+  are eight more parts at the least, and the hex post (5.5 mm) and the M4 nut (7 mm) would stand on the sleeve and not
+  on carbon.
+- **What it costs.** The whole frame went from 448.2 to 456.5 g, and its limit from 450 to **460 g**. A thinner deck, a
+  larger bore in the core and a wider slot in the arms gave some of the joint's grams back. The floor plate and the
+  deck have 64 % of the bending strength they had at 2.5 mm. In an upward load the outer bolt starts to give a little
+  earlier, at 270 N instead of 289, though the joint as a whole takes 28 % more.
+- **The figures for v1.2 flatter it.** They take class 10.9 bolts, which its list did not ask for, and full strength
+  along the arms, although its plates' fibres did not run along them.
 
 ## What to order
 
@@ -241,11 +285,13 @@ The lowest of the four is the gate. A rigid root would have promised 274 Hz. Fro
 
 | File | Thickness | Qty | Mass each |
 |---|---:|---:|---:|
-| `arm_8mm_x4_weave0` | 8 mm | 4 | 36.9 g |
-| `core_8mm_x1_weave0` | 8 mm | 1 | 18.3 g |
-| `floor_2.5mm_x1_weave0` | 2.5 mm | 1 | 49.4 g |
-| `clamp_2.5mm_x1_weave0` | 2.5 mm | 1 | 29.8 g |
-| `deck_2.5mm_x1_weave0` | 2.5 mm | 1 | 12.2 g |
+| `arm_8mm_x4_weave0` | 8 mm | 4 | 36.1 g |
+| `core_8mm_x1_weave0` | 8 mm | 1 | 14.7 g |
+| `floor_2mm_x1_weave0` | 2 mm | 1 | 41.8 g |
+| `clamp_4mm_x1_weave0` | 4 mm | 1 | 52.3 g |
+| `deck_2mm_x1_weave0` | 2 mm | 1 | 9.8 g |
+
+Three stocks: 2, 4 and 8 mm.
 
 > [!IMPORTANT]
 > **Do not let the cutter rotate the parts.** The drawings are already turned: the sheet's 0/90 fibres must run along
@@ -270,7 +316,7 @@ The lowest of the four is the gate. A rigid root would have promised 274 Hz. Fro
 | Cable tie, 2.5 mm wide | 3 | - | capacitor 1, VTX 2 |
 | Battery strap, 20 mm wide | 2 | - | through the deck |
 
-Also: contact adhesive or 3M VHB for the saddle, double-sided foam tape, hot glue. The 448.2 g do not include the
+Also: contact adhesive or 3M VHB for the saddle, double-sided foam tape, hot glue. The 456.5 g do not include the
 ties, straps, tape and glue, the camera's own screws, or the shim and the second front stop. Black means black oxide
 or black zinc. For the arm bolts the class matters and not the colour: 10.9 or better, never stainless. For the other
 screws plain steel does the same work.
@@ -281,11 +327,11 @@ The files lie the right way up. **No supports anywhere.** Two materials: PETG or
 
 | Part | Material | Qty | Mass each, solid | On the bed | Longest bridge (limit) |
 |---|---|---:|---:|---|---:|
-| `canopy` | PETG/ASA | 1 | 37.9 g | roof down | 11.7 mm (12) |
-| `tail_pod` | PETG/ASA | 1 | 23.6 g | roof down | 8.7 mm (12) |
-| `shroud` | PETG/ASA | 4 | 7.3 g | standing on its root end | 4.4 mm (12) |
+| `canopy` | PETG/ASA | 1 | 38.3 g | roof down | 11.6 mm (12) |
+| `tail_pod` | PETG/ASA | 1 | 23.7 g | roof down | 8.7 mm (12) |
+| `shroud` | PETG/ASA | 4 | 8.0 g | standing on its root end | 4.3 mm (12) |
 | `tray` | PETG/ASA | 1 | 3.3 g | flat | none (12) |
-| `boot` | TPU 95A | 4 | 6.5 g | foot down | 7.9 mm (8) |
+| `boot` | TPU 95A | 4 | 6.4 g | foot down | 7.7 mm (8) |
 | `saddle` | TPU 95A | 1 | 9.4 g | flat | none (8) |
 | `vtx_tray` | TPU 95A | 1 | 2.8 g | flat | 3.4 mm (8) |
 | `front_stop` | TPU 95A | 1 | 3.5 g | standing on one end, **with a brim** | none (8) |
@@ -298,8 +344,8 @@ The files lie the right way up. **No supports anywhere.** Two materials: PETG or
 
 - **Print one shroud, one boot and one front stop first.** They are the parts whose fit nobody has felt yet. Clip the
   shroud on an arm, pull it off again, swing the boot on and off, then print the rest.
-- **The canopy** is the largest print: 118 × 141 × 42 mm. Its sill under the camera is the longest bridge, 0.3 mm
-  under the limit. The boot's shelf is 0.1 mm under its own.
+- **The canopy** is the largest print: 118 × 141 × 43 mm. Its sill under the camera is the longest bridge, 0.4 mm
+  under the limit. The boot's shelf is 0.3 mm under its own.
 - **Both front stops stand on 65 and 62 mm² of first layer.** Use a brim and print slowly.
 - **Clearances** are drawn in: 0.35 mm between the skins and the carbon, 0.1 mm where a print locates on carbon or
   steel. If your printer runs tight, tune the flow before you scale a part.
@@ -320,7 +366,7 @@ The files lie the right way up. **No supports anywhere.** Two materials: PETG or
 3. **Tray:** lay the capacitor in its cradle and tie it down, the tie under the cradle's web. It is easier now than
    with the stack in.
 4. **ESC:** solder the capacitor, the two XT60 leads (long enough to set the tail pod down beside the frame) and one
-   half of a three-way plug on each motor output. The plug lies on the arm from 87 to 115 mm out from the stack's
+   half of a three-way plug on each motor output. The plug lies on the arm from 94 to 122 mm out from the stack's
    centre: cut the wires for that. Solder the other halves to the motors.
 5. **Canopy:** hang the camera between the cheeks on its own two M2 × 6 screws, set the tilt, and clip the front stop
    into the rear slots of the roof.
@@ -373,17 +419,17 @@ Check every screw again after the first flights.
 Nobody has built this version. The checks prove that the parts fit together as drawn and come apart again. They do not
 prove these:
 
-- **The arms' modes.** 178 Hz rests on assumed laminate constants and leaves out bolt preload, friction and damping.
+- **The arms' modes.** 191 Hz rests on assumed laminate constants and leaves out bolt preload, friction and damping.
   Tap-test the first arm in the finished frame.
 - **One motion stays under the 175 Hz limit in the worst case.** If the body could not turn at all, as on a bench vice,
-  the arms of one side against the other would swing at **157 Hz** (layers slipping, the most mass the checks allow).
-  A body in the air turns with them: with its inertia added up from the parts, that motion lies at 222 Hz. The gate
-  uses the free aircraft; 157 Hz is the lower bound, 6 % above the hover band.
-- **The upward load.** 477 N is 27 N over its limit, by hand, with an assumed bearing strength, and a landing on one
+  the arms of one side against the other would swing at **166 Hz** (layers slipping, the most mass the checks allow).
+  A body in the air turns with them: with its inertia added up from the parts, that motion lies at 229 Hz. The gate
+  uses the free aircraft; 166 Hz is the lower bound, 12 % above the hover band.
+- **The upward load.** 612 N is 12 N over its limit, by hand, with an assumed bearing strength, and a landing on one
   foot loads one arm with what the drop figures share among four.
-- **The side load.** 1583 N is 83 N over its limit, by hand, with an assumed bearing strength. Pull one arm.
+- **The side load.** 2082 N is 82 N over its limit, by hand, with an assumed bearing strength. Pull one arm.
 - **A crash.** There is no drop test and no figure for the boot's force or stroke.
-- **The clips.** Pulling a shroud off takes about 45 N by a hand formula, with friction assumed. Not tested: fifty
+- **The clips.** Pulling a shroud off takes about 41 N by a hand formula, with friction assumed. Not tested: fifty
   cycles, frost, summer heat. The force on the front stop's barbs and on the boot's hooks is not known either.
 - **Plastic pockets that hold nuts and posts from turning:** tray and shroud have no torque test.
 - **The camera's hold.** It hangs in the canopy, which hangs on two inserts at the nose. No pull-out or vibration test.
@@ -396,20 +442,21 @@ prove these:
 - **Heat.** There is no thermal analysis of the VTX in the pod or of the ESC under the lid.
 - **Radio:** receiver range with the antennas beside the pack, and the GPS above the VTX. The two receiver antennas
   stand 50 degrees apart, right at the roof's edge: further in the GPS or a finger at the plug is in their way.
-- **Mass.** 1.8 g is left under the limit, from volumes and calculated screw masses. Weigh your parts. Prints with
+- **Mass.** 3.5 g is left under the limit, from volumes and calculated screw masses. Weigh your parts. Prints with
   infill instead of solid walls will be lighter, and weaker.
 
 ## The checks
 
 `griffin check` runs four groups, 144 checks in all: the carbon skeleton (25), the arms with shroud, boot, bolts and
 stiffness (41), the whole aircraft with every joint, job, view, balance and print (75), and the lists you order from
-(3). They take 15 to 20 minutes on a busy four-core machine, because every job is swept through the whole aircraft.
+(3). They take about 10 minutes of processor time, and longer on a busy machine, because every job is swept through the
+whole aircraft.
 The tests run all of them again and then break the frame on purpose: a print shifted into another, a screw too short,
 a lock missing, a pack moved, a bridge too long. Each time the right check must fail.
 
-The closest calls of the latest run: frame mass 448.2 of 450 g, lowest arm mode 178 of 175 Hz (177 with the most mass
-the checks allow), side load 1583 of 1500 N, upward load 477 of 450 N, the deck's web 2.00 of 2.0 mm between its strap
-slots, the boot's bridge 7.9 of 8 mm, the canopy's 11.7 of 12 mm, 5.9 of 6 % thin wall on `front_stop_long`.
+The closest calls of the latest run: upward load 612 of 600 N, side load 2082 of 2000 N, frame mass 456.5 of
+460 g, skeleton 268.5 of 270 g, lowest arm mode 191 of 175 Hz (190 with the most mass the checks allow), the deck's web 2.00 of 2.0 mm between its strap
+slots, the boot's bridge 7.7 of 8 mm, the canopy's 11.6 of 12 mm, 5.9 of 6 % thin wall on `front_stop_long`.
 
 ### Checks that v2.0 replaced
 
@@ -419,11 +466,11 @@ Each line is a gate of v1.2 that measured something the frame no longer has, or 
 | Check | v1.2 | v2.0 | Why |
 |---|---|---|---|
 | Arm mode | first bending and twisting mode of a beam with a rigid root, at least 250 Hz | the lowest of four modes on a root spring: at least 10 % clear of the hover band **and** never below 175 Hz; twist still at least 250 Hz | The old figure was not real. The 3D study finds v1.2 at 131 Hz, not 253: v1.2 fails the new gate |
-| Side load | the arm alone, reported, not gated | the arm's joint with bolts that may bend and tilt, at least 1500 N | the joint gives way before the arm |
-| Upward load | the arm alone, reported, not gated | the arm's joint with its plates, holes and bolts that may bend and tilt, at least 450 N | the plates give way at about a quarter of what the bare arm takes |
+| Side load | the arm alone, reported, not gated | the arm's joint with bolts that may bend and tilt, at least 2000 N | the joint gives way before the arm |
+| Upward load | the arm alone, reported, not gated | the arm's joint with its plates, holes and bolts that may bend and tilt, at least 600 N | the plates give way at about a third of what the bare arm takes |
 | Tip load | counted into the mode | the same, and at most 10.5 g on a pad and 13 g along an arm | the mode is only as good as its load |
 | Carbon and posts | at most 300 g | at most 270 g | tighter |
-| The whole frame | not checked | at most 450 g, prints solid | new |
+| The whole frame | not checked | at most 460 g, prints solid | new. It was 450 g until the arms' joint was made stronger |
 | Arm cut files | front and rear arms, left ones turned over | one file for all four, symmetric, and its fibres along the arm | one spare arm fits every corner |
 | A printed part is held | by a chain of screws to the carbon | by at least two screws, glue, or shapes that stop it in all six directions, and it may shake 0.15 mm at most | most prints have no screw any more |
 | The glued battery pad | at least 2000 mm² of contact | the saddle, at least 1500 mm² (it has 1849) | the saddle is open over the lid's screws and window. The glue holds only the pad: the straps pull the pack onto the carbon |
@@ -434,38 +481,37 @@ Each line is a gate of v1.2 that measured something the frame no longer has, or 
 | The camera's view | 40 % hidden at 30 degrees: reported | no part of the frame or its gear in it at 20, 30 and 45 degrees, and the props' discs cross at most 18 % of the picture | the bull-bar is gone; props are seen on any true X, so their share is published |
 | The skin is closed | not checked | seen from nine directions, and the tail pod from below as well: no opening into the canopy, the pod or the seams at the arms but the declared ones. Those are the camera, USB, tilt ports, roof lid, slots, the 0.5 mm seam to the tail pod, and on the pod the XT60's mouth, three antenna bores and four outlets | a slit beside each arm's root had gone unseen, and later a hole over the video antenna's nut |
 
-**Two limits of v2.0 came down before anything was built.** The side load was gated at 2000 N and the upward load at
-600 N, and the joint reached 2051 and 650 N. Those sums left out that a bolt bends, and that the plates are narrowest at
-the stack bolts. With both counted, the same joint takes 1583 and 477 N with bolts free to tilt, so it would have failed
-the old limits. The limits are now **1500 and 450 N**, against the lower figures. We lowered them and did not strengthen
-the joint: an M4 bolt in place of the inner M3 would reach only about 1776 N sideways, and add about 8 g to a frame with
-less than 2 g to spare. For comparison, v1.2's joint, an M3 bolt at 67 mm, takes about 807 N in the same sum. Stainless
-bolts or a thinner outer bolt fail both limits, and a test shows it.
+**The limits on the arm's joint are the first plan's, 2000 and 600 N, judged by a stricter sum.** That plan's figures
+left out that a bolt bends, and that the plates are narrowest at the stack bolts. For a while the limits were lowered to
+1500 and 450 N to fit the joint; now
+[the joint fits the limits](#the-joint-and-what-else-it-could-have-been). In the same sum v1.2's joint takes 1183 N
+sideways and 571 N up and fails both. Stainless bolts or a thinner outer bolt fail both as well, and a test shows it.
 
 ## The Armor Line
 
-Ten durable 7-inch frames. Griffin is the reference for v2.0. Four modules draw this frame and no other: `params.py`,
-`layout.py`, `body.py` (the canopy) and `tail.py` (the tail pod). Everything else in `src/griffin/` knows no frame's
-name or measure, so that a sibling can use it byte for byte: the arm, the shroud, the boot, the trays, the joints, the
-jobs and the checks. The root springs of the arm model were fitted for arms at 45 degrees; a frame with other arm
-angles or plates needs its own study, and a test fails until it has one.
+Ten durable 7-inch frames. Griffin is the reference for v2.0, and [Eagle 7"](../eagle/README.md) is the second frame on
+it. Four modules draw a frame and no other: `params.py`, `layout.py`, `body.py` (the canopy) and `tail.py` (the tail
+pod). Everything else in `src/griffin/` knows no frame's name or measure, and a sibling uses it byte for byte: the arm,
+the shroud, the boot, the trays, the joints, the jobs and the checks. `tests/test_shared.py` fails here and in the sibling
+as soon as one of them differs. The arm model's root springs belong to one set of plates and arm angles: they stand in
+`layout.py`, every frame needs its own study for them, and a test fails until it has one.
 
 Griffin's closest siblings: [Badger 7"](../badger/README.md), [Vulcan 7"](../vulcan/README.md) and
 [Mirage 7"](../mirage/README.md). The line grew out of the Shell Line code behind [Swift 7"](../swift/README.md).
 
 ## Rebuild it
 
-Everything is generated from the Python in `src/griffin/`. From this directory, with the times of a busy four-core
-machine:
+Everything is generated from the Python in `src/griffin/`. From this directory, with the processor time each takes; a busy
+machine needs up to twice as long:
 
 ```sh
 uv sync --frozen
-uv run --frozen griffin check        # all 144 checks: 15 to 20 min
+uv run --frozen griffin check        # all 144 checks: about 10 min
 uv run --frozen griffin service      # only the jobs and the camera's view
 uv run --frozen griffin analyse      # the arm study's tables
 FREECAD_APPRUN=/path/to/FreeCAD/AppRun xvfb-run -a uv run --frozen griffin export   # about 5 min
 xvfb-run -a uv run --frozen griffin render                                          # pictures and GALLERY.md, 5 min
-xvfb-run -a uv run --frozen pytest -q                                               # about 30 min
+xvfb-run -a uv run --frozen pytest -q                                               # 19 to 24 min
 ```
 
 `griffin all` runs them all but the tests. Without `FREECAD_APPRUN` the export still writes everything except the
