@@ -1,98 +1,73 @@
 {
- "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, unibody plate and brace ear as one section out to the outer brace bolt, the unibody arm alone from there to the motor; first mode by Rayleigh's quotient on the static shape",
- "E_MPa": 60000.0,
- "strength_MPa": 600.0,
- "target_Hz": 250.0,
- "prop_band_Hz": [
-  110.0,
-  190.0
- ],
- "tip_mass_g": {
-  "motor": 55.0,
-  "prop": 9.5,
-  "prop nut": 2.0,
-  "pad beyond the arm's width (carbon)": 6.4,
-  "collar (TPU, solid)": 4.5,
-  "landing claw (TPU, solid)": 8.2,
-  "screws, nuts, washers": 7.1
+ "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
+ "tip_g": 76.0,
+ "line_g": 12.9,
+ "modes_hz": {
+  "in_phase/slip": 197.2,
+  "in_phase/bonded": 223.2,
+  "opposed/slip": 190.4,
+  "opposed/bonded": 216.0
  },
- "tip_mass_total_g": 92.7,
- "fairing_and_pin_g": 10.1,
- "arms": [
-  {
-   "name": "v1.1 as published: 6 mm, bare 62 g tip",
-   "mass": 17.032168538198665,
-   "tip_mass": 62.0,
-   "k_vertical": 50.496204028959504,
-   "k_side": 463.2727778472917,
-   "f_vertical": 871.0474358465743,
-   "f_side": 3774.5388886684887,
-   "freq": 140.04772154340546,
-   "freq_bare": 135.45238668596616,
-   "torsion": 213.5429720375868
-  },
-  {
-   "name": "v1.1 with what its pad carried",
-   "mass": 17.032168538198665,
-   "tip_mass": 86.0,
-   "k_vertical": 50.496204028959504,
-   "k_side": 463.2727778472917,
-   "f_vertical": 871.0474358465743,
-   "f_side": 3774.5388886684887,
-   "freq": 118.55256198659437,
-   "freq_bare": 133.74382788498585,
-   "torsion": 196.35865913205166
-  },
-  {
-   "name": "  + 8 mm unibody plate",
-   "mass": 22.070758604219296,
-   "tip_mass": 92.7,
-   "k_vertical": 124.8306531717574,
-   "k_side": 630.613105275834,
-   "f_vertical": 1548.5287748383544,
-   "f_side": 4939.048933595653,
-   "freq": 178.56664435985547,
-   "freq_bare": 208.17176215285608,
-   "torsion": 272.30091305846076
-  },
-  {
-   "name": "  + brace ears and bolt at u = 75",
-   "mass": 14.62113212589054,
-   "tip_mass": 92.7,
-   "k_vertical": 173.06143926567498,
-   "k_side": 684.1332345769995,
-   "f_vertical": 1287.4872781675379,
-   "f_side": 2540.015304208254,
-   "freq": 210.18841275238714,
-   "freq_bare": 245.00965350281442,
-   "torsion": 298.3013547818725
-  },
-  {
-   "name": "  + straight taper 28 -> 17 mm (Valkyrie)",
-   "mass": 21.206805038775517,
-   "tip_mass": 92.7,
-   "k_vertical": 253.2115040923188,
-   "k_side": 2105.630455469717,
-   "f_vertical": 2023.0715991988284,
-   "f_side": 6271.521957516368,
-   "freq": 252.8604714594038,
-   "freq_bare": 294.17891688494973,
-   "torsion": 377.8928328193225
-  }
+ "twist_hz": 267.7,
+ "hover_hz": [
+  125.3,
+  147.8
  ],
- "chosen_arm": {
-  "name": "  + straight taper 28 -> 17 mm (Valkyrie)",
-  "mass": 21.206805038775517,
-  "tip_mass": 92.7,
-  "k_vertical": 253.2115040923188,
-  "k_side": 2105.630455469717,
-  "f_vertical": 2023.0715991988284,
-  "f_side": 6271.521957516368,
-  "freq": 252.8604714594038,
-  "freq_bare": 294.17891688494973,
-  "torsion": 377.8928328193225
+ "hover_frame_g": 468.2572142629508,
+ "k_up_n_mm": {
+  "in_phase/slip": 148.6,
+  "in_phase/bonded": 190.8,
+  "opposed/slip": 138.5,
+  "opposed/bonded": 178.6
  },
- "target_reached": true,
- "verdict": "253 Hz with the 92.7 g the pad carries (294 Hz with a motor and a prop only), twisting 378 Hz; target 250 Hz, prop band 110-190 Hz",
- "min_tip_gap_mm": 28.5
+ "k_up_rigid_root_n_mm": 367.4,
+ "root_nm_rad": {
+  "in_phase/slip": 2752.0,
+  "in_phase/bonded": 4378.0,
+  "opposed/slip": 2450.0,
+  "opposed/bonded": 3834.0
+ },
+ "arm_bolts_class": "10.9",
+ "f_up_joint": {
+  "300 MPa": [
+   612,
+   666
+  ],
+  "400 MPa": [
+   682,
+   773
+  ]
+ },
+ "f_up_outer_bolt_gives": {
+  "300 MPa": [
+   270,
+   325
+  ],
+  "400 MPa": [
+   360,
+   433
+  ]
+ },
+ "f_up_bare_arm_n": 1993,
+ "landing_mm": {
+  "outer bolt gives": [
+   76,
+   111
+  ],
+  "joint used up": [
+   393,
+   466
+  ]
+ },
+ "f_side_joint": {
+  "300 MPa": [
+   2082,
+   2438
+  ],
+  "400 MPa": [
+   2553,
+   2987
+  ]
+ },
+ "tip_gap_mm": 28.8
 }
