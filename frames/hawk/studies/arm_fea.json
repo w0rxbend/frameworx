@@ -1,0 +1,343 @@
+{
+ "what": "half model of the frame, see arm_fea.py; stiffness at the motor in N/mm, modes in Hz",
+ "solvers": {
+  "gmsh": "5.0.0",
+  "scikit-fem": "12.0.2",
+  "pypardiso": "0.4.7"
+ },
+ "carbon_mpa": {
+  "e": 60000.0,
+  "e3": 8000.0,
+  "g12": 4500.0,
+  "g13": 3500.0,
+  "nu12": 0.05,
+  "nu13": 0.3
+ },
+ "frame": {
+  "arm": {
+   "z_mm": [
+    2.0,
+    10.0
+   ],
+   "weave_deg": 39.42,
+   "area_mm2": 2910.0,
+   "turning_cm5": [
+    15.8,
+    395.9
+   ]
+  },
+  "floor": {
+   "z_mm": [
+    0.0,
+    2.0
+   ],
+   "weave_deg": 45.0,
+   "area_mm2": 13100.9,
+   "turning_cm5": [
+    378.1,
+    378.1
+   ]
+  },
+  "clamp": {
+   "z_mm": [
+    10.0,
+    14.0
+   ],
+   "weave_deg": 45.0,
+   "area_mm2": 8426.2,
+   "turning_cm5": [
+    479.3,
+    479.3
+   ]
+  },
+  "core": {
+   "z_mm": [
+    2.0,
+    10.0
+   ],
+   "weave_deg": 45.0,
+   "area_mm2": 1187.1,
+   "turning_cm5": [
+    24.8,
+    24.8
+   ]
+  },
+  "deck": {
+   "z_mm": [
+    39.0,
+    41.0
+   ],
+   "weave_deg": 0.0,
+   "area_mm2": 3385.7,
+   "turning_cm5": [
+    37.4,
+    25.0
+   ]
+  },
+  "bolts_u_mm": [
+   21.57,
+   36.0,
+   83.0
+  ],
+  "motor_u_mm": 153.0,
+  "post": [
+   "M3",
+   25.0
+  ],
+  "pad_g": 77.0,
+  "line_g": 13.0,
+  "turn_g_mm2": 33805
+ },
+ "cases": {
+  "v2.0": {
+   "tip_g": 77.0,
+   "line_g": 13.0,
+   "u_motor": 153.0,
+   "arms_deg": [
+    39.42,
+    -46.2
+   ],
+   "nodes": 15994,
+   "turn_g_mm2": 33805,
+   "body": {
+    "mass_g": 685,
+    "turn_g_mm2": 3591056,
+    "roll_g_mm2": 2719093
+   },
+   "size_mm": 3.0,
+   "results": {
+    "in_phase/slip": {
+     "flat_hz": 203.5,
+     "modes_hz": [
+      196.4,
+      693.0,
+      718.7
+     ],
+     "twist_hz": 273.0,
+     "k_up_n_mm": 151.5,
+     "k_up_each": [
+      151.8,
+      151.5
+     ],
+     "pull": 7.37
+    },
+    "rocking_held/slip": {
+     "flat_hz": 171.5,
+     "modes_hz": [
+      167.0,
+      660.4
+     ],
+     "twist_hz": 273.0
+    },
+    "in_phase/bonded": {
+     "flat_hz": 232.6,
+     "modes_hz": [
+      222.2,
+      739.7,
+      758.9
+     ],
+     "twist_hz": 308.3,
+     "k_up_n_mm": 194.1,
+     "k_up_each": [
+      194.1,
+      198.0
+     ],
+     "pull": 7.37
+    },
+    "rocking_held/bonded": {
+     "flat_hz": 205.6,
+     "modes_hz": [
+      198.5,
+      705.6
+     ],
+     "twist_hz": 308.3
+    },
+    "in_phase_free/slip": {
+     "flat_hz": 247.5,
+     "modes_hz": [
+      235.1
+     ],
+     "twist_hz": 272.1
+    },
+    "rocking_free/slip": {
+     "flat_hz": 231.5,
+     "modes_hz": [
+      223.7,
+      656.2
+     ],
+     "twist_hz": 272.1
+    },
+    "in_phase_free/bonded": {
+     "flat_hz": 275.5,
+     "modes_hz": [
+      257.2
+     ],
+     "twist_hz": 305.8
+    },
+    "rocking_free/bonded": {
+     "flat_hz": 289.2,
+     "modes_hz": [
+      272.2,
+      708.8
+     ],
+     "twist_hz": 305.8
+    },
+    "rolling_free/slip": {
+     "flat_hz": 252.6,
+     "modes_hz": [
+      244.4,
+      660.0
+     ],
+     "twist_hz": 266.7
+    },
+    "opposed/slip": {
+     "flat_hz": 195.7,
+     "modes_hz": [
+      189.6,
+      676.8
+     ],
+     "twist_hz": 266.7,
+     "k_up_n_mm": 136.4,
+     "k_up_each": [
+      136.4,
+      144.5
+     ],
+     "pull": 7.4
+    },
+    "rolling_free/bonded": {
+     "flat_hz": 315.1,
+     "modes_hz": [
+      293.6,
+      716.2
+     ],
+     "twist_hz": 310.3
+    },
+    "opposed/bonded": {
+     "flat_hz": 224.1,
+     "modes_hz": [
+      215.1,
+      729.8
+     ],
+     "twist_hz": 310.3,
+     "k_up_n_mm": 174.9,
+     "k_up_each": [
+      174.9,
+      188.5
+     ],
+     "pull": 7.37
+    }
+   }
+  }
+ },
+ "mesh_check": {
+  "v2.0": {
+   "tip_g": 77.0,
+   "line_g": 13.0,
+   "u_motor": 153.0,
+   "arms_deg": [
+    39.42,
+    -46.2
+   ],
+   "nodes": 10856,
+   "turn_g_mm2": 33805,
+   "body": {
+    "mass_g": 685,
+    "turn_g_mm2": 3591056,
+    "roll_g_mm2": 2719093
+   },
+   "size_mm": 4.5,
+   "results": {
+    "in_phase/slip": {
+     "flat_hz": 204.0,
+     "modes_hz": [
+      197.1,
+      702.6,
+      724.9
+     ],
+     "twist_hz": 275.0,
+     "k_up_n_mm": 152.3,
+     "k_up_each": [
+      152.6,
+      152.3
+     ],
+     "pull": 7.29
+    },
+    "rocking_held/slip": {
+     "flat_hz": 171.6,
+     "modes_hz": [
+      167.1,
+      669.1
+     ],
+     "twist_hz": 275.0
+    },
+    "in_phase/bonded": {
+     "flat_hz": 233.3,
+     "modes_hz": [
+      223.0,
+      769.8
+     ],
+     "twist_hz": 310.6,
+     "k_up_n_mm": 194.9,
+     "k_up_each": [
+      194.9,
+      199.4
+     ],
+     "pull": 7.29
+    },
+    "rocking_held/bonded": {
+     "flat_hz": 205.9,
+     "modes_hz": [
+      198.8,
+      715.0,
+      746.8
+     ],
+     "twist_hz": 310.6
+    },
+    "rolling_free/slip": {
+     "flat_hz": 254.2,
+     "modes_hz": [
+      246.0,
+      670.8
+     ],
+     "twist_hz": 268.9
+    },
+    "opposed/slip": {
+     "flat_hz": 196.3,
+     "modes_hz": [
+      190.3,
+      687.7
+     ],
+     "twist_hz": 268.9,
+     "k_up_n_mm": 139.7,
+     "k_up_each": [
+      139.7,
+      144.1
+     ],
+     "pull": 7.32
+    },
+    "rolling_free/bonded": {
+     "flat_hz": 316.4,
+     "modes_hz": [
+      295.5,
+      728.2
+     ],
+     "twist_hz": 312.7
+    },
+    "opposed/bonded": {
+     "flat_hz": 224.9,
+     "modes_hz": [
+      215.9,
+      742.6
+     ],
+     "twist_hz": 312.7,
+     "k_up_n_mm": 179.9,
+     "k_up_each": [
+      179.9,
+      187.5
+     ],
+     "pull": 7.29
+    }
+   }
+  }
+ }
+}

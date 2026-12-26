@@ -1,0 +1,55 @@
+{
+  "envelope_mm": [
+    54.0,
+    26.0,
+    30.0
+  ],
+  "assumed_g": 60.0,
+  "strap_slot_mm": [
+    16.3,
+    2.4
+  ],
+  "strap_to_the_blades_mm": 2.7,
+  "flags_ahead_of_the_roof_mm": 16.3,
+  "envelope_over_the_edge_mm": 2.2,
+  "crosses_its_own_picture_percent": {
+    "110 x 85 deg": {
+      "props": 19.6,
+      "aircraft": 0.0
+    },
+    "100 x 62 deg": {
+      "props": 17.4,
+      "aircraft": 0.0
+    },
+    "90 x 56 deg": {
+      "props": 14.6,
+      "aircraft": 0.0
+    }
+  },
+  "with": {
+    "standard": {
+      "from_the_pack_mm": 8.3,
+      "fpv_picture_hidden_percent": {
+        "20 deg": 0.0,
+        "30 deg": 0.0,
+        "45 deg": 0.0
+      },
+      "runs_into": [],
+      "balance_fore_aft_mm": 1.4,
+      "balance_up_mm": -2.9,
+      "all_up_g": 1246
+    },
+    "short": {
+      "from_the_pack_mm": 18.3,
+      "fpv_picture_hidden_percent": {
+        "20 deg": 0.0,
+        "30 deg": 0.0,
+        "45 deg": 0.0
+      },
+      "runs_into": [],
+      "balance_fore_aft_mm": -0.1,
+      "balance_up_mm": 3.9,
+      "all_up_g": 1384
+    }
+  }
+}

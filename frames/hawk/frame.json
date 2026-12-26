@@ -5,47 +5,45 @@
   "display_name": "Hawk 7\"",
   "size_in": 7,
   "props_in": 7,
-  "wheelbase_mm": 304.6,
+  "wheelbase_mm": 306.0,
   "collection": "armor",
   "engine": "standalone",
   "package": "hawk",
   "cli": "hawk",
-  "role": "7-inch cinema carrier, deadcat studio shell",
-  "summary": "A titanium-silver two-tier studio shell on a 304.6 mm deadcat layout: an action-camera pad on the nose, teal flank strips, four arched TPU skis and replaceable 8 mm carbon arms clamped in a sandwich; every printed part is screwed, pinned or trapped, and the arms ring at 252 Hz.",
+  "role": "7-inch camera ship, deadcat with an action-camera base",
+  "summary": "Titanium-silver camera ship: one level plate on two raked ends, its front the base for an action camera with a strap slot in each wing, over four identical 8 mm carbon arms on a 306 mm deadcat; 469 g complete, two screws to swap an arm with its motor, and the lowest arm mode at 191 Hz, clear of the hover band. All figures are from the model: v2.0 has not been built or flown yet.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Titanium-silver deadcat camera ship bolted over 8 mm carbon",
+  "tagline": "Titanium-silver deadcat. Its roof is the camera base.",
   "highlights": [
-    "Deadcat layout (304.6 mm wheelbase): front props pushed 12.5 mm wider than the rear ones, with 3.5 mm body clearance",
-    "Four replaceable 8 mm carbon arms, each clamped by three M3 bolts: the plates reach out along every arm in an ear that carries the outer one",
-    "First bending mode 252 Hz with all 93.9 g a motor pad carries (295 Hz with a motor and a prop only), against 119 Hz for v1.1 counted the same way",
-    "Every printed part is fastened and checked: 72 fitted screws, 10 heat-set inserts and 16 nyloc nuts, each with its hole, thread, seat, head room and driver path proven on the model",
-    "Carries an action camera up to 38 x 26 x 30 mm on a bolted TPU pad ahead of the battery, M10 GPS and 35-deg SMA in the tail pod, and four arched TPU skis holding the belly 16 mm off the ground"
+    "Action-camera base: the roof plate runs on ahead of the battery as two wings and takes a camera up to 54 x 26 x 30 mm (across, along, high) under its own 15 mm strap, 8.3 mm from the 85 mm pack; the camera sits level, the front props' discs cross 14.6 to 19.6 % of its picture at three assumed lens angles, and the two longest packs take its place",
+    "No part of the frame stands in the FPV camera's view at 20, 30 and 45 degrees; the front props stand wide and cross 10.9, 7.0 and 4.2 % of the picture",
+    "Four identical 8 mm carbon arms from one cut file, the same as Griffin's: an arm comes off with its motor after 2 screws, and the stack stays closed",
+    "Lowest arm mode 191 Hz on a root fitted to this frame's own 3D study, 28 % above the 126-148 Hz hover band; an arm's joint takes 2082 N sideways and 612 N up at the motor, by hand and with bolts free to tilt",
+    "USB through either flank and a battery swap take no tool; stack open 4 screws, skin off 4, motor 4. Every job is carried out on the model"
   ],
   "specs": {
-    "Wheelbase": "304.6 mm, deadcat",
-    "Props": "7\", 29.6 mm tip gap (3.5 mm body clearance)",
+    "Wheelbase": "306 mm, deadcat: arms at 39.4 deg in front, 46.2 deg behind",
+    "Props": "7\", 30.1 mm tip gap",
     "Motors": "2806.5 / 2807, 16 x 16 and 19 x 19 M3",
-    "Arms": "8 mm carbon, 28 -> 17 mm straight taper, x4 (2 front + 2 rear), three M3 bolts each",
-    "Arm first mode": "252 Hz with all the pad carries (295 Hz bare), target 250 Hz",
-    "Plates + stack": "2.5 mm bottom, 2 mm clamp, 2 mm deck; 30.5 x 30.5 M3 stack",
-    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), M10 GPS in tail pod",
-    "Camera": "19-22 mm FPV (20-45 deg) + action camera up to 38 x 26 x 30 mm on top",
-    "Battery + stance": "6S LiPo or 6S2P 21700 on deck; 16 mm belly clearance on 4 arched skis",
-    "Carbon mass": "282.6 g + 7.5 g standoffs",
-    "Printed shell": "14 parts, 24 pieces, <= 185.5 g solid",
-    "Hardware": "72 screws (M3 and M2), 10 M3 heat-set inserts, 16 M3 nyloc nuts, 8 washers, 70.4 g"
+    "Arms": "8 mm carbon, 26 -> 15 mm taper, x4 from one cut file, M3 and M4 bolt each",
+    "Arm first mode": "191 Hz, layers slipping; hover 126-148 Hz, limit 175 Hz",
+    "Plates + stack": "2 mm floor and deck, 4 mm clamp plate, 8 mm core; 30.5 x 30.5 M3 stack",
+    "Video + GPS": "Analog VTX (Rush Tank Max Solo class), 22 mm FPV camera at 20-45 deg, action camera up to 54 x 26 x 30 mm on the roof, M10 GPS",
+    "Battery": "45 mm wide, 75 to 103 mm long (6S LiPo), two 16 mm straps",
+    "Frame mass": "469 g (468.6) with prints solid and hardware, limit 475 g",
+    "Carbon mass": "262.4 g + 5.7 g posts",
+    "Printed shell": "10 designs, 14 pieces on the aircraft, 2 spares, <= 158.7 g solid",
+    "Hardware": "36 screws (M3 and M4, arm bolts class 10.9), 4 M3 heat-set inserts, 12 nyloc nuts, 4 posts, 55.1 g"
   },
   "accent": "#0FB8B8",
   "materials": [
-    "Carbon fibre 8 mm arms (2 front + 2 rear)",
-    "Carbon fibre 2.5 mm bottom plate",
-    "Carbon fibre 2 mm clamp plate and top deck",
-    "Aluminium M3 standoffs (6)",
-    "PETG/ASA titanium-silver fuselage, tail pod and front/rear arm fairings",
-    "PETG/ASA graphite belly tub and internal cradles",
-    "PETG/ASA teal flank accent strips",
-    "TPU 95A motor collars, arched landing skis, action-camera pad, battery pad and camera shims",
-    "Steel M3 and M2 screws, brass M3 heat-set inserts, M3 nyloc nuts and washers"
+    "Carbon fibre 8 mm arms (4, all the same) and core",
+    "Carbon fibre 4 mm clamp plate",
+    "Carbon fibre 2 mm floor and deck",
+    "Aluminium M3 x 25 hex posts (4)",
+    "PETG/ASA canopy, tail pod, arm shrouds and stack tray",
+    "TPU 95A motor boots, battery saddle, front stops and VTX tray",
+    "Black steel M3 and M4 screws, nyloc nuts, brass M3 heat-set inserts"
   ],
   "gallery": [
     {
@@ -53,78 +51,74 @@
       "caption": "Assembled, from the front"
     },
     {
+      "file": "exports/renders/skin.png",
+      "caption": "Without the electronics: the level plate, its two wings, the raked prow and tail"
+    },
+    {
+      "file": "exports/renders/complete_side.png",
+      "caption": "From the side: two raked ends under two level plates"
+    },
+    {
+      "file": "studies/action_camera.png",
+      "caption": "An action camera on its base, under its strap"
+    },
+    {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window under the action-camera pad"
+      "caption": "The nose: no part of the frame in front of the camera"
     },
     {
       "file": "exports/renders/complete_top.png",
-      "caption": "From above: the deadcat stance, front arms swept wide"
+      "caption": "From above: the deadcat stance, the front arms swept wide"
     },
     {
       "file": "exports/renders/complete_rear.png",
-      "caption": "From behind: the tail pod with the GPS and the 35-deg SMA"
+      "caption": "From behind: the raked tail, the video antenna, the four outlets"
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly tub, the six hull screws and the four arched skis"
-    },
-    {
-      "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the titanium-silver studio shell"
+      "caption": "From below: the bare carbon floor and the four TPU boots"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the shell: the 8 mm sandwich skeleton inside"
+      "caption": "Through the skin: the carbon skeleton inside"
     },
     {
       "file": "exports/renders/fastening.png",
-      "caption": "Every screw, in teal, through the ghosted studio shell"
-    },
-    {
-      "file": "exports/renders/tail.png",
-      "caption": "The tail: the GPS pod and the SMA"
-    },
-    {
-      "file": "exports/renders/frame_top.png",
-      "caption": "The skeleton from above: two front arms, two rear arms"
+      "caption": "Every screw, in teal, through the ghosted skin"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: carbon sandwich and studio shell lifted apart"
+      "caption": "Exploded: the carbon and the prints lifted apart"
     },
     {
-      "file": "exports/renders/cut_sheet.png",
-      "caption": "The carbon cut sheet"
+      "file": "exports/renders/frame.png",
+      "caption": "The carbon skeleton: floor, core, four arms, clamp plate, deck"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/bottom_plate_2.5mm_x1.dxf",
-      "exports/cnc/clamp_plate_2mm_x1.dxf",
-      "exports/cnc/top_deck_2mm_x1.dxf",
-      "exports/cnc/arm_front_8mm_x2.dxf",
-      "exports/cnc/arm_rear_8mm_x2.dxf",
-      "exports/cnc/bottom_plate_2.5mm_x1.step",
-      "exports/cnc/clamp_plate_2mm_x1.step",
-      "exports/cnc/top_deck_2mm_x1.step",
-      "exports/cnc/arm_front_8mm_x2.step",
-      "exports/cnc/arm_rear_8mm_x2.step"
+      "exports/cnc/arm_8mm_x4_weave0.dxf",
+      "exports/cnc/core_8mm_x1_weave0.dxf",
+      "exports/cnc/floor_2mm_x1_weave0.dxf",
+      "exports/cnc/clamp_4mm_x1_weave0.dxf",
+      "exports/cnc/deck_2mm_x1_weave0.dxf",
+      "exports/cnc/arm_8mm_x4_weave0.step",
+      "exports/cnc/core_8mm_x1_weave0.step",
+      "exports/cnc/floor_2mm_x1_weave0.step",
+      "exports/cnc/clamp_4mm_x1_weave0.step",
+      "exports/cnc/deck_2mm_x1_weave0.step"
     ],
     "print": [
-      "exports/print/3mf/fuselage_top.3mf",
-      "exports/print/3mf/belly_tub.3mf",
-      "exports/print/3mf/tail_unit.3mf",
-      "exports/print/3mf/arm_fairing_front.3mf",
-      "exports/print/3mf/arm_fairing_rear.3mf",
-      "exports/print/3mf/motor_pod.3mf",
-      "exports/print/3mf/landing_leg.3mf",
-      "exports/print/3mf/action_shoe.3mf",
-      "exports/print/3mf/side_accent.3mf",
-      "exports/print/3mf/camera_cradle.3mf",
-      "exports/print/3mf/camera_shim.3mf",
+      "exports/print/3mf/shroud.3mf",
+      "exports/print/3mf/boot.3mf",
+      "exports/print/3mf/canopy.3mf",
+      "exports/print/3mf/tail_pod.3mf",
+      "exports/print/3mf/tray.3mf",
       "exports/print/3mf/vtx_tray.3mf",
-      "exports/print/3mf/cap_cradle.3mf",
-      "exports/print/3mf/battery_pad.3mf"
+      "exports/print/3mf/saddle.3mf",
+      "exports/print/3mf/front_stop.3mf",
+      "exports/print/3mf/front_stop_long.3mf",
+      "exports/print/3mf/front_shim.3mf"
     ],
     "assembly": [
       "exports/assembly/Hawk-7inch.FCStd",
@@ -134,35 +128,33 @@
   },
   "lineage": [
     {
-      "slug": "blizzard",
-      "relation": "sandwich skeleton, checks and exporter generalised from"
-    },
-    {
-      "slug": "fastback",
-      "relation": "sibling on the same Armor template and sandwich skeleton as"
+      "slug": "griffin",
+      "relation": "Armor Line reference for v2.0: the same arm, joint, shrouds, boots, trays and checks"
     },
     {
       "slug": "eagle",
-      "relation": "deadcat motor layout (within 1 mm) shared with"
+      "relation": "Armor Line sibling: a deadcat with front arms within 0.4 degrees of"
     },
     {
       "slug": "swift",
-      "relation": "module layout, print checks and renderer derived from"
+      "relation": "engine template forked from the Shell Line code of"
     }
   ],
   "verified": {
-    "checks": "41/41 frame checks, 14/14 printed parts at 10/10, 11/11 fastening checks, 2/2 aircraft checks (stance, arm mode), no clashes",
-    "tests": 45,
-    "date": "2026-12-19"
+    "checks": "144/144 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
+    "tests": 223,
+    "date": "2026-12-26"
   },
   "tags": [
-    "cinema",
+    "armor-line",
+    "7-inch",
     "deadcat",
-    "analog",
-    "printed-shell",
-    "armor",
+    "cinema",
     "action-camera",
-    "replaceable-arms",
-    "gps"
+    "sandwich-floor",
+    "6s",
+    "analog",
+    "gps",
+    "one-arm-file"
   ]
 }
