@@ -1,31 +1,33 @@
-"""Every file a builder needs for Badger 7": cut files for the carbon, print files for the armor,
-assemblies (STEP, STL and a FreeCAD document, screws included), the arm study and a manifest with the
-numbers, the hardware list and every joint."""
+"""Every file a builder needs: cut files for the carbon, print files, assemblies (STEP, STL and a FreeCAD document,
+screws included), the arm study, and a manifest with the numbers, the hardware list and every joint. The folders are
+emptied first, so they hold what this code makes and nothing else. Shared: the names come from params.py."""
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 from build123d import Compound, ExportDXF, Mesher, Part, Unit, export_step, export_stl
 
-from badger import accessories as ACC
-from badger import analysis as AN
-from badger import fastening as F
-from badger import gear as G
-from badger import geometry as GEO
-from badger import params as P
-from badger.checks import CARBON, PETG, TPU
-from badger.hardware import body
+from . import accessories as ACC
+from . import aircraft as X
+from . import arm_module as M
+from . import bay as B
+from . import carbon as C
+from . import fastening as F
+from . import gear as G
+from . import layout as L
+from . import params as P
+from .hardware import body
+from .service import table
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
-SLUG = "badger"
-LABEL = "Badger"
-NAME = 'Badger 7"'
-STYLE = "Armored Dakar Rally Raid"
-FCSTD = "Badger-7inch.FCStd"
+NAME = f'{P.LABEL} 7"'
+FCSTD = f"{P.LABEL}-7inch.FCStd"
 
 
 def _with(stem: Path, ext: str) -> Path:
@@ -53,62 +55,55 @@ def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
 
 
 def cut_files() -> list[dict]:
+    """One file per plate, turned so that the sheet's fibres run along the drawing's X and Y."""
+    shutil.rmtree(OUT / "cnc", ignore_errors=True)
     rows = []
-    for key, make in GEO.PLATES.items():
+    for key, make in C.PLATES.items():
         plate = make()
-        qty = plate.count
-        stem = OUT / "cnc" / f"{key}_{plate.thickness:g}mm_x{qty}"
+        stem = OUT / "cnc" / plate.stem
         stem.parent.mkdir(parents=True, exist_ok=True)
         dxf = ExportDXF(unit=Unit.MM)
-        dxf.add_shape(plate.face)
+        dxf.add_shape(plate.cut_face)
         dxf.write(str(_with(stem, ".dxf")))
         _solid_files(plate.solid(), stem)
-        area = plate.face.area
         rows.append(
             {
                 "part": key,
                 "file": stem.name,
                 "thickness": plate.thickness,
-                "qty": qty,
-                "area_mm2": round(area, 1),
-                "mass_g": round(area * plate.thickness * CARBON, 1),
+                "qty": plate.count,
+                "area_mm2": round(plate.face.area, 1),
+                "mass_g": round(plate.mass, 1),
             }
         )
     return rows
 
 
 def print_files() -> list[dict]:
+    shutil.rmtree(OUT / "print", ignore_errors=True)
     rows = []
+    (OUT / "print" / "stl").mkdir(parents=True)
     for acc in ACC.build_all():
-        bedded = ACC.base.lay_on_bed(acc.part, acc.bed)
+        bedded = acc.design.part  # the very solid that printcheck.py judged
         _solid_files(bedded, OUT / "print" / "step" / acc.name, OUT / "print" / "3mf" / f"{acc.name}.3mf")
-        (OUT / "print" / "stl").mkdir(parents=True, exist_ok=True)
         os.replace(OUT / "print" / "step" / f"{acc.name}.stl", OUT / "print" / "stl" / f"{acc.name}.stl")
-        bb = bedded.bounding_box()
+        size = bedded.bounding_box().size
         rows.append(
             {
                 "part": acc.name,
                 "title": acc.title,
                 "qty": acc.qty,
                 "material": acc.material,
-                "volume_cm3": round(acc.part.volume / 1000, 2),
-                "mass_g_solid": round(acc.part.volume * (TPU if acc.material.startswith("TPU") else PETG), 1),
-                "size_mm": [round(bb.size.X, 1), round(bb.size.Y, 1), round(bb.size.Z, 1)],
-                "print_face": _face(acc.bed),
-                "hardware": acc.hardware,
+                "volume_cm3": round(bedded.volume / 1000, 2),
+                "mass_g_solid": round(bedded.volume * M.RHO_PRINT[acc.material], 1),
+                "size_mm": [round(size.X, 1), round(size.Y, 1), round(size.Z, 1)],
+                "print_face": acc.design.note,
+                "held_by": acc.hardware,
                 "notes": acc.notes,
-                "held_by": F.held(acc)[1],
-                "goes_on": ACC.base.goes_on(acc)[1].split(":")[0],
                 "in_assembly": acc.in_assembly,
             }
         )
     return rows
-
-
-def _face(bed) -> str:
-    """Which face of the part, as it sits on the aircraft, goes on the print bed."""
-    names = {(0, 0, -1): "underside", (0, 0, 1): "top", (0, -1, 0): "rear", (0, 1, 0): "front"}
-    return names.get(tuple(bed), "outer side" if bed[0] else str(tuple(bed))) + " down"
 
 
 def screw_solids() -> dict:
@@ -116,20 +111,30 @@ def screw_solids() -> dict:
     return {s.name.replace("/", "_"): body(s) for s in F.screws() if not s.alt}
 
 
+def assembled(parts: dict[str, Part]) -> Compound:
+    """The parts where they already are, each under its own name. They are full copies: a STEP file keeps one name for
+    all the copies that share a shape, and a part put into a compound would remember it."""
+    children = []
+    for name, part in parts.items():
+        child = deepcopy(part)
+        child.label = name
+        children.append(child)
+    return Compound(children=children)
+
+
 def assemblies() -> dict[str, Path]:
-    frame = GEO.parts()
-    acc = {n.replace(":", "_"): p for n, p in ACC.placed().items()}
-    gear = {n: p for n, (p, _c, _o) in G.build().items() if not n.startswith("motor_screws")}
+    shutil.rmtree(OUT / "assembly", ignore_errors=True)
+    frame, acc = C.parts(), ACC.placed()
+    gear = {n: p for n, (p, _c, _o) in G.build().items()} | G.props() | G.straps() | B.ties()
     hardware = screw_solids()
     out = OUT / "assembly"
     out.mkdir(parents=True, exist_ok=True)
     files = {}
-    for name, parts in ((f"{SLUG}_frame", frame), (f"{SLUG}_complete", {**frame, **acc, **hardware})):
-        comp = Compound(children=[p.moved(p.location) for p in parts.values()])
-        _solid_files(comp, out / name)
+    for name, parts in ((f"{P.SLUG}_frame", frame), (f"{P.SLUG}_complete", {**frame, **acc, **hardware})):
+        _solid_files(assembled(parts), out / name)
         files[name] = out / f"{name}.step"
     # one STEP per part for the FreeCAD document
-    tmp = Path(tempfile.mkdtemp(prefix=f"{SLUG}_parts_"))
+    tmp = Path(tempfile.mkdtemp(prefix=f"{P.SLUG}_parts_"))
     index = []
     for g, parts in (("frame", frame), ("accessories", acc), ("hardware", hardware), ("gear", gear)):
         for n, p in parts.items():
@@ -142,17 +147,16 @@ def assemblies() -> dict[str, Path]:
 
 
 def _color(group: str, name: str) -> tuple[float, float, float]:
-    from badger.render import PALETTE
+    from .render import PALETTE
 
     if group == "frame":
-        return PALETTE["aluminium" if name.startswith("standoff") else "carbon"]
+        return PALETTE["aluminium" if name.startswith("post") else "carbon"]
     if group == "accessories":
-        a = next((x for x in ACC.build_all() if name.startswith(x.name)), None)
-        return PALETTE[a.color] if a else PALETTE["shell"]
+        return PALETTE[next(a.color for a in ACC.build_all() if name in a.placed())]
     if group == "hardware":
         return PALETTE["hardware"]
     gear = G.build()
-    return PALETTE[gear[name][1]] if name in gear else PALETTE["pcb"]
+    return PALETTE[gear[name][1] if name in gear else "prop" if name.startswith("prop") else "soft"]
 
 
 SCRIPT = r"""
@@ -204,7 +208,7 @@ def freecad_document(index: Path | None) -> dict:
         str(index),
         str(target),
         str(result),
-        LABEL,
+        P.LABEL,
     ]
     # The GUI is only needed for the view colours; nothing is drawn. Without GL integration Qt never asks the
     # virtual display for GLX, which the AppImage's bundled Qt cannot always get from Xvfb ("Could not
@@ -219,91 +223,66 @@ def freecad_document(index: Path | None) -> dict:
 
 
 def analysis() -> dict:
-    ok, text = AN.verdict()
-    data = {
-        "model": "Euler-Bernoulli cantilever: rigid inboard of the hull line, arm and ears as one section out "
-        "to the outer clamp bolt, the arm alone from there to the motor; first mode by Rayleigh's quotient on "
-        "the static shape",
-        "E_MPa": AN.E,
-        "strength_MPa": AN.STRENGTH,
-        "target_Hz": AN.TARGET_HZ,
-        "prop_band_Hz": list(AN.BAND_HZ),
-        "tip_mass_g": AN.tip_mass(),
-        "tip_mass_total_g": round(sum(AN.tip_mass().values()), 1),
-        "fairing_and_pin_g": round(AN.line_mass(), 1),
-        "arms": [r.__dict__ for r in AN.arm_study()],
-        "chosen_arm": AN.chosen().__dict__,
-        "target_reached": ok,
-        "verdict": text,
-        "min_tip_gap_mm": round(AN.min_tip_gap(), 1),
-    }
+    data = X.study()
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "studies.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
-    (OUT / "analysis" / "studies.txt").write_text(AN.tables() + "\n", encoding="utf-8")
+    (OUT / "analysis" / "studies.txt").write_text(X.study_text() + "\n", encoding="utf-8")
     return data
 
 
-def fastening() -> dict:
-    """Every joint, for the manifest: the screws with how each is reached, what is trapped, what is glued."""
-
-    def access(s) -> str:
-        if s.bench:
-            return "on the bench"
-        return "behind " + ", ".join(c.rstrip("_") for c in s.covered_by) if s.covered_by else "open"
-
-    return {
-        "screws": [
-            {
-                "name": s.name,
-                "screw": f"{s.size} x {s.length:g} {s.head}",
-                "through": list(s.clamps),
-                "into": s.into,
-                "thread": s.thread,
-                "engagement_mm": round(s.engagement, 2),
-                "access": access(s),
-                "washer": s.washer,
-                "alternative_pattern": s.alt,
-                "note": s.note,
-            }
-            for s in F.screws()
-        ],
-        "trapped": [
-            {"name": c.name, "parts": list(c.parts), "by": list(c.by), "play_mm": c.play} for c in F.captures()
-        ],
-        "glued": [{"name": b.name, "part": b.part, "to": b.to, "glue": b.glue} for b in F.bonds()],
-    }
+def balance() -> dict:
+    """All-up mass and centre of gravity with every pack, from the assumed masses of the gear."""
+    out = {}
+    for pack in G.PACKS:
+        total, at = X.balance(pack)
+        out[pack] = {"all_up_g": round(total), "centre_mm": [round(v, 1) for v in at]}
+    return out
 
 
-def manifest(cut: list, prints: list) -> dict:
-    arm = AN.chosen()
+STUDY_KEYS = ("modes_hz", "twist_hz", "hover_hz", "arm_bolts_class", "f_side_joint", "f_up_joint")
+STUDY_KEYS += ("f_up_outer_bolt_gives", "f_up_bare_arm_n")
+
+
+def manifest(cut: list, prints: list, study: dict) -> dict:
+    hits, pressed = ACC.pairs()
     return {
         "name": NAME,
-        "style": STYLE,
+        "style": P.STYLE,
         "layout": P.LAYOUT,
         "units": "mm",
-        "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
+        "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the floor plate",
         "heights_z": {
-            "bottom_plate": [P.Z_BOTTOM, P.Z_ARM],
-            "arms": [P.Z_ARM, P.Z_CLAMP],
-            "clamp_plate": [P.Z_CLAMP, P.Z_FLOOR],
-            "top_deck": [P.Z_DECK, P.Z_TOP],
-            "shell_split": P.Z_SPLIT,
-            "belly": P.Z_BELLY,
-            "ground": P.Z_GROUND,
+            "ground": L.Z_GROUND,
+            "floor": [0.0, L.Z_ARM],
+            "arms": [L.Z_ARM, L.Z_CLAMP],
+            "clamp": [L.Z_CLAMP, L.Z_FLOOR],
+            "deck": [L.Z_DECK, L.Z_TOP],
+            "canopy_roof": L.Z_ROOF,
+            "tail_pod_roof": L.Z_POD,
         },
         "wheelbase": P.WHEELBASE,
-        "prop": {"diameter": P.PROP_D, "margin": P.PROP_MARGIN, "min_tip_gap": round(AN.min_tip_gap(), 1)},
+        "prop": {"diameter": P.PROP_D, "margin": P.PROP_MARGIN, "min_tip_gap": round(C.tip_gap(), 1)},
         "motors": {q: [round(v, 3) for v in xy] for q, xy in P.MOTORS.items()},
-        "arm": {k: round(v, 1) if isinstance(v, float) else v for k, v in arm.__dict__.items()},
-        "arm_target_hz": AN.TARGET_HZ,
+        "weave": {
+            "rule": "the sheet's fibres run along X and Y of every cut file",
+            "on_the_aircraft_deg": {n: round(make().weave, 1) for n, make in C.PLATES.items()},
+            "off_an_arm_deg": {n: round(v, 1) for n, v in C.weaves().items()},
+        },
+        **{k: study[k] for k in STUDY_KEYS},
         "carbon": cut,
-        "carbon_mass_g": round(sum(r["mass_g"] * r["qty"] for r in cut), 1),
+        "carbon_mass_g": round(C.masses()["carbon"], 1),  # not from the rounded masses of the parts
         "printed": prints,
         "skin_mass_g": round(sum(r["mass_g_solid"] * r["qty"] for r in prints), 1),
-        "printed_clashes": ACC.clashes(),
+        "printed_clashes": hits,
+        "printed_pressed_mm3": pressed,
         "hardware": F.hardware(),
         "hardware_mass_g": F.hardware_mass(),
-        "fastening": fastening(),
+        "frame_mass_g": {k: round(v, 1) for k, v in X.masses().items()},
+        "balance": balance(),
+        "service": table(X.every_job()),
+        "view_blocked_percent": {f"{tilt:g} deg": r["blocked"] for tilt, r in X.view().items()},
+        "props_in_view_percent": {f"{tilt:g} deg": v for tilt, v in X.props_seen().items()},
+        "fastening": F.joints(),
     }
 
 
@@ -311,8 +290,7 @@ def export_all() -> dict:
     cut = cut_files()
     prints = print_files()
     files = assemblies()
-    analysis()
-    m = manifest(cut, prints)
+    m = manifest(cut, prints, analysis())
     m["freecad"] = freecad_document(files["index"])
     (OUT / "manifest.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
     return m
