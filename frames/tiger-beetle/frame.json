@@ -31,7 +31,7 @@
     "Front bay": "30.5 / 20 VTX, 19 mm camera",
     "Motors": "2806.5 / 2807 class, M3 on Ø19 mm",
     "Standoffs": "6 × 25 mm + 2 × 32 mm",
-    "Carbon": "165.1 g",
+    "Carbon": "141.1 g",
     "Printed kit": "16 parts, ≈ 55 g installed",
     "Trace fidelity": "0.05–0.14 mm mean deviation"
   },
@@ -130,8 +130,8 @@
   ],
   "verified": {
     "checks": "48/48 frame checks, 16/16 printed parts, 7/7 kit screw checks",
-    "tests": 45,
-    "date": "2026-12-25"
+    "tests": 49,
+    "date": "2026-12-26"
   },
   "tags": [
     "reconstruction",

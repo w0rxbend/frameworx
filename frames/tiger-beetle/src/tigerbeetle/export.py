@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 import ezdxf
@@ -25,6 +26,7 @@ from tigerbeetle import equipment as E
 from tigerbeetle import fastening
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
+from tigerbeetle.measure import area, volume
 
 SHEETS = {
     "plate_bottom": ("bottom_plate", 1),
@@ -62,7 +64,7 @@ CUT_SHEETS = ("Carbon", "Polycarbonate")  # inserts cut from sheet, not printed:
 
 def write_flat_dxf(part, path: Path) -> None:
     """DXF of a flat part lying on the bed: the outline of its face on Z = 0."""
-    face = max((f for f in part.faces() if abs(f.center().Z) < 1e-4 and f.normal_at().Z < -0.999), key=lambda f: f.area)
+    face = max((f for f in part.faces() if abs(f.center().Z) < 1e-4 and f.normal_at().Z < -0.999), key=area)
     previous = ezdxf.options.write_fixed_meta_data_for_testing
     ezdxf.options.write_fixed_meta_data_for_testing = True
     try:
@@ -144,6 +146,31 @@ def write_document(path: Path, cmd: list[str]) -> dict:
     return {"file": f"assembly/{path.name}", **result}
 
 
+def placed() -> dict:
+    """The printed parts of the assembly where they sit, under the names the FreeCAD document has."""
+    return {
+        a.name if i == 0 else f"{a.name}_{i + 1}": p for a in A.assembly() for i, p in enumerate((a.part, *a.instances))
+    }
+
+
+def assembled(parts: dict, label: str) -> Compound:
+    """The parts where they already are, each under its own name. They are full copies: a part belongs to one
+    compound only, so a second compound would take it out of the first, and a STEP file keeps one name for all
+    the copies that share a shape."""
+    children = []
+    for name, part in parts.items():
+        child = deepcopy(part)
+        child.label = name
+        children.append(child)
+    return Compound(children=children, label=label)
+
+
+def assemblies() -> dict[str, Compound]:
+    """File name -> what it holds: the bare frame, and the frame with its printed kit."""
+    contents = {"tigerbeetle_frame": F.parts(), "tigerbeetle_complete": {**F.parts(), **placed()}}
+    return {stem: assembled(parts, stem) for stem, parts in contents.items()}
+
+
 def _density(material: str) -> float:
     if material.startswith("Carbon"):
         return C.CARBON_DENSITY
@@ -199,7 +226,7 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
                 "part": name,
                 "qty": SHEETS[name][1],
                 "thickness_mm": sheet(name).thickness,
-                "mass_g_each": round(solid.volume * C.CARBON_DENSITY, 1),
+                "mass_g_each": round(volume(solid) * C.CARBON_DENSITY, 1),
                 "size": _bbox(solid),
                 "file": f"cnc/{stem}.dxf",
             }
@@ -217,7 +244,7 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
                 "title": acc.title,
                 "material": acc.material,
                 "qty": acc.qty,
-                "mass_g_each": round(acc.part.volume * _density(acc.material), 1),
+                "mass_g_each": round(volume(acc.part) * _density(acc.material), 1),
                 "print_size": _bbox(printed),
                 "in_assembly": acc.in_assembly,
                 "hardware": acc.hardware,
@@ -225,19 +252,10 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
                 "checks": [list(r) for r in acc_rows[acc.name]],
             }
         )
-    frame = Compound(children=list(F.parts().values()), label="tigerbeetle_frame")
-    prints = [p for a in A.assembly() for p in (a.part, *a.instances)]
-    complete = Compound(children=[*F.parts().values(), *prints], label="tigerbeetle_complete")
-    for stem, shape in (("tigerbeetle_frame", frame), ("tigerbeetle_complete", complete)):
+    for stem, shape in assemblies().items():
         write_step(shape, out / "assembly" / f"{stem}.step")
         write_stl(shape, out / "assembly" / f"{stem}.stl", ASSEMBLY_LIN, ASSEMBLY_ANG)
-    mass = {
-        "carbon": round(sum(c["mass_g_each"] * c["qty"] for c in manifest["carbon"]), 1),
-        "standoffs": round(
-            sum(p.volume for n, (p, m) in F.build().items() if m == F.ALUMINIUM) * C.ALUMINIUM_DENSITY, 1
-        ),
-    }
-    manifest["mass_g"] = mass
+    manifest["mass_g"] = {k: round(v, 1) for k, v in C.masses().items()}  # not from the rounded masses of the parts
     if freecad_cmd:
         manifest["freecad"] = write_document(out / "assembly" / f"{design.DOCUMENT}.FCStd", freecad_cmd)
     # numpy scalars (a check computed with numpy) become plain numbers

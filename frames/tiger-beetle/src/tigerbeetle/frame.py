@@ -27,6 +27,7 @@ from build123d import (
     offset,
 )
 
+from tigerbeetle import measure
 from tigerbeetle import model as M
 
 CARBON, ALUMINIUM = "carbon", "aluminium"
@@ -65,7 +66,7 @@ def face(part: M.Part2D) -> Face:
         f = (f - Face(circle(x, y, d))).faces()[0]
     for c in part.cuts:
         poly = Wire.make_polygon([Vector(float(px), float(py), 0) for px, py in c], close=True)
-        f = max((f - Face(poly)).faces(), key=lambda g: g.area)
+        f = max((f - Face(poly)).faces(), key=measure.area)
     assert f.is_valid, part.name
     return f
 

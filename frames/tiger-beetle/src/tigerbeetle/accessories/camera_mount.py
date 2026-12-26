@@ -19,12 +19,12 @@ from stinger.accessories.kit import (
     prism_x,
     screw_port,
 )
-from stinger.checks import overlap
 from stinger.joints import camera_screws
 
 from tigerbeetle import equipment as E
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
+from tigerbeetle.measure import overlap
 
 CHEEK_T = 2.6
 PORT_D = 4.8  # through the front of each sleeve: the camera's side screw and its driver pass here

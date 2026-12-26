@@ -12,11 +12,11 @@ from functools import lru_cache
 from stinger import meshcheck
 from stinger.accessories import held_row
 from stinger.accessories.kit import BED, Accessory, Row, lay_on_bed
-from stinger.checks import overlap
 from stinger.joints import describe
 
 from tigerbeetle import equipment as E
 from tigerbeetle import frame as F
+from tigerbeetle.measure import area, overlap, volume
 
 MODULES = (
     "camera_mount",
@@ -62,7 +62,7 @@ def obstacles() -> dict:
 def check(acc: Accessory) -> list[Row]:
     part, rows = acc.part, []
     n = len(part.solids())
-    rows.append(("one valid solid", n == 1 and part.is_valid, f"{n} solid(s), {part.volume / 1000:.2f} cm3"))
+    rows.append(("one valid solid", n == 1 and part.is_valid, f"{n} solid(s), {volume(part) / 1000:.2f} cm3"))
     placed = (part, *acc.instances)
     hits = {name: round(v, 2) for p in placed for name, fp in F.parts().items() if (v := overlap(p, fp)) > EPS}
     rows.append(("does not cut into the frame", not hits, str(hits or "clear")))
@@ -78,7 +78,7 @@ def check(acc: Accessory) -> list[Row]:
     printed = lay_on_bed(part, acc.bed)
     bb = printed.bounding_box()
     contact = sum(
-        f.area
+        area(f)
         for f in printed.faces()
         if f.geom_type.name == "PLANE" and abs(f.center().Z) < 1e-4 and f.normal_at().Z < -0.999
     )

@@ -2,16 +2,22 @@
 
 from math import hypot
 
+import ezdxf
 import numpy as np
 import pytest
-from build123d import Face, extrude, offset
+from build123d import Face, extrude, import_step, offset
+from ezdxf import path as dxf_path
+from stinger import checks as engine_checks
 from stinger import fastening as T
+from stinger import hardware as engine_hardware
 from stinger.accessories import held_row
-from stinger.export import file_faults
+from stinger.export import file_faults, write_step
 
 from tigerbeetle import accessories as A
 from tigerbeetle import checks as C
-from tigerbeetle import fastening, overlay
+from tigerbeetle import equipment as E
+from tigerbeetle import export as X
+from tigerbeetle import fastening, measure, overlay
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
 
@@ -85,6 +91,61 @@ def test_installed_accessories_do_not_overlap():
     assert A.clashes() == []
 
 
+def _cut_area(path) -> float:
+    """mm2 inside a cut file: its loops as fine polygons, the largest minus the rest. No CAD kernel in it."""
+    lines = [list(dxf_path.make_path(e).flattening(0.002)) for e in ezdxf.readfile(path).modelspace()]
+    areas = []
+    while lines:
+        loop = lines.pop()
+        while not loop[0].isclose(loop[-1], abs_tol=1e-3):
+            i, turned = next(
+                (i, end)
+                for i, other in enumerate(lines)
+                for end in (0, -1)
+                if other[end].isclose(loop[-1], abs_tol=1e-3)
+            )
+            other = lines.pop(i)
+            loop += other if turned == 0 else other[::-1]
+        areas.append(abs(M.area(np.array([(v.x, v.y) for v in loop]))))
+    return 2 * max(areas) - sum(areas)
+
+
+def test_the_stated_carbon_mass_is_the_mass_of_the_cut_files(tmp_path):
+    """The kernel's default volume called this frame 165.1 g; the outlines it is cut from hold 141.1 g."""
+    total = 0.0
+    for name, (_key, qty) in X.SHEETS.items():
+        X.write_dxf(name, tmp_path / f"{name}.dxf")
+        sheet = X.sheet(name)
+        cut = _cut_area(tmp_path / f"{name}.dxf") * sheet.thickness
+        assert measure.volume(F.solid(sheet)) == pytest.approx(cut, rel=1e-4), name
+        assert measure.area(F.face(sheet)) * sheet.thickness == pytest.approx(cut, rel=1e-4), name
+        total += cut * qty * C.CARBON_DENSITY
+    assert C.masses()["carbon"] == pytest.approx(total, abs=0.05)
+    assert total == pytest.approx(141.1, abs=0.05)
+
+
+def test_the_engines_checks_measure_with_the_same_volume():
+    assert engine_checks.overlap is measure.overlap and engine_hardware.overlap is measure.overlap
+    plate, disc = F.parts()["plate_top"], E.cylinder(0, 0, M.Z_TOP - 1, M.Z_TOP + M.T_PLATE + 1, 400.0)
+    assert engine_hardware.overlap(plate, disc) == pytest.approx(measure.volume(plate), rel=1e-4)
+    assert measure.overlap(plate, plate.translate((0, 0, 50))) == 0.0
+
+
+@pytest.mark.parametrize("stem", ["tigerbeetle_frame", "tigerbeetle_complete"])
+def test_an_assembly_file_holds_every_part_in_its_place(stem, tmp_path):
+    """tigerbeetle_frame.step used to open with one of its 15 solids: the complete quad had taken the others."""
+    live = {**F.parts(), **(X.placed() if stem.endswith("complete") else {})}
+    shape = X.assemblies()[stem]  # made together with the other one, as the export does
+    write_step(shape, tmp_path / "a.step")
+    back = {p.label: p for p in import_step(tmp_path / "a.step").children}
+    assert len(F.parts()) == 15 and set(back) == set(live)
+    for name, part in live.items():
+        assert len(back[name].solids()) == 1, name
+        assert measure.volume(back[name]) == pytest.approx(measure.volume(part), rel=1e-4), name
+        a, b = back[name].bounding_box(), part.bounding_box()
+        assert np.allclose([*a.min, *a.max], [*b.min, *b.max], atol=0.01), name
+
+
 def test_the_kits_screws_are_right():
     failed = [r for r in fastening.checks() if not r[1]]
     assert not failed, failed
@@ -114,8 +175,6 @@ def test_the_kits_other_screws_are_joints_too():
 
 
 def test_a_camera_that_does_not_fit_its_mount_is_a_fault():
-    from tigerbeetle import equipment as E
-
     acc = ACCESSORIES["camera_mount"]
     gear = {n: p for n, (p, _c, _o) in E.build().items()}
     assert held_row(acc, gear)[1]

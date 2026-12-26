@@ -504,7 +504,7 @@
    "part": "plate_bottom",
    "qty": 1,
    "thickness_mm": 2.0,
-   "mass_g_each": 16.0,
+   "mass_g_each": 18.3,
    "size": [
     66.89,
     135.5,
@@ -516,7 +516,7 @@
    "part": "plate_camera",
    "qty": 1,
    "thickness_mm": 2.0,
-   "mass_g_each": 17.3,
+   "mass_g_each": 18.7,
    "size": [
     66.47,
     153.92,
@@ -528,7 +528,7 @@
    "part": "plate_top",
    "qty": 1,
    "thickness_mm": 2.0,
-   "mass_g_each": 31.8,
+   "mass_g_each": 20.8,
    "size": [
     73.91,
     212.72,
@@ -540,7 +540,7 @@
    "part": "arm",
    "qty": 4,
    "thickness_mm": 5.0,
-   "mass_g_each": 25.0,
+   "mass_g_each": 20.8,
    "size": [
     169.92,
     35.26,
@@ -1563,37 +1563,37 @@
    [
     "plate_bottom: one valid solid",
     true,
-    "1 solid(s), 10330 mm3"
+    "1 solid(s), 11794 mm3"
    ],
    [
     "plate_camera: one valid solid",
     true,
-    "1 solid(s), 11160 mm3"
+    "1 solid(s), 12062 mm3"
    ],
    [
     "plate_top: one valid solid",
     true,
-    "1 solid(s), 20542 mm3"
+    "1 solid(s), 13443 mm3"
    ],
    [
     "arm_front_right: one valid solid",
     true,
-    "1 solid(s), 16120 mm3"
+    "1 solid(s), 13435 mm3"
    ],
    [
     "arm_front_left: one valid solid",
     true,
-    "1 solid(s), 16120 mm3"
+    "1 solid(s), 13435 mm3"
    ],
    [
     "arm_rear_right: one valid solid",
     true,
-    "1 solid(s), 16120 mm3"
+    "1 solid(s), 13435 mm3"
    ],
    [
     "arm_rear_left: one valid solid",
     true,
-    "1 solid(s), 16120 mm3"
+    "1 solid(s), 13435 mm3"
    ],
    [
     "standoff_rear_left: one valid solid",
@@ -1753,7 +1753,7 @@
    [
     "frame mass as modelled",
     true,
-    "165.1 g of carbon"
+    "141.1 g of carbon"
    ]
   ],
   "joints": [
@@ -1797,7 +1797,7 @@
  },
  "all_checks_passed": true,
  "mass_g": {
-  "carbon": 165.1,
+  "carbon": 141.1,
   "standoffs": 8.5
  },
  "freecad": {

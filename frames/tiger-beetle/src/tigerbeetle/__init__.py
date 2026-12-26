@@ -5,6 +5,7 @@ Tiger Beetle frame.
 trace.py     scans -> data/reconstruction.json (outlines, cut-outs, holes, how well they agree)
 model.py     the decisions on top of the tracing (datum, hole sizes, matched bolts, arm placement)
 frame.py     the carbon parts and standoffs as solids
+measure.py   volumes and areas that converge on the traced outlines (the kernel's defaults do not)
 overlay.py   the model drawn back onto the scans
 checks.py    fidelity to the tracing, and whether the parts go together
 accessories  the printed kit

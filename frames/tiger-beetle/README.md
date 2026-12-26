@@ -37,7 +37,7 @@ for the printer in `exports/print/`, assemblies and the FreeCAD document in `exp
 | Stack | 30.5 × 30.5, and its centre is the origin of the whole model |
 | Front bay | 30.5 × 30.5 and 20 × 20 patterns on the camera plate (VTX), 19 mm camera |
 | Props | 7"; the closest pair of discs keeps 4.8 mm between them |
-| Carbon | **165 g** (plus 8.5 g of aluminium standoffs) |
+| Carbon | **141 g** (plus 8.5 g of aluminium standoffs) |
 | Printed kit | 16 parts: 5 side-panel variants, bumpers, feet, camera mounts, GoPro, GPS, XT60; ≈ 55 g of print in the assembly |
 | Checks | 48 frame checks and 7 on the kit's screws; each of the 16 printed parts checked on its own; no two installed parts overlap |
 
@@ -139,6 +139,11 @@ A tracing gives shapes; a frame also needs decisions. Every one of them lives in
 
 The screws the printed feet take over are checked too: thread, length, the seat of the head, a path for the driver, and
 nothing printed in the clamp of a bolt that holds an arm.
+
+The carbon mass is the volume inside the cut outlines times 1.55 g/cm³. Earlier versions of this page said 165 g: the
+CAD kernel's default volume samples a face at a fixed number of points, and that is too few for an outline that is one
+long spline. `measure.py` integrates until the figure settles, and a test compares it with the area of the DXF files,
+measured without the CAD kernel. The checks that look for overlaps use the same measure.
 
 The printed parts go through the same mill as on every other frame in the repository: they do not cut
 into the frame, do not touch the electronics or the props, lie on the bed on a flat face, print without
@@ -288,7 +293,7 @@ the [Stinger engine](../stinger/) (the `stinger` package); the geometry is this 
 |---|---|
 | `exports/cnc/` | each carbon part as DXF (cut outline, mm), STEP and STL, plus DXFs of the two side-panel inserts |
 | `exports/print/stl`, `print/3mf`, `print/step` | each printed part, lying on its bed face; a test reads each STEP and STL back and expects one whole solid and a closed mesh (the earlier `nose_bumper.step` and `battery_pad.step` held no solid, and the `arm_guard` mesh had open edges) |
-| `exports/assembly/` | `tigerbeetle_frame` and `tigerbeetle_complete` as STEP and STL; `TigerBeetle-7inch.FCStd` |
+| `exports/assembly/` | `tigerbeetle_frame` (15 solids) and `tigerbeetle_complete` as STEP and STL; `TigerBeetle-7inch.FCStd`. A test reads both STEP files back and expects every part, by name and in its place (the earlier `tigerbeetle_frame.step` held one solid of the 15) |
 | `exports/renders/` | the quad from every side, the bare and the exploded frame, the cut sheet, the overlays on the scans, every part on its own (`parts/`) and in place (`installed/`) |
 | `exports/GALLERY.md` | every render on one page |
 | `exports/manifest.json` | masses, bolts, standoffs, every check with its measured value, the FreeCAD report |

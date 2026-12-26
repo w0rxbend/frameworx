@@ -8,11 +8,12 @@ what they should.
 from itertools import combinations
 from math import hypot
 
-from stinger.checks import bore_clear, overlap, report  # noqa: F401 - report is re-exported for the CLI
+from stinger.checks import bore_clear, report  # noqa: F401 - report is re-exported for the CLI
 
 from tigerbeetle import equipment as E
 from tigerbeetle import frame as F
 from tigerbeetle import model as M
+from tigerbeetle.measure import overlap, volume
 
 Row = tuple[str, bool, str]
 EPS = 1e-3
@@ -61,7 +62,7 @@ def frame_checks() -> list[Row]:
     parts = F.parts()
     for name, part in parts.items():
         n = len(part.solids())
-        rows.append((f"{name}: one valid solid", n == 1 and part.is_valid, f"{n} solid(s), {part.volume:.0f} mm3"))
+        rows.append((f"{name}: one valid solid", n == 1 and part.is_valid, f"{n} solid(s), {volume(part):.0f} mm3"))
     hits = [(a, b, round(v, 3)) for (a, pa), (b, pb) in combinations(parts.items(), 2) if (v := overlap(pa, pb)) > EPS]
     rows.append(("no two frame parts overlap", not hits, str(hits or "none")))
 
@@ -138,9 +139,20 @@ def frame_checks() -> list[Row]:
         web = min(a.distance_to(b) for a, b in combinations(wires, 2))
         rows.append((f"{name}: narrowest carbon web", web >= MIN_WEB, f"{web:.2f} mm"))
 
-    carbon = sum(p.volume * CARBON_DENSITY for n, (p, m) in F.build().items() if m == F.CARBON)
+    carbon = masses()["carbon"]
     rows.append(("frame mass as modelled", 120 < carbon < 260, f"{carbon:.1f} g of carbon"))
     return rows
+
+
+def masses() -> dict[str, float]:
+    """Grams of carbon and of aluminium in the assembled frame."""
+    out = {"carbon": 0.0, "standoffs": 0.0}
+    for part, material in F.build().values():
+        if material == F.CARBON:
+            out["carbon"] += volume(part) * CARBON_DENSITY
+        else:
+            out["standoffs"] += volume(part) * ALUMINIUM_DENSITY
+    return out
 
 
 def _mirror(g: str) -> str:
