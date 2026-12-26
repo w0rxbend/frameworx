@@ -1,16 +1,32 @@
-layout: stretched_x, wheelbase: 306.9 mm, min prop tip gap: 36.2 mm
-target: first bending mode >= 250 Hz with everything the pad carries (once-per-rev band, hover to hard cruise: 110-190 Hz)
+arm: 27.3 to 153 mm, 26 -> 15 mm wide, 8 mm thick, 36.1 g; tip gap 35.6 mm
+on the pad 76.0 g, along the arm 12.9 g
 
-on one motor pad: motor 55 g, prop 9.5 g, prop nut 2 g, pad beyond the arm's width (carbon) 6.4 g, collar (TPU, solid) 4.6 g, landing pod (TPU, solid) 7.5 g, screws, nuts, washers 7.1 g = 92.1 g; along the arm: fairing and pin 9.8 g
+arms       layers    root N m/rad  k up N/mm  flex in root  mode Hz
+in phase   slip              2810      150.5          59 %      198
+in phase   bonded            4514      193.6          47 %      225
+opposed    slip              2462      138.9          62 %      191
+opposed    bonded            3890      180.0          51 %      217
+a rigid root would give 367 N/mm and 305 Hz
 
-arm, free length to the motor                    g  tip g   k up  k side   F up  F side  f1 Hz  bare  twist
------------------------------------------------------------------------------------------------------------
-v1.1 as published: 6 mm, bare 62 g tip        16.4   62.0   48.6   413.7    838    3490    138   133    208
-v1.1 with what its pad carried                16.4   88.2   48.6   413.7    838    3490    115   131    190
-  + 8 mm unibody plate                        21.3   92.1  120.1   563.2   1489    4566    176   205    266
-  + brace ears and bolt at u = 75             14.1   92.1  166.6   611.2   1228    2310    207   241    291
-  + straight taper 28 -> 17 mm (Comet)        21.2   92.1  253.2  2105.6   2023    6272    254   294    379
+load at the motor, by hand, arm bolts of class 10.9, bearing strength assumed:
+  300 MPa bearing, bolts free to tilt:
+     up 612 N, first to go: plates at the stack bolts; the outer bolt gives at 269 N
+     sideways 2082 N, first to go: outer bolt, the hole's wall below, the bolt bends once above
+  300 MPa bearing, bolts clamped at their heads:
+     up 666 N, first to go: plates at the stack bolts; the outer bolt gives at 323 N
+     sideways 2438 N, first to go: outer bolt, the hole's wall below, the bolt bends twice above
+  400 MPa bearing, bolts free to tilt:
+     up 682 N, first to go: plates at the stack bolts; the outer bolt gives at 358 N
+     sideways 2553 N, first to go: outer bolt, the bolt bends once
+  400 MPa bearing, bolts clamped at their heads:
+     up 773 N, first to go: plates at the stack bolts; the outer bolt gives at 431 N
+     sideways 2987 N, first to go: outer bolt, the hole's wall below, the bolt bends twice above
+  the bare arm would take 1993 N up: the joint does not
+  a flat landing on four feet loads the arms until the outer bolt gives after 75 to 109 mm
+  a flat landing on four feet loads the arms until the joint is used up after 390 to 463 mm
 
-f1: with the tip mass in its row; bare: the same arm with a motor, a prop and its nut only
-
-reached: 254 Hz with the 92.1 g the pad carries (294 Hz with a motor and a prop only), twisting 379 Hz; target 250 Hz, prop band 110-190 Hz
+reached: lowest arm mode 10 % clear of the hover band and at least 175 Hz: opposed slip: 191 Hz; hover 125-147 Hz, +29 % from its top
+reached: an arm twists at 250 Hz or more: 266 Hz
+reached: the arm's joint takes 2000 N sideways, its bolts free to tilt: 2082 N, first to go: outer bolt, the hole's wall below, the bolt bends once above; 2438 N with clamped heads
+reached: the arm's joint takes 600 N up at the motor, its bolts free to tilt: 612 N, first to go: plates at the stack bolts; 666 N with clamped heads
+reached: a pad carries at most 10.5 g besides motor and prop, an arm 13 g along it: 9.5 g and 12.9 g
