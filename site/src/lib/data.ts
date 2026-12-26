@@ -58,7 +58,7 @@ export interface Frame {
   downloads: { cnc: DownloadFile[]; print: DownloadFile[]; assembly: DownloadFile[] };
   lineage: Relation[];
   descendants: Relation[];
-  verified: { checks: string; checkItems: CheckItem[]; tests: number | null; date: string } | null;
+  verified: { checks: string; checkItems: CheckItem[]; openDefects: number; tests: number | null; date: string } | null;
   tests: { file: string; name: string }[];
   counts: {
     tests: number;
@@ -106,6 +106,8 @@ export interface SiteData {
     renders: number;
     exportFiles: number;
     checks: number;
+    /** Frames whose own check prints a known defect that is not fixed. */
+    openDefectFrames: number;
     sizeMin: number | null;
     sizeMax: number | null;
     engineFrames: number;

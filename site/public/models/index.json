@@ -33,16 +33,16 @@
   "valkyrie",
   "vulcan"
  ],
- "total_bytes": 12052588,
+ "total_bytes": 15514496,
  "models": [
   {
    "slug": "apex",
    "name": "Apex 5\"",
    "file": "apex.glb",
    "meta": "apex.json",
-   "bytes": 259732,
-   "triangles": 38926,
-   "parts": 40,
+   "bytes": 312608,
+   "triangles": 46606,
+   "parts": 44,
    "compression": "meshopt"
   },
   {
@@ -50,9 +50,9 @@
    "name": "Badger 7\"",
    "file": "badger.glb",
    "meta": "badger.json",
-   "bytes": 492968,
-   "triangles": 82886,
-   "parts": 124,
+   "bytes": 619876,
+   "triangles": 85828,
+   "parts": 120,
    "compression": "meshopt"
   },
   {
@@ -60,9 +60,9 @@
    "name": "Blizzard 7\"",
    "file": "blizzard.glb",
    "meta": "blizzard.json",
-   "bytes": 454440,
-   "triangles": 78806,
-   "parts": 121,
+   "bytes": 661772,
+   "triangles": 90916,
+   "parts": 120,
    "compression": "meshopt"
   },
   {
@@ -70,9 +70,9 @@
    "name": "Comet 7\"",
    "file": "comet.glb",
    "meta": "comet.json",
-   "bytes": 460424,
-   "triangles": 77178,
-   "parts": 113,
+   "bytes": 701804,
+   "triangles": 95160,
+   "parts": 119,
    "compression": "meshopt"
   },
   {
@@ -80,9 +80,9 @@
    "name": "Coral 5\"",
    "file": "coral.glb",
    "meta": "coral.json",
-   "bytes": 317080,
-   "triangles": 50184,
-   "parts": 26,
+   "bytes": 330964,
+   "triangles": 50594,
+   "parts": 30,
    "compression": "meshopt"
   },
   {
@@ -90,9 +90,9 @@
    "name": "Dart 5\"",
    "file": "dart.glb",
    "meta": "dart.json",
-   "bytes": 304188,
-   "triangles": 48764,
-   "parts": 51,
+   "bytes": 412572,
+   "triangles": 71224,
+   "parts": 108,
    "compression": "meshopt"
   },
   {
@@ -100,9 +100,9 @@
    "name": "Droplet 7\"",
    "file": "droplet.glb",
    "meta": "droplet.json",
-   "bytes": 546196,
-   "triangles": 95392,
-   "parts": 47,
+   "bytes": 687872,
+   "triangles": 119330,
+   "parts": 112,
    "compression": "meshopt"
   },
   {
@@ -110,9 +110,9 @@
    "name": "Eagle 7\"",
    "file": "eagle.glb",
    "meta": "eagle.json",
-   "bytes": 429596,
-   "triangles": 76610,
-   "parts": 116,
+   "bytes": 590216,
+   "triangles": 83316,
+   "parts": 119,
    "compression": "meshopt"
   },
   {
@@ -120,9 +120,9 @@
    "name": "Fastback 7\"",
    "file": "fastback.glb",
    "meta": "fastback.json",
-   "bytes": 482520,
-   "triangles": 79924,
-   "parts": 117,
+   "bytes": 594596,
+   "triangles": 83922,
+   "parts": 119,
    "compression": "meshopt"
   },
   {
@@ -130,9 +130,9 @@
    "name": "Griffin 7\"",
    "file": "griffin.glb",
    "meta": "griffin.json",
-   "bytes": 488848,
-   "triangles": 82764,
-   "parts": 124,
+   "bytes": 614324,
+   "triangles": 85382,
+   "parts": 120,
    "compression": "meshopt"
   },
   {
@@ -140,9 +140,9 @@
    "name": "Hawk 7\"",
    "file": "hawk.glb",
    "meta": "hawk.json",
-   "bytes": 464772,
-   "triangles": 79204,
-   "parts": 125,
+   "bytes": 595476,
+   "triangles": 82822,
+   "parts": 120,
    "compression": "meshopt"
   },
   {
@@ -150,9 +150,9 @@
    "name": "Hornet 5\"",
    "file": "hornet.glb",
    "meta": "hornet.json",
-   "bytes": 341696,
-   "triangles": 54722,
-   "parts": 48,
+   "bytes": 460008,
+   "triangles": 80616,
+   "parts": 104,
    "compression": "meshopt"
   },
   {
@@ -160,9 +160,9 @@
    "name": "Longbow 7.5\"",
    "file": "longbow.glb",
    "meta": "longbow.json",
-   "bytes": 369320,
-   "triangles": 59510,
-   "parts": 57,
+   "bytes": 449556,
+   "triangles": 72278,
+   "parts": 62,
    "compression": "meshopt"
   },
   {
@@ -170,9 +170,9 @@
    "name": "Mirage 7\"",
    "file": "mirage.glb",
    "meta": "mirage.json",
-   "bytes": 492780,
-   "triangles": 82216,
-   "parts": 121,
+   "bytes": 649912,
+   "triangles": 89724,
+   "parts": 120,
    "compression": "meshopt"
   },
   {
@@ -180,9 +180,9 @@
    "name": "Orb 7\"",
    "file": "orb.glb",
    "meta": "orb.json",
-   "bytes": 449128,
-   "triangles": 75014,
-   "parts": 71,
+   "bytes": 596444,
+   "triangles": 107444,
+   "parts": 160,
    "compression": "meshopt"
   },
   {
@@ -190,9 +190,9 @@
    "name": "Pearl 5\"",
    "file": "pearl.glb",
    "meta": "pearl.json",
-   "bytes": 518984,
-   "triangles": 90018,
-   "parts": 46,
+   "bytes": 648720,
+   "triangles": 114386,
+   "parts": 111,
    "compression": "meshopt"
   },
   {
@@ -200,9 +200,9 @@
    "name": "Pebble 5\"",
    "file": "pebble.glb",
    "meta": "pebble.json",
-   "bytes": 439136,
-   "triangles": 78960,
-   "parts": 41,
+   "bytes": 590088,
+   "triangles": 101684,
+   "parts": 103,
    "compression": "meshopt"
   },
   {
@@ -210,9 +210,9 @@
    "name": "Raptor 7\"",
    "file": "raptor.glb",
    "meta": "raptor.json",
-   "bytes": 452012,
-   "triangles": 75520,
-   "parts": 69,
+   "bytes": 590192,
+   "triangles": 102932,
+   "parts": 138,
    "compression": "meshopt"
   },
   {
@@ -220,9 +220,9 @@
    "name": "Stinger 5\"",
    "file": "stinger.glb",
    "meta": "stinger.json",
-   "bytes": 357736,
-   "triangles": 57968,
-   "parts": 49,
+   "bytes": 476484,
+   "triangles": 83540,
+   "parts": 106,
    "compression": "meshopt"
   },
   {
@@ -230,9 +230,9 @@
    "name": "Stingray 7\"",
    "file": "stingray.glb",
    "meta": "stingray.json",
-   "bytes": 575480,
-   "triangles": 95400,
-   "parts": 51,
+   "bytes": 768652,
+   "triangles": 129798,
+   "parts": 116,
    "compression": "meshopt"
   },
   {
@@ -240,9 +240,9 @@
    "name": "Swan 3.5\"",
    "file": "swan.glb",
    "meta": "swan.json",
-   "bytes": 210680,
-   "triangles": 35744,
-   "parts": 22,
+   "bytes": 265752,
+   "triangles": 47048,
+   "parts": 30,
    "compression": "meshopt"
   },
   {
@@ -250,9 +250,9 @@
    "name": "Swift 7\"",
    "file": "swift.glb",
    "meta": "swift.json",
-   "bytes": 607948,
-   "triangles": 110355,
-   "parts": 53,
+   "bytes": 813648,
+   "triangles": 146391,
+   "parts": 134,
    "compression": "meshopt"
   },
   {
@@ -260,8 +260,8 @@
    "name": "Tiger Beetle 7\"",
    "file": "tiger-beetle.glb",
    "meta": "tiger-beetle.json",
-   "bytes": 662952,
-   "triangles": 134768,
+   "bytes": 659300,
+   "triangles": 129662,
    "parts": 49,
    "compression": "meshopt"
   },
@@ -270,9 +270,9 @@
    "name": "Tiger Beetle V2 6\" HD",
    "file": "tiger-beetle-v2.glb",
    "meta": "tiger-beetle-v2.json",
-   "bytes": 312816,
-   "triangles": 52780,
-   "parts": 49,
+   "bytes": 429532,
+   "triangles": 75438,
+   "parts": 107,
    "compression": "meshopt"
   },
   {
@@ -280,19 +280,19 @@
    "name": "Tigerbee 5\"",
    "file": "tigerbee.glb",
    "meta": "tigerbee.json",
-   "bytes": 309604,
-   "triangles": 50508,
-   "parts": 51,
+   "bytes": 417696,
+   "triangles": 72976,
+   "parts": 108,
    "compression": "meshopt"
   },
   {
    "slug": "tigerbee-lr",
-   "name": "Tigerbee LR 7\" LR",
+   "name": "Tigerbee 7\" LR",
    "file": "tigerbee-lr.glb",
    "meta": "tigerbee-lr.json",
-   "bytes": 339796,
-   "triangles": 55580,
-   "parts": 51,
+   "bytes": 446868,
+   "triangles": 77938,
+   "parts": 108,
    "compression": "meshopt"
   },
   {
@@ -300,9 +300,9 @@
    "name": "Valkyrie 7\"",
    "file": "valkyrie.glb",
    "meta": "valkyrie.json",
-   "bytes": 441188,
-   "triangles": 77558,
-   "parts": 116,
+   "bytes": 590500,
+   "triangles": 83698,
+   "parts": 119,
    "compression": "meshopt"
   },
   {
@@ -310,9 +310,9 @@
    "name": "Vulcan 7\"",
    "file": "vulcan.glb",
    "meta": "vulcan.json",
-   "bytes": 470568,
-   "triangles": 79484,
-   "parts": 121,
+   "bytes": 539064,
+   "triangles": 78164,
+   "parts": 120,
    "compression": "meshopt"
   }
  ]

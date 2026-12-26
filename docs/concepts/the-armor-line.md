@@ -1,205 +1,208 @@
 # The Armor Line
 
-Ten durable seven-inch frames on one standalone engine template: thick carbon arms (6 to 8 mm), seven of them clamped in a sandwich floor you can unbolt, three cut as one piece with the plate, all under bold printed armor with ten very different personalities. This page covers the template module by module, the sandwich, how the ten shells differ, why they are built to take hits, and how to make an eleventh.
+Ten seven-inch frames built to be dropped, repaired on a tailgate and flown again. They share one body: four identical 8 mm carbon arms on an 8 mm core, two screws to an arm, a one-piece canopy, a tail pod and clip-on shrouds. Each frame brings its own motor layout, canopy and tail. This page covers the body, how it is held together, how strong and how stiff it is by the sums we have, how the ten differ, and how to make an eleventh.
 
 ```mermaid
 flowchart LR
-    SWIFT([Swift 7-inch<br/>Shell Line code]) -. module layout, gear envelopes,<br/>print checks, arm taper .-> T
-    T{{The Armor template<br/>params, geometry, shell, accessories,<br/>checks, analysis, export, render}}
-    T --> S[Sandwich-clamped arms<br/>Griffin, Badger, Mirage, Vulcan,<br/>Blizzard, Hawk, Fastback]
-    T --> U[One-piece main plate<br/>Comet, Eagle, Valkyrie]
+    SWIFT([Swift 7-inch<br/>Shell Line code]) -. grew into .-> G
+    G{{Griffin holds the master<br/>arm, joint, shroud, boot, trays,<br/>gear, jobs, checks, export, render}}
+    G -->|byte for byte| TX[true X<br/>Griffin, Badger, Vulcan, Blizzard]
+    G -->|byte for byte| WX[wide X<br/>Mirage, Fastback]
+    G -->|byte for byte| SX[stretched X<br/>Comet]
+    G -->|byte for byte| DC[deadcat<br/>Hawk, Eagle, Valkyrie]
 ```
 
-## What the Armor Line is
+> [!IMPORTANT]
+> This page describes **v2.0**, a new frame and not an update: no plate, arm or print of v1.x fits it. All ten pass their checks, and all of that is geometry and arithmetic. **No v2.0 frame has been cut, printed or flown.** Every frame's README has a section "What is not proven". Read it before you order carbon.
 
-The [Shell Line](the-shell-line.md) asks how little carbon a quad needs if a printed skin hides it. The Armor Line asks the opposite question: how much abuse can a seven-inch frame take if the carbon is heavy-duty and the printed parts are armor, not upholstery?
+## The brief
 
-Every frame in the line shares the same brief, straight from its `params.py` and `gear.py`:
+The [Shell Line](the-shell-line.md) asks how little carbon a quad needs if a printed skin hides it. The Armor Line asks the opposite: how much abuse can a seven-inch frame take, and how fast can its owner put it right afterwards?
 
 | | All ten |
 |---|---|
-| Props | 7" (177.8 mm), every prop kept 2.5 mm clear of the skeleton, tips at least 25 mm apart |
-| Motors | 2806.5 / 2807: slots in the arm take both 16 x 16 and 19 x 19 M3 patterns, on a 38 mm pad |
-| Wheelbase | 300 to 311.3 mm |
-| Carbon | 6, 6.5, 7 or 8 mm arms: on seven frames separate arms between a 2.5 or 3 mm bottom plate and a clamp plate, on three cut into one 6 or 6.5 mm main plate; a 2 or 2.5 mm deck on six M3 standoffs |
-| Stack | 30.5 x 30.5: ESC envelope 46 x 44.5 x 8.5, FC 42 x 40 x 8, an ELRS receiver on top |
-| Video | a Rush Tank Max Solo class analog VTX (25 x 41 x 12 envelope) in a printed tray in the tail; a 19 to 22 mm camera swept from 20 to 45 degrees; a lollipop antenna on an SMA raked 35 degrees |
-| Battery | 45 x 85 x 45 envelope on the deck (6S LiPo or 6S2P 21700) |
-| Stance | four printed landing legs, the belly 12.2 to 23.5 mm off the ground |
+| Props | 7" (177.8 mm); the frame stays 2.5 mm outside every disc; tips 28.8 to 38.6 mm apart |
+| Motors | 2806.5 / 2807: slots for 16 x 16 and 19 x 19 M3, on M3 x 12 |
+| Motor circle | every motor 153 mm from the centre, because every frame uses the same arm: 306 mm across on the X frames, 305.4 to 305.5 mm on the deadcats |
+| Carbon | four 8 mm arms from one cut file, an 8 mm core, a 2 mm floor, a 4 mm clamp plate, a 2 mm deck: 260.8 to 263.6 g |
+| Stack | 30.5 x 30.5 on real stack bolts (M3 x 35): ESC envelope 46 x 44.5 x 8.5, FC 42 x 40 x 8 |
+| Video | a Rush Tank Max Solo class analog VTX (25 x 41 x 12) under the tail pod, one lollipop antenna; a 22 mm wide camera, 20 to 45 degrees |
+| Battery | 6S LiPo on the deck: 45 mm wide, 75 to 103 mm long, up to 66 mm high at 75 mm long and 45 mm at 103 |
+| Stance | four TPU boots, the lowest screw head 13.8 mm off the ground |
+| Whole frame | 455.0 to 468.6 g with prints solid and every screw |
 
-Each frame is its own standalone Python package, like the Shell Line and the Specials: there is no shared engine to import at run time. The ten share a *template*, copied into each folder and then given its own numbers, outlines and armor.
+## One body
 
-> [!NOTE]
-> Like every frame here, the Armor Line is verified by computation, not by flight. As the frame READMEs state, none of these frames has been cut, printed or flown yet.
+![Griffin exploded: the carbon and the prints lifted apart](../../frames/griffin/exports/renders/frame_exploded.png)
 
-## The template, module by module
+**A sandwich with loose arms.** The arms butt against an 8 mm core between the floor and the clamp plate. Four M3 x 35 bolts through the core carry the stack, and an arm swap leaves them alone. Each arm hangs on two bolts of its own: an M4 x 20 far out, 83 mm from the centre, into a nyloc nut on the carbon, and an M3 x 20 far in, into the hex post that also carries the deck. Undo those two and the arm slides out with its motor and its boot. The arm is symmetric, so it has no left, right, front or rear: one spare fits every corner of all ten frames.
 
-The module list is the Shell Line's, file for file, so anyone who has read [Swift](../../frames/swift/README.md) already knows where everything lives. What changed is what goes inside.
+**Nothing printed is in a structural grip.** Every screw head and nut that carries load bears on carbon. The prints only keep nuts from turning. Every thread has a lock: a nyloc nut, or a screw with a nylon patch.
 
-| Module | What it does | Where it came from |
+**The skin hangs on four screws.** Two come up through the floor into the canopy's nose, two into the tail pod, all four into heat-set inserts. The pod holds the canopy's rear edge down. The shrouds, the boots, both trays and the front stop have no screws: their shape traps them in all six directions, and the check allows them 0.15 mm of play.
+
+**The deck is a lid.** It drops through the canopy's roof with its TPU saddle glued on. Four screws and the stack is open, skin still on.
+
+| Part | File name | What it is |
 |---|---|---|
-| `params.py` | Every input in millimetres: props and margins, `LAYOUT` and the four `MOTORS`, `ARCH` (`sandwich` or `unibody`), sheet thicknesses and the Z levels derived from them, the right halves of the body, clamp and deck outlines (mirrored at build time), the arm taper (`U_CLAMP`, `W_CLAMP`, `W_MIN`), hole positions, the shell gap (0.35 mm) and wall (1.8 mm), belly and ground heights, `MASS_LIMIT`, and the switches `HAS_GPS` and `HAS_GOPRO` | Same datum and the same fully stressed `arm_width(u)` as the Shell Line; the layout and architecture switches are new. Blizzard has since dropped the switches and keeps its mass limit in `checks.py` |
-| `geometry.py` | The carbon. A `Plate` is one face plus a thickness and a height; the same face goes to the DXF and is extruded for the model. Builds the bottom plate, four arms, clamp plate and deck (sandwich), or the main plate and deck (one piece), plus six standoffs | Swift's `Plate` and its 2D helpers (`poly`, `disc`, `slot`, `soften`); the skeletons are new |
-| `shell.py` | The armor. `carbon_room()` grows every carbon part by the 0.35 mm gap so no printed part may touch carbon. The fuselage is a ruled loft through cross-section stations, and one small function, `_section_half`, draws each station's half-profile: **it is most of a frame's face**. (Blizzard's is `_orbiter_half`). Then the belly tub, the tail unit, the arm fairings, the motor pods, the landing legs and each frame's signature parts | The Shell Line's idea (lofted sections on a parting line, a gap to the carbon) with a simpler inside: Swift computes an inner profile that never leans in faster than 45 degrees, so its shells need no bridges; the Armor template insets the outer loft, carves the bays as boxes, and budgets the bridges that leaves |
-| `gear.py` | Envelopes of what it carries: ESC, FC, receiver, VTX, capacitor, camera sweep, battery, lollipop, GPS (25 x 25 x 8), action camera (38 x 26 x 30), prop keep-out discs | Swift's numbers for the stack, receiver, VTX, capacitor, camera and lollipop; the battery grows from 45 x 80 x 45 to 45 x 85 x 45; GPS and action camera are new |
-| `accessories/` | `base.py`: the `Accessory` record and the seven checks every printed part runs. `__init__.py`: one registry, `build_all()`, of every printed part with its material, bed face, quantity and print allowances | Swift's `base.py`; Swift splits its parts into modules by kind, the Armor template keeps one registry and builds the shapes in `shell.py` |
-| `checks.py` | Frame checks (below) and the skin check: the quad stands level on its four legs and nothing else comes within 10 mm of the ground | Swift's frame checks, minus the LED strip, plus GPS and action-camera fits; the skin group is the stance check only. Blizzard, Hawk and Fastback add two more frame checks (below) |
-| `printcheck.py` | Bridges, overhangs steeper than 50 degrees, and thin walls by ray casting on the mesh lying on the bed | Swift's, sped up: 800 rays with bounding-box pruning instead of 1200 |
-| `analysis.py` | The arm as an Euler-Bernoulli cantilever from the clamp exit to the motor (62 g tip mass, E = 60 GPa, 600 MPa): three uniform widths, the taper at 5 mm, and the taper at the chosen thickness. Blizzard adds a wheelbase table | The Shell Line's arm study; Blizzard adds a wheelbase table, and some frames print the body's clearance to the nearest prop disc |
-| `export.py` | DXF + STEP + STL per carbon sheet; STL + 3MF + STEP per printed part, laid on its bed face; the bare-frame and complete assemblies; the studies; `manifest.json`; the `.FCStd` through `FREECAD_APPRUN` | Swift's exporter, including the 3MF writer that retries at other mesh tolerances and the headless FreeCAD settings |
-| `render.py`, `gallery.py` | VTK renders with a per-frame palette (shell, dark, accent, soft) and `GALLERY.md`: the quad, nose, tail, belly, low and x-ray views, `skin` (the armor without electronics), the frame, the exploded frame, the cut sheet, every part alone | Swift's renderer and gallery. The exploded view lifts each printed part by a per-name offset (`ACC_LIFT` in `gallery.py`) |
-| `__main__.py` | `check`, `analyse`, `export`, `render`, `all` | The same five commands as Swift, with the same behaviour |
+| **Canopy** | `canopy` | One print from the nose to the tail pod, with roots over all four arms. The camera hangs in it. Each frame has its own |
+| **Tail pod** | `tail_pod` | One print behind the pack: XT60 facing up, the GPS on six frames, the receiver, both its antennas, the video antenna. Each frame has its own |
+| **Shroud** | `shroud`, four | Clips over an arm's root, the wires and the motor plug. Its pocket keeps the outer nut from turning |
+| **Boot** | `boot`, four | TPU round the motor pad: bumper, foot and vibration pad in one, hooked over the arm at toe and heel |
+| **Stack tray** | `tray` | Between the clamp plate and the ESC: keeps four nuts and four posts from turning, and cradles the capacitor |
+| **VTX tray** | `vtx_tray` | TPU, on the floor plate under the tail pod |
+| **Saddle** | `saddle` | TPU, glued to the deck, under the pack |
+| **Front stop** | `front_stop`, `front_stop_long`, `front_shim` | TPU, the pack's end stop. Two rows of slots, two stops and a shim cover packs from 75 to 103 mm |
 
-Three switches turn one template into ten frames:
+![Griffin's screws, in orange, through the ghosted skin](../../frames/griffin/exports/renders/fastening.png)
 
-- **`ARCH`**: `sandwich` (separate arms between a bottom plate and a clamp plate) or `unibody` (body, arms and pads in one main plate).
-- **`LAYOUT`**: `true_x`, `wide_x`, `stretched_x` or `deadcat`: where the four motors go.
-- **`HAS_GPS`, `HAS_GOPRO`**: add the GPS module or the action camera to the fit checks, and the parts that carry them.
-
-That is the template as Griffin carries it. The copies have drifted a little since: Hawk and Fastback call the camera switch `HAS_ACTION_CAM`, and Blizzard has dropped all three and hard-codes its true X, sandwich and GPS. Copy Griffin when you want every switch.
-
-> [!TIP]
-> No engine means no free fixes. A bug found in one Armor frame's exporter lives in ten `export.py` files, and the fix has to be carried to each. That is the price of ten frames that can each be read, changed and shipped on their own.
-
-## The sandwich: thick arms you can replace
-
-Seven of the ten (Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk, Fastback) clamp four separate arms between two carbon plates. From the bottom up, on Griffin:
-
-| Layer | Z, mm | What it is |
-|---|---|---|
-| Bottom plate | 0 - 2.5 | the floor and the skid plate: carries the VTX tray, the camera cradle and the two rear standoffs |
-| Arms | 2.5 - 9.5 | four 7 mm arms whose roots meet in the middle |
-| Clamp plate | 9.5 - 12 | presses the roots down; the stack and the capacitor cradle stand on it |
-| Bay | 12 - 40 | 28 mm for the stack, standoffs all round |
-| Deck | 40 - 42.5 | the battery deck, set flush into an opening in the fuselage shell |
-
-How the arm is held, from `geometry.py`:
-
-- **Each root is a quarter of the clamp plate.** The arm's root is the clamp outline cut to its own quadrant, stopping 1 mm short of the X and Y axes (`ROOT_GAP`), so the four roots fill the sandwich edge to edge without touching.
-- **Two M3 bolts per arm:** the stack bolt at the root's corner and an outer bolt 36 mm out along the arm (`U_BOLT`). The clamp grips the arm out to 48 mm (`U_CLAMP`), where the taper starts.
-- **Double shear.** The root is gripped between two plates, not hung off one.
-- **Front and rear arms are different parts.** The clamp plate reaches further forward than back (on Griffin, 38.5 mm against 35.5 mm), and each root is a quarter of it, so every sandwich frame cuts two front arms and two rear arms (`arm_front_<t>mm_x2`, `arm_rear_<t>mm_x2`); the left ones are the right ones turned over. A front arm turned round into a rear slot pokes up to 3 mm further back; on Blizzard it runs into the VTX tray, and a skeleton check now proves every arm on the quad is one of the cut files (Blizzard's README).
-- **A broken arm is a part, not a frame.** "Break an arm, undo two bolts, fit a new one," as Griffin's README puts it.
-
-Thicknesses per frame, from each `params.py`:
-
-| Frame | Bottom plate | Arms | Clamp plate | Deck | Carbon (manifest) |
-|---|---:|---:|---:|---:|---:|
-| Griffin 7" | 2.5 | 7.0 | 2.5 | 2.5 | 230.4 g |
-| Badger 7" | 3.0 | 8.0 | 2.0 | 2.5 | 248.7 g |
-| Mirage 7" | 2.5 | 6.5 | 2.0 | 2.0 | 216.3 g |
-| Vulcan 7" | 3.0 | 7.0 | 2.0 | 2.0 | 232.7 g |
-| Blizzard 7" | 2.5 | 6.0 | 2.0 | 2.0 | 198.7 g |
-| Hawk 7" | 2.5 | 6.0 | 2.0 | 2.0 | 200.7 g |
-| Fastback 7" | 2.5 | 6.0 | 2.0 | 2.0 | 199.7 g |
-
-### The one-piece three
-
-Comet, Eagle and Valkyrie (`ARCH = "unibody"`) cut body, arms and motor pads from a single sheet, the Shell Line way: a 6 mm main plate (Comet 173.3 g, Valkyrie 176.8 g) or a 6.5 mm one (Eagle 191.9 g), plus a 2 or 2.5 mm deck. The parting line sits on the plate's mid-plane. They are lighter in carbon (184.4 to 205.8 g in total) and simpler to order (two parts), and a broken arm means a new main plate. Pick a sandwich frame if replaceable arms are the point.
-
-## The ten shells
-
-Same skeleton logic, same gear, ten faces. Personalities come from each frame's `shell.py` (its section profile, tail unit, landing gear and signature parts) and its render palette; numbers from `params.py` and the manifest.
-
-![Griffin 7": an olive hull, orange roll-cage rails, a TPU bull-bar framing the camera](../../frames/griffin/exports/renders/hero.png)
-
-| Frame | Personality | Arms | Wheelbase, layout | Stands on | Signature parts |
-|---|---|---|---|---|---|
-| [Griffin 7"](../../frames/griffin/README.md) | Tactical expedition: a boxy olive hull with chamfered shoulders and safety-orange trim | 7 mm, sandwich | 306 mm, true X | four tall TPU cone legs (30 mm), belly 23.5 mm up | an orange TPU bull-bar framing the camera window, two roll-cage rails beside the battery, five louvres per flank, a tail unit for the GPS and SMA |
-| [Badger 7"](../../frames/badger/README.md) | Rally-raid: a desert-sand hull whose lower flanks flare out like wheel arches | 8 mm, sandwich, 3 mm bottom plate | 306 mm, true X | four TPU skis, belly 17.0 mm up | a black TPU bull-bar round the camera window, orange roll-cage rails beside the battery, tall motor collars (rising 13.5 mm above the arm, against 10.5 mm on Griffin) |
-| [Mirage 7"](../../frames/mirage/README.md) | Long-range cruiser: a pearl-ivory hull with sky-blue side panniers and a gold tail bridge | 6.5 mm, sandwich | 311.3 mm, wide X | four TPU cone legs, belly 22.0 mm up | twin sky-blue side panniers, blade-shaped arm fairings, a gold tail bridge with the GPS in its roof and a turret for the SMA, five louvres per flank |
-| [Vulcan 7"](../../frames/vulcan/README.md) | Cyber-mech: faceted basalt armor with magma-orange gills | 7 mm, sandwich, 3 mm bottom plate | 306 mm, true X | four TPU skis, belly 17.5 mm up | an eight-sided faceted section, two orange gill strakes, a lofted tail cowl with the GPS in its roof and twin antenna pylons |
-| [Blizzard 7"](../../frames/blizzard/README.md) | Aerospace orbiter: an arctic-white chamfered fuselage, an obsidian heat-shield belly, vermilion stripes | 6 mm, sandwich | 300 mm, true X | four TPU skids with upturned ski soles, belly 14.0 mm up | a dorsal fin carrying the GPS, the SMA and the receiver antenna channels; two vermilion stripes in grooves just above the waist seam |
-| [Hawk 7"](../../frames/hawk/README.md) | Cinema carrier: a titanium-silver two-tier body with teal accents | 6 mm, sandwich | 304.6 mm, deadcat | four TPU ski legs, belly 16.0 mm up | a two-tier section (a lower wall, a shelf, an upper wall), a TPU pad for an action camera up to 38 x 26 x 30 mm on the nose, a teal strip along each flank, GPS and SMA in the tail pod |
-| [Fastback 7"](../../frames/fastback/README.md) | GT supercar: a low crimson fastback body with side gills | 6 mm, sandwich | 302.9 mm, wide X | four hollow TPU landing pods, belly 12.4 mm up | a pearl-silver chin splitter, a 68 mm rear wing on twin swept pylons with end plates and the SMA in its turret; no GPS |
-| [Comet 7"](../../frames/comet/README.md) | Teardrop speedster: a cobalt monocoque with a cyan visor | 6 mm, one-piece plate | 306.9 mm, stretched X | four TPU landing pods, belly 12.2 mm up | a teardrop section, a cyan halo visor across the nose under the camera window, a rocket-nozzle tail cowl (styling only: the bore is blind); no GPS |
-| [Eagle 7"](../../frames/eagle/README.md) | Stealth fighter: a graphite shell with a knife-edge chine and gold trim | 6.5 mm, one-piece plate | 304.0 mm, deadcat | four raked eight-sided TPU claws, belly 18.2 mm up | a chine flaring 7 % outward, twin outward-canted V-fins round the SMA turret, gable-ridged arm covers in front and rear versions; no GPS |
-| [Valkyrie 7"](../../frames/valkyrie/README.md) | Winged interceptor: a pearl-white gull-wing canopy with amethyst strakes | 6 mm, one-piece plate | 305.1 mm, deadcat | four raked TPU claws (Eagle's design), belly 16.2 mm up | gull-wing flanks, twin swept winglets round a central SMA spire, amethyst strakes with four gills each; no GPS |
-
-Layouts in one line each: a **true X** puts the motors on a square; a **wide X** spreads them sideways (Mirage: 114 x 106 mm from the centre); a **stretched X** lengthens them (Comet: 107 x 110 mm); a **deadcat** sets the front motors wider than the rear ones and a little closer to the middle (Hawk: front motors at 118 x 97 mm, rear at 105.5 x 110 mm), the classic way to push the front props out to the sides of the camera's view. The camera's field of view is not modelled, so how much prop you still see depends on your lens and tilt (Hawk's README). The deadcats and the wide-X Fastback pay with the smallest prop tip gaps of the line (28.2 to 29.6 mm, against 34.2 to 38.6 mm on the rest).
-
-### The numbers
-
-From each `exports/manifest.json` and `exports/analysis/studies.txt`. The arm columns describe the free length, from the clamp exit to the motor, at the allowable (600 MPa).
-
-| Frame | Carbon | Printed, solid (upper bound) | Arm mass | Load up / side | Stiffness up | First frequency (beam) | Mass limit |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Griffin 7" | 230.4 g | 233.9 g | 19.4 g | 1166 / 2504 N | 84.1 N/mm | 179 Hz | 275 g |
-| Badger 7" | 248.7 g | 239.2 g | 20.1 g | 1341 / 2347 N | 112.4 N/mm | 206 Hz | 290 g |
-| Mirage 7" | 216.3 g | 198.6 g | 18.8 g | 1020 / 2356 N | 64.3 N/mm | 157 Hz | 265 g |
-| Vulcan 7" | 232.7 g | 219.8 g | 19.7 g | 1213 / 2602 N | 86.6 N/mm | 181 Hz | 285 g |
-| Blizzard 7" | 198.7 g | 176.3 g | 16.1 g | 882 / 2210 N | 57.8 N/mm | 149 Hz | 240 g |
-| Hawk 7" | 200.7 g | 186.3 g | 16.6 g | 859 / 2152 N | 53.4 N/mm | 143 Hz | 250 g |
-| Fastback 7" | 199.7 g | 184.3 g | 16.4 g | 870 / 2179 N | 55.5 N/mm | 146 Hz | 245 g |
-| Comet 7" | 184.4 g | 166.8 g | 16.4 g | 838 / 1958 N | 48.6 N/mm | 137 Hz | 215 g |
-| Eagle 7" | 205.8 g | 173.1 g | 18.6 g | 1032 / 2384 N | 66.6 N/mm | 159 Hz | 225 g |
-| Valkyrie 7" | 187.9 g | 162.9 g | 17.0 g | 871 / 2110 N | 50.5 N/mm | 139 Hz | 215 g |
-
-The mass limit is a frame check: carbon plus the six standoffs must come in under it.
-
-## Why they are built to take hits
-
-The line's reasoning, check by check and study by study:
-
-- **Thickness first.** Every frame's arm study runs the same taper at 5 mm and at its chosen thickness. Badger's 8 mm arm takes 1341 N upward where the same outline at 5 mm takes 524 N; Griffin's 7 mm arm, 1166 N against 595 N. Bending strength grows with the square of thickness and stiffness with its cube, which is the cheapest durability there is. (More on this in [Arm engineering](arm-engineering.md#thick-arms-the-armor-line).)
-- **A taper, not a plank.** The chosen taper carries exactly what a full-width arm carries upward at much less mass (Griffin: 1166 N at 19.4 g against 1166 N at 28.5 g for a uniform 25 mm arm). It gives up side load to do it (2504 against 4166 N), the same trade the Shell Line makes.
-- **Margin over thrust.** A 7" motor pushes 14 to 18 N ([Longbow's README](../../frames/longbow/README.md)) or about 20 N ([Raptor's](../../frames/raptor/README.md)); the softest Armor arm (Comet) reaches the allowable at 838 N upward.
-- **Clamped, not cantilevered off a plate edge.** Seven frames grip the arm root in double shear between 2 to 3 mm of carbon on each side, and a broken arm is a 6 to 8 mm part on the same two bolts.
-- **TPU where it lands.** Every motor pad wears a TPU ring, every frame stands on four TPU legs, and Griffin and Badger put a TPU bumper in front of the camera. The stance check keeps the belly at least 10 mm off the ground; the frames' own numbers are 12.2 to 23.5 mm.
-- **The armor is sacrificial.** Fuselage, belly, fairings and tail units are PETG or ASA prints. Crack one and you reprint one; the carbon behind it is what carries the loads.
+The hardware is the same on every frame: 36 screws of five kinds, 12 nyloc nuts, 4 inserts and 4 hex posts, 55.1 g with the posts. The camera brings its own two screws.
 
 > [!WARNING]
-> **Frequency is the line's open question.** The Armor arms have 102 to 108 mm of free length from the clamp exit to the motor (Raptor's: 72.5 mm), and the beam model puts their first natural frequency with a 62 g motor and prop at **137 to 206 Hz**, about 8,200 to 12,400 rpm. Raptor's README rejected an arm whose FEA frequency was 203 Hz (12,200 rpm) because that is mid-throttle for a 7" motor, and on the Stinger engine the same kind of beam model reads about 15 % high against FEA (see [Arm engineering](arm-engineering.md#frequency-the-raptor-story)). No finite-element run has been made on the Armor arms. Until one has, expect to tune your filters, and treat the stiffer frames (Badger 206 Hz, Vulcan 181 Hz, Griffin 179 Hz) as the safer cruisers.
+> **The arm bolts must be class 10.9 or better, never stainless.** With class A2-70 the joint fails both of its limits. The hardware list names the class.
 
-## Printing the armor
+## What a repair costs
 
-- **Materials.** PETG or ASA for the fuselage, belly, tail unit, arm fairings, side accents and cradles; TPU 95A for the motor pods, landing legs, battery pad, camera shims, nose bumpers and Hawk's action-camera pad (`action_shoe`). Every frame's README lists which is which.
-- **Bed.** Every printed part is checked against a 220 mm bed (most other frames check against 180 mm). The longest prints are the fuselage tops, 166.4 mm long.
-- **Bridges are budgeted, and the budgets are big.** The armor has flat ceilings inside: the fuselage top is allowed 2800 mm² of bridge (Blizzard's: 2300), the belly 1500 mm², an arm fairing 2200 mm². Print one arm fairing first: it is a small part with a big bridge budget, so it shows quickly whether your bridge settings agree with the model before you commit to the fuselage (32 to 39 g printed solid).
-- **Masses are upper bounds.** The manifests compute printed masses as solid parts (PETG 1.27 g/cm³, TPU 1.21 g/cm³), so a 233.9 g "skin" on Griffin weighs less at a real infill.
+`<frame> service` carries every job out on the solid model, step by step on the whole aircraft: the key reaches the screw, nothing still holds the part, its way out is clear every 2 mm. Each count is a limit in `check`, not a report.
 
-More in [3D printing](../guides/3d-printing.md#armor-line-armor).
+| Job | Screws |
+|---|---:|
+| Battery swapped, USB plugged in, front stop or boot changed | 0 |
+| **Arm swapped, with its motor and boot** | **2** |
+| Motor swapped | 4 |
+| Arm swapped, motor moved over | 6 |
+| Stack opened | 4 |
+| Tail pod off: GPS, receiver, antennas, XT60 | 2 |
+| Whole skin off | 4 |
+| Flight controller and ESC lifted | 8 |
+| Camera tilted / out | 2 / 6 |
+
+The arm and motor counts assume a three-way plug between motor and ESC, 28 x 12 x 5 mm mated, under the shroud. No product is confirmed for it yet. Without one, add three solder joints.
+
+## How strong and how stiff
+
+These are the figures that changed most, and the ones to read with the most care.
+
+### The lowest arm mode
+
+A 7" prop shakes the frame once per revolution. In a hover that is a fixed band, here about 125 to 148 Hz, and no arm may ring in it. The Armor Line used to promise more than 250 Hz. **That figure was not real:** it came from a beam with a rigid root. A 3D study of the bolted sandwich ([`studies/arm_fea.py`](../../frames/griffin/studies/arm_fea.py)) finds Griffin v1.2 at 131 Hz, because more than half of an arm's flex lies in its root once the layers slip.
+
+v2.0's arm model has a spring at the root, fitted to a 3D study of each frame's own plates and arm angles. The gate is the lowest of four motions, the arms in phase or against each other, layers slipping or bonded: at least 175 Hz **and** at least 10 % clear of the hover band.
+
+| Griffin's arms | Layers | Flex in the root | First mode |
+|---|---|---:|---:|
+| in phase | slip | 59 % | 199 Hz |
+| in phase | bonded | 47 % | 225 Hz |
+| **one diagonal pair against the other** | **slip** | **62 %** | **191 Hz** |
+| one diagonal pair against the other | bonded | 51 % | 217 Hz |
+
+All ten frames land at 190 or 191 Hz. Three limits of that number:
+
+- It rests on assumed laminate constants and leaves out bolt preload, friction and damping. Tap-test the first arm in the finished frame.
+- One motion stays under the gate in the worst case. With the body held still, as on a bench vice, the arms of one side against the other swing at 165 to 167 Hz. In the air the body turns with them, and the same motion lies at 224 to 230 Hz. The gate uses the free aircraft.
+- In a fast cruise the props pass through the arms' modes, as on any 7" frame of this mass. The flight controller's RPM filter is part of the build, not an option.
+
+### The arm's joint
+
+A joint must take **2000 N sideways and 600 N up** at the motor, with its bolts free to tilt. By a hand calculation with an assumed bearing strength it takes **2082 N and 612 N** on all ten. Up, the joint is the limit and not the arm: the bare arm would take 1993 N, the plates give way where the stack bolts' holes narrow them, and the outer bolt starts to give at about 270 N.
+
+Those margins are thin, 4 % and 2 %, and nobody has pulled an arm. How the joint was chosen among eleven others, and what each would have weighed, is in [Griffin's README](../../frames/griffin/README.md#the-joint-and-what-else-it-could-have-been).
+
+### Against v1.2
+
+| Griffin | v1.2 | v2.0 |
+|---|---:|---:|
+| Whole frame, prints solid | 567.8 g | **456.5 g** |
+| Screws fitted | 72 | **38**, the camera's own 2 included |
+| Lowest arm mode, slipping layers, 3D study | 131 Hz | **190 Hz** with the most mass the checks allow |
+| Side load on the joint, bolts free to tilt | 1183 N | **2082 N** |
+| Upward load on the joint, bolts free to tilt | 571 N | **612 N** |
+| Picture hidden by the frame at 30 degrees | 40 % | **0 %** |
+| Screws to a broken arm, motor moved over | 20 front, 18 rear | **6** |
+
+What got **worse**: an arm is softer sideways (510 N/mm at the motor against 857, layers slipping); the camera takes 6 screws to come out instead of 2; the belly sits at 13.8 mm instead of 23.5; the floor plate and the deck are thinner; a 19 mm camera has no shims any more; and one-piece plates are gone, so Comet, Eagle and Valkyrie have joints where they had none.
+
+## The ten bodies
+
+Every layout uses the same arm. A wider or narrower X only turns it, and the floor, the clamp plate and the core are cut with their fibres along the arms.
+
+| Frame | Layout | Tips apart | Mass (limit) | Props in the picture at 20 / 30 / 45 degrees | How to tell it |
+|---|---|---:|---:|---|---|
+| [Griffin 7"](../../frames/griffin/README.md) | true X | 38.6 mm | 456.5 (460) g | 15 / 13 / 4.5 % | olive; the plain original: a falling nose, a raked tail pod with a GPS |
+| [Badger 7"](../../frames/badger/README.md) | true X | 38.6 mm | 459.8 (460) g | 15 / 13 / 4.5 % | desert sand; a square bumper with a five-slot grille, a hood over the tail, a belt all round |
+| [Mirage 7"](../../frames/mirage/README.md) | wide X | 30.6 mm | 459.9 (460) g | 13 / 11 / 3.6 % | pearl ivory; two ends like a ship, a pointed bow and a round stern, four ports in each flank |
+| [Vulcan 7"](../../frames/vulcan/README.md) | true X | 38.6 mm | 459.5 (460) g | 15 / 13 / 4.5 % | basalt; flat facets, cut corners, two square pylons beside the video antenna |
+| [Blizzard 7"](../../frames/blizzard/README.md) | true X | 38.6 mm | 459.3 (460) g | 17 / 14 / 6.7 % | arctic white; a round snout with a port for the lens, a fin with the GPS in its foot |
+| [Hawk 7"](../../frames/hawk/README.md) | deadcat | 30.1 mm | 468.6 (475) g | 11 / 7 / 4.2 % | titanium silver; level plates, raked ends, a base for an action camera on the roof |
+| [Fastback 7"](../../frames/fastback/README.md) | wide X | 30.6 mm | 459.7 (460) g | 13 / 11 / 3.6 % | crimson; a roof that falls to a cut-off tail under a wing on two fins, a chin splitter |
+| [Comet 7"](../../frames/comet/README.md) | stretched X | 35.6 mm | 455.0 (460) g | 16 / 14 / 4.8 % | cobalt blue; a teardrop plan, a halo round the lens, a rocket nozzle round the antenna |
+| [Eagle 7"](../../frames/eagle/README.md) | deadcat | 29.6 mm | 459.9 (460) g | 9 / 8 / 2.2 % | graphite; a hooked brow over a beak, a tail that falls at 45 degrees |
+| [Valkyrie 7"](../../frames/valkyrie/README.md) | deadcat | 28.8 mm | 468.3 (470) g | 9 / 8 / 2.2 % | pearl with a breath of lilac; a forked nose and two fins that rise from the pod |
+
+No part of a frame or its gear stands in the camera's picture at 20, 30 and 45 degrees. The props' discs do cross it, as they do on any X with short arms, and the check allows them 18 %. Hawk and Valkyrie have a higher mass limit than the rest, and their READMEs say what for.
+
+GPS: Griffin, Badger, Mirage, Vulcan, Blizzard and Hawk carry an M10 class module flat under the tail pod's roof. Fastback, Comet, Eagle and Valkyrie have none. Griffin, Badger, Vulcan, Blizzard and Comet use 20 mm battery straps; the other five need 16 mm ones, because their front posts stand where a wider strap would run.
+
+![Griffin through its skin: the carbon skeleton inside](../../frames/griffin/exports/renders/xray.png)
 
 ## What the checks cover
 
-Every frame runs three groups, exactly as on Swift: frame checks, the printed-part checks, and the skin check.
+`<frame> check` runs 144 checks on a frame with a GPS and 143 without: the carbon skeleton, the arms with shroud, boot, bolts and stiffness, the whole aircraft with every joint, job, view, balance and print, and the lists you order from. It takes 5 to 10 minutes of processor time. The tests run all of them again and then break the frame on purpose: a print shifted into another, a screw too short, a lock missing, a bridge too long. Each time the right check must fail.
 
-| Group | What it measures |
+What v1.x did not check at all, and v2.0 does:
+
+- what every job costs, as a limit, with keys, sockets and removal paths on the solid model;
+- the joint's strength with bolts that bend and tilt, at 2000 and 600 N;
+- the whole frame's mass, prints and hardware included;
+- printing layer by layer: nothing starts in mid air, no bridge longer than 12 mm, or 8 mm in TPU;
+- a skin with no undeclared openings, seen from nine directions;
+- a camera picture with no part of the frame in it.
+
+Some limits also moved: every gate of v1.2 that was replaced, with the reason, is in [Griffin's README](../../frames/griffin/README.md#checks-that-v20-replaced), and the [design record](../project/armor-v2-design-record.md) holds the plan the redesign started from.
+
+What no check covers: a crash, the clips' force after fifty cycles or in frost, torque on the plastic pockets, the heat of the VTX under the pod and of the ESC under the lid, radio range, and TPU that is pressed for months. The masses are volumes times densities, and most frames sit within a gram of their limit: weigh your parts.
+
+## The code: one master, four modules of your own
+
+Each frame is its own Python package with its own lock file, like the Shell Line and the Specials. Nothing is imported from another frame at run time. Instead, most modules are copies of Griffin's, byte for byte, and `tests/test_shared.py` fails in both frames as soon as one byte differs.
+
+| Module | What it holds |
 |---|---|
-| Frame | each skeleton part is one valid solid and no two overlap; every bolt has its hole with a 1.2 mm ring of material round it (stack, clamp, standoffs, motors); prop tips at least 25 mm apart; each prop 2.5 mm outside the skeleton and clear of the lollipop; the ESC, FC, receiver, VTX, camera sweep, battery, capacitor (and GPS, and action camera, where fitted) clear of the carbon; every sheet's narrowest web at least 2.0 mm; skeleton mass under the limit. Blizzard, Hawk and Fastback also check that the electronics, battery and motors clear each other, and that each arm on the quad is one of the cut files (the left arms turned over) |
-| Printed parts (7 per part) | one valid solid; does not cut into the frame; clear of electronics, motors (their M3 screw heads included) and prop discs; lies on a flat face; fits a 220 mm bed; prints without supports within its budget (+5 mm²); thin-wall share under its limit |
-| Skin | stands level on its four legs, and nothing else within 10 mm of the ground |
-| Together | no two installed printed parts clash |
-
-The counts for each frame are in [Choosing a frame](../choosing-a-frame.md#how-sure-is-each-one).
-
-What is **not** checked: no FEA and no frequency check against motor rpm (see the warning above), no thermal model for the VTX in its tail tray, bridges measured on the mesh rather than on a printer, and the usual: statics, not crashes.
-
-> [!IMPORTANT]
-> **How the armor is held is not modelled.** Only the cradles and the VTX tray have screw holes. The fuselage and the belly meet at the parting line without bosses, and the legs, rails, bumpers and tail units have no holes: bond, tape or tie them, and test it before you fly. The motor screw heads, by contrast, are modelled: each motor's four M3 heads (5.5 x 3 mm, anywhere along the 16 x 16 to 19 x 19 slots) are an obstacle for every printed part, and every leg, ski and pod carries a pocket for each. The seven sandwich frames got their pockets last (their legs had overlapped the heads by 70 to 274 mm³ per corner); each README's "What the checks found and fixed" says what changed.
+| `params.py`, **own** | the frame's name and colours, where its arms point, whether it has a GPS, the antenna's rake |
+| `layout.py`, **own** | the Z stack, the body's plan, the floor and deck outlines, where the gear sits, the root springs from this frame's arm study, the mass limits |
+| `body.py`, **own** | the canopy |
+| `tail.py`, **own** | the tail pod |
+| `carbon.py` | the four arms, core, floor, clamp plate, deck, and the checks of the bare skeleton |
+| `arm_module.py` | the shroud, the boot and the bolts of an arm, and the jobs on it |
+| `bay.py` | the stack tray, the VTX tray, the saddle, the front stops, and the boss that takes a screw from below |
+| `gear.py` | envelopes of the bought parts, the packs, the room a hand needs |
+| `aircraft.py` | the finished aircraft: joints, captures, jobs, clashes, view, balance, mass |
+| `hardware.py`, `fastening.py` | screws, inserts and nuts as solids, what makes a joint real, and the lists you buy from |
+| `service.py` | carries jobs out on the solids, casts the camera's picture, looks for openings in the skin |
+| `printcheck.py` | can it be printed, layer by layer |
+| `analysis.py` | how an arm rings on its root spring, and what breaks its joint |
+| `accessories.py` | every printed design with material, count, bed face and notes |
+| `checks.py`, `export.py`, `render.py`, `gallery.py`, `shapes.py`, `geometry.py` | running the checks, writing the files, the pictures, drawing helpers, and the names the repo's tools look for |
 
 ## How to make an eleventh
 
-The template was built to be copied. The recipe:
+1. **Copy the closest sibling.** Griffin for an X with a GPS, Eagle for a deadcat or a frame without one. `cp -r frames/griffin frames/<new>`, remove `.venv`, `exports` and `uv.lock`, rename `src/griffin`, and change the name in `pyproject.toml`, in the docstring of `__main__.py` and in the tests. Leave the shared modules alone.
+2. **Carbon first.** Point the arms in `params.py` (`TOWARDS`), then draw the plan, floor and deck in `layout.py`. Run `carbon.checks()`: it takes seconds, and everything after hangs on it. The skeleton may weigh 270 g with its posts.
+3. **Canopy, then tail pod.** The camera's picture at 20, 30 and 45 degrees decides how far the nose may reach. Both print roof down, so everything falls at 45 degrees or steeper.
+4. **The arm study.** When the plates are frozen, run the frame's `studies/arm_fea.py` (the command is at its top) and copy the three lines it prints into `layout.py`. A test fails until the study matches the plates.
+5. **Run the loop.** `check`, then `export`, `render`, the README, and the tests last, because they read the exports and `frame.json`.
 
-1. **Pick the closest sibling.** For a sandwich frame: Griffin (true X with GPS), Hawk (deadcat with an action camera), Fastback (wide X without GPS). For a one-piece plate: Comet (stretched X), Eagle or Valkyrie (deadcat).
-2. **Copy and rename.** `cp -r frames/griffin frames/<new>`, then `rm -rf .venv exports uv.lock`, rename `src/griffin`, and change the package everywhere it is named: `pyproject.toml` (name, description, `[project.scripts]`, packages), every `from griffin import ...`, the tests, `SLUG` and the document name in `export.py`. Write a new `frame.json` with `"collection": "armor"`. Then `uv lock && uv sync --frozen`.
-3. **Set the bones in `params.py`.** `LAYOUT`, `WHEELBASE` and the four `MOTORS`; `ARCH`; `T_BOTTOM`, `T_ARM`, `T_CLAMP`, `T_DECK` (or `T_PLATE`); the taper `W_CLAMP` to `W_MIN`; `Z_GROUND` for the belly clearance you want; `MASS_LIMIT`; `HAS_GPS`, `HAS_GOPRO`. If you start from Blizzard, which has no switches, these live in different places: start from Griffin instead.
-4. **Draw the face in `shell.py`.** Write a new `_section_half` (the cross-section), adjust `TOP_STATIONS` and `BELLY_STATIONS` (the plan shape), then the tail unit, landing leg, motor pod and arm fairing. Add your signature parts.
-5. **Register the parts** in `accessories/__init__.py`: material, bed face, quantity, a palette colour key, and bridge and overhang budgets close to what the part really measures (start at zero, read the check, set the budget, write down why). Add the colours to `PALETTE` in `render.py` and an exploded-view offset in `gallery.py`.
-6. **Run the loop.** `uv run --frozen <cli> check`, then `analyse`, then the tests, `export`, `render` and the README. Look at the frequency column before anything else if you change the arm.
+If a shared module does not fit your frame, change it **in Griffin**, by a rule that leaves Griffin as it is, and copy it to every frame. Never fork it: the test will not let you.
 
-The first check usually fails in one of these ways:
-
-| Failing line | Usually means |
+| Failing check | Usually means |
 |---|---|
-| `<part>: clear of electronics, motors and prop discs` | a piece of armor reaches into a prop disc or the camera's sweep: narrow it or move it |
-| `<part>: does not cut into the frame` | a shape ignores `carbon_room()`: subtract it |
-| `<part>: prints without supports` | a new flat ceiling: reshape it, or set an honest budget |
-| `stands level on 4 landing legs, ...` | something hangs lower than the legs, or the legs are not all at `Z_GROUND` |
-| `prop <quad>: skeleton 2.5 mm outside its disc` | the new outline or a wider wheelbase study moved the body into a prop |
-| `skeleton mass under <n> g` | thicker sheets: raise the limit only with a reason in the README |
+| skeleton mass | a wider body: win it back in the floor's nose slot, its front end or the deck |
+| frame mass | a canopy or pod with more wall than it needs. There is no room to raise the limit quietly |
+| the camera's view | a brow or a prong inside the picture: shape the roof's end round it |
+| a layer starts in mid air | a level floor where the print is upside down: make it fall at 45 degrees |
+| the skin has an undeclared opening | a slit between two prints, often at the arms' roots |
+| arm study out of date | a plate changed: run the study again |
 
 Then follow [Adding a frame](../hacking/adding-a-frame.md) for the catalog entry, the README and CI.
 
-See also: [Anatomy](anatomy.md#the-armored-sandwich-armor-line) for the vocabulary, [Arm engineering](arm-engineering.md) for the arm numbers, and [The Shell Line](the-shell-line.md) for the code this template grew out of.
+See also: [Anatomy](anatomy.md#the-armored-body-armor-line) for the vocabulary, [Arm engineering](arm-engineering.md#thick-arms-the-armor-line) for the sums behind the arm, and [Assembly](../guides/assembly.md) for the build order.

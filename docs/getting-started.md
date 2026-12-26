@@ -19,7 +19,7 @@ You do **not** need to install Python yourself: each frame pins Python 3.12 (`.p
 
 ## Clone it (the smart way)
 
-The generated files in `frames/*/exports/` total about **1.3 GB**. You probably want one or two frames, not twenty-eight.
+The generated files in `frames/*/exports/` total about **1.7 GB**. You probably want one or two frames, not twenty-eight.
 
 ### Option A: everything
 
@@ -73,7 +73,7 @@ Stinger is the best first frame: it is the engine's home, it is one of the quick
 cd frames/stinger
 uv sync --frozen                  # Python 3.12 + build123d + the dev group (pytest, ruff, vtk, gmsh, scikit-fem)
 uv run --frozen stinger check     # every geometry check; ends with ALL CHECKS PASSED
-uv run --frozen pytest -q         # the test suite (26 tests collected)
+uv run --frozen pytest -q         # the test suite (63 tests)
 uv run --frozen stinger export    # rewrites exports/: DXF, STEP, STL, 3MF, manifest.json (and .FCStd if FreeCAD is found)
 uv run --frozen stinger render    # rewrites exports/renders/ and exports/GALLERY.md
 ```
@@ -82,9 +82,9 @@ What each step looks like when it goes right:
 
 | Step | Last line(s) you want to see |
 |---|---|
-| `check` | `56/56 checks passed` for the frame, a block per accessory, then `ALL CHECKS PASSED` |
-| `pytest -q` | `26 passed` |
-| `export` | `exports -> .../exports: 5 carbon parts, 14 printed parts, 116.1 g of carbon, checks passed` |
+| `check` | `56/56` for the frame, a block per accessory, `29/29` for the dressed quad, then `ALL CHECKS PASSED` |
+| `pytest -q` | `63 passed` |
+| `export` | `exports -> .../exports: 5 carbon parts, 15 printed parts, 125.5 g of carbon, checks passed` |
 | `render` | `renders -> .../exports/renders: N images` |
 
 `--frozen` tells `uv` to use the committed `uv.lock` exactly as it is and never re-resolve. Use `--locked` instead if you would rather be told when the lock file is out of date.
@@ -96,26 +96,27 @@ Standalone frames (the Shell Line, the Armor Line and the Specials) use the same
 ```sh
 cd frames/apex
 uv sync --frozen
-uv run --frozen apex check             # 35 frame checks + 9 printed parts
+uv run --frozen apex check             # 42 frame checks + 10 printed parts
 uv run --frozen apex analyse           # the wheelbase and arm studies as tables
 xvfb-run -a uv run --frozen apex render
 uv run --frozen apex all               # check, analyse, export, render; stops before export if any check fails
 ```
 
+The Armor Line has one verb more, `service`: it takes the aircraft apart on the model and says how many screws each job costs.
+
 The full list of commands, flags and environment variables is in the [CLI reference](hacking/cli-reference.md).
 
 ## How long things take
 
-An open frame checks in minutes. The clad Shell Line frames boolean a lot of lofted solids and are much slower; the Armor Line's simpler armor is quick again. Timings from the frame READMEs and measured runs:
+An open frame checks in minutes. The clad Shell Line frames boolean a lot of lofted solids, and the Armor Line carries out every service job on the solid model, so both are slower. Timings from the frame READMEs and measured runs, on four shared cores; a hosted CI runner did the Armor Line's checks and tests together in 9 to 16 minutes:
 
 | Frame | `check` | `pytest -q` |
 |---|---|---|
 | Stinger 5" (measured) | 82 s of CPU time; about 6 min wall-clock on a machine busy with other jobs | a few minutes |
 | Other open frames | minutes | minutes |
-| Armor Line (from the frame READMEs) | about 15 s (Griffin, Badger, Mirage, Vulcan) to 20 s (the other six) | about 15 to 20 s |
-| Stingray 7" | about 13 min | |
-| Droplet 7" | 25 to 30 min | about 30 min |
-| Swift 7" | about 40 min (43 min on the last recorded run) | about 38 min |
+| Armor Line | 5 to 10 min | 13 to 24 min |
+| Pebble 5", Pearl 5", Droplet 7", Stingray 7" | about 15 min | |
+| Swift 7" | about 25 min | about as long |
 
 > [!TIP]
 > On a slow frame, run `check` and `pytest` in separate terminals: they do not share state, and both are CPU-bound.

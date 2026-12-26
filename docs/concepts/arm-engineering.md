@@ -1,12 +1,12 @@
 # Arm engineering
 
-Arms break first, so frameworx sizes them on purpose: tapered plates that follow the bending moment, thick clamped plates for the armored seven-inches, a truss or a T-beam for a printed arm, a box beam for a long one, and a frequency check so nothing resonates at cruise. The numbers below come straight from each frame's `exports/analysis/` files.
+Arms break first, so frameworx sizes them on purpose: tapered plates that follow the bending moment, a thick arm in a bolted sandwich for the armored seven-inches, a truss or a T-beam for a printed arm, a box beam for a long one, and a look at how each one rings, including the frames where the answer is bad. The numbers below come straight from each frame's `exports/analysis/` files.
 
 ## The one idea: put material where the moment is
 
 An arm is a cantilever. A load at the motor (thrust, a hard landing, a gate) makes a bending moment that is largest where the arm leaves the body and falls to zero at the motor. A parallel arm wastes carbon near the tip; a **fully stressed taper** narrows with the moment, so every section works equally hard.
 
-The Shell Line and Armor Line frames write it as one line in `params.py`:
+The Shell Line writes it as one line in `params.py`:
 
 ```python
 def arm_width(u: float) -> float:
@@ -24,7 +24,6 @@ What it buys, in each frame's own study (Euler-Bernoulli beam, woven carbon, E =
 | Pearl 5" | taper 20 to 12 mm, 5 mm | 8.5 g | 621 N | 1493 N | full 20 mm: 12.5 g, 621 N, 2484 N |
 | Droplet, Stingray, Swift 7" | taper 24 to 14 mm, 5 mm | 13.1 g | 571 N | 1602 N | full 24 mm: 19.5 g, 571 N, 2743 N |
 | Apex 5" | taper 20 to 12 mm, 6 mm | 7.5 g | 1220 N | 2445 N | full 20 mm: 11.0 g, 1220 N, 4068 N; parallel 14 mm: 7.7 g, 854 N, 1993 N |
-| Griffin 7" | taper 25 to 15 mm, 7 mm | 19.4 g | 1166 N | 2504 N | full 25 mm: 28.5 g, 1166 N, 4166 N; parallel 14 mm: 16.0 g, 653 N, 1306 N |
 
 Read the Apex row slowly: at the mass of a parallel 14 mm arm, the taper carries **43 % more vertical** and **23 % more side** load, and matches a full 20 mm arm vertically while weighing 32 % less.
 
@@ -33,7 +32,7 @@ Read the Apex row slowly: at the mass of a parallel 14 mm arm, the taper carries
 
 ## Thickness beats width
 
-Bending stiffness grows with the cube of thickness and only linearly with width. Dart's study made that the headline: at the same mass, a 6 mm arm is about one and a half times stronger vertically and more than twice as stiff as a 5 mm one. Its beam-model comparison against Stinger's arm (5 mm, 15 to 11 mm), free length only:
+Bending stiffness grows with the cube of thickness and only linearly with width. Dart's study made that the headline: at the same mass, a 6 mm arm is about one and a half times stronger vertically and more than twice as stiff as a 5 mm one. Its beam-model comparison against Stinger's arm as it was then (5 mm, 13 to 11 mm, outer bolt at 30 mm), free length only:
 
 | Variant | Mass | Load to failure, vertical / side | Stiffness | Frequency |
 |---|---|---|---|---|
@@ -46,24 +45,43 @@ Three lessons Dart's README draws: thickness gives more than width; a taper give
 
 ## Thick arms: the Armor Line
 
-The Armor Line takes "thickness beats width" as far as it goes in this repo: 6, 6.5, 7 and 8 mm arms on the Shell Line's taper, clamped between a bottom and a clamp plate on seven frames and cut into the main plate on three. Every frame's `exports/analysis/studies.txt` compares three uniform widths, the taper at 5 mm and the taper at its own thickness, all from the clamp exit to the motor (Euler-Bernoulli, E = 60 GPa, 600 MPa, a 62 g motor and prop on the tip):
+All ten Armor frames use one arm: 8 mm thick, 26 mm wide as far as its outer bolt at 83 mm, then narrowing to 15 mm at the motor pad, 36.1 g, fibres along its length. It is not a taper drawn round a formula and then clamped. It is part of a bolted sandwich, and the sums treat it that way ([`analysis.py`](../../frames/griffin/src/griffin/analysis.py)):
 
-| Frame | Arm | Mass | F up / side | k up | First frequency | Same taper at 5 mm |
-|---|---|---:|---:|---:|---:|---|
-| Badger 7" | 8 mm, 22 to 14 mm | 20.1 g | 1341 / 2347 N | 112.4 N/mm | 206 Hz | 12.6 g, 524 N, 103 Hz |
-| Griffin 7" | 7 mm, 25 to 15 mm | 19.4 g | 1166 / 2504 N | 84.1 N/mm | 179 Hz | 13.8 g, 595 N, 109 Hz |
-| Vulcan 7" | 7 mm, 26 to 15 mm | 19.7 g | 1213 / 2602 N | 86.6 N/mm | 181 Hz | 14.1 g, 619 N, 111 Hz |
-| Mirage 7" | 6.5 mm, 26 to 15 mm | 18.8 g | 1020 / 2356 N | 64.3 N/mm | 157 Hz | 14.5 g, 604 N, 106 Hz |
-| Eagle 7" | 6.5 mm, 26 to 15 mm | 18.6 g | 1032 / 2384 N | 66.6 N/mm | 159 Hz | 14.3 g, 611 N, 108 Hz |
-| Blizzard 7" | 6 mm, 25 to 15 mm | 16.1 g | 882 / 2210 N | 57.8 N/mm | 149 Hz | 13.4 g, 613 N, 114 Hz |
-| Fastback 7" | 6 mm, 25 to 15 mm | 16.4 g | 870 / 2179 N | 55.5 N/mm | 146 Hz | 13.6 g, 604 N, 112 Hz |
-| Hawk 7" | 6 mm, 25 to 15 mm | 16.6 g | 859 / 2152 N | 53.4 N/mm | 143 Hz | 13.8 g, 597 N, 109 Hz |
-| Valkyrie 7" | 6 mm, 26 to 14.5 mm | 17.0 g | 871 / 2110 N | 50.5 N/mm | 139 Hz | 14.2 g, 605 N, 106 Hz |
-| Comet 7" | 6 mm, 25 to 14 mm | 16.4 g | 838 / 1958 N | 48.6 N/mm | 137 Hz | 13.7 g, 582 N, 104 Hz |
+- **From the core to the outer bolt** the arm, the floor and the clamp plate bend as one bolted section.
+- **From the outer bolt to the motor** the arm bends alone.
+- **At the core** sits a spring, for everything a beam does not say about the middle of the frame: plates that flex between four arms, layers that slip on each other. Its stiffness is fitted to a 3D study of each frame's own plates and arm angles, with bonded and with slipping layers, and with the arms in phase and against each other.
 
-Badger's 8 mm arm carries 2.6 times the upward load of the same outline at 5 mm, for 60 % more mass. That is the line's whole argument, and it holds for strength.
+From Griffin's `exports/analysis/`, with 76.0 g on the pad and 12.9 g along the arm, the most the checks allow:
 
-It holds less well for stiffness, because the Armor arms are long: the clamp grips them out to 48 mm from the centre (46 on the one-piece plates), and the free length to the motor is 102 to 108 mm, against 72.5 mm on Raptor. Stiffness falls with the cube of the free length. So even Badger's 8 mm arm reaches only 112 N/mm and a beam-model 206 Hz, where Raptor's 8 mm arm reaches 354 N/mm and 379 Hz in the same kind of model. The next section explains why that matters; [The Armor Line](the-armor-line.md#why-they-are-built-to-take-hits) gives the caveat in full.
+| Arms | Layers | Root spring | Stiffness up | Flex in the root | First mode |
+|---|---|---:|---:|---:|---:|
+| in phase | slip | 2820 N m/rad | 150.8 N/mm | 59 % | 199 Hz |
+| in phase | bonded | 4550 N m/rad | 194.4 N/mm | 47 % | 225 Hz |
+| **opposed** | **slip** | **2470 N m/rad** | **139.2 N/mm** | **62 %** | **191 Hz** |
+| opposed | bonded | 3905 N m/rad | 180.3 N/mm | 51 % | 217 Hz |
+| *a rigid root, for comparison* | | | *367 N/mm* | *0 %* | *305 Hz* |
+
+The last row is the lesson. The same arm on a rigid root promises 305 Hz, and about half of that promise is not there. Version 1.2 of the line was sized by exactly such a sum: it promised more than 250 Hz, and the 3D study finds 131 Hz in Griffin v1.2 once its layers slip. That figure is withdrawn. v2.0's gate is the lowest of the four rows, at least 175 Hz and at least 10 % clear of the hover band.
+
+**The joint gives way long before the arm.** The bare arm would take 1993 N up at the motor. The joint takes 612 N, by a hand calculation with bolts free to tilt and an assumed bearing strength of 300 MPa: the plates break first, where the stack bolts' holes narrow them, and the outer bolt starts to give at 270 N. Sideways the joint takes 2082 N. Quoting the arm's own 1993 N as the strength of the frame would be wrong by a factor of three.
+
+[The Armor Line](the-armor-line.md#how-strong-and-how-stiff) has the figures of all ten frames and what is not proven about them.
+
+## The Shell Line's open defect
+
+The Shell Line's arms are 5 mm plates under printed sleeves, and they have to swing more than their studies used to count. The arm tables load an arm with a bare motor and prop. With the cup, the foot, the screws and the sleeves that really ride out there, the same beam model says:
+
+| Frame | Bare motor and prop | With all it carries | Target |
+|---|---:|---:|---:|
+| Pebble 5" | 188 Hz | **159 Hz** | 250 Hz: missed |
+| Pearl 5" | 181 Hz | **153 Hz** | 250 Hz: missed |
+| Droplet 7" | 108 Hz | **90 Hz** | 250 Hz: missed |
+| Stingray 7" | 108 Hz | **88 Hz** | 250 Hz: missed |
+| Swift 7" | 108 Hz | **87 Hz** | 250 Hz: missed |
+
+On the two five-inches that lies inside the band estimated for a hover (152 to 225 Hz). On the three seven-inches it lies just below the band the props are expected to turn in (110 to 190 Hz). And the root of this model is rigid, so the real figures are likely to be lower still, as they were on the Armor Line.
+
+Nobody has fixed this yet. Each frame's `check` prints it as `OPEN`, apart from the checks that pass, and fails if the arm gets any worse. Do not order Shell Line carbon for a build you count on before you have read that section of the frame's README. A fix means a thicker or shorter arm, or a root that holds it better, and with that a new skin.
 
 ## Beam model, then finite elements
 
@@ -89,15 +107,18 @@ From each frame's `exports/analysis/analysis.json`:
 
 | Frame | Arm thickness | Free length | Arm mass | Vertical load | Side load | Stiffness vert. / side | First frequency |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Stinger 5" | 5 mm | 55.9 mm | 14.6 g | 597 N | 1514 N | 119 / 580 N/mm | 251 Hz |
+| Stinger 5" | 5 mm | 45.1 mm | 16.0 g | 916 N | 2489 N | 247 / 1420 N/mm | 357 Hz |
+| Hornet 5" | 5 mm | 45.1 mm | 16.6 g | 936 N | 2431 N | 243 / 1374 N/mm | 349 Hz |
 | Dart 5" | 6 mm | 49.1 mm | 17.6 g | 1056 N | 2806 N | 305 / 1182 N/mm | 396 Hz |
 | Tigerbee 5" | 6 mm | 45.1 mm | 18.9 g | 1195 N | 3130 N | 412 / 1711 N/mm | 457 Hz |
 | Tiger Beetle V2 6" HD | 6 mm | 58.1 mm | 23.7 g | 1091 N | 3409 N | 232 / 1252 N/mm | 317 Hz |
 | Raptor 7" | 8 mm | 72.5 mm | 36.5 g | 1552 N | 3859 N | 292 / 1021 N/mm | 310 Hz |
-| Orb 7" | 8 mm | 72.4 mm | 37.4 g | 1612 N | 4050 N | 286 / 982 N/mm | 307 Hz |
+| Orb 7" | 8 mm | 68.4 mm | 37.4 g | 1686 N | 4108 N | 333 / 1120 N/mm | 331 Hz |
 | Tigerbee 7" LR | 8 mm | 65.9 mm | 37.3 g | 1676 N | 4035 N | 368 / 1216 N/mm | 365 Hz |
 
 ![Dart's arm under side load at the allowable: both edges evenly loaded](../../frames/dart/exports/analysis/stress_side.png)
+
+Stinger's arm was redrawn after Dart's results: its outer bolt moved from 30 to 40 mm along the arm, and it went from 597 to 916 N up and from 251 to 357 Hz.
 
 The FEA found something the beam model missed on Dart: under a side hit the weak spot was not the root but the 9 mm neck before the motor (0.25 MPa per newton against 0.19 at the root by the beam estimate). The neck went to 10.5 mm, and the most loaded zone moved into the middle of the free length, which is what the picture above shows: material working along its whole length.
 
@@ -118,7 +139,7 @@ Raptor's first arm was "like Dart, only longer": 6 mm, 24 to 14 mm. FEA gave its
 The chosen arm weighs the same in its free length as the first try, takes the same side load, 60 % more vertical load, and is 2.5 times stiffer; FEA puts its first frequency at **310 Hz, about 18,600 rpm**. The price is a thicker sheet and 4 g per arm (36.5 against 32.4 g), since the root and the motor pad got thicker too. Orb reused the same section, and Tigerbee LR went the same way.
 
 > [!IMPORTANT]
-> **The Armor Line has not had this treatment yet.** Its beam-model first frequencies are 137 to 206 Hz (table above), at or below the 238 Hz beam-model figure of the Raptor arm that was rejected, and no FEA has been run on them. The model is the bare carbon arm: the printed fairing and motor pod are not in it. Until an FEA or a bench test says otherwise, plan on filter tuning, and expect the stiffest frames (Badger, Vulcan, Griffin) to behave best.
+> **These frequencies are of one arm with its root clamped rigidly.** The Armor Line's 3D study shows how much a bolted root can take away, there more than a third. The engine's sandwich reaches further along its arms and is not the same joint, so the loss need not be the same, but nobody has computed it. Tap-test the first arm in the finished frame, and set the RPM filter up before anything else.
 
 ## Printed arms: Swan's truss
 
@@ -133,11 +154,13 @@ PA-CF is about 14 times softer than carbon (E = 4.2 GPa, strength 60 MPa along t
 | solid, narrowed to Swan's mass | 6.2 g | 95 N/mm | 146 N/mm | 275 N | 396 N | 264 Hz |
 | **fully stressed truss (Swan)** | **6.2 g** | **65 N/mm** | **384 N/mm** | **220 N** | **767 N** | **219 Hz** |
 
+A landing leg and its clamp add 4.0 g under each motor, which takes Swan's first mode from 219 to 208 Hz.
+
 At equal mass the solid arm is stronger vertically (+45 % stiffness, +25 % load); the truss gives 2.6 times the side stiffness and 1.9 times the side load. Swan picks the truss because hits on gate posts and branches come from the side. The README calls this a compromise, and it is. Note the trap row: thin 2.4 mm chords everywhere (Swan's own first version) were no better than a solid arm.
 
 ## Printed arms: Coral's T-beam
 
-Coral takes Swan's lesson to 5": a printed arm must be tall, not wide. Its arm is a T-beam: a flange at the top (in the flat face the motors and battery sit on), a vertical web with droplet-shaped windows, and an arched bead of a chord along the bottom, ending in a shin and foot splayed 10 degrees outward. From `exports/analysis/studies.txt` (keel wall to motor pad, E = 4.2 GPa, 60 MPa, a 40 g tip mass):
+Coral takes Swan's lesson to 5": a printed arm must be tall, not wide. Its arm is a T-beam: a flange at the top (in the flat face the motors and battery sit on), a vertical web with droplet-shaped windows, and an arched bead of a chord along the bottom, ending in a shin with a replaceable foot, splayed 10 degrees outward. From `exports/analysis/studies.txt` (keel wall to motor pad, E = 4.2 GPa, 60 MPa, a 40 g tip mass):
 
 | Arm | Mass | k up | k side | F up | F side | First frequency |
 |---|---:|---:|---:|---:|---:|---:|
@@ -149,7 +172,7 @@ Coral takes Swan's lesson to 5": a printed arm must be tall, not wide. Its arm i
 
 Against the 5 mm plank, the T-beam is lighter, 16 times stiffer upward and 2.5 times stronger upward. It pays sideways (601 against 1141 N): the opposite trade to Swan's, whose truss favours side hits.
 
-A printed part has a second weakness, its layers. Coral prints upside down on its flat top, so every horizontal plane is a layer bond (assumed 25 MPa across the layers and 18 MPa in layer shear). The same study finds the web's layer shear reaching 18 MPa at 545 N on the motor, and the weakest point it finds is not the arm at all but the **foot, pushed sideways: 97 N** (fore and aft, 130 N).
+A printed part has a second weakness, its layers. Coral prints upside down on its flat top, so every horizontal plane is a layer bond (assumed 25 MPa across the layers and 18 MPa in layer shear). The same study finds the web's layer shear reaching 18 MPa at 545 N on the motor, and the weakest point is meant to be the **replaceable foot: its neck breaks at 71 N sideways**, 50 N at 45 degrees. The shin behind it holds 154 N across its layers. Landing straight up on one foot, the neck breaks at 213 N, before the arm reaches its 60 MPa at 288 N. A broken foot is a small print; a broken arm would be the whole frame.
 
 ## Long arms: Longbow's box beam
 
@@ -174,6 +197,6 @@ Against a solid 8 mm arm: 31 % lighter, 3.2 times stiffer, 1.8 times the frequen
 > - **Cut the arms along the fibres.** 600 MPa is a conservative allowable for woven 0/90 carbon along a fibre direction. An arm cut at 45 degrees to the weave is several times weaker than any number on this page. Tell your CNC shop.
 > - **Relative numbers are reliable; absolute numbers are not.** A real plate can be anywhere from 450 to 850 MPa depending on fibre, resin and layup (Dart README). Nothing here has been broken on a bench.
 > - **Statics, not crashes.** A crash is an energy event with dynamics, delamination and fatigue that none of these models include. The engine's beam model reports energy to the allowable precisely because energy is what a crash spends.
-> - **One arm, rigidly clamped.** Plates, bolted joints and braces are not in the model; braces make the real side numbers conservative, and a softer real clamp makes real frequencies a little lower.
+> - **One arm, rigidly clamped,** everywhere but on the Armor Line. Plates, bolted joints and braces are not in the model; braces make the real side numbers conservative, and a softer real clamp makes real frequencies lower. On the Armor Line, where a 3D study put a number on it, that was no small correction.
 
 Next: [Checks and analysis](checks-and-analysis.md) covers every other check a frame has to pass.

@@ -96,6 +96,31 @@ class Lines(unittest.TestCase):
         self.assertEqual(f.frame_checks, (34, 34))
         self.assertTrue(f.is_verified)
 
+    def test_small_printed_parts_count(self):
+        text = "39/39 frame checks, 5/5 small printed parts (7/7 each), no clashes"
+        self.assertEqual(readme_data.Frame("x", {"verified": {"checks": text, "tests": 1}}).printed_parts, (5, 5))
+
+    def test_one_count_for_everything(self):
+        def frame(checks):
+            return readme_data.Frame(
+                "x", {"specs": {"Printed shell": "10 designs, 2 spares"}, "verified": {"checks": checks, "tests": 1}}
+            )
+
+        f = frame("144/144 checks: carbon skeleton, arms")
+        self.assertEqual(f.frame_checks, (144, 144))
+        self.assertEqual(f.printed_parts, (10, 10))
+        self.assertTrue(f.is_verified)
+        self.assertIsNone(frame("143/144 checks: carbon skeleton, arms").printed_parts)
+        f = frame("44/44 frame checks, 17/17 joint checks, 3/3 skin checks")
+        self.assertEqual((f.frame_checks, f.skin_checks), ((44, 44), (3, 3)))
+        self.assertIsNone(frame("17/17 joint checks").frame_checks)
+
+    def test_every_frame_is_counted(self):
+        for f in self.frames:
+            if f.verified.get("checks"):
+                self.assertIsNotNone(f.frame_checks, f"{f.slug}: {f.verified['checks']}")
+                self.assertIsNotNone(f.printed_parts, f"{f.slug}: {f.verified['checks']}")
+
     def test_readme_prose_counts_match_the_frames(self):
         text = (readme_data.ROOT / "README.md").read_text(encoding="utf-8")
         n, lines = len(self.frames), len(readme_data.by_line(self.frames))

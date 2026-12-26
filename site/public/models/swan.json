@@ -8,29 +8,29 @@
  "bbox": {
   "min": [
    -106.4,
-   -40.47,
+   -42.97,
    -96.45
   ],
   "max": [
    106.4,
-   40.47,
+   42.97,
    96.45
   ]
  },
  "bbox_exploded": {
   "min": [
    -124.99,
-   -80.94,
+   -76.84,
    -112.04
   ],
   "max": [
    124.95,
-   100.3,
+   97.44,
    112.04
   ]
  },
- "triangles": 35744,
- "bytes": 210680,
+ "triangles": 47048,
+ "bytes": 265752,
  "compression": "meshopt",
  "parts": [
   {
@@ -49,7 +49,7 @@
    "material": "canopy",
    "explode": [
     0,
-    62.73,
+    58.74,
     0
    ],
    "role": "core",
@@ -100,11 +100,99 @@
    "group": "accessory"
   },
   {
+   "name": "landing_leg_1",
+   "material": "tpu",
+   "explode": [
+    -19.27,
+    -13.91,
+    14.74
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "landing_leg_2",
+   "material": "tpu",
+   "explode": [
+    19.27,
+    -13.91,
+    14.74
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "landing_leg_3",
+   "material": "tpu",
+   "explode": [
+    -19.27,
+    -13.91,
+    -14.74
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "landing_leg_4",
+   "material": "tpu",
+   "explode": [
+    19.27,
+    -13.91,
+    -14.74
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_clamp_1",
+   "material": "pacf",
+   "explode": [
+    -19.06,
+    -23.18,
+    15.02
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_clamp_2",
+   "material": "pacf",
+   "explode": [
+    19.06,
+    -23.18,
+    15.02
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_clamp_3",
+   "material": "pacf",
+   "explode": [
+    -19.06,
+    -23.18,
+    -15.02
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "leg_clamp_4",
+   "material": "pacf",
+   "explode": [
+    19.06,
+    -23.18,
+    -15.02
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
    "name": "battery_pad",
    "material": "tpu",
    "explode": [
     0,
-    -17.82,
+    -16.22,
     0
    ],
    "role": "core",
@@ -115,7 +203,7 @@
    "material": "tpu",
    "explode": [
     0,
-    59.83,
+    54.47,
     0
    ],
    "role": "core",
@@ -126,7 +214,7 @@
    "material": "pcb",
    "explode": [
     0,
-    -3.46,
+    -3.15,
     0
    ],
    "role": "core",
@@ -137,7 +225,7 @@
    "material": "pcb",
    "explode": [
     0,
-    18.54,
+    16.88,
     0
    ],
    "role": "core",
@@ -148,7 +236,7 @@
    "material": "pcb",
    "explode": [
     0,
-    44.49,
+    40.51,
     0
    ],
    "role": "core",
@@ -159,7 +247,7 @@
    "material": "pcb",
    "explode": [
     0,
-    -9.52,
+    -8.66,
     0
    ],
    "role": "core",
@@ -170,7 +258,7 @@
    "material": "camera",
    "explode": [
     0,
-    26.57,
+    24.19,
     0
    ],
    "role": "core",
@@ -181,7 +269,7 @@
    "material": "battery",
    "explode": [
     0,
-    -40.47,
+    -38.87,
     0
    ],
    "role": "battery",
@@ -336,9 +424,9 @@
  },
  "camera": {
   "position": [
-   -277.2,
-   207.9,
-   346.5
+   -278.5,
+   208.9,
+   348.1
   ],
   "target": [
    0,
@@ -346,15 +434,15 @@
    0
   ],
   "fov": 30,
-  "near": 9.8,
-  "far": 3920
+  "near": 9.85,
+  "far": 3938.4
  },
  "explode": {
   "units": "mm",
   "axes": "glTF (Y up, front +Z)",
   "how": "node.position += explode * t, t from 0 (assembled) to 1 (exploded)",
   "wheelbase_est_mm": 161.8,
-  "lift_scale": 1.273,
+  "lift_scale": 1.159,
   "datum_z": 12.41
  },
  "quantization": {

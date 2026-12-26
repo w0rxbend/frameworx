@@ -93,7 +93,7 @@ There is no list of frames to edit. `tools/ci/matrix.py` discovers every `frames
 - every frame that builds on a changed frame, transitively (so a change to `frames/stinger` rebuilds all eight engine designs);
 - everything, if the CI itself changed.
 
-Each frame job does `uv sync --frozen`, `ruff check`, `<cli> check`, then `pytest` under `xvfb-run`. Frames in the `shell` collection are treated as **heavy**: they start first and get a 180 minute timeout, against 45 for the rest. The Armor Line wears printed shells too, but much simpler ones, and runs with the light frames. Details in [CI/CD](../project/ci-cd.md).
+Each frame job does `uv sync --frozen`, `ruff check`, `<cli> check`, then `pytest` under `xvfb-run`. Frames in the `shell` collection are treated as **heavy**: they start first and get a 180 minute timeout, against 90 for the rest. The Armor Line runs with the rest: a hosted runner needed 9 to 16 minutes for a whole Armor job. Details in [CI/CD](../project/ci-cd.md).
 
 ## The README
 

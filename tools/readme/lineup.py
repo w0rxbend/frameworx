@@ -312,7 +312,7 @@ def wrap(s: str, font, max_width: float) -> list[str]:
 # ------------------------------------------------------------------------------------------------ armor
 
 ARMOR_W, ARMOR_H = 2400, 1060
-ARMOR_STORY = "griffin"  # the captions below are true of it: a sandwich frame with arms that unbolt
+ARMOR_STORY = "griffin"  # the captions below are true of it, and of every other Armor frame
 
 
 def layer(frame: Frame, name: str) -> Image.Image | None:
@@ -341,17 +341,17 @@ def armor_story(frames: list[Frame], fonts: Fonts) -> Image.Image | None:
     d = ImageDraw.Draw(im)
 
     text(d, (MARGIN, 118), "THE ARMOR LINE", fonts.get("mono", 26, 500), AMBER, tracking=0.14)
-    text(d, (MARGIN, 196), "Thick carbon underneath. Printed armor on top.", fonts.get("sans", 64, 750), SNOW, -0.025)
+    text(d, (MARGIN, 196), "One body. Four identical arms.", fonts.get("sans", 64, 750), SNOW, -0.025)
     n = sum(1 for f in frames if f.meta.get("collection") == "armor")
-    count = f"{number_word(n).capitalize()} frames, one template, {number_word(n)} personalities"
+    count = f"{number_word(n).capitalize()} frames, one skeleton, {number_word(n)} personalities"
     text(d, (MARGIN, 254), count, fonts.get("sans", 38, 500), MUTE, tracking=-0.01)
     name = f"{frame.meta.get('name', frame.slug)} {frame.meta.get('size_label', '')}".strip()
     text(d, (ARMOR_W - MARGIN, 118), f"{name}, same camera, same crop", fonts.get("mono", 26, 400), MUTE, 0.04, "rs")
 
     box = (half - MARGIN - 48, ARMOR_H - 300 - 160)
     sides = (
-        (skeleton, "THE SKELETON", "Carbon, cut flat. Arms you can unbolt.", MUTE),
-        (armored, "THE ARMOR", "Printed over it. Crack it, reprint it.", accent),
+        (skeleton, "THE SKELETON", "8 mm arms, two bolts each. One spare fits all.", MUTE),
+        (armored, "THE ARMOR", "One canopy, one tail pod, clip-on shrouds.", accent),
     )
     for i, (pic, label, caption, colour) in enumerate(sides):
         x0 = MARGIN + i * (half - MARGIN + 48)

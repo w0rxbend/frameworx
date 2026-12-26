@@ -11,7 +11,7 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 | Page | What you get |
 |---|---|
 | [Introduction](introduction.md) | What frameworx is, the five lines, the family tree, and what it is not |
-| [Getting started](getting-started.md) | Install, clone smart (the exports weigh about 1.3 GB), and run your first check, test, export and render |
+| [Getting started](getting-started.md) | Install, clone smart (the exports weigh about 1.7 GB), and run your first check, test, export and render |
 | [Choosing a frame](choosing-a-frame.md) | Quick picks, all twenty-eight side by side, how sure each one is, and a decision tree |
 
 ## Concepts
@@ -20,11 +20,11 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 |---|---|
 | [Anatomy](concepts/anatomy.md) | Plates, arms, sandwiches, standoffs, bays, shells, parting lines, and how each frame stacks up |
 | [The Shell Line](concepts/the-shell-line.md) | Pebble to Pearl to Droplet to Stingray and Swift: one idea refined, with every fix and why |
-| [The Armor Line](concepts/the-armor-line.md) | Ten durable 7" frames on one template: the modules, the clamped arms, ten shells compared, and how to make an eleventh |
+| [The Armor Line](concepts/the-armor-line.md) | Ten durable 7" frames on one body: four identical arms, two screws each, ten shapes compared, what it costs, and how to make an eleventh |
 | [The Stinger engine](concepts/the-stinger-engine.md) | The shared frame builder: modules, how a design configures it, who runs on it |
 | [The Tiger Line](concepts/the-tiger-line.md) | A frame rebuilt from two pen tracings, then three new frames in its style |
 | [Parametric design](concepts/parametric-design.md) | Inputs, derived values, geometry, checks, exports; units, datum, names, the manifest |
-| [Arm engineering](concepts/arm-engineering.md) | Tapers, trusses and box beams; beam model and FEA results for every frame |
+| [Arm engineering](concepts/arm-engineering.md) | Tapers, trusses and box beams; what the beam models, the root springs and the finite elements say, and what they do not |
 | [Checks and analysis](concepts/checks-and-analysis.md) | What every check measures, how to read a report, and what a green run does not prove |
 
 ## Build guides
@@ -41,7 +41,7 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 | Page | What you get |
 |---|---|
 | [CLI reference](hacking/cli-reference.md) | Every command, flag, environment variable and `just` recipe |
-| [Make your own variant](hacking/make-your-own-variant.md) | Change a number, design on the engine, reskin a Shell Line frame, or armor a new one |
+| [Make your own variant](hacking/make-your-own-variant.md) | Change a number, design on the engine, reskin a Shell Line frame, or draw a new Armor frame |
 | [Adding a frame](hacking/adding-a-frame.md) | The folder, `frame.json`, tests, CI, the README, the release |
 | [Rendering and exports](hacking/rendering-and-exports.md) | Every file `export` and `render` write, the FreeCAD document, headless setup |
 
@@ -55,6 +55,7 @@ New here? Read the [Introduction](introduction.md), then [Getting started](getti
 | [Safety](project/safety.md) | Props, batteries, the workshop, the law, and the limits of the checks |
 | [Licensing and credits](project/licensing-and-credits.md) | GPL for code, CERN-OHL-S for hardware, and the projects frameworx stands on |
 | [Roadmap](project/roadmap.md) | The honest to-do list, straight from the READMEs |
+| [Armor v2.0 design record](project/armor-v2-design-record.md) | The specification the redesign was built from, and where the build departed from it |
 
 Contributing? Start with [CONTRIBUTING.md](../CONTRIBUTING.md).
 

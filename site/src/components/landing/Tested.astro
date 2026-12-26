@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // (f) Tested like it matters: every frame's tests and checks, plus the real test names scrolling by.
 import { fmt, frames, stats } from '../../lib/data';
-import { frameUrl } from '../../lib/url';
+import { frameUrl, url } from '../../lib/url';
 
 const max = Math.max(1, ...frames.map((f) => f.counts.tests));
 // a pytest-style log of real test names, interleaved across frames so every frame shows up
@@ -29,6 +29,18 @@ const allVerified = frames.length > 0 && frames.every((f) => f.verified);
         the body, bolts through every layer, every printed part flat on the bed with no supports.
         {stats.checks > 0 && <strong> {fmt(stats.checks)} recorded check passes</strong>}
         {stats.checks > 0 && ' back that up, frame by frame.'}
+        {
+          stats.openDefectFrames > 0 && (
+            <>
+              {' '}
+              What fails is written down too:{' '}
+              <a href={url('docs/concepts/arm-engineering/#the-shell-lines-open-defect')}>
+                {stats.openDefectFrames} frames carry a known, open defect
+              </a>
+              .
+            </>
+          )
+        }
       </p>
     </header>
 

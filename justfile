@@ -64,6 +64,10 @@ render slug:
 analyse slug:
     cd frames/{{ slug }} && {{ xvfb }} uv run --frozen "$({{ catalog_py }} get {{ slug }} cli)" analyse
 
+# What every repair costs on an Armor Line frame, and what stands in its camera's view
+service slug:
+    cd frames/{{ slug }} && uv run --frozen "$({{ catalog_py }} get {{ slug }} cli)" service
+
 # The full loop for one frame: check -> test -> export -> render
 frame slug: (check slug) (test slug) (export slug) (render slug)
 

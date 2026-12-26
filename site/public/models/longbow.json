@@ -29,8 +29,8 @@
    242.61
   ]
  },
- "triangles": 59510,
- "bytes": 369320,
+ "triangles": 72278,
+ "bytes": 449556,
  "compression": "meshopt",
  "parts": [
   {
@@ -507,11 +507,55 @@
    "group": "accessory"
   },
   {
+   "name": "wire_grommet_5",
+   "material": "accent",
+   "explode": [
+    0,
+    0.28,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "wire_grommet_6",
+   "material": "accent",
+   "explode": [
+    0,
+    0.28,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "wire_grommet_7",
+   "material": "accent",
+   "explode": [
+    0,
+    0.28,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
+   "name": "wire_grommet_8",
+   "material": "accent",
+   "explode": [
+    0,
+    0.28,
+    0
+   ],
+   "role": "core",
+   "group": "accessory"
+  },
+  {
    "name": "esc",
    "material": "pcb",
    "explode": [
     0,
-    -43.57,
+    23.51,
     0
    ],
    "role": "core",
@@ -522,7 +566,7 @@
    "material": "pcb",
    "explode": [
     0,
-    30.43,
+    52.56,
     0
    ],
    "role": "core",
@@ -546,6 +590,17 @@
     0,
     17.98,
     -27.84
+   ],
+   "role": "core",
+   "group": "gear"
+  },
+  {
+   "name": "stack_bolts",
+   "material": "aluminium",
+   "explode": [
+    0,
+    27.66,
+    0
    ],
    "role": "core",
    "group": "gear"
@@ -754,7 +809,7 @@
   "how": "node.position += explode * t, t from 0 (assembled) to 1 (exploded)",
   "wheelbase_est_mm": 322.7,
   "lift_scale": 2.766,
-  "datum_z": 14.31
+  "datum_z": 14.33
  },
  "quantization": {
   "position_bits": 14,

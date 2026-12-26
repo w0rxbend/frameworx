@@ -7,7 +7,7 @@ Four ways to make a frame yours, from a one-line edit to a new design on the eng
 | A thicker plate, taller standoffs, a different battery, a bigger camera | [A. Change numbers](#a-change-numbers-on-an-existing-frame) | minutes |
 | New outlines, a new kit, a new size, on proven bones | [B. A new design on the Stinger engine](#b-a-new-design-on-the-stinger-engine) | an afternoon to a weekend |
 | A new body on a Shell Line skeleton | [C. A new skin on the Shell Line](#c-a-new-skin-on-the-shell-line) | a weekend, plus long check runs |
-| A thick-armed 7" with a personality of its own | [D. An eleventh Armor Line frame](#d-an-eleventh-armor-line-frame) | a weekend; the checks take seconds to minutes |
+| A thick-armed 7" with a personality of its own | [D. An eleventh Armor Line frame](#d-an-eleventh-armor-line-frame) | a weekend or two; a check takes 5 to 10 minutes, the carbon alone seconds |
 
 All four end the same way: **every check passes, the tests pass, the exports and renders are regenerated, and the README says what changed and why.**
 
@@ -159,20 +159,24 @@ This is how Stingray and Swift were made from Droplet: copy the whole frame, kee
 2. Keep `geometry.py` and the carbon in `params.py` unless you have a reason; that keeps the carbon checks and the cut files you already trust.
 3. Redraw the section in `shell.py`. Respect the two rules every Shell Line shell obeys: it **stands on the parting line**, and its inside **never leans in faster than 45 degrees** going up (there is a test for that: `test_shell_inner_profile_never_leans_in_faster_than_45_deg`).
 4. If the body got wider, re-run `analyse`: the smallest safe wheelbase may have moved.
-5. Run `check`. Expect it to take a while (Stingray about 13 minutes, Swift about 40). Use two terminals for `check` and `pytest`.
-6. Read the skin checks first: edge cover, wall thickness, how it stands. Those are the ones a new skin usually breaks.
+5. Run `check`. Expect it to take a while (about 15 minutes, Swift about 25, on a shared four-core machine). Use two terminals for `check` and `pytest`.
+6. Read the skin checks first: edge cover, wall thickness, how it stands. Those are the ones a new skin usually breaks. Then the joint checks: something must hold every print to the carbon.
+
+> [!WARNING]
+> **Do not copy the Shell Line's arms without thinking.** Their first mode misses its target on all five frames ([the open defect](../concepts/arm-engineering.md#the-shell-lines-open-defect)). If you redraw a skin anyway, this is the moment for a thicker or shorter arm.
 
 > [!NOTE]
 > Swift's README is the best worked example of this path: it lists every failure of its first full check (thin leg walls, a 0.1 mm step that counted as a bridge and broke the 3MF export, a receiver-tube collar cutting a facet) and the exact fix for each. Read it before you start.
 
 ## D. An eleventh Armor Line frame
 
-The Armor Line's template is built for this: one switch for the construction (`ARCH`), one for the layout (`LAYOUT`), two for the GPS and action camera, and a shell whose face is mostly one function. The full recipe, with the checks that usually fail first, is on [The Armor Line](../concepts/the-armor-line.md#how-to-make-an-eleventh). In short:
+The Armor Line is built for this: eighteen modules are the same file on all ten frames, and only four belong to one frame: `params.py`, `layout.py`, `body.py` (the canopy) and `tail.py` (the tail pod). The full recipe, with the checks that usually fail first, is on [The Armor Line](../concepts/the-armor-line.md#how-to-make-an-eleventh). In short:
 
-1. Copy the closest sibling (Griffin for a sandwich true X with GPS, Hawk for a deadcat with an action camera, Comet for a one-piece plate) and rename it as in B.1.
-2. Set the bones in `params.py`: layout, wheelbase, sheet thicknesses, arm taper, ground height, mass limit.
-3. Redraw `_section_half`, the stations, the tail and the legs in `shell.py`; register any new parts in `accessories/__init__.py` with honest print budgets.
-4. Run the loop. Check the arm's first frequency in `analyse` before anything else if you changed the arm.
+1. Copy the closest sibling (Griffin for an X with a GPS, Eagle for a deadcat or a frame without a GPS) and rename it as in B.1. Leave the shared modules alone: `tests/test_shared.py` compares them with Griffin's byte for byte.
+2. Carbon first: where the arms point in `params.py`, the plan, floor and deck in `layout.py`. `carbon.checks()` takes seconds.
+3. Draw the canopy and the tail pod. The camera's picture and the 45 degree rule decide most of their shape.
+4. When the plates are frozen, run the frame's 3D arm study and copy its three lines into `layout.py`.
+5. Run the loop. The skeleton may weigh 270 g with its posts, the whole frame 460 g. Fix the design, not the limit.
 
 ## Sharing it
 

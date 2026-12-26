@@ -122,6 +122,8 @@ The print rules on the engine (`accessories/kit.py`), tuned for TPU 95A on a 0.4
 | `CLIP_MOUTH` | 3.9 mm | the standoff pushes 1.1 mm of TPU aside to get in |
 | `BED` | 180 mm | the smallest bed every part is checked against |
 
+A printed part on the engine also lists the `joints` it adds or takes over (`joints.py`). Nobody types a screw length there: it is worked out from the grip and the thread, and the bill of materials, the notes and the check read the same number.
+
 Shell frames use `FIT = 0.2`, `WALL = 1.6`, `BED = 180.0` and `THIN = 0.9` in their own `accessories/base.py`, with PETG as the default material.
 
 ## Gear as geometry
@@ -162,13 +164,14 @@ uv run --frozen stinger render       # new pictures
 |---|---|---|
 | `name`, `units`, `datum` | yes | yes |
 | `wheelbase`, `motors`, `prop` | yes | yes (Swan, Coral: `layout` and `diagonal`) |
-| `style`, `layout`, `arm` | no | Armor Line: the look in words, the layout (`true_x`, `wide_x`, `stretched_x`, `deadcat`) and the chosen arm's beam numbers; Coral: `layout` and `arm` |
+| `style`, `layout`, `arm` | no | Armor Line: the look in words, the layout (`true_x`, `wide_x`, `stretched_x`, `deadcat`), and the arm's modes and joint loads as `modes_hz`, `hover_hz`, `f_side_joint`, `f_up_joint`; Coral: `layout` and `arm` |
 | Heights | `stack_up_z` | `heights_z` (Shell Line, Armor Line, Coral), `stack_up_z` (Apex, Longbow) |
 | Carbon | `carbon`: part, qty, thickness, size, mass each, files | `carbon`: part, file, thickness, qty, area, mass |
 | Printed parts | `accessories`: with print size, triangle count, hardware, notes, files, and every check row | `printed`: with material, volume, solid mass, size, hardware, notes |
-| Bill of materials | `bom`: carbon, standoffs, screws, each with where it goes | in the README |
-| Masses | `mass_g`: carbon, standoffs | `carbon_mass_g`, `skin_mass_g` (Shell Line, Armor Line), `frame_mass_g` (Swan, Coral) |
-| Check results | `frame_checks`, `accessory_clashes`, `all_checks_passed` | `printed_clashes` / `accessory_clashes`; frame checks on the console |
+| Bill of materials | `bom`: carbon, standoffs, screws, each with where it goes | `hardware`: every screw, nut and insert (Shell Line, Armor Line); in the README (Specials) |
+| Masses | `mass_g`: carbon, standoffs | `carbon_mass_g`, `skin_mass_g`, `hardware_mass_g` (Shell Line, Armor Line), `frame_mass_g` (Armor Line, Swan, Coral) |
+| Check results | `frame_checks`, `dressed_checks`, `accessory_clashes`, `all_checks_passed` | `printed_clashes` / `accessory_clashes`; frame checks on the console |
+| What a repair costs | no | `service`: every job with its screws, nuts, plugs and tools (Armor Line) |
 | FreeCAD | `freecad`: file, features, invalid | `freecad`: objects, or a `skipped` reason |
 
 Next: what all those checks actually measure, in [Checks and analysis](checks-and-analysis.md).

@@ -51,7 +51,7 @@ const COLLECTIONS = [
   {
     id: 'shell',
     name: 'Shell Line',
-    kicker: 'Carbon inside. Not a screw in sight.',
+    kicker: 'Carbon inside. Hardly a screw in sight.',
     blurb:
       'Carbon skeletons dressed head to toe in printed shells: one parting line, a flush deck, and parts that print without supports.',
     order: ['pebble', 'pearl', 'droplet', 'stingray', 'swift'],
@@ -60,9 +60,9 @@ const COLLECTIONS = [
   {
     id: 'armor',
     name: 'Armor Line',
-    kicker: (line) => `${NumberWord(line.length)} personalities. One tough skeleton under each.`,
+    kicker: (line) => `${NumberWord(line.length)} personalities. One spare arm for all of them.`,
     blurb:
-      'Durable 7-inch frames on one engine template: thick carbon (6 to 8 mm, mostly replaceable arms clamped between sandwich floors) under bold printed armor, each with a very different personality.',
+      'Durable 7-inch frames on one skeleton: four identical 8 mm carbon arms, each off with its motor after two screws, under a printed canopy, tail pod and clip-on shrouds. Same bones, ten very different faces.',
     order: ['griffin', 'badger', 'mirage', 'vulcan', 'blizzard', 'hawk', 'fastback', 'comet', 'eagle', 'valkyrie'],
     accent: '#f59e0b',
   },
@@ -108,6 +108,10 @@ const RENDER_CAPTIONS = {
   complete_side: 'Assembled, from the side',
   complete_top: 'Assembled, from above',
   complete_rear: 'Assembled, from behind',
+  complete_back: 'Assembled, straight from behind',
+  complete_front: 'Assembled, straight from the front',
+  fastening: 'Every screw, through the ghosted skin',
+  fastening_under: 'Every screw, from below',
   frame: 'The bare frame',
   frame_exploded: 'The frame, exploded',
   frame_top: 'The bare frame, from above',
@@ -647,10 +651,11 @@ async function rewriteTarget(target, { repoFile, outFile, image, html, images, c
 
 // ------------------------------------------------------------------------------------------ frames
 
+/** "44/44 frame checks, 14/14 printed parts (7/7 each)" -> its counts; what stands in brackets counts nothing twice. */
 function parseChecks(s) {
   if (!isStr(s)) return [];
   const out = [];
-  for (const m of s.matchAll(/(\d+)\s*\/\s*(\d+)\s*([^,;.]*)/g)) {
+  for (const m of s.replace(/\([^()]*\)/g, '').matchAll(/(\d+)\s*\/\s*(\d+)\s*([^,;:.]*)/g)) {
     out.push({ pass: Number(m[1]), total: Number(m[2]), label: m[3].trim() || 'checks' });
   }
   return out;
@@ -879,6 +884,7 @@ async function loadFrame(dir, ctx) {
       ? {
           checks: isStr(verified.checks) ? verified.checks.trim() : '',
           checkItems: parseChecks(verified.checks),
+          openDefects: Number(/(\d+) open defects?\b/.exec(String(verified.checks ?? ''))?.[1] ?? 0),
           tests: isNum(verified.tests) ? verified.tests : null,
           date: isStr(verified.date) ? verified.date : '',
         }
@@ -1135,6 +1141,7 @@ async function main() {
     renders: frames.reduce((s, f) => s + f.counts.renders, 0),
     exportFiles: frames.reduce((s, f) => s + f.counts.exportFiles, 0),
     checks: frames.reduce((s, f) => s + (f.verified?.checkItems ?? []).reduce((a, c) => a + c.pass, 0), 0),
+    openDefectFrames: frames.filter((f) => f.verified?.openDefects).length,
     sizeMin: sizes.length ? Math.min(...sizes) : null,
     sizeMax: sizes.length ? Math.max(...sizes) : null,
     engineFrames: frames.filter((f) => f.engine === 'stinger' || f.engine === 'engine').length,

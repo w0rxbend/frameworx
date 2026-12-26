@@ -1,6 +1,6 @@
 # CLI reference
 
-Every command, flag, environment variable and `just` recipe, for all twenty-eight frames. The frames come in three CLI flavours (engine frames, standalone frames and the Tiger Beetle reconstruction), and this page spells out exactly how they differ.
+Every command, flag, environment variable and `just` recipe, for all twenty-eight frames. The frames come in three CLI flavours (engine frames, standalone frames, where the Armor Line has one command more, and the Tiger Beetle reconstruction), and this page spells out exactly how they differ.
 
 ## Which CLI is which
 
@@ -45,7 +45,7 @@ Every frame installs one console script, named in its `pyproject.toml` and in `f
 
 | Command | Does | Exit code |
 |---|---|---|
-| `check` | frame checks, then each printed part's checks, then a clash check of every installed part against every other; prints `ALL CHECKS PASSED` or `SOME CHECKS FAILED` | 1 if any check failed |
+| `check` | frame checks, then each printed part's checks, then a clash check of every installed part against every other, then the dressed-quad checks (joints, screws, what a crash reaches first); prints `ALL CHECKS PASSED` or `SOME CHECKS FAILED` | 1 if any check failed |
 | `export` | writes `exports/`: DXF + STEP + STL per carbon part, STL + 3MF + STEP per printed part, the frame and complete assemblies, `manifest.json` with every check result, and the `.FCStd` if FreeCAD is found. Computes the checks itself | 1 if any check failed (the files are still written, and the manifest says `all_checks_passed: false`) |
 | `render` | writes `exports/renders/*.png` and `exports/GALLERY.md`, and prints how many pictures it made | 0 |
 | `all` | `export`, then `render` | 1 if any check failed |
@@ -65,26 +65,29 @@ Behaviours worth knowing:
 ## Standalone frames
 
 ```
-<cli> [check|analyse|export|render|all]
+<cli> [check|analyse|export|render|all]              # Shell Line, Specials
+<cli> [check|service|analyse|export|render|all]      # Armor Line
 ```
 
 The command is the first argument; with none, it is `check`.
 
 | Command | Does |
 |---|---|
-| `check` | frame checks, each printed part's checks (one summary line per part, failures in full), the printed-part clash check, and (Shell Line, Armor Line) the skin checks. Exit 1 if anything failed |
-| `analyse` | prints the frame's studies (wheelbase, arm, bridges; Longbow: the box-beam study; Coral: layout, arm and layers). `export` writes the same tables to `exports/analysis/` |
-| `export` | writes `exports/` and the manifest, then the `.FCStd` if `FREECAD_APPRUN` is set; prints a one-line summary (Armor Line: `exported; carbon <g> g, skin <g> g`; Coral: `exported; printed frame <g> g; FreeCAD: ...`) |
+| `check` | frame checks, each printed part's checks (one summary line per part, failures in full), the printed-part clash check, and on the Shell Line the joint and skin checks, with the arms' first mode printed last as `OPEN`. On the Armor Line four sections, 143 or 144 rows and a total. Exit 1 if anything failed |
+| `service` | Armor Line only: what every job on the finished aircraft costs in screws, nuts, plugs and tools, against its limit, and what stands in the camera's picture |
+| `analyse` | prints the frame's studies (wheelbase, arm, bridges; Armor Line: the arm on its root spring and what breaks its joint; Longbow: the box-beam study and the balance; Coral: layout, arm and layers). `export` writes the same tables to `exports/analysis/` |
+| `export` | writes `exports/` and the manifest, then the `.FCStd` if `FREECAD_APPRUN` is set; prints a one-line summary (Armor Line: `exported; carbon <g> g, prints <g> g, hardware <g> g`; Coral: `exported; printed frame <g> g; FreeCAD: ...`) |
 | `render` | writes `exports/renders/*.png` and `exports/GALLERY.md` |
-| `all` | `check`; **if it fails, stops with exit 1**; otherwise `analyse`, `export`, `render` in one process, sharing the slow geometry |
+| `all` | `check`; **if it fails, stops with exit 1**; otherwise the rest in one process, sharing the slow geometry |
 
-The Armor Line's ten `__main__.py` files are Swift's, line for line, except that the export summary leaves out the FreeCAD status. Coral's is the same shape without a skin group (its stance rows are among its frame checks), and its check ends with `accessory clashes: none`.
+The Armor Line's ten `__main__.py` files are one text but for the frame's name, and a test keeps them so. Coral's is Swift's shape without a skin group (its stance rows are among its frame checks), and its check ends with `accessory clashes: none`.
 
 Behaviours worth knowing:
 
 - **No automatic virtual display.** Wrap `render` (and `export`, which renders nothing but builds the FreeCAD document under `xvfb-run` itself) on a headless machine: `xvfb-run -a uv run --frozen swift render`.
 - **No flags.** Output always goes to the frame's own `exports/`.
-- **An unknown command does nothing and exits 0.** `swift nonsense` is not an error. Type carefully in scripts.
+- **An unknown command does nothing and exits 0** on the Shell Line and the Specials. `swift nonsense` is not an error. Type carefully in scripts. The Armor Line prints its usage and exits 2.
+- **The Armor Line's 3D studies are not in the CLI.** They live in `frames/<slug>/studies/` and are run with extra packages: `uv run --frozen --with gmsh==5.0.0 --with scikit-fem==12.0.2 --with pypardiso==0.4.7 python studies/arm_fea.py`, about a quarter of an hour.
 
 ## The Tiger Beetle reconstruction
 
@@ -141,7 +144,9 @@ The repository root has a [`justfile`](../../justfile) that wraps all of the abo
 | `just catalog [args]` | validate every `frame.json` (`--seed` for drafts) |
 | `just lines` | every line and how many frames it has, counted from `frame.json` |
 | `just links` | offline check of every relative link in the Markdown (needs `lychee`) |
+| `just service <slug>` | Armor Line: what every repair costs, and what stands in the camera's picture |
 | `just tools-test` | the repo tooling's own unit tests |
+| `just cad-audit [slugs]` | an independent look at the exports: cut files, solids, meshes, FreeCAD documents, clashes and whether they are up to date with the code |
 | `just ci` | what CI's guard job runs, locally |
 | `just ci-matrix [base]` | which frames CI would build for your branch |
 | `just web3d [slugs]` | web models for the microsite |
@@ -162,6 +167,7 @@ The repository root has a [`justfile`](../../justfile) that wraps all of the abo
 | `python3 tools/catalog/catalog.py count` | how many frames there are |
 | `python3 tools/catalog/catalog.py collections` | every line in order, with its label and frame count |
 | `python3 tools/ci/matrix.py --all \| --only <slugs> \| --changed <base> <head>` | the CI frame matrix |
+| `python3 tools/cad_audit/audit.py [slugs]` | audits a frame's exported files against its geometry |
 | `tools/release/package.sh <slug> \| --all [-o dir]` | reproducible release zips plus `SHA256SUMS` |
 
 All of them are standard-library Python or Bash: no install needed.

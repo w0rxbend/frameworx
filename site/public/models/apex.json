@@ -8,29 +8,29 @@
  "bbox": {
   "min": [
    -140.41,
-   -36.5,
+   -38.05,
    -140.41
   ],
   "max": [
    140.41,
-   36.5,
+   38.05,
    140.41
   ]
  },
  "bbox_exploded": {
   "min": [
    -163.11,
-   -85.46,
+   -83.91,
    -163.07
   ],
   "max": [
    163.11,
-   132.8,
+   134.35,
    163.07
   ]
  },
- "triangles": 38926,
- "bytes": 259732,
+ "triangles": 46606,
+ "bytes": 312608,
  "compression": "meshopt",
  "parts": [
   {
@@ -255,7 +255,7 @@
   },
   {
    "name": "motor_skid_1",
-   "material": "accent",
+   "material": "dark",
    "explode": [
     -22.7,
     32.1,
@@ -266,7 +266,7 @@
   },
   {
    "name": "motor_skid_2",
-   "material": "accent",
+   "material": "dark",
    "explode": [
     22.7,
     32.1,
@@ -277,7 +277,7 @@
   },
   {
    "name": "motor_skid_3",
-   "material": "accent",
+   "material": "dark",
    "explode": [
     -22.7,
     32.1,
@@ -288,7 +288,7 @@
   },
   {
    "name": "motor_skid_4",
-   "material": "accent",
+   "material": "dark",
    "explode": [
     22.7,
     32.1,
@@ -298,8 +298,52 @@
    "group": "accessory"
   },
   {
+   "name": "skid_tread_1",
+   "material": "accent",
+   "explode": [
+    -22.7,
+    -38.52,
+    22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "skid_tread_2",
+   "material": "accent",
+   "explode": [
+    22.7,
+    -38.52,
+    22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "skid_tread_3",
+   "material": "accent",
+   "explode": [
+    -22.7,
+    -38.52,
+    -22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
+   "name": "skid_tread_4",
+   "material": "accent",
+   "explode": [
+    22.7,
+    -38.52,
+    -22.7
+   ],
+   "role": "tip",
+   "group": "accessory"
+  },
+  {
    "name": "battery_pad",
-   "material": "dark",
+   "material": "dark_tpu",
    "explode": [
     0,
     66.34,
@@ -310,7 +354,7 @@
   },
   {
    "name": "gopro_mount",
-   "material": "dark",
+   "material": "dark_tpu",
    "explode": [
     0,
     66.34,
@@ -511,6 +555,13 @@
    "opacity": 1
   },
   "dark": {
+   "kind": "printed",
+   "color": "#1a1a1c",
+   "metallic": 0,
+   "roughness": 0.72,
+   "opacity": 1
+  },
+  "dark_tpu": {
    "kind": "tpu",
    "color": "#1a1a1c",
    "metallic": 0,
@@ -555,9 +606,9 @@
  },
  "camera": {
   "position": [
-   -375.1,
-   281.3,
-   468.9
+   -375.6,
+   281.7,
+   469.5
   ],
   "target": [
    0,
@@ -565,8 +616,8 @@
    0
   ],
   "fov": 30,
-  "near": 13.26,
-  "far": 5304.5
+  "near": 13.28,
+  "far": 5312
  },
  "explode": {
   "units": "mm",

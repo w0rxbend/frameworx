@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-labelledby="t d">
   <title id="t">Family tree of the twenty-eight frames</title>
-  <desc id="d">Five columns, in two rows. Shell Line: Pebble takes Swan's supportless shell idea, Pearl builds it round specific hardware, Droplet scales it to seven inches, and Stingray and Swift dress Droplet's carbon in new skins. Armor Line: Swift's code becomes a shared template; seven frames with sandwich-clamped, replaceable arms (Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk, Fastback) and three with a one-piece main plate (Comet, Eagle, Valkyrie) are copied from it. Stinger Line: Stinger hosts the engine; Hornet keeps its hard points with a new look; Dart parameterises the engine; Raptor scales Dart's construction to seven inches; Orb reuses Raptor's arm section. Tiger Line: the Tiger Beetle reconstruction, then three new designs in its style, Tigerbee, Tiger Beetle V2 and Tigerbee LR, built on the engine with Dart's sandwich floor. Specials: Longbow, then Apex reusing its toolkit, then the all-printed Swan, then Coral taking Swan's toolkit to five inches.</desc>
+  <desc id="d">Five columns, in two rows. Shell Line: Pebble takes Swan's supportless shell idea, Pearl builds it round specific hardware, Droplet scales it to seven inches, and Stingray and Swift dress Droplet's carbon in new skins. Armor Line: it grew out of Swift's code. All ten frames share one skeleton, one arm file and eighteen modules, with Griffin as the master copy; seven are X frames (Griffin, Badger, Vulcan, Blizzard, Comet, Mirage, Fastback) and three are deadcats (Hawk, Eagle, Valkyrie). Stinger Line: Stinger hosts the engine; Hornet keeps its hard points with a new look; Dart parameterises the engine; Raptor scales Dart's construction to seven inches; Orb reuses Raptor's arm section. Tiger Line: the Tiger Beetle reconstruction, then three new designs in its style, Tigerbee, Tiger Beetle V2 and Tigerbee LR, built on the engine with Dart's sandwich floor. Specials: Longbow, then Apex reusing its toolkit, then the all-printed Swan, then Coral taking Swan's toolkit to five inches.</desc>
   <style>
     .bg { fill: #0a0a0b; }
     .col { fill: #141416; stroke: #2c2c30; stroke-width: 1.5; }
@@ -28,7 +28,7 @@
   <rect class="bg" x="0" y="0" width="1200" height="1600" rx="28"/>
   <text class="h1" x="48" y="66">Twenty-eight frames, five bloodlines</text>
   <text class="sub" x="48" y="94">Arrows read &quot;grew out of&quot;. Dashed teal links carry an idea across lines.</text>
-  <text class="sub" x="48" y="116">Yellow outline: the frame that hosts the Stinger engine. Amber outline: the Armor template, not a frame.</text>
+  <text class="sub" x="48" y="116">Yellow outline: the frame that hosts the Stinger engine. Amber outline: the code the ten Armor frames share, not a frame.</text>
   <rect class="col" x="40" y="140" width="360" height="680" rx="20"/>
   <rect x="64" y="166" width="36" height="5" rx="2.5" fill="#ff6a13"/>
   <text class="ch" x="64" y="200">Shell Line</text>
@@ -60,48 +60,47 @@
   <text class="cm" x="64" y="704">a carbon skeleton wholly</text>
   <text class="cm" x="64" y="724">clad in printed shells,</text>
   <text class="cm" x="64" y="744">one parting line, no</text>
-  <text class="cm" x="64" y="764">supports, almost no screws</text>
+  <text class="cm" x="64" y="764">supports, hardly any screws</text>
   <text class="cm" x="64" y="784">in sight</text>
   <rect class="nodeT" x="660" y="226" width="260" height="64" rx="14"/>
-  <text class="n" x="676" y="253">Armor template</text><text class="ns" x="676" y="275">copied into every frame</text>
+  <text class="n" x="676" y="253">One skeleton, one arm</text><text class="ns" x="676" y="275">18 shared modules</text>
   <path class="x" d="M386 622 C402 622 410 610 410 590 V262 C410 246 420 240 440 240 H656"/>
-  <text class="xl" x="436" y="262">Swift's code:</text>
-  <text class="xl" x="436" y="278">modules, checks,</text>
-  <text class="xl" x="436" y="294">arm taper</text>
+  <text class="xl" x="436" y="262">grew out of</text>
+  <text class="xl" x="436" y="278">Swift's code</text>
   <rect class="grp" x="436" y="340" width="460" height="352" rx="16"/>
   <rect class="grp" x="912" y="340" width="232" height="352" rx="16"/>
-  <text class="gh" x="452" y="366">sandwich: arms you can replace</text>
-  <text class="gh" x="928" y="366">one-piece main plate</text>
+  <text class="gh" x="452" y="366">X frames: true, stretched and wide</text>
+  <text class="gh" x="928" y="366">deadcats</text>
   <path class="e" d="M740 292 L666 336"/>
   <path class="e" d="M840 292 L1028 336"/>
-  <text class="el" x="560" y="318">ARCH = sandwich</text>
-  <text class="el" x="950" y="304">ARCH = unibody</text>
+  <text class="el" x="560" y="318">motors on an X</text>
+  <text class="el" x="950" y="304">front motors wider</text>
   <rect class="node" x="452" y="384" width="208" height="60" rx="14"/>
-  <text class="n" x="468" y="408">Griffin 7&quot;</text><text class="ns" x="468" y="428">exo-armor, 7 mm arms</text>
+  <text class="n" x="468" y="408">Griffin 7&quot;</text><text class="ns" x="468" y="428">tactical, true X</text>
   <rect class="node" x="676" y="384" width="208" height="60" rx="14"/>
-  <text class="n" x="692" y="408">Badger 7&quot;</text><text class="ns" x="692" y="428">rally-raid, 8 mm arms</text>
+  <text class="n" x="692" y="408">Badger 7&quot;</text><text class="ns" x="692" y="428">rally-raid, true X</text>
   <rect class="node" x="452" y="458" width="208" height="60" rx="14"/>
-  <text class="n" x="468" y="482">Mirage 7&quot;</text><text class="ns" x="468" y="502">twin-hull cruiser</text>
+  <text class="n" x="468" y="482">Vulcan 7&quot;</text><text class="ns" x="468" y="502">flat facets, true X</text>
   <rect class="node" x="676" y="458" width="208" height="60" rx="14"/>
-  <text class="n" x="692" y="482">Vulcan 7&quot;</text><text class="ns" x="692" y="502">faceted cyber-mech</text>
+  <text class="n" x="692" y="482">Blizzard 7&quot;</text><text class="ns" x="692" y="502">orbiter, true X</text>
   <rect class="node" x="452" y="532" width="208" height="60" rx="14"/>
-  <text class="n" x="468" y="556">Blizzard 7&quot;</text><text class="ns" x="468" y="576">aerospace orbiter</text>
+  <text class="n" x="468" y="556">Comet 7&quot;</text><text class="ns" x="468" y="576">teardrop, stretched X</text>
   <rect class="node" x="676" y="532" width="208" height="60" rx="14"/>
-  <text class="n" x="692" y="556">Hawk 7&quot;</text><text class="ns" x="692" y="576">cinema deadcat</text>
+  <text class="n" x="692" y="556">Mirage 7&quot;</text><text class="ns" x="692" y="576">cruiser, wide X</text>
   <rect class="node" x="452" y="606" width="208" height="60" rx="14"/>
-  <text class="n" x="468" y="630">Fastback 7&quot;</text><text class="ns" x="468" y="650">GT coupe, wide X</text>
+  <text class="n" x="468" y="630">Fastback 7&quot;</text><text class="ns" x="468" y="650">grand tourer, wide X</text>
   <rect class="node" x="924" y="384" width="208" height="60" rx="14"/>
-  <text class="n" x="940" y="408">Comet 7&quot;</text><text class="ns" x="940" y="428">teardrop, stretched X</text>
+  <text class="n" x="940" y="408">Hawk 7&quot;</text><text class="ns" x="940" y="428">action-camera ship</text>
   <rect class="node" x="924" y="458" width="208" height="60" rx="14"/>
-  <text class="n" x="940" y="482">Eagle 7&quot;</text><text class="ns" x="940" y="502">stealth deadcat</text>
+  <text class="n" x="940" y="482">Eagle 7&quot;</text><text class="ns" x="940" y="502">beak and brow</text>
   <rect class="node" x="924" y="532" width="208" height="60" rx="14"/>
-  <text class="n" x="940" y="556">Valkyrie 7&quot;</text><text class="ns" x="940" y="576">gull-wing deadcat</text>
-  <text class="cm" x="444" y="724">one template, copied into ten standalone packages:</text>
-  <text class="cm" x="444" y="744">6 to 8 mm carbon arms under printed PETG or ASA</text>
-  <text class="cm" x="444" y="764">armor, TPU pods and legs, and ten different faces</text>
-  <text class="cm" x="928" y="616">arms cut with</text>
-  <text class="cm" x="928" y="636">the body: one</text>
-  <text class="cm" x="928" y="656">sheet, no clamp</text>
+  <text class="n" x="940" y="556">Valkyrie 7&quot;</text><text class="ns" x="940" y="576">twin fins</text>
+  <text class="cm" x="444" y="724">one design in ten standalone packages: four</text>
+  <text class="cm" x="444" y="744">identical 8 mm arms on two bolts each, printed</text>
+  <text class="cm" x="444" y="764">canopy, tail pod and shrouds, and ten faces</text>
+  <text class="cm" x="928" y="616">less of the props</text>
+  <text class="cm" x="928" y="636">in the camera's</text>
+  <text class="cm" x="928" y="656">picture</text>
   <rect class="col" x="40" y="860" width="360" height="680" rx="20"/>
   <rect x="64" y="886" width="36" height="5" rx="2.5" fill="#f5b301"/>
   <text class="ch" x="64" y="920">Stinger Line</text>

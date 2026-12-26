@@ -54,6 +54,8 @@ def material_for(key: str, note: str, opacity: float, rgb) -> dict:
         m.update(kind="metal", roughness=0.32, metallic=1.0)
     elif k == "motor":
         m.update(kind="metal", roughness=0.36, metallic=0.85)
+    elif k == "hardware":  # black steel screws and nuts
+        m.update(kind="metal", roughness=0.45, metallic=0.6)
     elif k == "pcb":
         m.update(kind="pcb", roughness=0.55, metallic=0.05)
     elif k == "battery":
@@ -101,8 +103,9 @@ def _unnest(dz: np.ndarray, lo, hi, ctr, known: list[int], roles: list[str], pie
     A big part that the explode moves up (a top shell, a canopy) must end above everything whose
     centre it encloses and that moves less; one that moves down (a belly) must end below such
     parts. When a skin has to go further than the frame's own view says, whatever rides on it
-    goes too: parts that sit on its top (a deck, a battery pad, the battery), and parts the frame
-    lifts by exactly the same amount (an antenna tube or a light pipe fixed to that skin). Only parts
+    goes too: parts that sit on its top (a deck, a battery pad, the battery), and parts of the same
+    group that the frame lifts by exactly the same amount (an antenna tube or a light pipe fixed to
+    that skin). Only parts
     the frame's own exploded view moves count as skins; motors and props keep their own offsets."""
     n = len(dz)
     vol = np.prod(np.maximum(hi - lo, 1e-6), axis=1)
@@ -136,20 +139,28 @@ def _unnest(dz: np.ndarray, lo, hi, ctr, known: list[int], roles: list[str], pie
                 continue
             over = lo[a][0] <= ctr[c][0] <= hi[a][0] and lo[a][1] <= ctr[c][1] <= hi[a][1]
             rides = over and (lo[c][2] >= hi[a][2] - 3.0 if up else hi[c][2] <= lo[a][2] + 3.0)
-            attached = same is not None and c in known and pieces[c]["lift"] is not None and abs(pieces[c]["lift"] - same) < 1e-9
+            attached = (
+                same is not None
+                and c in known
+                and pieces[c]["group"] == pieces[a]["group"]  # a carbon plate is not fixed to a skin
+                and abs(pieces[c]["lift"] - same) < 1e-9
+            )
             if rides or attached:
                 dz[c] += shift
         dz[a] += shift
 
 
 ROLE_ORDER = ("prop", "motor", "battery", "arm", "tip", "core")
+# The motor itself (motor_front_left), a guard or a pod round it: they rise together. Its plug and its wires do not
+# count: they run along the arm, and would pull the measured motor circle inwards.
+_MOTOR = re.compile(r"motor(?!_(plug|wire)s?(_|$))(_|$)")
 
 
 def role_of(p: dict, rho: float, reach: float) -> str:
     name = p["name"]
     if name.startswith("prop") or p["color"] == "prop":
         return "prop"
-    if name.startswith("motor_") or name == "motor" or p["color"] == "motor":
+    if _MOTOR.match(name) or p["color"] == "motor":
         return "motor"
     if re.fullmatch(r"battery(_\d+)?", name):
         return "battery"
@@ -168,7 +179,7 @@ def explode(pieces: list[dict]) -> tuple[list[np.ndarray], list[str], dict]:
     hi = np.array([p["bbox"][1] for p in pieces])
     ctr = (lo + hi) / 2
     whole_c = (lo.min(axis=0) + hi.max(axis=0)) / 2
-    motors = [i for i, p in enumerate(pieces) if p["name"].startswith("motor")]
+    motors = [i for i, p in enumerate(pieces) if _MOTOR.match(p["name"])]
     if motors:
         r_m = float(np.mean([np.hypot(*(ctr[i][:2] - whole_c[:2])) for i in motors]))
     else:

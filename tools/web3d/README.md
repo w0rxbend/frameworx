@@ -66,7 +66,7 @@ flowchart LR
 6. **Story layers** (`cutout.py --layers`, with the cutouts, Armor Line frames): the landing page's
    Armor Line scene prints each frame's armor over its bare carbon. For that it needs two pictures that
    line up exactly: `skeleton` (the frame's own parts, that is carbon and standoffs, plus the motors)
-   and `armored` (the whole quad minus the prop discs and the battery). Both scenes hold every one of
+   and `armored` (the whole quad minus the prop discs, the battery, its straps and its plug). Both scenes hold every one of
    those parts, so the camera frames them identically; the parts a layer leaves out are drawn fully
    transparent. Both are cropped to the same box (the union of the two) and saved 1600 px wide.
 
@@ -93,6 +93,7 @@ converted from sRGB to linear for `baseColorFactor`.
 | carbon | palette key or material `carbon` | 0 | 0.62 | 1 |
 | metal | aluminium standoffs | 1 | 0.32 | 1 |
 | metal | motors | 0.85 | 0.36 | 1 |
+| metal | black steel screws and nuts | 0.6 | 0.45 | 1 |
 | printed | PETG and other hard prints | 0 | 0.48 (satin) | 1 |
 | printed | carbon-filled prints (PA-CF) | 0 | 0.72 | 1 |
 | tpu | TPU parts (by the frame's material note) | 0 | 0.86 (matte) | 1 |
@@ -108,7 +109,7 @@ How the offsets are chosen:
 
 - The frame's own exploded view comes first: every part it lifts (plates, standoffs, shells, pads)
   keeps that lift, scaled per frame so the whole stack spreads about half a wheelbase.
-- Parts out on the arms (motor pods, legs, guards, sleeves, arms) slide radially outwards; motors
+- Parts out on the arms (motor pods, boots, shrouds, legs, guards, sleeves, arms) slide radially outwards; motors
   rise clear of everything on their arm; props rise above their motors.
 - The battery leaves on its own side of the frame (up from the top deck, down from a belly mount).
 - Everything else rides with the layer it sits in (interpolated, in order, through the parts the
@@ -156,42 +157,43 @@ move up from parts that move down.
 
 At most 2.5 MB per model (4 MB for the shell line: swift, stingray, droplet, pearl, pebble), at most
 45 MB in all, and a triangle count a phone can draw. The Armor Line frames (griffin, badger, mirage, vulcan,
-blizzard, hawk, fastback, comet, eagle, valkyrie) use the default budget and sit far below it. `optimize.mjs` simplifies a model only above
+blizzard, hawk, fastback, comet, eagle, valkyrie) use the default budget and sit far below it, although their models
+hold every screw, nut and wire: about 120 parts each. `optimize.mjs` simplifies a model only above
 180 000 triangles (300 000 for the shell line), within 0.2 % of each mesh's radius.
 
-Where they stand (built 2026-12-19):
+Where they stand (built 2026-12-26):
 
 | model | parts | triangles | size |
 |---|---:|---:|---:|
-| apex | 40 | 38 926 | 0.26 MB |
-| badger | 52 | 30 206 | 0.22 MB |
-| blizzard | 51 | 30 760 | 0.22 MB |
-| comet | 44 | 29 692 | 0.19 MB |
-| coral | 26 | 50 184 | 0.32 MB |
-| dart | 51 | 48 764 | 0.30 MB |
-| droplet | 47 | 95 392 | 0.55 MB |
-| eagle | 45 | 28 070 | 0.19 MB |
-| fastback | 49 | 33 474 | 0.22 MB |
-| griffin | 52 | 33 936 | 0.21 MB |
-| hawk | 53 | 30 284 | 0.21 MB |
-| hornet | 48 | 54 722 | 0.34 MB |
-| longbow | 57 | 59 510 | 0.37 MB |
-| mirage | 51 | 34 824 | 0.22 MB |
-| orb | 71 | 75 014 | 0.45 MB |
-| pearl | 46 | 90 018 | 0.52 MB |
-| pebble | 41 | 78 960 | 0.44 MB |
-| raptor | 69 | 75 520 | 0.45 MB |
-| stinger | 49 | 57 968 | 0.36 MB |
-| stingray | 51 | 95 400 | 0.58 MB |
-| swan | 22 | 35 744 | 0.21 MB |
-| swift | 53 | 110 355 | 0.61 MB |
-| tiger-beetle | 49 | 134 768 | 0.66 MB |
-| tiger-beetle-v2 | 49 | 52 780 | 0.31 MB |
-| tigerbee | 51 | 50 508 | 0.31 MB |
-| tigerbee-lr | 51 | 55 580 | 0.34 MB |
-| valkyrie | 45 | 28 182 | 0.19 MB |
-| vulcan | 51 | 30 684 | 0.22 MB |
-| **all 28** | | | **9.46 MB** |
+| apex | 44 | 46 606 | 0.31 MB |
+| badger | 120 | 85 828 | 0.62 MB |
+| blizzard | 120 | 90 916 | 0.66 MB |
+| comet | 119 | 95 160 | 0.70 MB |
+| coral | 30 | 50 594 | 0.33 MB |
+| dart | 108 | 71 224 | 0.41 MB |
+| droplet | 112 | 119 330 | 0.69 MB |
+| eagle | 119 | 83 316 | 0.59 MB |
+| fastback | 119 | 83 922 | 0.59 MB |
+| griffin | 120 | 85 382 | 0.61 MB |
+| hawk | 120 | 82 822 | 0.60 MB |
+| hornet | 104 | 80 616 | 0.46 MB |
+| longbow | 62 | 72 278 | 0.45 MB |
+| mirage | 120 | 89 724 | 0.65 MB |
+| orb | 160 | 107 444 | 0.60 MB |
+| pearl | 111 | 114 386 | 0.65 MB |
+| pebble | 103 | 101 684 | 0.59 MB |
+| raptor | 138 | 102 932 | 0.59 MB |
+| stinger | 106 | 83 540 | 0.48 MB |
+| stingray | 116 | 129 798 | 0.77 MB |
+| swan | 30 | 47 048 | 0.27 MB |
+| swift | 134 | 146 391 | 0.81 MB |
+| tiger-beetle | 49 | 129 662 | 0.66 MB |
+| tiger-beetle-v2 | 107 | 75 438 | 0.43 MB |
+| tigerbee | 108 | 72 976 | 0.42 MB |
+| tigerbee-lr | 108 | 77 938 | 0.45 MB |
+| valkyrie | 119 | 83 698 | 0.59 MB |
+| vulcan | 120 | 78 164 | 0.54 MB |
+| **all 28** | | | **15.51 MB** |
 
 `site/public/models/index.json` always has the current numbers.
 

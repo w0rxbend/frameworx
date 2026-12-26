@@ -1,12 +1,12 @@
 # The Stinger engine
 
-One Python package of about 4,900 lines that eight frames are built on, and a ninth borrows its toolkit from. This page covers how it is laid out, how a design configures it without forking it, which frames run on it, and how to add one more.
+One Python package of about 6,800 lines that eight frames are built on, and a ninth borrows its toolkit from. This page covers how it is laid out, how a design configures it without forking it, which frames run on it, and how to add one more.
 
 ## Why an engine at all
 
 Stinger 5" came first. Its code turned out to be a reusable machine: give it hard points, sheet thicknesses and outlines, and it hands back plates, arms, standoffs, a printed accessory kit, fifty-odd checks, cut files, a FreeCAD document and a gallery. Hornet proved the point by keeping every Stinger hard point and swapping only the shapes. Dart made it official by turning the constants into a `configure()` call.
 
-The payoff: **a fix to the engine lands in every design at once**, and every design is held to the same checks. Dart's README puts it plainly: because it runs on the engine, all 59 of the engine's geometric checks apply to it.
+The payoff: **a fix to the engine lands in every design at once**, and every design is held to the same checks. Dart's README puts it plainly: because it runs on the engine, all 59 of the engine's geometric checks apply to it, and 26 more on the dressed quad.
 
 ## Architecture
 
@@ -28,6 +28,7 @@ flowchart TB
         EQUIP[equipment.py<br/>gear envelopes]
         KIT[accessories/<br/>kit + shared parts]
         CHECKS[checks.py + meshcheck.py]
+        JOINTS[joints.py + fastening.py<br/>hardware.py + dressed.py]
         STRUCT[structure.py + fea.py]
         EXPORT[export.py + freecad.py]
         PREV[render.py + previews.py]
@@ -46,6 +47,9 @@ flowchart TB
     FRAME --> CHECKS
     EQUIP --> CHECKS
     KIT --> CHECKS
+    KIT --> JOINTS
+    FRAME --> JOINTS
+    JOINTS --> EXPORT
     FRAME --> EXPORT
     CHECKS --> EXPORT
     FRAME --> STRUCT
@@ -62,8 +66,10 @@ flowchart TB
 | `frame.py` | The carbon `Sheet`s (outline, holes, windows, thickness), the arm, braces, standoffs and the assembled frame. `SHEETS` maps part names to builder functions; `EXTRA` adds more parts (cores, pucks) |
 | `tiger.py` | Carbon sheets in the Tiger Beetle style for the three new Tiger Line frames: a design sets `STYLE` and `ARM` before calling `sheets()` |
 | `equipment.py` | Envelopes of what the frame carries: ESC 45.6 x 44 x 8 (BLS 55A), FC 41.6 x 39.4 x 7.8, stack height 18.3, VTX 28 x 28 x 7 (TX800 class) and 36 x 36 x 8 (30.5 class), 19 mm and 22 mm cameras, the battery, prop keep-out discs and the camera's tilt sweep |
-| `accessories/` | `kit.py` (print rules: TPU 95A, 1.6 mm walls, 0.2 mm fit, 180 mm bed) and the shared printed parts (`side_panel`, `camera_mount`, `arm_guard`, `tail_mount`, `gopro_mount`, `gps_mount`, `xt60_mount`, `battery_pad`, `cap_holder`, `wire_clip`, `brace_skid`, the `tiger_*` family). `MODULES` lists which ones a design builds |
+| `accessories/` | `kit.py` (print rules: TPU 95A, 1.6 mm walls, 0.2 mm fit, 180 mm bed) and the shared printed parts (`side_panel`, `camera_mount`, `arm_guard`, `tail_mount`, `gopro_mount`, `gps_mast`, `xt60_mount`, `battery_pad`, `cap_holder`, `cap_saddle`, `nut_keeper`, `nose_bumper`, `wire_clip`, `brace_skid`, the `tiger_*` family). `MODULES` lists which ones a design builds |
 | `checks.py` | The frame checks: wheelbase, prop tip gaps, one valid solid per part, no overlaps, every bolt through every layer, standoffs seated, props clear of the body, every piece of gear fits, carbon webs at least 2 mm, no corner tighter than R1, mass under the limit. `EXTRA_BOLTS` lets a design add bolt axes |
+| `joints.py`, `fastening.py`, `hardware.py` | What a screwed joint is, which joints the frame and its accessories have, and the screws as solids. Nobody types a screw length: it is worked out from the grip and the thread, and the bill of materials, a part's hardware line and the check read the same number. No joint may have a polymer in an arm bolt's clamp |
+| `dressed.py` | Checks on the quad as it flies, with every installed print, screw and board: thread and grip of every joint, no two screws touching, no bolt hole left over, each arm slides out, what a crash reaches first, how much sky the battery hides from the GPS, room for a hand at the battery's plug. `design.DRESSED_CHECKS` lets a design add its own |
 | `meshcheck.py` | Printability on a triangle mesh: bridged ceilings, overhangs steeper than 50 degrees, and walls under a thickness by ray casting |
 | `structure.py` | The arm as a cantilever: peak stress, tip stiffness, first natural frequency with the motor on the end, energy to the allowable, for vertical and in-plane loads |
 | `fea.py` | The same arm meshed in 3D with quadratic tetrahedra (gmsh) and solved as an orthotropic woven 0/90 plate (scikit-fem). Optional |
@@ -148,14 +154,14 @@ def main() -> None:
 
 | Frame | Uses | What it brings of its own |
 |---|---|---|
-| [Stinger 5"](../../frames/stinger/README.md) | the engine as it ships | the defaults: wide X 225 mm, scalloped bee outlines, 12-module TPU kit |
+| [Stinger 5"](../../frames/stinger/README.md) | the engine as it ships | the defaults: wide X 225 mm, scalloped bee outlines, 15 printed parts |
 | [Hornet 5"](../../frames/hornet/README.md) | `frame.SHEETS`, `accessories.MODULES` | five new outlines (`profiles.py`), a two-colour TPU set; every Stinger hole unchanged |
 | [Dart 5"](../../frames/dart/README.md) | `configure()`, sheets, extra bolts, kit | `sizing.py` with arm sections from the calculation, sandwich floor with nose and tail cores |
 | [Raptor 7"](../../frames/raptor/README.md) | all of the above + equipment | `sizing.py`, `payload.py` (companion computer, servo, vision camera), the chin turret, 8 mm arms |
 | [Orb 7"](../../frames/orb/README.md) | all of the above + pucks | `sizing.py`, `payload.py` (cargo plate, release), `aero.py` (disc shadowing, hover power) |
 | [Tigerbee 5"](../../frames/tigerbee/README.md) | `configure()` + `tiger.py` | its `Style` and `Arm` numbers in `__init__.py`; the `tiger_*` accessories |
 | [Tiger Beetle V2 6" HD](../../frames/tiger-beetle-v2/README.md) | `configure()` + `tiger.py` | tall rear bay, digital VTX envelope, HD camera mount, twin antenna mount |
-| [Tigerbee 7" LR](../../frames/tigerbee-lr/README.md) | `configure()` + `tiger.py` | true X, 8 mm arms, GPS mast |
+| [Tigerbee 7" LR](../../frames/tigerbee-lr/README.md) | `configure()` + `tiger.py` | true X, 8 mm arms, a 60 mm GPS mast |
 | [Tiger Beetle 7"](../../frames/tiger-beetle/README.md) | the toolkit, not the frame builder | its own `trace.py`, `model.py`, checks and CLI; borrows the print rules (`accessories.kit`), the exporters, the FreeCAD script and the preview views |
 
 ## The CLI it gives every design
@@ -164,7 +170,7 @@ def main() -> None:
 <cli> check | export | render | all | analyse   [--out DIR] [--no-freecad]
 ```
 
-- `check` runs frame checks, then each accessory's checks, then a clash check of all installed accessories, and prints `ALL CHECKS PASSED` or `SOME CHECKS FAILED` (exit code 1).
+- `check` runs frame checks, then each accessory's checks, then a clash check of all installed accessories, then the dressed-quad checks, and prints `ALL CHECKS PASSED` or `SOME CHECKS FAILED` (exit code 1).
 - `export` writes everything and records the check results in the manifest; it exits non-zero if any check failed.
 - `render` re-runs itself under `xvfb-run` when there is no display.
 - `all` is `export` then `render`.

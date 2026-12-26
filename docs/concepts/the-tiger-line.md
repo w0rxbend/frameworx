@@ -78,9 +78,12 @@ What the scans cannot tell, and you should measure: **plate thickness** (2 mm as
 | Parts | bottom plate, camera plate, top deck (2 mm each), arm 5 mm x 4 |
 | Motors | 304.2 mm diagonal; front arms at 33.4 degrees to the X axis, rear arms at 40.2 |
 | Standoffs | 6 x 25 mm on the camera plate + 2 x 32 mm at the rear on the bottom plate |
-| Carbon | 165.1 g (manifest) |
+| Carbon | 141.1 g (manifest). Earlier versions said 165 g: the CAD kernel sampled the splined outlines too coarsely when it measured their volume |
 | Printed kit | 16 kinds, including five side-panel variants on the same two standoffs |
-| Checks | 48 frame checks, including the fidelity numbers above as pass/fail limits |
+| Checks | 48 frame checks, including the fidelity numbers above as pass/fail limits, and 7 on the kit's screws |
+
+> [!NOTE]
+> **Faults of the original are left as they are,** because this is a measured model: an arm does not come out with two bolts (the stack bolt clamps its root too), the camera's lens reaches about 14 mm ahead of the carbon and is the first thing to hit, and the 5 mm arms' strength was not calculated here. The frame's README lists them.
 
 > [!NOTE]
 > The reconstruction's DXF files keep smooth splines, because that follows the tracing most closely. Most CNC shops accept splines; if yours wants only arcs and lines, ask them to convert it, a single operation in their CAM software. Every other frame's DXF is arcs, lines and circles only.
@@ -111,11 +114,11 @@ In code, the style lives in one engine module, `stinger/tiger.py`, and the famil
 | Props | 5.1" | 6" | 7" |
 | Arm | 6 mm, 18 to 11 mm, bolt at 40 mm | 6 mm, 20 to 12 mm, bolt at 46 mm | 8 mm, 20 to 12 mm, bolt at 62 mm |
 | Standoffs | 8 x M3 x 28 | 8 x M3 x 30 (an air unit with a fan is taller) | 8 x M3 x 30 |
-| Carbon | 145.4 g | 173.4 g | 244.2 g |
-| Printed kit | 19 kinds, about 62 g installed | 18 kinds, about 64 g | 18 kinds, about 84 g |
+| Carbon | 145.8 g | 173.9 g | 244.6 g |
+| Printed kit | 21 kinds, about 79 g installed | 20 kinds, about 75 g | 20 kinds, about 100 g |
 | FEA vertical / side load to 600 MPa | 1195 N / 3130 N | 1091 N / 3409 N | 1676 N / 4035 N |
 | First natural frequency (FEA) | 457 Hz | 317 Hz | 365 Hz |
-| What it fixes | props out of the camera's view, stronger arms for the same mass | a 30 mm tall rear bay with a fan window; HD camera mount; two antennas 70 degrees apart | GPS on a 40 mm mast behind the battery, away from the VTX; receiver T antenna on a rear arm |
+| What it fixes | props out of the camera's view, stronger arms for the same mass | a 30 mm tall rear bay with a fan window; HD camera mount; two antennas 70 degrees apart | GPS on a mast 60 mm above the top plate, over the battery and away from the VTX; receiver T antenna on a rear arm |
 
 The V2's README is candid about its margin: 317 Hz is about 19,000 rpm, above a 6" motor's revs in a hover but with a thinner margin than the others; for hard flying with a heavy HD camera, a 7 mm arm buys about a fifth more in the beam model (472 against 392 Hz).
 

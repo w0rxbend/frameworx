@@ -1,169 +1,192 @@
 ---
 name: frameworx-cad-harness
-description: "Project-specific parametric CAD and verification harness for frameworx FPV drone frames written in build123d. Use when editing frame packages under frames/<slug>/ (params.py, geometry.py, shell.py, hardware.py, fastening.py, analysis.py, checks.py, export.py), tuning Armor Line sandwich or unibody+brace structures, checking 6-criteria screw joints, screw-to-screw collisions, 6-direction captures, orphan carbon holes, 250 Hz arm modal frequency with full carried tip mass, or running the just check / test / export / render / cad-audit / ci loop."
+description: "Project-specific parametric CAD and verification harness for frameworx FPV drone frames written in build123d. Use when editing frame packages under frames/<slug>/, changing or porting an Armor Line v2.0 frame (params.py, layout.py, body.py, tail.py and its eighteen shared modules), checking screw joints, captures, load paths, service jobs, the camera's view or an arm's lowest mode on a root spring, working on the Stinger engine or the Shell Line, or running the just check / test / export / render / cad-audit / ci loop."
 license: GPL-3.0-or-later
 source: frameworx-workspace
 ---
 
-# frameworx CAD Harness
+# frameworx CAD harness
 
-Canonical engineering and verification workflow for parametric FPV frames in this repository. Every frame is a standalone or engine-backed `uv` Python project under `frames/<slug>/` where Python is the sole source of truth and every export (`DXF`, `STEP`, `STL`, `3MF`, `FCStd`, renders, `manifest.json`) is generated from verified geometry.
+How to change a parametric FPV frame in this repository and prove the change. Every frame is its own `uv` project under `frames/<slug>/`. Python is the only source; every export (DXF, STEP, STL, 3MF, FCStd, renders, `manifest.json`) is generated from geometry that passed its checks.
 
-## Ground Rules
+## Ground rules
 
-1. **Python is the source of truth.** Never hand-edit generated files in `exports/`. Change source code and regenerate.
-2. **English only, down to the bytes.** Zero Cyrillic characters, zero escaped Cyrillic, and zero retired frame names anywhere in code, comments, docs, filenames, or binary CAD metadata (`just guard` enforces this).
-3. **No invented numbers.** Quote masses, frequencies, clearances, and check counts directly from code, `manifest.json`, or `studies.txt`.
-4. **Never weaken a check silently.** If a mass ceiling, bridge budget, or clearance changes, document the before/after values and the physical reason in the PR and frame README.
-5. **No file ships on a red check.** Fix failing geometry before exporting or rendering.
+1. **Python is the source of truth.** Never edit files in `exports/`. Change the code and regenerate.
+2. **English only, down to the bytes,** and no retired frame names, in code, docs, file names and the metadata of binary files. `just guard` checks it.
+3. **No invented numbers.** Quote masses, frequencies, clearances and counts from the code's output, `manifest.json` or `exports/analysis/studies.txt`.
+4. **Fix the design, not the limit.** Never weaken, skip or delete a check to get green. If a limit truly has to move, say so in the README and the changelog, with the old value, the new one and the reason.
+5. **Nothing ships on a red check.** A known defect that is not fixed is printed as `OPEN` and published. It does not count as a pass.
+6. **Say what is not proven.** Nothing here has been cut, printed or flown. Strength is a hand sum or a model with assumed material values.
 
-## Coordinate Datum and Module Architecture
+## Datum
 
-All frame coordinates are in **millimetres**:
+Millimetres. The origin is the centre of the 30.5 x 30.5 stack at the underside of the lowest carbon; +X right, +Y to the nose, +Z up. In an arm's own axes `u` runs outward from the centre and `v` across it. Quadrants are `front_right`, `front_left`, `rear_right`, `rear_left`.
 
-- **Origin `(0, 0, 0)`**: center of the `30.5 x 30.5 mm` flight-controller stack, at the underside of the bottom/main carbon plate (`Z_BOTTOM = 0.0`).
-- **Axes**: `+X` right, `+Y` forward (nose), `+Z` up.
-- **Arm frame**: per quadrant `q in ("front_right", "front_left", "rear_right", "rear_left")`, radial coordinate `u` runs outboard from stack center to motor center `arm_len(q)`, lateral coordinate `v` is perpendicular via `on_arm(q, u, v)`.
+## Which kind of frame is it?
 
-### Standalone / Armor Line Module Contract
+| Frames | Built on | Read first |
+|---|---|---|
+| Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk, Fastback, Comet, Eagle, Valkyrie | **Armor Line v2.0**: eighteen modules shared byte for byte, four of the frame's own | `docs/concepts/the-armor-line.md`, `frames/griffin/README.md` |
+| Stinger, Hornet, Dart, Raptor, Orb, Tigerbee, Tigerbee LR, Tiger Beetle V2 | **the Stinger engine**, `frames/stinger/src/stinger/`. Tiger Beetle borrows its toolkit | `docs/concepts/the-stinger-engine.md` |
+| Pebble, Pearl, Droplet, Stingray, Swift | **Shell Line**: standalone copies of one module layout | `docs/concepts/the-shell-line.md` |
+| Swan, Coral, Apex, Longbow | standalone | the frame's README |
 
-| Module | Ownership | Key Contracts |
-| --- | --- | --- |
-| `params.py` | Single source of truth for every dimension | `LAYOUT`, `ARCH`, `MOTORS`, derived Z levels (`Z_BOTTOM`..`Z_TOP`, `Z_SPLIT`, `Z_BELLY`, `Z_GROUND`), `arm_width(u)`, half-outlines (`BODY_HALF`, `CLAMP_HALF`, `DECK_HALF`) mirrored at build time, `GAP`, `WALL`, fastening coordinates (`HULL_LUGS`, `PIN_U`, `POD_EAR`, `NUT_POCKET`), `MASS_LIMIT`, `HAS_GPS`, `HAS_ACTION_CAM`. |
-| `geometry.py` | Carbon skeleton and standoffs | `Plate(name, face, thickness, z, count)`: one 2D `Sketch` feeds both `ExportDXF` and 3D `extrude()`. Helpers: `poly`, `whole`, `disc`, `rect`, `slot`, `soften(..., kind=Kind.ARC)`. Exposes `PLATES`, `build()`, `parts()`, all `@lru_cache`d. |
-| `shell.py` | Printed armor/skins and fastening features | Ruled cross-section lofts (`Solid.loft(wires, ruled=True)` via `_section_half`), `carbon_room()` inflating every carbon plate and standoff by `GAP` (`0.35 mm` Armor Line, `0.30 mm` Shell Line) so printed parts never cut carbon, plus lugs, insert bosses, counterbores, ears, self-tap pilots, hex nut pockets, and motor screw-head clearance pockets. |
-| `hardware.py` | Frame-agnostic fastener solid library and joint verifier | `SIZES` (`M3`, `M2`), `Screw`, `Capture`, `Bond`, solids (`head`, `shank`, `nut`, `driver`, `body`), `check_screw`, `check_capture`, `check_bond`, `load_paths`, `fixings`, `hardware_list`, `masses`. Keep identical across Armor Line frames. |
-| `fastening.py` | Frame-specific joint declarations and checks | Declares `screws()`, `captures()`, `bonds()`, `world()`, `roots()`, `held()`, `tip_hardware_mass()`, and `fastening_checks()`. Every coordinate comes from `params.py`; features live in `shell.py` / `accessories/`. |
-| `analysis.py` | Structural sizing and modal vibration study | Euler-Bernoulli cantilever with Rayleigh-quotient first bending mode and torsion estimate using **full carried tip mass** (`tip_mass()`, `line_mass()`, `arm_study()`, `verdict()`). |
-| `gear.py` | Electronic and prop keep-out envelopes | ESC, FC, RX, VTX, capacitor, camera tilt sweep, battery, lollipop, GPS, action cam, prop keep-out discs (`PROP_D / 2 + PROP_MARGIN`). |
-| `accessories/base.py` & `printcheck.py` | Printability and assembly checks | `lay_on_bed`, 10 per-part checks (`N_CHECKS = 10`: valid solid, frame clearance, gear clearance, flat bed face `>= 20 mm^2`, bed size, support-free bridges/overhangs, thin walls `>= 0.9 mm`, `goes_on` mounting path, `same_print` rotational symmetry, `held` load path). |
-| `checks.py` | Whole-skeleton and aircraft checks | Valid solids, zero skeleton overlap, bolt bores with `1.2 mm` wall ring, prop tip gap (`>= 25 mm` Armor Line), prop margin (`2.5 mm`), gear fit, gear-to-gear clearance, `arm_cut_files()`, carbon web `>= 2.0 mm`, mass under `MASS_LIMIT`, level stance (`belly >= 10 mm` above ground), and arm modal verdict. |
-| `export.py` | Deterministic build artifact pipeline | CNC (`DXF` + `STEP` + `STL`), print (`STL` + `3MF` + `STEP`), assemblies (`_frame`, `_complete`, `.FCStd`), `studies.json` / `studies.txt`, and `manifest.json`. |
+> A change under `frames/stinger/src/stinger/` moves all eight engine frames, and may move Tiger Beetle. A change to a shared Armor module moves ten frames. Rerun and re-export every one of them.
 
-> **Shared engine warning:** Edits under `frames/stinger/src/stinger/` affect Stinger and all 8 engine-based frames (Hornet, Dart, Raptor, Orb, and the 4 Tiger Line frames). Always run `just ci-matrix` and verify every affected frame; add new knobs with backward-compatible defaults.
+## Armor Line v2.0
 
-## Armor Line Architecture Rules
+### One body
 
-### 1. Sandwich Architecture (`ARCH = "sandwich"`)
+- **Skeleton, bottom to top:** floor plate 2 mm, four arms and a core 8 mm, clamp plate 4 mm, four M3 x 25 hex posts, deck 2 mm. `layout.py` holds the Z stack (`Z_ARM`, `Z_CLAMP`, `Z_FLOOR`, `Z_DECK`, `Z_TOP`, `Z_ROOF`, `Z_POD`, `Z_GROUND`).
+- **One arm for every corner of every frame:** `arm_8mm_x4_weave0`, 153 mm from the centre to the motor, symmetric. 26 mm wide to the ears' tips at u 89, straight taper to 15 mm. Never draw a front or a rear arm.
+- **Two bolts per arm:** M3 at u 36 into a hex post, M4 at u 83 into a nyloc on the clamp plate. The four M3 x 35 stack bolts go through the core only, so an arm swap leaves the stack alone.
+- **`weave0`** in a cut file's name: the fibres run along the drawing's X axis. Floor, clamp plate and core are turned by 45 degrees on the sheet so that their fibres follow the arms (at most 7 degrees off).
+- **Printed parts:** canopy, tail pod, four shrouds, tray (PETG or ASA); four boots, saddle, VTX tray, front stop and its spares (TPU). Canopy and pod hang on two M3 x 8 each, from below into heat-set inserts. Shrouds, boots, trays and stop are held by their shape.
+- **Nothing printed in a structural grip.** Every head and nut that carries load bears on carbon. Every thread has a lock.
 
-Used by Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk, and Fastback:
+### Who owns what
 
-- **Z stack (bottom to top)**:
-  - `bottom_plate`: `Z_BOTTOM = 0.0` to `Z_ARM = T_BOTTOM` (`2.5–3.0 mm`).
-  - `arm_<quad>`: `Z_ARM` to `Z_CLAMP = Z_ARM + T_ARM` (`6.0–8.0 mm` replaceable arms).
-  - `clamp_plate`: `Z_CLAMP` to `Z_FLOOR = Z_CLAMP + T_CLAMP` (`2.0–2.5 mm`).
-  - Electronics bay: `Z_FLOOR` to `Z_DECK = Z_FLOOR + BAY_H` (`28.0 mm`).
-  - `top_deck`: `Z_DECK` to `Z_TOP = Z_DECK + T_DECK` (`2.0–2.5 mm`).
-- **Quadrant roots**: Each arm root is `clamp_outline() & quadrant(q)`, stopping `ROOT_GAP = 1.0 mm` short of the X and Y axes so the four roots fill the sandwich in double shear without colliding.
-- **Extended clamp ears and 3-bolt clamping**: Both `bottom_plate` and `clamp_plate` extend outboard along each arm in ears (`ears()` out to `U_CLAMP`), carrying an outer clamp bolt at `U_BOLT2` (`U_BOLT < U_HULL < U_BOLT2 < U_CLAMP`). This moves the cantilever bending root outboard from `U_HULL` to `U_BOLT2`, dramatically shortening free arm length.
-- **Distinct front and rear arm cut files**: Because `clamp_plate` reaches farther forward than aft and front roots carry `CAP_HOLES`, sandwich frames MUST cut separate `arm_front_<t>mm_x2` and `arm_rear_<t>mm_x2` plates (left arms are right arms flipped over). Verify with `arm_cut_files()` so every mounted arm matches an exported DXF and counts sum to 4.
+| Shared, the same file on all ten | What it does |
+|---|---|
+| `shapes`, `carbon`, `geometry` | plane shapes; the plates, posts, holes, webs, weave and cut files; the names that the repo's tools look for |
+| `hardware` | screws, inserts, nuts and posts as solids, and every check of a joint |
+| `arm_module` | shroud, boot, arm and motor screws, the jobs on an arm |
+| `bay` | stack tray, VTX tray, saddle, front stop, `column()` for the bosses |
+| `gear` | the bought parts as envelopes, props, packs, wires, and the room that hands need |
+| `aircraft` | everything in place: screws, captures, bonds, jobs, mass, balance, view, sky, the checks of the whole |
+| `service` | carries jobs out on the solids; casts the camera's view; looks for openings nobody declared |
+| `analysis` | an arm's modes on a root spring, and what breaks its joint |
+| `printcheck` | first layer, bridges, overhangs, thin walls, layer by layer |
+| `accessories`, `fastening`, `checks`, `export`, `render`, `gallery`, `__init__` | lists, reports and files. `__main__` differs only in the frame's name |
 
-### 2. Unibody + Root Brace Architecture (`ARCH = "unibody"`)
+| The frame's own | What it holds |
+|---|---|
+| `params.py` | name, colours, where the arms point (`TOWARDS`), `HAS_GPS`, the antenna's rake |
+| `layout.py` | the body's plan (`HALF`), floor, deck, Z stack, places of the gear, the arm study's three lines, `SKELETON_LIMIT`, `FRAME_LIMIT` |
+| `body.py` | the canopy: `canopy()`, `outside()`, `openings()`, `camera_screw()` |
+| `tail.py` | the tail pod: `pod()`, `outside()`, `openings()` |
 
-Used by Comet, Eagle, and Valkyrie:
+**Griffin holds the master.** `tests/test_shared.py` compares every sibling with it, byte for byte, and Griffin's own suite is red while a half-copied sibling lies in the tree. If a shared module does not fit your frame, change it in Griffin by a rule that leaves the others as they are, copy it to all ten, and rerun them. Never fork it.
 
-- **Z stack**:
-  - `main_plate`: `Z_BOTTOM = Z_ARM = 0.0` to `Z_CLAMP = T_PLATE` (`8.0 mm` in v1.2, carrying body, all 4 arms, and motor pads as one carbon piece).
-  - `brace_plate`: `Z_CLAMP` to `Z_FLOOR = T_PLATE + T_BRACE` (`2.5 mm` bolted root reinforcement plate spanning `CLAMP_HALF` plus `ears()` out to `U_CLAMP`).
-  - `top_deck`: `Z_DECK = Z_FLOOR + BAY_H` to `Z_TOP = Z_DECK + T_DECK` (`2.0–2.5 mm`).
-  - Shell parting line sits at `Z_SPLIT = T_PLATE / 2`.
-- **Clamping**: Stack bolts plus inner (`U_BOLT`) and outer (`U_BOLT2`) brace bolts tie `main_plate` and `brace_plate` together as a composite `T_PLATE + T_BRACE` root section out to `U_BOLT2`.
-
-## Fastening Verification Contract
-
-### 1. Six-Criteria Screw Checking (`hardware.check_screw`)
-
-Every declared `Screw` in `fastening.screws()` is verified geometrically against the full assembled `world`:
-
-| Criterion | Pass Condition |
-| --- | --- |
-| `hole` | Shank clear of every part in `clamps` (`overlap <= 1e-3 mm^3`), clamped walls fill `>= 60%` of the grip ring (discounted by intentional open-air `span`), and full shank touches zero parts outside `(*clamps, into)`. |
-| `thread` | Mode-specific check: `insert` (bore clear, screw never bottoms out, `>= 85%` radial boss wall); `self_tap` (pilot clear to `length + 0.3 mm`, `>= 85%` radial wall); `tapped` (metal bore clear, `>= 85%` wall); `nut` (nyloc solid clear of all parts, `>= 60%` bearing seat on `clamps[-1]`); `device` (`>= 50%` of thread end inside bought device envelope). |
-| `length` | Engagement `length - grip` within bounds: `insert` `0.7*L` to `L + 3.0 mm`; `self_tap` `>= 4.0 mm` (M3) / `>= 3.0 mm` (M2); `tapped` `>= 3.0 mm` (M3) / `>= 2.0 mm` (M2); `nut` `>= nut height` (`4.0 mm` M3, `1.6 mm` M2); `device` `2.0–5.0 mm`. |
-| `seat` | Head (or washer OD when `washer=True`) bears on `>= 60%` of its annular seat on `clamps[0]`. |
-| `head` | Head + washer envelope grown radially by `+0.2 mm` (`seat_d + 0.4 mm`) has zero overlap with any part in `world`. |
-| `driver` | Straight `45.0 mm` cylindrical tool corridor behind `head_top` (`3.0–3.5 mm` dia M3, `2.5–3.0 mm` dia M2) clears `world` (ignoring `covered_by` removable parts, or checking only `named` parts when `bench=True`). |
-
-### 2. Screw-to-Screw Collision Checking
-
-Never assume passing individual `check_screw()` calls proves fasteners clear each other because `world()` holds frame, armor, and gear solids—not other screws unless checked pairwise:
-
-- Check every unordered pair of fitted (`not s.alt`) fastener solids `body(s)` (head + washer + shank + nut) for intersection volume `<= 1e-3 mm^3`.
-- Also verify insert outer knurl volumes (`bore + 0.6 mm` OD over insert length) do not collide with neighboring inserts, cross-pins, standoffs, or clamp bolts.
-- Pay special attention to dense zones: front arm root (`stack`, `arm_in`, and `cap` screws), nose bumper inserts vs hull lugs, and motor screws (`16 x 16` and `19 x 19` patterns) vs motor-pod/landing-leg ear bolts.
-
-### 3. Six-Direction Capture Checks (`hardware.check_capture`)
-
-For parts retained by geometry rather than direct threads into carbon (e.g., `hull clamshell`, `pad clamp`, `fairing seat`):
-
-- Group the trapped parts plus every non-`alt` screw joining only members of that group.
-- Translate the combined body by `+play` and `-play` (default `0.6 mm`) along all 3 orthogonal axes of `c.frame` (**6 directions total**).
-- In every single direction, the shifted body must interfere (`>= 0.02 mm^3`) with the trapping `by` walls. Any free direction fails the check.
-
-### 4. Bonds, Load Paths, and Zero Orphan Carbon Holes
-
-- **Glued joints (`check_bond`)**: Verify contact face area `>= area_min` (e.g., `battery_pad` to `top_deck >= 2000 mm^2`).
-- **Load paths (`load_paths`, `held`)**: Breadth-first traversal from carbon/standoff `roots()` through screws, captures, and bonds must reach every placed printed piece. Every `in_assembly` part must be held at `>= 2` fixing points (`1` per screw, `2` per capture or bond).
-- **Zero orphan carbon holes**: Every bolt hole cut in every carbon `Plate` (`bottom_plate`, `clamp_plate`, `main_plate`, `brace_plate`, `top_deck`, `arm_*`) must correspond 1-to-1 with a declared `Screw` in `fastening.screws()` (excluding explicitly documented lightening windows, motor-shaft bores, and battery strap slots). Whenever you move or remove a cradle, standoff, or clamp bolt, remove its hole from `geometry.py` and re-verify both `bore()` (clear pin + `1.2 mm` solid ring around every bolt) and the hole-to-screw mapping.
-- **Negative ("bite") tests**: Keep unit tests (`test_the_screw_checks_bite`, `test_the_capture_checks_bite`) that inject known faults (shifted axis, bottomed-out length, missing counterbore, removed `covered_by`, missing capture pin) and assert that each check fails with the expected kind.
-
-## 250 Hz Arm Modal Target (Full Carried Tip Mass)
-
-A 7-inch prop spins at `6,500–11,500 rpm` from hover to hard cruise (`110–190 Hz` once-per-revolution). The arm must stay cleanly above that excitation band:
-
-- **Target**: First vertical bending mode `f1 >= 250.0 Hz` **and** first torsion mode `>= 250.0 Hz` (`TARGET_HZ = 250.0`).
-- **Count everything the pad actually carries** (never judge a bare 62 g motor-only tip):
-  - `MOTOR_G` (`55.0 g`) + `PROP_G` (`9.5 g`) + `PROP_NUT_G` (`2.0 g`) = `66.5 g` bare tip, **plus**
-  - pad carbon outside `W_MIN`, solid TPU motor collar (`motor_pod`), solid TPU landing leg (`landing_leg`), and pad fastener hardware (`tip_hardware_mass`: 4 motor screws + 2 collar/leg bolts, nuts, washers).
-  - Include distributed `line_mass` (arm fairing + cross-pin) along the free span in the Rayleigh quotient `modal = tip_g + integral(mu * shape^2 du)`.
-- **Root section & net width**:
-  - Inboard of `U_HULL`: rigid.
-  - Between `U_HULL` and `U_BOLT2`: bolted combined depth `t + T_BOTTOM + T_CLAMP` (sandwich) or `t + T_PLATE_BRACE` (unibody+brace).
-  - Outboard of `U_BOLT2`: arm alone of thickness `t`, with strength checked on the net bolt section `b - D_M3` at `U_BOLT2`.
-- **Levers to reach 250 Hz (in order of return)**:
-  1. **Cut tip mass**: hollow flanged TPU leg, low-profile motor collar, and 4x `Ø8 mm` pad lightening windows (`PAD_WINDOWS`).
-  2. **Shorten free span**: extend plate/brace ears outboard to `U_CLAMP` with outer bolt at `U_BOLT2`.
-  3. **Stiffen section**: increase arm thickness (`k ~ t^3`, `F ~ t^2`) and use a straight taper `W_CLAMP -> W_MIN` (e.g., `28 -> 17 mm`) rather than narrowing early.
-- **Physical margin**: Euler-Bernoulli omits inboard plate compliance and joint damping; real builds typically measure 10–15% below the beam prediction, which is why `250 Hz` sits a full third above `190 Hz`.
-
-## Artifact Verification (`just cad-audit`) and Full Verification Loop
-
-### Artifact Integrity Checks (`just cad-audit`)
-
-Run `just cad-audit` (when configured in the workspace) or execute the equivalent artifact checks across every generated export directory:
-
-| Artifact | Verification Criteria |
-| --- | --- |
-| **CNC DXF** (`exports/cnc/*.dxf`) | Units `$INSUNITS = 4` (mm), AutoCAD `AC1027`, only `LINE`/`ARC`/`CIRCLE` entities (no splines/text/dimensions except Tiger Beetle tracing), closed cut loops, zero duplicate overlapping curves, byte-reproducible across runs, decimal thicknesses preserved (`_with(stem, ".dxf")`, never `Path.with_suffix`). |
-| **STEP** (`exports/cnc/*.step`, `exports/print/step/*.step`, `exports/assembly/*.step`) | Readable back by OCCT/build123d without errors, non-empty valid solids (`is_valid`, positive volume), matching expected solid/part counts. |
-| **STL & 3MF** (`exports/print/stl/*.stl`, `exports/print/3mf/*.3mf`, `exports/cnc/*.stl`) | Closed, watertight 2-manifold triangle meshes (zero boundary or non-manifold edges), positive volume matching B-rep, bedded at `Z = 0`. 3MF exporter retries tolerances `((0.04, 0.25), (0.02, 0.15), (0.08, 0.35))` if `lib3mf` rejects a degenerate triangle. |
-| **FreeCAD `.FCStd`** (`exports/assembly/*.FCStd`) | Built headless via `FREECAD_APPRUN` with `QT_XCB_GL_INTEGRATION=none` and `SaveThumbnail=False`, removing any existing target first (no `.FCBak`). Save-reopen verification confirms valid ZIP, `Document.xml` carries the expected label, object count covers `frame + accessories + fitted screws + gear`, and reopening in FreeCAD produces valid non-null shapes with zero recompute errors. |
-| **Manifest & Freshness** (`exports/manifest.json`) | Zero stale files in `exports/cnc/`, `exports/print/{stl,3mf,step}/`, `exports/assembly/`, and `exports/renders/parts/`; manifest masses, hardware counts, fastening joints, and `arm.freq >= arm_target_hz` agree with live code and `frame.json`. |
-
-### Standard Verification Loop
-
-Run from the repository root after any geometry, fastening, or analysis edit:
+### Commands
 
 ```bash
-just check <slug>         # all frame, printed-part, skin, stance, modal, and fastening checks
-just test <slug>          # pytest invariant suite (runs under xvfb-run automatically)
-just analyse <slug>       # inspect beam/modal/layout study tables
-just export <slug>        # regenerate exports/ (DXF, STEP, STL, 3MF, FCStd, manifest.json)
-just render <slug>        # regenerate VTK renders (hero, xray, fastening, parts, GALLERY.md)
-just cad-audit            # verify DXF/STEP/STL/3MF/FreeCAD save-reopen artifact integrity (if configured)
-just ci                   # repo-wide gates: guard (English + binaries), catalog, tools-test, lint, links
+cd frames/<slug>
+uv run --frozen <slug> check       # all rows: skeleton, arms, aircraft, lists. 5 to 10 minutes
+uv run --frozen <slug> service     # the jobs and the camera's view, as a table
+uv run --frozen <slug> analyse     # the arm: four modes, hover band, joint
+uv run --frozen <slug> export      # FREECAD_APPRUN=... writes the .FCStd too
+uv run --frozen <slug> render
+uv run --frozen <slug> all         # check, then the other four. Stops if the check fails
 ```
 
-Or run the per-frame sequence in one step via `just frame <slug>`, followed by `just cad-audit` and `just ci`.
+While you iterate, call the small checks from Python: `carbon.checks()` takes seconds, `arm_module.checks()` and `printcheck.layer_row()` follow, `aircraft.checks()` takes most of the time.
 
-## Common Failures and Fixes
+### Limits (Griffin's; only the two masses may differ)
 
-| Failure | Likely Cause & Fix |
-| --- | --- |
-| `<part>: does not cut into the frame` | Shape did not subtract `carbon_room()`; subtract it after adding bosses/ears. |
-| `check_screw` fails `thread` ("screw bottoms out") | Blind bore behind heat-set insert is shallower than `length - grip`; deepen bore or shorten screw. |
-| `check_screw` fails `driver` | Removable part hides the head; add its prefix to `covered_by`, mark `bench=True` if driven pre-assembly, or relocate head access. |
-| `check_capture` reports a free direction | Clamshell/clamp/fairing lacks a positive stop along that axis; add a lip, ear, cross-pin, or wall overlap `> play`. |
-| `same_print` fails on multi-copy part | Mirrored geometry was placed in `instances`; make the part rotationally symmetric or split into distinct left/right `Accessory` records. |
-| `arm first bending mode < 250 Hz` | Tip mass too heavy or free span too long; lighten leg/collar/pad windows, extend ears (`U_BOLT2`), or increase `T_ARM` / taper width. |
-| `just guard` fails on binary export | Non-ASCII/Cyrillic or retired name embedded in `Document.xml`, STL header, PNG chunk, or GLB JSON; fix source string and re-export. |
+| What | Limit |
+|---|---|
+| Carbon with its posts | at most 270 g |
+| Whole frame, prints solid | at most 460 g (Valkyrie 470, Hawk 475) |
+| Lowest arm mode, slipping layers | at least 175 Hz **and** 10 % clear of the hover band |
+| Twist of an arm | at least 250 Hz |
+| Arm joint, bolts free to tilt | at least 2000 N sideways and 600 N up |
+| On a pad besides motor and prop / along an arm | at most 10.5 g / 13 g |
+| Narrowest web; carbon round a hole | 2.0 mm; 1.2 mm |
+| Tip gap; props to frame; ground under the lowest screw head | 25 mm; 2.5 mm; 10 mm |
+| Longest bridge; thin wall; first layer | 12 mm, TPU 8 mm; 6 %; 60 mm² |
+| Play of a part held by shape | 0.15 mm |
+| Camera's view at 20, 30 and 45 degrees | nothing of the frame or its gear; props' discs at most 18 % |
+| Screws per job | see `<slug> service`: arm with motor 2, motor 4, stack 4, skin 4, USB 0 |
+
+### The arm's mode
+
+A beam with a rigid root lies: it promised 305 Hz for an arm that comes out at 191 Hz, and it called v1.2 good for 253 Hz where a 3D study finds 131. So:
+
+1. Freeze plates, arm angles and bolts.
+2. Run the 3D study, about a quarter of an hour:
+
+   ```bash
+   uv run --frozen --with gmsh==5.0.0 --with scikit-fem==12.0.2 --with pypardiso==0.4.7 python studies/arm_fea.py
+   ```
+
+3. Copy the three lines it prints (`ARM_ROOT`, `ARM_TWIST_ROOT`, `ARM_PULL`) into `layout.py`, exactly. A test fails while the study belongs to other plates.
+4. The gate is the lowest of four motions: one diagonal pair against the other, layers slipping.
+
+What helps, best first: grams off the pad, a closed middle in the plates, fibres along the arms, the outer bolt further out. Thicker arms do less than a beam promises, because more than half of the flex is in the root.
+
+### Joints
+
+`hardware.check_screw` asks of every screw: hole, thread, length, seat, head, driver. `check_joint` asks on: is the grip closed, is there plastic in it, is there a lock, can the nut be reached. Besides these:
+
+- **Screws against screws.** Passing alone proves nothing about the neighbour: `check_clashes` takes every pair.
+- **Captures.** A part held by shape is pushed in six directions, and every one of them must stop it.
+- **Load paths.** Every print and every bought item reaches the carbon by screws, captures, bonds or a cable tie.
+- **No orphan holes.** Every hole in the carbon belongs to a declared screw. Move the screw and the hole goes with it.
+- **Bolt class.** The arm bolts are class 10.9. Stainless A2-70 fails both limits.
+
+### Jobs
+
+A job is a list of steps: these screws out, this part off along that path. `service.py` walks through them on the solids of the whole aircraft, moves each part every 2 mm, and fails if a key cannot reach, something still holds the part, or it touches anything. The screw count is a limit. When you add a part, ask first which jobs it gets in the way of.
+
+### Porting or adding a frame
+
+1. Copy Griffin (an X, or a GPS) or Eagle (a deadcat, or no GPS). Leave the shared modules alone.
+2. **Carbon first:** `TOWARDS`, `HALF`, floor, deck, then `carbon.checks()` and `tests/test_carbon.py`. Watch the 270 g.
+3. Tray, gear and arms, then the canopy, then the pod. The view decides the brow, and the 45 degree rule the rest.
+4. `aircraft.checks()`, the arm study, the tests, `check`, `export`, `render`. Look at every picture.
+5. README and `frame.json` from the printed numbers, then the full test suite last: it reads both.
+
+Pitfalls that cost time before:
+
+- The kernel can lose a cut without an error. After each change compare the volume, run the closed-skin check and look at a picture.
+- A canopy can pass `check` with a mesh that is not closed: faces that touch without crossing leave hairline edges. `test_every_exported_mesh_is_closed` finds it after an export.
+- A plate's outline can hold edges of 0.02 mm. `tests/test_carbon.py` finds them, `check` does not.
+- The Armor Line's DXF files carry a time stamp and new identifiers at each export. Compare their geometry, not their bytes.
+
+## The other lines
+
+- **Stinger engine.** Numbers go into the design's `configure()` call, outlines into its package. `check` ends with the dressed-quad checks (`joints.py`, `fastening.py`, `dressed.py`): grip, screw lengths, what a crash reaches first. No printed part under an arm bolt. An arm swap also needs half a turn on the four stack bolts.
+- **Shell Line.** The printed shells meet on the mid-plane of a 5 mm plate, and every shell is cut by `carbon_room()`, the carbon grown by 0.3 mm. **The arms' first mode is an open defect** on all five frames, 87 to 159 Hz against a target of 250 Hz, printed as `OPEN`. Do not copy these arms into a new design, and do not describe the line as free of defects.
+- **Rigid-root figures.** Arm frequencies on the engine frames, the Shell Line and Apex still assume a root that does not give. Compare them with each other, not with the Armor Line's.
+
+## Verification loop
+
+From the repository root:
+
+```bash
+just check <slug>         # geometry, joints, prints; on the Armor Line also every job and the view
+just test <slug>          # the pytest suite, under xvfb-run
+just analyse <slug>
+just export <slug>        # needs FREECAD_APPRUN for the .FCStd
+just render <slug>
+just cad-audit <slug>     # opens the exported files again and measures them
+just ci                   # English guard, catalog, tooling tests, lint, links
+```
+
+After changing a `frame.json` or the exports, also run `python3 tools/readme/gen_table.py`.
+
+| `just cad-audit` opens | and asks |
+|---|---|
+| cut files (DXF) | millimetres, only lines, arcs and circles, closed loops, no doubled curves |
+| STEP | valid, not empty, as many solids as there are parts, each where it belongs |
+| STL and 3MF | closed meshes, volume as in the model, lying at Z 0 |
+| `.FCStd` | opens in FreeCAD, every object valid |
+| `manifest.json` | nothing stale in the folders, masses and hardware as in the code |
+
+Run times on a shared four-core machine: an Armor frame checks in 5 to 10 minutes and tests in 13 to 24; Stinger checks in a minute and a half; a Shell Line frame in about 15 minutes, Swift in about 25, and the tests take about as long again. CI allows 180 minutes for a Shell Line frame and 90 for any other.
+
+## Common failures
+
+| Failure | Cause, and what to change |
+|---|---|
+| a print cuts into the carbon | subtract the carbon's room after adding bosses, not before |
+| `thread`: the screw bottoms out | the blind bore behind the insert is shorter than the screw's reach |
+| `driver`: the key does not get there | something is in its way in that step of the job. Move it, or take it off in an earlier step |
+| a capture is free in one direction | add a stop along that axis. More play is not the answer |
+| skeleton over 270 g | floor nose slot, floor's front end, tapered deck |
+| arm mode too low | grams off the pad first |
+| something in the camera's view | pull the roof's edge back out of the picture's cone; do not cut the cone out of a finished brow |
+| an undeclared opening | close the gap, or declare the hole in `openings()` if it is meant to be there |
+| `test_shared` | a shared module was edited in one frame only |
+| `just guard` on a binary | a name inside `Document.xml`, an STL header, a PNG chunk or a GLB. Fix the source and export again |

@@ -6,7 +6,7 @@ Straight answers to the questions people actually ask: has any of this flown, wh
 
 ### Has any of these frames actually flown?
 
-No, not yet. As the frame READMEs state, none of them has been cut, printed or flown. They are CAD models verified by computation: every bolt passes every layer, every prop clears everything, every printed part prints without supports, the arms are sized by beam models and FEA. That is a lot of evidence the parts go together, and none that they survive your first crash. If you build one, please file a [build report](../../CONTRIBUTING.md#build-reports).
+No, not yet. As the frame READMEs state, none of them has been cut, printed or flown. They are CAD models verified by computation: every bolt passes every layer, every prop clears everything, every printed part prints without supports, the arms are sized by beam models and FEA. That is a lot of evidence the parts go together, and none that they survive your first crash. Where the sums say something is wrong, the frame says so: the Shell Line's arms [ring too low](../concepts/arm-engineering.md#the-shell-lines-open-defect), and that is not fixed. If you build one, please file a [build report](../../CONTRIBUTING.md#build-reports).
 
 ### Why write frames in Python instead of drawing them in CAD?
 
@@ -18,7 +18,7 @@ Yes. Every part and both assemblies are exported as STEP (`exports/cnc/*.step`, 
 
 ### Which frame should I start with?
 
-[Choosing a frame](../choosing-a-frame.md) has the comparison tables and a decision tree. Short version: Stinger 5" if you want the simplest open frame and the engine's reference design, Swift 7" if you want the showpiece, Badger 7" or Griffin 7" if you expect to land hard, Apex 5" if you want the cleverest small one.
+[Choosing a frame](../choosing-a-frame.md) has the comparison tables and a decision tree. Short version: Stinger 5" if you want the simplest open frame and the engine's reference design, Swift 7" if you want the showpiece, Griffin 7" or any other Armor frame if you expect to land hard, Apex 5" if you want the cleverest small one.
 
 ### Can I just download the files without installing anything?
 
@@ -32,7 +32,9 @@ The DXFs in `exports/cnc/`. Thickness and quantity are in the file name (`arm_6m
 
 ### Can I really replace a broken arm on the Armor Line?
 
-On seven of the ten, yes: Griffin, Badger, Mirage, Vulcan, Blizzard, Hawk and Fastback clamp four separate arms between the bottom plate and the clamp plate, each on two M3 bolts, and an arm is its own DXF. Comet, Eagle and Valkyrie cut body and arms as one main plate, so a broken arm means a new plate. See [The Armor Line](../concepts/the-armor-line.md#the-sandwich-thick-arms-you-can-replace).
+Yes, on all ten, and with one spare for all of them: the four arms of every frame are the same 8 mm part. Pull off the shroud, open the motor plug, undo two bolts, and the arm slides out with its motor. The stack bolts stay tight. If you move the motor over to a new arm, it is six screws. That is counted on the model, with a check on every step; nobody has done it with a wrench yet. See [The Armor Line](../concepts/the-armor-line.md#what-a-repair-costs).
+
+On the Stinger engine it is the arm's two bolts (three with a brace) and half a turn on the four stack bolts. On the Shell Line the arms are part of the main plate: a broken arm means a new plate.
 
 ### Can I use a different plate thickness?
 
@@ -40,7 +42,7 @@ On paper, yes: change the number in the frame's parameters and run `check`. Ever
 
 ### PETG or TPU?
 
-TPU 95A for anything that touches the ground or takes a hit, PETG or ASA for rigid parts that hold a shape or a screw. The Shell Line's shells and the Armor Line's armor are PETG/ASA, with TPU pods, legs and bumpers on the Armor Line; the engine frames' kits are TPU. Apex's README puts it best: PETG gives you the gloss, but it will crack in a crash. More in [3D printing](../guides/3d-printing.md).
+TPU 95A for anything that touches the ground or takes a hit, PETG or ASA for rigid parts that hold a shape or a screw. The Shell Line's shells and the Armor Line's canopy, tail pod and shrouds are PETG/ASA, with TPU boots under the Armor Line's motors; the engine frames' kits are TPU. Apex's README puts it best: PETG gives you the gloss, but it will crack in a crash. More in [3D printing](../guides/3d-printing.md).
 
 ### My electronics are not the ones the frame was sized for. Will they fit?
 
@@ -64,13 +66,13 @@ CI runs on Ubuntu 24.04, and that is the only platform that is tested. The Pytho
 
 So each one is reproducible on its own, pinned to the exact versions it was checked with, and so CI can build twenty-eight frames in parallel without one frame's dependency bump changing another's geometry. The price is disk space: the engine frames' environments are large (Stinger's is about 1.4 GB, mostly VTK, gmsh and the CAD kernel).
 
-### Why does Swift take 40 minutes to check?
+### Why does Swift take 25 minutes to check?
 
-A clad frame is many lofted shells cut by many other solids, and every check is an exact boolean on B-rep geometry, not a mesh approximation. Stingray takes about 13 minutes, Droplet 25 to 30, Swift about 40. Open frames are much quicker, and so is the Armor Line, whose simpler lofted armor checks in about 15 to 20 seconds (from the frame READMEs). Run `check` and `pytest` in two terminals.
+A clad frame is many lofted shells cut by many other solids, and every check is an exact boolean on B-rep geometry, not a mesh approximation. The other Shell Line frames take about 15 minutes, and the tests about as long again. An Armor Line check takes 5 to 10 minutes, because it takes the whole aircraft apart job by job. Open frames are much quicker: Stinger needs about a minute and a half. Run `check` and `pytest` in two terminals.
 
 ### Why are the exports committed to Git?
 
-So you can download a frame without running anything, review a change by its effect on `manifest.json`, and build reproducible release zips from exactly what was reviewed. The catch is size: all frames' exports together are about 1.3 GB, which is why [Getting started](../getting-started.md#clone-it-the-smart-way) shows how to clone without them.
+So you can download a frame without running anything, review a change by its effect on `manifest.json`, and build reproducible release zips from exactly what was reviewed. The catch is size: all frames' exports together are about 1.7 GB, which is why [Getting started](../getting-started.md#clone-it-the-smart-way) shows how to clone without them.
 
 ### I changed a number and a check I did not expect failed. Is that a bug?
 

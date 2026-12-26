@@ -46,10 +46,10 @@ _COPY = (
     Line(
         "armor",
         "Armor Line",
-        "Ten seven-inch frames built to take hits, all from one standalone template: thick carbon arms (6 to 8 mm), "
-        "seven of the ten clamped in a sandwich you can unbolt, under printed armor with ten very different "
-        "personalities.",
-        "Thick carbon under printed armor, ten personalities",
+        "Ten seven-inch frames on one skeleton: four identical 8 mm carbon arms, each on two bolts of its own, under a "
+        "printed canopy, tail pod and clip-on shrouds. One spare arm fits every corner of all ten, and every one of "
+        "them has a face of its own.",
+        "One skeleton, one spare arm, ten personalities",
         ("griffin", "badger", "mirage", "vulcan", "blizzard", "hawk", "fastback", "comet", "eagle", "valkyrie"),
     ),
     Line(
@@ -115,8 +115,11 @@ LINES = _lines()
 
 TIGER_NOTE = "Not affiliated with or endorsed by the maker of the Tiger Beetle frame."
 
-_CHECKS = re.compile(r"(\d+)/(\d+) (?:frame|skeleton) checks")
-_PRINTED = re.compile(r"(\d+)/(\d+) (?:printed|TPU) parts")  # TPU parts are printed parts too
+# "44/44 frame checks", or on the Armor Line one count for everything: "144/144 checks: carbon skeleton, ..."
+_CHECKS = re.compile(r"(\d+)/(\d+) (?:(?:frame|skeleton) checks\b|checks:)")
+# TPU parts are printed parts too, and so are "small printed parts" next to a printed body
+_PRINTED = re.compile(r"(\d+)/(\d+) (?:small )?(?:printed|TPU) parts")
+_DESIGNS = re.compile(r"(\d+) designs\b")
 _SKIN = re.compile(r"(\d+)/(\d+) skin checks")
 
 
@@ -149,7 +152,14 @@ class Frame:
 
     @property
     def printed_parts(self) -> tuple[int, int] | None:
-        return self._pair(_PRINTED)
+        """(passed, total) printed parts. The Armor Line checks its prints inside its one count, so there the number
+        of designs comes from the spec sheet, and counts once every check has passed."""
+        pair = self._pair(_PRINTED)
+        if pair is not None:
+            return pair
+        m = _DESIGNS.search(str(self.meta.get("specs", {}).get("Printed shell", "")))
+        checks = self.frame_checks
+        return (int(m.group(1)),) * 2 if m and checks and checks[0] == checks[1] else None
 
     @property
     def skin_checks(self) -> tuple[int, int] | None:

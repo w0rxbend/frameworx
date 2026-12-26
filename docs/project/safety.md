@@ -35,7 +35,7 @@ LiPo and Li-ion packs store a lot of energy in a small, soft package.
 
 ## Heat
 
-No frame in this repository has a thermal model. The Shell Line encloses its VTX inside a printed body, with a grille over the fan and a slot under it, and the Armor Line puts its VTX in a tray inside the shell at the tail; nothing calculates how hot either gets.
+No frame in this repository has a thermal model. The Shell Line encloses its VTX inside a printed body, with a grille over the fan and a slot under it, and the Armor Line puts its VTX under the tail pod, over an inlet in the floor plate, and its ESC under the lid; nothing calculates how hot any of them gets.
 
 > [!WARNING]
 > **Do not run a VTX at full power on the bench**, and especially not inside a Shell Line or Armor Line body. Use low power or pit mode until the quad is in the air, where it gets airflow.
@@ -50,7 +50,9 @@ Every frame passes its checks. That proves the geometry is consistent, not that 
 
 - **Nothing here has been flown.** The frame READMEs say so: none of these frames has been cut, printed or flown yet. You are, quite possibly, the first.
 - **Strength is statics.** Arm loads and frequencies come from beam models and FEA with assumed material properties (woven carbon at 600 MPa, PA-CF at 60 MPa), not from breaking parts. A crash is a dynamic event none of them model.
-- **Armor is not a safety feature.** The Armor Line's thick arms and TPU bumpers are there to save the frame, not to make a 7" quad harmless to anyone it hits. And their arms' vibration has not been checked by FEA: watch for jello and hot motors on the first flights.
+- **Armor is not a safety feature.** The Armor Line's thick arms and TPU boots are there to save the frame, not to make a 7" quad harmless to anyone it hits.
+- **Know where your arms ring.** The Armor Line's lowest mode is worked out at about 190 Hz and the Shell Line's at 87 to 159 Hz, [an open defect](../concepts/arm-engineering.md#the-shell-lines-open-defect). In a fast cruise the props pass through such modes. Turn on the flight controller's RPM filter, and watch for jello and hot motors on the first flights.
+- **Arm bolts have a class.** The Armor Line's joint holds its limits with class 10.9 bolts and fails both with stainless ones.
 - **Fibre direction matters.** An arm cut at 45 degrees to the weave is several times weaker than its numbers. Tell your shop to cut along the fibres.
 - **Payloads are not rated.** Orb's README states that neither the cargo plate's strength nor the motors' thrust was calculated for its payload figures. Do not hang anything you cannot afford to drop.
 - **Your parts are not the envelopes.** A fit check passes on a modelled box. Test-fit your real electronics.

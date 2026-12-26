@@ -14,7 +14,7 @@ With `--layers DIR` it also writes two pictures that register pixel for pixel, f
 Line story (a printed shell landing on its carbon skeleton):
 
     DIR/skeleton.webp   the frame's own parts (carbon, standoffs) and the motors
-    DIR/armored.webp    the whole quad as the hero shows it, minus the prop discs and the battery
+    DIR/armored.webp    the whole quad as the hero shows it, minus the prop discs, the battery, its straps and its plug
 
 Both are drawn from the hero's camera with the same framing (every part is in the scene; the ones a layer
 leaves out are fully transparent) and cropped to the same box, so one can be laid over the other.
@@ -138,7 +138,10 @@ def _layer_of(p: dict) -> str | None:
     gear = p["group"] == "gear"
     if p["color"] == "prop" or name.startswith("prop") or (gear and name.startswith("battery")):  # not battery pads
         return None
-    if p["group"] == "frame" or (gear and name.startswith("motor")):  # not motor_pod accessories
+    if p["group"] != "frame" and name.startswith(("strap", "xt60_plug")):  # nothing to hold or feed without the battery
+        return None
+    motor = gear and p["color"] == "motor"  # not a motor pod, and not the motor's plug and wires
+    if p["group"] == "frame" or motor:
         return "skeleton"
     return "shell"
 

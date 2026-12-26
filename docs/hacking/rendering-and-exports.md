@@ -8,13 +8,13 @@ Every frame writes the same layout:
 
 ```
 exports/
-  cnc/            carbon: <part>_<t>mm[_x<qty>].dxf, .step, .stl
+  cnc/            carbon: <part>_<t>mm[_x<qty>][_weave0].dxf, .step, .stl
   print/
     stl/          every printed part, lying on its print face
     3mf/
     step/
   assembly/
-    <slug>_frame.step / .stl       the carbon, standoffs and nothing else
+    <slug>_frame.step / .stl       the carbon and standoffs (Armor Line: with its screws)
     <slug>_complete.step / .stl    the frame plus every installed printed part (no gear)
     <Name>-<size>inch.FCStd        the FreeCAD document, if FreeCAD was found
   analysis/       studies or analysis.json, stress plots
@@ -39,11 +39,11 @@ See [Carbon cutting](../guides/carbon-cutting.md) for what to do with them.
 
 Every printed part is modelled installed and laid on its print face by the exporter. STL for any slicer, 3MF for slicers that prefer it, STEP for CAD.
 
-The 3MF writer on the Shell Line (and the Armor Line, which inherited it) retries when OCCT's mesher leaves a broken triangle on a spline face (Swift's light pipe did, at 0.02 mm): it tries 0.02 mm, then 0.01 mm, then 0.05 mm before giving up. Assembly STLs use a coarser mesh (0.05 mm, 0.2 rad on the engine): they are for looking at, not for printing.
+The 3MF writer on the clad frames retries when OCCT's mesher leaves a broken triangle on a spline face (Swift's light pipe did, at 0.02 mm). The Shell Line tries five meshes from 0.005 to 0.02 mm of chord and takes the first that is closed and keeps the solid's volume; the Armor Line starts at 0.04 mm, then tries 0.02 and 0.08. Assembly STLs use a coarser mesh (0.05 mm, 0.2 rad on the engine): they are for looking at, not for printing.
 
 ## The manifest
 
-`exports/manifest.json` records dimensions, motor positions, stack-up heights, every carbon part with its mass and files, every printed part with its material, size, mass, hardware and notes, the bill of materials (engine frames), check results, and the FreeCAD result. Its keys are described in [Parametric design](../concepts/parametric-design.md#the-manifest).
+`exports/manifest.json` records dimensions, motor positions, stack-up heights, every carbon part with its mass and files, every printed part with its material, size, mass, hardware and notes, the bill of materials (engine frames, Shell Line, Armor Line), check results, and the FreeCAD result. Its keys are described in [Parametric design](../concepts/parametric-design.md#the-manifest).
 
 Masses are computed from volumes: carbon 1.55 g/cm³, aluminium 2.7, PETG 1.27, TPU 1.21, polycarbonate 1.2, PA-CF 1.2 (Swan, Coral). Printed masses are for a solid print, so they are upper bounds.
 
@@ -93,8 +93,8 @@ Renders are VTK, off-screen, from the same solids as the exports. Two families o
 |---|---|---|
 | Code | `stinger/render.py`, `stinger/previews.py` | `<package>/render.py`, `<package>/gallery.py` |
 | Display | re-runs itself under `xvfb-run -a -s "-screen 0 1600x1200x24"` when `DISPLAY` is unset | needs a display: wrap it in `xvfb-run -a` |
-| Standard views | `hero`, `complete_rear`, `complete_side`, `complete_top`, `nose`, `frame`, `frame_top`, `frame_exploded`, `cut_sheet`, `accessories` | mostly the same set, plus frame-specific views (Swift: `belly`, `low`, `light_bar`, `pod`, `skin`, `tail`, `xray`; the Armor Line: `belly`, `low`, `skin`, `tail`, `xray`; Coral: `belly`, `low`, `frame_low`, `leg`, `unibody`, `print_plate`, `tail`, and no `cut_sheet`, since it has no carbon) |
-| Per part | `renders/parts/<name>.png` (every carbon and printed part), `renders/installed/<name>.png` (each printed part in place, the rest in carbon grey) | `renders/parts/<name>.png` for each printed part (the carbon is in `cut_sheet`); `renders/installed/<name>.png` on the Shell Line, Swan, Coral, Apex and Longbow, but not yet on the ten Armor Line frames |
+| Standard views | `hero`, `complete_rear`, `complete_side`, `complete_top`, `nose`, `frame`, `frame_top`, `frame_exploded`, `cut_sheet`, `accessories` | mostly the same set, plus frame-specific views (Swift: `belly`, `low`, `light_bar`, `pod`, `skin`, `tail`, `xray`; the Armor Line: `belly`, `low`, `skin`, `tail`, `xray`, `fastening`, `fastening_under`; Coral: `belly`, `low`, `frame_low`, `leg`, `unibody`, `print_plate`, `tail`, and no `cut_sheet`, since it has no carbon) |
+| Per part | `renders/parts/<name>.png` (every carbon and printed part), `renders/installed/<name>.png` (each printed part in place, the rest in carbon grey) | `renders/parts/<name>.png` for each printed part (the carbon is in `cut_sheet`); `renders/installed/<name>.png` on the Shell Line, Swan, Coral, Apex and Longbow, not on the Armor Line |
 
 A design adds its own hero shots through `design.EXTRA_RENDERS` on the engine, or in its gallery module on standalone frames. Tiger Beetle also draws the model back over both scans (`overlay_scan_1.png`, `overlay_scan_2.png`) and prints the fit numbers.
 

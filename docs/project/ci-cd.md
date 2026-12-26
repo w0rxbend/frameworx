@@ -29,7 +29,7 @@ Runs on pushes to `main`, on every pull request, on a weekly schedule (Mondays 0
 | English guard (`tools/guard/check_english.py`) | Cyrillic anywhere: in text, in escaped forms, in file names, inside CAD zips, STL headers, PNG text chunks and GLB metadata; and any retired project name |
 | Catalog contract (`tools/catalog/validate.py`) | a `frame.json` that breaks the contract (see [Adding a frame](../hacking/adding-a-frame.md#framejson)) |
 | README in step (`tools/readme/gen_table.py --check`) | a root README whose generated numbers band or frame tables no longer match `frame.json` and the files under `frames/` (run `python3 tools/readme/gen_table.py` to refresh them) |
-| Tooling self-tests | the guard's, catalog's, matrix's, release and README tools' own unit tests |
+| Tooling self-tests | the guard's, catalog's, matrix's, release, README and CAD audit tools' own unit tests |
 | Ruff | lint and format over every frame and the tooling, at a pinned ruff version |
 | Shellcheck | any tracked shell script |
 | Relative links (lychee, offline) | a broken relative link or `#anchor` in any Markdown file, this documentation included |
@@ -41,13 +41,13 @@ Runs on pushes to `main`, on every pull request, on a weekly schedule (Mondays 0
 - **Pull requests:** frames whose files changed (Markdown excepted), plus every frame built on a changed frame. A change to `frames/stinger` therefore rebuilds all eight engine designs. A change to the CI itself rebuilds everything.
 - **Main, weekly, manual:** all twenty-eight (or the subset asked for).
 
-Shell Line frames are marked heavy, start first, and get a 180 minute timeout instead of 45 (Swift alone needs about 80 minutes of check plus pytest on a fast desktop, and hosted runners are slower). The Armor Line wears printed shells too, but far simpler ones, and runs with the light frames: Hawk's whole `check` took 11 s on the same desktop, per the note next to `HEAVY_COLLECTIONS` in `tools/catalog/catalog.py`, and the frame READMEs give about 15 to 20 s on a busy machine.
+Shell Line frames are marked heavy, start first, and get a 180 minute timeout instead of 90. Swift, the slowest, needs about 25 minutes for its check and as long again for its tests on a shared four-core machine. The Armor Line runs with the rest: `check` takes 5 to 10 minutes and the tests 13 to 24 on a shared machine, and the hosted runner finished whole Armor jobs in 9 to 16 minutes. So both limits leave ample room.
 
 ### `frame (<slug>)`
 
 One job per frame, in parallel, `fail-fast: false`:
 
-1. Sparse checkout of the frame, `frames/stinger` and `tools`.
+1. Sparse checkout of the frame, `frames/stinger`, the code and tests of the ten Armor frames (they compare themselves with each other) and `tools`.
 2. System libraries for VTK, gmsh and the virtual display.
 3. `uv` with a cache keyed on that frame's `uv.lock`.
 4. `uv sync --frozen`.

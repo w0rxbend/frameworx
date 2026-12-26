@@ -12,7 +12,7 @@ Every carbon part comes three ways, made from the same 2D face:
 | `.step` | shops that quote from 3D, your own CAD | the extruded part, millimetres, fixed timestamp so it is byte-stable |
 | `.stl` | a quick look, a test print | closed mesh |
 
-The DXFs contain **only `LINE`, `ARC` and `CIRCLE` entities**: no splines, no faceted polylines, no text, no dimensions, nothing on extra layers to delete. A test in every frame asserts this (`test_dxf_holds_only_arcs_and_lines`), and another asserts that regenerating the file gives the same bytes.
+The DXFs contain **only `LINE`, `ARC` and `CIRCLE` entities**: no splines, no faceted polylines, no text, no dimensions, nothing on extra layers to delete. Tests assert this (`test_dxf_holds_only_arcs_and_lines` on the engine, `test_the_cut_files_hold_lines_and_arcs_only` on the Armor Line), and on the engine another asserts that regenerating the file gives the same bytes.
 
 > [!NOTE]
 > The one exception is the [Tiger Beetle reconstruction](../concepts/the-tiger-line.md): its plates and arm keep smooth splines, because that follows the tracing most closely. Most shops accept splines; if yours does not, converting them is a single operation in their CAM software.
@@ -24,20 +24,20 @@ The DXFs contain **only `LINE`, `ARC` and `CIRCLE` entities**: no splines, no fa
 | `<part>_<t>mm_x<qty>.dxf` | `arm_5mm_x4.dxf` | cut four, 5 mm thick |
 | `<part>_<t>mm.dxf` | `plate_bottom_2.5mm.dxf` | cut one, 2.5 mm thick (engine frames drop `_x1`) |
 | `<part>_<t>mm_x1.dxf` | `plate_5mm_x1.dxf` | cut one (standalone frames always write the count) |
-| `<part>_<t>mm_x<qty>.dxf` with a decimal | `bottom_plate_2.5mm_x1.dxf` | the thickness keeps its decimal: 2.5 mm, not 2 |
+| `<part>_<t>mm_x<qty>_weave0.dxf` | `arm_8mm_x4_weave0.dxf` | the same, and the fibres must run along the file's X and Y (Armor Line) |
 
-On frames with four identical arms, the left arms are the right ones turned over. Cut four of the same file.
+On frames with four identical arms, cut four of the same file. The left arms are the right ones turned over; the Armor Line's arm is symmetric and needs no turning.
 
 ## What to tell the shop
 
 Copy this into your order. Every line comes from the frames' own design rules:
 
 - **Units: millimetres.** The DXF says so in its header, but say it anyway.
-- **Cut the arms along the fibres of the weave.** The strength numbers assume woven 0/90 carbon loaded along a fibre direction; an arm cut at 45 degrees to the weave is several times weaker (Dart README).
+- **Cut the arms along the fibres of the weave.** The strength numbers assume woven 0/90 carbon loaded along a fibre direction; an arm cut at 45 degrees to the weave is several times weaker (Dart README). On files named `weave0` this means: do not rotate the part on the sheet.
 - **Inside corners are at least R1**, drawn for a 2 mm router bit. No sharp inside corners anywhere.
 - **Holes:** M3 clearance is 3.2 mm, M2 clearance is 2.2 mm. Cut them, do not drill them afterwards.
 - **No chamfers or countersinks are needed.**
-- **Thicknesses are in the file names.** Each sheet thickness is a separate sheet. An Armor Line sandwich frame needs three or four: the arms (6 to 8 mm), the bottom plate (2.5 or 3 mm), the clamp plate and the deck (2 or 2.5 mm).
+- **Thicknesses are in the file names.** Each sheet thickness is a separate sheet. An Armor Line frame needs three: 8 mm for the arms and the core, 4 mm for the clamp plate, 2 mm for the floor and the deck.
 
 > [!TIP]
 > Ask for the edges to be sanded or sealed. It is not a design requirement, but raw carbon edges shed fibres and are rough on hands and wires.
@@ -52,100 +52,70 @@ Two parts each. Easy order, easy quote.
 
 | Frame | `plate` (5 mm, x1) | `deck` (2 mm, x1) | Total carbon |
 |---|---:|---:|---:|
-| Pebble 5" | 81.9 g | 6.7 g | 88.6 g |
-| Pearl 5" | 91.0 g | 8.8 g | 99.8 g |
-| Droplet 7" | 119.2 g | 8.8 g | 128.0 g |
-| Stingray 7" | 119.2 g | 8.9 g | 128.1 g |
-| Swift 7" | 119.9 g | 8.7 g | 128.6 g |
+| Pebble 5" | 81.9 g | 6.8 g | 88.7 g |
+| Pearl 5" | 91.4 g | 8.3 g | 99.7 g |
+| Droplet 7" | 119.6 g | 8.2 g | 127.8 g |
+| Stingray 7" | 119.6 g | 8.4 g | 128.0 g |
+| Swift 7" | 120.3 g | 8.2 g | 128.5 g |
 
 The plate's inside corners are larger fillets than the R1 minimum on purpose (2 mm on Swift): the printed skirts have to cover them.
 
 ### Armor Line
 
-From 184.4 g of carbon (Comet) to 248.7 g (Badger) per frame: only Raptor and Orb need more. Seven sandwich frames cut a bottom plate, a clamp plate, a deck and four arms; the three one-piece frames cut a main plate and a deck. Sizes are the smallest rectangle round each outline, measured from the STLs in `exports/cnc/`.
+Five files per frame, three stocks: 2, 4 and 8 mm. From 260.8 g of carbon (Comet) to 263.6 g (Eagle).
 
-| Frame | Part | t, mm | Qty | Size, mm | g each |
-|---|---|---:|---:|---|---:|
-| Griffin 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
-| | `clamp_plate` | 2.5 | 1 | 74 x 68 | 17.8 |
-| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
-| | `arm_front` | 7.0 | 2 | 170 x 48 | 41.7 |
-| | `arm_rear` | 7.0 | 2 | 170 x 46 | 41.2 |
-| Badger 7" | `bottom_plate` | 3.0 | 1 | 162 x 68 | 39.5 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
-| | `arm_front` | 8.0 | 2 | 170 x 48 | 45.6 |
-| | `arm_rear` | 8.0 | 2 | 170 x 46 | 44.9 |
-| Mirage 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| | `arm_front` | 6.5 | 2 | 172 x 48 | 39.8 |
-| | `arm_rear` | 6.5 | 2 | 172 x 46 | 39.2 |
-| Vulcan 7" | `bottom_plate` | 3.0 | 1 | 162 x 68 | 39.5 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| | `arm_front` | 7.0 | 2 | 170 x 48 | 42.2 |
-| | `arm_rear` | 7.0 | 2 | 170 x 46 | 41.7 |
-| Blizzard 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 33.1 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| | `arm_front` | 6.0 | 2 | 167 x 48 | 35.3 |
-| | `arm_rear` | 6.0 | 2 | 167 x 46 | 34.8 |
-| Hawk 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| | `arm_front` | 6.0 | 2 | 169 x 48 | 36.0 |
-| | `arm_rear` | 6.0 | 2 | 169 x 46 | 35.2 |
-| Fastback 7" | `bottom_plate` | 2.5 | 1 | 162 x 68 | 32.9 |
-| | `clamp_plate` | 2.0 | 1 | 74 x 68 | 14.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| | `arm_front` | 6.0 | 2 | 168 x 48 | 35.6 |
-| | `arm_rear` | 6.0 | 2 | 168 x 46 | 35.1 |
-| Comet 7" | `main_plate` | 6.0 | 1 | 258 x 252 | 173.3 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
-| Eagle 7" | `main_plate` | 6.5 | 1 | 274 x 244 | 191.9 |
-| | `top_deck` | 2.5 | 1 | 98 x 47 | 13.9 |
-| Valkyrie 7" | `main_plate` | 6.0 | 1 | 274 x 244 | 176.8 |
-| | `top_deck` | 2.0 | 1 | 98 x 47 | 11.1 |
+**The arm is the same on all ten frames:** `arm_8mm_x4_weave0`, 8 mm, four of them, 146 x 36 mm, 36.1 g each. The other four parts, one of each:
 
-Totals, from the manifests: Griffin 230.4 g, Badger 248.7 g, Mirage 216.3 g, Vulcan 232.7 g, Blizzard 198.7 g, Hawk 200.7 g, Fastback 199.7 g, Comet 184.4 g, Eagle 205.8 g, Valkyrie 187.9 g.
+| Frame | `floor`, 2 mm | `clamp`, 4 mm | `core`, 8 mm | `deck`, 2 mm | Total with four arms |
+|---|---:|---:|---:|---:|---:|
+| Griffin 7" | 178 x 178, 41.8 g | 178 x 178, 52.3 g | 54 x 54, 14.7 g | 60 x 80, 9.8 g | 262.8 g |
+| Badger 7" | 178 x 178, 41.0 g | 178 x 178, 52.3 g | 54 x 54, 14.7 g | 60 x 80, 9.8 g | 262.1 g |
+| Mirage 7" | 179 x 179, 42.2 g | 178 x 178, 52.3 g | 55 x 55, 14.7 g | 60 x 80, 9.9 g | 263.4 g |
+| Vulcan 7" | 178 x 178, 41.8 g | 178 x 178, 52.3 g | 54 x 54, 14.7 g | 60 x 80, 9.8 g | 262.9 g |
+| Blizzard 7" | 178 x 178, 40.7 g | 178 x 178, 52.3 g | 54 x 54, 14.7 g | 60 x 80, 9.8 g | 261.7 g |
+| Hawk 7" | 179 x 179, 40.6 g | 178 x 178, 52.2 g | 55 x 55, 14.7 g | 66 x 80, 10.5 g | 262.4 g |
+| Fastback 7" | 179 x 179, 42.1 g | 178 x 178, 52.3 g | 55 x 55, 14.7 g | 60 x 80, 9.9 g | 263.2 g |
+| Comet 7" | 178 x 178, 39.8 g | 178 x 178, 52.3 g | 54 x 54, 14.7 g | 60 x 80, 9.8 g | 260.8 g |
+| Eagle 7" | 179 x 179, 41.8 g | 178 x 178, 52.2 g | 55 x 55, 14.7 g | 66 x 80, 10.5 g | 263.6 g |
+| Valkyrie 7" | 179 x 179, 41.2 g | 178 x 178, 52.2 g | 55 x 55, 14.7 g | 66 x 80, 10.5 g | 263.0 g |
 
-**Front and rear arms are different parts.** Each arm root is a quarter of the clamp plate, which reaches further forward than back, so every sandwich frame has two files, `arm_front_<t>mm_x2` and `arm_rear_<t>mm_x2`, two of each. The left arms are the right ones turned over. Keep the two kinds apart on the bench: a front arm turned round into a rear slot pokes up to 3 mm further back, and on Blizzard runs into the VTX tray (from Blizzard's README).
+> [!IMPORTANT]
+> **`weave0` in the name means the fibres run along X and Y of the file. Do not let the cutter rotate the parts.** The floor, the clamp plate and the core are already turned in their drawings so that their fibres lie along the arms, which is why their outlines look skewed. Turned by 45 degrees for a tighter nest, the arms and plates lose the stiffness the frame depends on.
 
 > [!TIP]
-> On the sandwich frames, order a spare arm or two with the first batch. They are the part designed to be replaced, and they come off the same sheet thickness as the rest of the arms.
+> Order a spare arm or two with the first batch. The arm is symmetric, so one spare fits every corner of every Armor frame.
 
 ### Stinger Line
 
 | Frame | Part | t, mm | Qty | Size, mm | g each |
 |---|---|---:|---:|---|---:|
-| Stinger 5" | `plate_bottom` | 2.5 | 1 | 89 x 166 | 29.2 |
-| | `plate_mid` | 2.0 | 1 | 89 x 77 | 8.7 |
-| | `plate_top` | 2.0 | 1 | 66 x 154 | 16.3 |
-| | `arm` | 5.0 | 4 | 128 x 32 | 14.6 |
-| | `brace` | 2.0 | 2 | 9 x 82 | 1.8 |
-| Hornet 5" | `plate_bottom` | 2.5 | 1 | 89 x 174 | 29.6 |
-| | `plate_mid` | 2.0 | 1 | 89 x 77 | 9.1 |
-| | `plate_top` | 2.0 | 1 | 83 x 155 | 18.4 |
-| | `arm` | 5.0 | 4 | 136 x 32 | 15.1 |
-| | `brace` | 2.0 | 2 | 15 x 82 | 2.8 |
+| Stinger 5" | `plate_bottom` | 2.5 | 1 | 106 x 166 | 31.6 |
+| | `plate_mid` | 2.0 | 1 | 106 x 91 | 9.6 |
+| | `plate_top` | 2.0 | 1 | 66 x 162 | 16.7 |
+| | `arm` | 5.0 | 4 | 128 x 33 | 16.0 |
+| | `brace` | 2.0 | 2 | 9 x 78 | 1.7 |
+| Hornet 5" | `plate_bottom` | 2.5 | 1 | 106 x 174 | 30.7 |
+| | `plate_mid` | 2.0 | 1 | 106 x 91 | 9.5 |
+| | `plate_top` | 2.0 | 1 | 83 x 162 | 18.5 |
+| | `arm` | 5.0 | 4 | 136 x 33 | 16.6 |
+| | `brace` | 2.0 | 2 | 12 x 78 | 2.4 |
 | Dart 5" | `plate_bottom` | 2.0 | 1 | 100 x 163 | 20.7 |
 | | `plate_mid` | 1.5 | 1 | 100 x 163 | 19.6 |
-| | `plate_top` | 2.0 | 1 | 66 x 154 | 17.2 |
+| | `plate_top` | 2.0 | 1 | 66 x 162 | 17.7 |
 | | `arm` | 6.0 | 4 | 128 x 32 | 17.6 |
 | | `core_nose` | 6.0 | 1 | 48 x 31 | 4.0 |
 | | `core_tail` | 6.0 | 1 | 48 x 22 | 3.4 |
 | Raptor 7" | `plate_bottom` | 2.0 | 1 | 143 x 283 | 44.6 |
 | | `plate_mid` | 1.5 | 1 | 143 x 283 | 45.5 |
-| | `plate_top` | 2.0 | 1 | 76 x 268 | 44.4 |
+| | `plate_top` | 2.0 | 1 | 76 x 277 | 45.2 |
 | | `arm` | 8.0 | 4 | 182 x 37 | 36.5 |
 | | `brace` | 3.0 | 2 | 12 x 144 | 6.9 |
-| | `core_nose` | 8.0 | 1 | 74 x 25 | 10.6 |
+| | `core_nose` | 8.0 | 1 | 74 x 25 | 11.6 |
 | | `core_tail` | 8.0 | 1 | 74 x 36 | 6.3 |
 | | `puck` | 8.0 | 4 | 8 x 16 | 1.3 |
-| Orb 7" | `plate_bottom` | 2.0 | 1 | 160 x 160 | 45.3 |
-| | `plate_mid` | 1.5 | 1 | 160 x 160 | 47.6 |
-| | `plate_top` | 2.0 | 1 | 160 x 171 | 50.0 |
+| Orb 7" | `plate_bottom` | 2.0 | 1 | 160 x 160 | 46.1 |
+| | `plate_mid` | 1.5 | 1 | 160 x 160 | 48.1 |
+| | `plate_top` | 2.0 | 1 | 160 x 178 | 50.3 |
 | | `arm` | 8.0 | 4 | 192 x 37 | 37.4 |
 | | `puck` | 8.0 | 10 | 9.6 x 9.6 | 0.8 |
 
@@ -156,23 +126,23 @@ Totals, from the manifests: Griffin 230.4 g, Badger 248.7 g, Mirage 216.3 g, Vul
 
 | Frame | Part | t, mm | Qty | Size, mm | g each |
 |---|---|---:|---:|---|---:|
-| Tiger Beetle 7" | `plate_bottom` | 2.0 | 1 | 67 x 136 | 16.0 |
-| | `plate_camera` | 2.0 | 1 | 66 x 154 | 17.3 |
-| | `plate_top` | 2.0 | 1 | 74 x 213 | 31.8 |
-| | `arm` | 5.0 | 4 | 170 x 35 | 25.0 |
+| Tiger Beetle 7" | `plate_bottom` | 2.0 | 1 | 67 x 136 | 18.3 |
+| | `plate_camera` | 2.0 | 1 | 66 x 154 | 18.7 |
+| | `plate_top` | 2.0 | 1 | 74 x 213 | 20.8 |
+| | `arm` | 5.0 | 4 | 170 x 35 | 20.8 |
 | Tigerbee 5" | `plate_bottom` | 2.0 | 1 | 106 x 166 | 22.2 |
 | | `plate_mid` | 1.5 | 1 | 106 x 166 | 19.8 |
-| | `plate_top` | 2.0 | 1 | 66 x 154 | 20.3 |
+| | `plate_top` | 2.0 | 1 | 66 x 162 | 20.8 |
 | | `arm` | 6.0 | 4 | 128 x 32 | 18.9 |
 | | `core_nose`, `core_tail` | 6.0 | 1 + 1 | 48 x 34, 48 x 27 | 4.0, 3.5 |
 | Tiger Beetle V2 6" HD | `plate_bottom` | 2.0 | 1 | 119 x 181 | 25.4 |
 | | `plate_mid` | 1.5 | 1 | 119 x 181 | 23.0 |
-| | `plate_top` | 2.0 | 1 | 66 x 168 | 22.6 |
+| | `plate_top` | 2.0 | 1 | 66 x 176 | 23.0 |
 | | `arm` | 6.0 | 4 | 149 x 34 | 23.7 |
 | | `core_nose`, `core_tail` | 6.0 | 1 + 1 | 48 x 35, 48 x 27 | 4.1, 3.5 |
 | Tigerbee 7" LR | `plate_bottom` | 2.0 | 1 | 134 x 200 | 32.3 |
 | | `plate_mid` | 1.5 | 1 | 134 x 200 | 28.2 |
-| | `plate_top` | 2.0 | 1 | 63 x 186 | 23.9 |
+| | `plate_top` | 2.0 | 1 | 63 x 194 | 24.4 |
 | | `arm` | 8.0 | 4 | 173 x 37 | 37.3 |
 | | `core_nose`, `core_tail` | 8.0 | 1 + 1 | 48 x 38, 48 x 28 | 5.7, 4.8 |
 
@@ -187,10 +157,10 @@ Every Tiger frame also has two optional **side-panel inserts** in `exports/cnc/`
 | | `plate_top` | 2.0 | 1 | 7.0 |
 | | `arm_front` | 6.0 | 2 | 22.2 |
 | | `arm_rear` | 6.0 | 2 | 22.0 |
-| Longbow 7.5" | `skin_lower` | 2.0 | 1 | 59.3 |
-| | `skin_upper` | 2.0 | 1 | 67.5 |
+| Longbow 7.5" | `skin_lower` | 2.0 | 1 | 57.9 |
+| | `skin_upper` | 2.0 | 1 | 65.4 |
 | | `plate_top` | 2.0 | 1 | 25.3 |
-| | `web` | 2.0 | 8 | 5.0 |
+| | `web` | 2.0 | 8 | 5.2 |
 | Swan 3.5" | none: the frame is printed in PA-CF | | | |
 | Coral 5" | none: the frame is printed in PA-CF | | | |
 
@@ -198,7 +168,7 @@ Apex has two arm shapes (front and rear), two of each: the left arm of a pair is
 
 #### Longbow's box beams need glue
 
-Longbow's eight webs have three 10 mm tabs on each long edge that go into 2.15 mm slots through both skins. Its README's assembly order: glue the eight webs into the lower skin with 30-minute epoxy, lay the upper skin on straight away, clamp it with the six bolts and their spacers, check the frame lies flat, then let the glue set. The glued joint is the model's least-known part: see [Arm engineering](../concepts/arm-engineering.md#long-arms-longbows-box-beam).
+Longbow's eight webs have five 10 mm tabs on each long edge that go into 2.15 mm slots through both skins. Its README's assembly order: glue the eight webs into the lower skin with 30-minute epoxy, lay the upper skin on straight away, clamp it with the six bolts and their spacers, check the frame lies flat, then let the glue set. The glued joint is the model's least-known part: see [Arm engineering](../concepts/arm-engineering.md#long-arms-longbows-box-beam).
 
 ## Before you pay for carbon
 

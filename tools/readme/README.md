@@ -23,10 +23,10 @@ python3 -m unittest discover -s tools/readme -t tools/readme              # self
 
 | Markers | Becomes | From |
 |---|---|---|
-| `<!-- stats:start -->` / `<!-- stats:end -->` | the numbers band: frames, lines, tests, frame checks, printed parts, generated files, plus a fine-print line with lines of Python and export counts by type | `frame.json` `verified` (tests, `N/N frame checks`, `N/N printed parts`), and the files git tracks or would track under `frames/` |
+| `<!-- stats:start -->` / `<!-- stats:end -->` | the numbers band: frames, lines, tests, frame checks, printed parts, generated files, plus a fine-print line with lines of Python and export counts by type | `frame.json` `verified` (tests, `N/N frame checks` or `N/N checks:`, `N/N printed parts`), and the files git tracks or would track under `frames/` |
 | `<!-- frames:start -->` / `<!-- frames:end -->` | one heading, pitch and table per line: thumbnail, name and size, role, 3D page and zip links, wheelbase, tagline, checks and tests | `frame.json`: `display_name`, `role`, `wheelbase_mm`, `tagline`, `collection`, `verified` |
 
-A frame whose `verified` block is still pending shows "pending" in its row and is left out of the totals, with a note saying how many are missing. "Printed parts" counts both `N/N printed parts` and `N/N TPU parts` (Coral's soft parts are printed too).
+A frame whose `verified` block is still pending shows "pending" in its row and is left out of the totals, with a note saying how many are missing. "Printed parts" counts `N/N printed parts`, `N/N small printed parts` (Coral) and `N/N TPU parts`. An Armor Line frame checks its prints inside its one count (`144/144 checks: ...`), so there the number of designs comes from the spec "Printed shell".
 
 Which lines exist, their labels and their order (Shell Line, Armor Line, Stinger Line, Tiger Line, Specials) come from `COLLECTIONS` in [`tools/catalog/catalog.py`](../catalog/catalog.py), the same list the validator, the CI matrix and the release notes read. `readme_data.py` adds only the README's words: each line's pitch, its few words for the lineup picture, and the story order of the frames inside it (`_COPY`). A new frame needs nothing here: it is placed in its `collection` after the listed frames, by size. Add it to the line's `order` if it belongs somewhere specific in the story. A new line needs its pitch in `_COPY`; a self-test fails until it has one.
 
@@ -37,7 +37,7 @@ The hand-written prose outside the blocks still names the counts in words ("Twen
 `lineup.py` uses, per frame, the transparent hero cutout that `tools/web3d` makes for the microsite (`site/public/cutouts/<slug>.webp`, rendered by the frame's own renderer), or the frame's own `exports/renders/hero.png` when there is no cutout. Type is Inter and JetBrains Mono from `site/node_modules` when the site's dependencies are installed (`npm ci` in `site/`), with DejaVu and then Pillow's own font as fallbacks; `--sans` and `--mono` take any font file.
 
 - **The sheet** is 2400 px wide, five tiles to a row, one block per line; a line that leaves tiles free at the end of its last row gets a card there (the Tiger Line's honest label, then the receipts in the last line, or a full-width band when no tile is free). With twenty-eight frames it is 2400 x 3292 px and about 0.4 MB.
-- **The armor picture** puts Griffin 7"'s two story layers from `tools/web3d` (`site/public/cutouts/layers/griffin/skeleton.webp` and `armored.webp`) side by side, cropped with one box so the armor sits exactly on its skeleton. Its captions ("Arms you can unbolt") are true of a sandwich frame; change `ARMOR_STORY` only to another one. `--no-armor` skips it.
+- **The armor picture** puts Griffin 7"'s two story layers from `tools/web3d` (`site/public/cutouts/layers/griffin/skeleton.webp` and `armored.webp`) side by side, cropped with one box so the armor sits exactly on its skeleton. Its captions are true of every Armor Line frame. `--no-armor` skips it.
 
 Regenerate the pictures after a frame's hero render or story layers change, a frame is added, or a `frame.json` name, size, wheelbase or accent changes. The sheet's "receipts" card uses the same numbers as the stats block, so refresh both together:
 

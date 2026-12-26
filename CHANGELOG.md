@@ -4,6 +4,92 @@ Everything notable that changes in frameworx, newest first. The format follows [
 
 ## [Unreleased]
 
+All twenty-eight frames were gone through with one question: would it hold together, and could you take it apart again? The **Armor Line was designed again from the carbon up (v2.0)**, after a v1.2 that answered the first half of the question and got the second one wrong. The other four lines keep their looks and got real joints. Several checks became stricter, a few limits moved the other way, and some things got worse. All of it is listed below.
+
+Nothing has been cut, printed or flown. One defect is known and not fixed: **the arms of the five Shell Line frames ring at 87 to 159 Hz** by calculation, against a target of 250 Hz.
+
+### Changed: the Armor Line, v2.0
+
+- **One body.** Four identical 8 mm arms butt against an 8 mm core between a 2 mm floor plate and a 4 mm clamp plate; four bolts through the core carry the stack, and a 2 mm deck lies on four hex posts as a lid. Over that go a one-piece canopy, a tail pod and four clip-on shrouds, and a TPU boot under each motor. No structural screw clamps plastic, and every thread has a lock. All ten frames have it, Comet, Eagle and Valkyrie included, which used to cut arms and body from one plate.
+- **One spare arm for all ten.** Every arm of every frame is the same part from one symmetric cut file, `arm_8mm_x4_weave0`. `weave0` in a file name means: fibres along the drawing's X axis.
+- **Repairs are part of the check.** `<frame> service` carries out every job on the whole aircraft and counts screws. An arm with its motor takes 2, an arm with the motor moved over 6 (it was 20 in front and 18 at the rear on Griffin), a motor 4, the stack 4, the skin 4, a USB plug none (it was 8).
+- **An honest arm mode: 190 to 191 Hz.** v1.2 promised 251 to 262 Hz from a beam with a rigid root. A 3D study of the bolted joint put Griffin v1.2 at 131 Hz, beside the hover band. v2.0 closes the middle of the plates, turns their fibres along the arms, takes weight off the tips and judges the arm on a root spring fitted to such a study, one per frame, in `frames/<slug>/studies/`.
+- **Nothing in the camera's view.** Griffin's bull-bar hid 40 % of the picture at 30 degrees; now no part of a frame or its gear is in it at 20, 30 and 45 degrees. The props' discs cross 7 to 14 % at 30 degrees.
+- **Mass.** Griffin with prints and hardware: 456.5 g, from 567.8 g. The ten weigh 455.0 to 468.6 g. Fitted screws: 38 everywhere, from 68 to 72.
+- **New faces.** Every canopy and tail pod was drawn again, and some signatures changed: Badger has a square bumper and a five-slot grille, Mirage two pointed ends, Vulcan flat facets and two pylons, Blizzard a windshield and its GPS in the fin's foot, Hawk a roof that is the action camera's base, Fastback a wing on two fins, Comet a rocket nozzle, Eagle a hooked brow and a beak, Valkyrie a forked nose and twin fins. All ten stand on a 306 mm motor circle; Mirage had 311.3 mm, Blizzard 300 and Fastback 302.9.
+- **One master.** Eighteen modules are the same file in all ten packages, and `tests/test_shared.py` fails when one differs. A frame owns four: `params`, `layout`, `body` and `tail`.
+- **143 or 144 checks and 207 to 223 tests per frame.** Many tests break the frame on purpose and expect the right check to fail.
+
+#### What got worse
+
+- An arm is softer sideways: 510 N/mm at the motor against 857 on Griffin.
+- The camera takes 6 screws to come out instead of 2, and there are no shims for a 19 mm camera any more.
+- The belly sits 13.8 mm over the ground. Griffin's had 23.5. Comet's and Fastback's were lower, 12.2 and 12.4.
+- The floor plate and the deck are 2 mm. They were 2.5, and Badger's floor 3.
+- Mirage's prop tips are 30.6 mm apart, from 34.2.
+- Bull-bars, skis, strakes, panniers and claws are gone, and so is Hawk's printed TPU pad under the action camera.
+- Five frames (Mirage, Hawk, Fastback, Eagle, Valkyrie) take 16 mm battery straps instead of 20.
+- The two-screw arm swap needs a motor plug of 28 x 12 x 5 mm. No product is confirmed.
+
+#### Limits that changed
+
+| Check | v1.2 | v2.0 |
+|---|---|---|
+| Arm mode | at least 250 Hz, on a rigid root | at least 175 Hz and 10 % clear of the hover band, on a root spring fitted to a 3D study. v1.2 fails it |
+| Arm joint | reported for the bare arm, not gated | at least 2000 N sideways and 600 N up. v1.2 took 1183 and 571 N by the same sum |
+| Mass on an arm | counted, no limit | at most 10.5 g on a pad besides motor and prop, 13 g along the arm |
+| Carbon and posts | at most 300 g | at most 270 g |
+| Whole frame | no limit | at most 460 g; Valkyrie 470, Hawk 475 |
+| Glued battery pad | at least 2000 mm² | **looser:** the saddle, at least 1500 mm² |
+| Thin wall in a print | up to 9 % | up to 6 % |
+| Bridges | by area | also by length: 12 mm, TPU 8 mm |
+| First layer | at least 20 mm² | at least 60 mm² |
+| Jobs, camera view, closed skin, balance | reported or not looked at | each has a limit |
+
+Two of these moved while v2.0 was built. The frame limit was 450 g and went up when the arm's joint was made stronger. The joint's limits stood at 1500 and 450 N for a while, because the first joint could not take more; the joint was changed and the limits are back. The plan, with every departure marked, is kept as [a design record](https://github.com/w0rxbend/frameworx/blob/main/docs/project/armor-v2-design-record.md).
+
+### Changed: the Armor Line, v1.2
+
+This version was never released and v2.0 replaces it. It is recorded because the exports in the history show it.
+
+- **Every print was fastened.** 1.1 said that most of the armor had to be bonded, taped or tied. v1.2 modelled each screw, insert, nut, washer, glue joint and capture on all ten frames, and checked hole, thread, length, seat, head and key.
+- **8 mm arms everywhere,** held by bolted clamp ears, or by a 2.5 mm brace plate at the roots of the one-piece plates.
+- **"More than 250 Hz":** 251 to 262 Hz, by a beam with a rigid root. That figure was wrong, see above.
+- Holes in the carbon that nothing used are gone, front and rear fairings are separate on the deadcats, and motor screws were modelled with a pocket for each head.
+
+### Changed: the other lines
+
+- **Stinger engine** (Stinger, Hornet, Dart, Raptor, Orb and three of the Tiger Line): 25 to 37 new "dressed-quad" checks per design cover each joint's screws, nuts and grip, and what a crash reaches first. No plastic is clamped under an arm bolt any more, and the screw lists are computed from the joints. New parts: a GPS mast that keeps the pack out of the sky, an XT60 socket, a capacitor saddle and a nut keeper; the camera's fork reaches ahead of its lens.
+- **Stinger 5"**: its arm was redrawn with the outer bolt 10 mm further out. It takes 916 N instead of 597 and rings at 357 Hz instead of 251, on a rigid root. The carbon weighs 125.5 g, from 116.
+- **Shell Line**: something holds the lower skin, the battery lead has a way out, the stack is clamped on lock nuts and hex standoffs, and the arm sleeves are marked A and B because they differ. 16 or 17 joint checks per frame, a wall check with 40,000 rays, closed print meshes and smaller STEP files. Two battery straps.
+- **Apex 5"**: the motor skid is clamped instead of glued and wears a tread. Its arm rings at 361 Hz, from 381.
+- **Longbow 7.5"**: the ESC sits in the bay, where it can be reached, not inside a glued box. Five tabs per web edge instead of three, a tray for a Li-ion pack, grommets for the wires.
+- **Swan 3.5"**: TPU landing legs that clamp on. The arm rings at 208 Hz with them, from 219.
+- **Coral 5"**: its feet are separate parts that break first, at 71 N sideways, and unscrew. The printed frame weighs 113.2 g, from 108.9.
+- **README, docs, microsite, web models and pictures** follow all of this. The [Armor Line page](https://github.com/w0rxbend/frameworx/blob/main/docs/concepts/the-armor-line.md) is new from top to bottom, and [Arm engineering](https://github.com/w0rxbend/frameworx/blob/main/docs/concepts/arm-engineering.md) explains the root spring and the Shell Line's open defect.
+- **CI**: frames outside the Shell Line get 90 minutes instead of 45. Hosted runners needed 9 to 16 minutes for an Armor frame. Every frame job also checks out the Armor Line's code, because its frames compare themselves with each other. The self-tests of `tools/cad_audit` run in the guard job.
+
+### Added
+
+- **More checks and tests.** The last recorded runs add up to 2,373 frame checks, 373 printed parts and 2,904 tests over the twenty-eight frames, from 1,192, 357 and 649 in 1.1. The Armor Line counts everything it asks as one number, so its share is not comparable with the others'.
+- **`tools/cad_audit`** and `just cad-audit`: an independent look at the exports. It opens the cut files, solids, meshes and FreeCAD documents again, looks for clashes and for holes that nothing uses, and compares positions and masses with the manifest.
+- **Workspace notes for CAD work** in `.agents/skills/`.
+
+### Fixed
+
+- **Battery claims that were not true.** A box of 45 or 46 mm width does not hold a 6S2P pack of 21700 cells. The Shell Line, Longbow and the Armor Line now name packs that fit.
+- **Tiger Beetle 7"**: the frame's STEP file held 1 of its 15 solids, and its carbon weighs 141.1 g, not 165.1. The volume had been integrated wrongly. Known faults of the original frame are left as measured, and named.
+- **Specials**: every part of the assembly files is where it belongs, and the print meshes are clean.
+- **Shell Line**: deck and standoffs were moved twice in the assembly files.
+
+### Known issues
+
+- **Shell Line, all five:** the arms' first bending mode with everything they carry is 159 Hz (Pebble), 153 (Pearl), 90 (Droplet), 88 (Stingray) and 87 (Swift), against a target of 250 Hz, and that is still a rigid root. `check` prints it as `OPEN`. A fix needs a thicker or shorter arm, or a stiffer root, and a new skin.
+- **Shell Line print limits moved** so that the new parts pass: bridges in the belly pad, camera cradle, pod foot, lower shell and VTX tray, and overhang in the upper shell. The frame READMEs give the figures.
+- **Armor Line:** if the body could not turn at all, one arm motion would lie at 165 to 167 Hz, under the 175 Hz limit. The gate uses the free aircraft, where it lies at 224 to 230 Hz.
+- **Raptor 7" and Tigerbee 7" LR** still name 21700 packs in their own pages that their battery boxes do not hold: 46 x 140 x 46 mm takes eight cells, not the twelve of a 6S2P, and 46 x 110 x 46 mm takes four, not the six of a 6S1P. Fit a LiPo.
+- **Not proven on any frame:** strength in a crash, clip forces after wear, heat, and everything else that needs a real part.
+
 ## [1.1.0] - 2026-12-19
 
 Eleven more frames: the collection grows from seventeen to twenty-eight, and from four lines to five. Ten of the new frames are the **Armor Line**, seven-inch quads with thick carbon under printed armor; the eleventh, **Coral 5"**, joins the Specials as Swan's bigger, all-printed sibling. The README tools, the microsite and the release notes now count frames from `frames/*/frame.json` instead of from memory.
