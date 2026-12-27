@@ -75,6 +75,7 @@ This version was never released and v2.0 replaces it. It is recorded because the
 
 ### Added
 
+- **Tiger Beetle 7": four protection sets**, 27 new printed parts on the frame's existing mounts. Each set has arm covers with a wire tunnel, body sides with forward air intakes, and side protection for the VTX bay and camera: **Tiger** (scoops and slanted vents), **Studio** (smooth, minimal, one shadow-gap intake), **Brutal** (faceted slabs and one large hood) and **Crawler** (tyre tread, rock slider, exo-cage). There are also an underside arm skid, short camera guards and a closed Studio side. Every part passes the printed-part checks, and each set is checked for overlaps once fitted. Nothing has been printed yet.
 - **More checks and tests.** The last recorded runs add up to 2,348 frame checks, 372 printed parts and 2,974 tests over the twenty-eight frames, from 1,192, 357 and 649 in 1.1. The Armor Line counts everything it asks as one number, so its share is not comparable with the others'.
 - **`tools/cad_audit`** and `just cad-audit`: an independent look at the exports. It opens the cut files, solids, meshes and FreeCAD documents again, looks for clashes and for holes that nothing uses, and compares positions and masses with the manifest.
 - **Workspace notes for CAD work** in `.agents/skills/`.

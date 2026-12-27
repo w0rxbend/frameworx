@@ -23,4 +23,8 @@ design.EXTRA_COLORS.update(
     accent=(0.98, 0.55, 0.05),  # tiger orange
     tpu=(0.12, 0.12, 0.13),
     aluminium=(0.80, 0.55, 0.10),
+    silver=(0.84, 0.85, 0.87),  # the protection sets: studio
+    graphite=(0.24, 0.25, 0.27),
+    concrete=(0.50, 0.50, 0.48),  # brutal
+    sand=(0.72, 0.60, 0.40),  # crawler
 )

@@ -205,3 +205,40 @@ def test_the_battery_named_is_one_that_fits():
     assert max(size[k] // cell * (size[k - 1] // d) * (size[k - 2] // d) for k in range(3)) == 1 and two_lie_askew
     mah = w * length * h * 1e-6 * 250.0 / (6 * 3.7) * 1000  # 250 Wh/l is assumed: a usual 6S pack, wrap included
     assert 2000 <= mah < 2100
+
+
+@pytest.mark.parametrize("name", sorted(A.SETS))
+def test_protection_set_fits_together(name):
+    kit = A.fitted(name)
+    assert set(A.SETS[name]) <= {a.name for a in kit}
+    assert not [a.name for a in kit if a.name.startswith(A.STOCK)]
+    assert A.clashes(kit) == []
+    failed = [r for r in fastening.set_checks(name) if not r[1]]
+    assert not failed, failed
+
+
+@pytest.mark.parametrize("guard", ["camera_guard", "camera_guard_studio"])
+def test_the_short_camera_guards_fit_the_stock_kit(guard):
+    kit = [*A.assembly(), *(ACCESSORIES[f"{guard}_{side}"] for side in ("right", "left"))]
+    assert A.clashes(kit) == []
+    failed = [r for r in fastening.kit_checks(kit) if not r[1]]
+    assert not failed, failed
+
+
+def test_the_nose_checks_bite():
+    """A cheek that reaches past the lens, or stands in the way of a nut, is caught."""
+    from tigerbeetle.accessories import nose_panel as N
+
+    part = ACCESSORIES["nose_panel_right"].part
+    assert all(r[1] for r in N.nose_checks(part, "nose_panel"))
+    assert not N.nose_checks(part.translate((0, 12, 0)), "nose_panel")[0][1]
+    assert not N.nose_checks(part.translate((5, 0, 0)), "nose_panel")[2][1]
+
+
+def test_the_arm_cover_check_bites():
+    from tigerbeetle.accessories import arm_armor as R
+
+    mid, half, _slack = R.half_widths()
+    cover = R._armor(half)
+    assert R.one_print(cover, mid)[1]
+    assert not R.one_print(cover.translate((0, 1.0, 0)), mid)[1]

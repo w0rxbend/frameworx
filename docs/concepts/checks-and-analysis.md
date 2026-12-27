@@ -204,7 +204,7 @@ Test counts collected by `pytest --collect-only`:
 |  | Dart | 23 |
 |  | Raptor | 50 |
 |  | Orb | 54 |
-| Tiger Line | Tiger Beetle | 50 |
+| Tiger Line | Tiger Beetle | 112 |
 |  | Tigerbee | 29 |
 |  | Tiger Beetle V2 | 29 |
 |  | Tigerbee 7" LR | 32 |
