@@ -17,7 +17,8 @@
   "highlights": [
     "Servo turret tilts a vision camera from +15 to -90 degrees",
     "Rear bay for a Raspberry Pi 3/4/5 or Radxa ROCK, 12 mm free above it",
-    "8 mm arms moved the first natural frequency from 203 Hz to 310 Hz",
+    "270 g of carbon where there were 318 g; loaded and in the air, no mode of the whole frame within 10 % of the hover band in a 3D study",
+    "An arm comes out with two bolts, and the stack stays bolted down",
     "A chin bar meets the wall before the vision camera; four 45 mm talons keep it off the ground"
   ],
   "specs": {
@@ -28,15 +29,15 @@
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "Companion computer": "Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C",
     "Turret": "+15 to -90 deg, 9 g servo",
-    "Arms": "8 mm x 4",
-    "Carbon": "318.3 g",
-    "Standoffs": "14 x M3 (35 mm)",
+    "Arms": "10 mm x 4, two bolts each",
+    "Carbon": "269.7 g",
+    "Standoffs": "8 x M3 (35 mm) + 4 x M3 (23 mm)",
     "Battery bay": "46 x 140 x 46 mm",
-    "Printed kit": "145 g TPU + 21 g PETG"
+    "Printed kit": "125 g TPU + 16 g PETG"
   },
   "accent": "#8CF21A",
   "materials": [
-    "Carbon fibre plate, 1.5 / 2 / 3 / 8 mm",
+    "Carbon fibre plate, 2 / 2.5 / 10 mm",
     "TPU 95A panels and talons",
     "PETG turret",
     "M3 aluminium standoffs, 5 mm round"
@@ -60,7 +61,7 @@
     },
     {
       "file": "exports/renders/complete_top.png",
-      "caption": "From above: three bays in a row on one deck."
+      "caption": "From above: three bays in a row, the clamp plate's four legs and the feather slots down the back."
     },
     {
       "file": "exports/renders/complete_side.png",
@@ -68,11 +69,11 @@
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: two skins, 8 mm arms, cores and pucks, 3 mm braces, top plate."
+      "caption": "Exploded: one floor, 10 mm arms round a core, the clamp plate, twelve standoffs, the top plate."
     },
     {
       "file": "exports/renders/cut_sheet.png",
-      "caption": "Eight carbon parts in four thicknesses."
+      "caption": "Five carbon parts in three thicknesses."
     },
     {
       "file": "exports/renders/accessories.png",
@@ -80,19 +81,16 @@
     },
     {
       "file": "exports/analysis/stress_vertical.png",
-      "caption": "FEA of the chosen 8 mm arm under a vertical load."
+      "caption": "FEA of the bare 10 mm arm under a vertical load."
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/plate_bottom_2mm.dxf",
-      "exports/cnc/plate_mid_1.5mm.dxf",
+      "exports/cnc/plate_bottom_2.5mm.dxf",
+      "exports/cnc/plate_mid_2mm.dxf",
       "exports/cnc/plate_top_2mm.dxf",
-      "exports/cnc/arm_8mm_x4.dxf",
-      "exports/cnc/brace_3mm_x2.dxf",
-      "exports/cnc/core_nose_8mm.dxf",
-      "exports/cnc/core_tail_8mm.dxf",
-      "exports/cnc/puck_8mm_x4.dxf"
+      "exports/cnc/arm_10mm_x4.dxf",
+      "exports/cnc/core_10mm.dxf"
     ],
     "print": [
       "exports/print/stl/panel_front_right.stl",
@@ -107,7 +105,6 @@
       "exports/print/stl/chin_bar.stl",
       "exports/print/stl/sbc_tray.stl",
       "exports/print/stl/sbc_tray_zero.stl",
-      "exports/print/stl/nut_keeper.stl",
       "exports/print/stl/camera_mount_19.stl",
       "exports/print/stl/camera_mount_22.stl",
       "exports/print/stl/cap_saddle.stl",
@@ -132,13 +129,17 @@
     },
     {
       "slug": "dart",
-      "relation": "sandwich floor and arm-sizing method from"
+      "relation": "arm-sizing method from"
+    },
+    {
+      "slug": "griffin",
+      "relation": "supported-root method from"
     }
   ],
   "verified": {
-    "checks": "85/85 frame checks, 21/21 printed parts, 37/37 dressed-quad checks",
-    "tests": 39,
-    "date": "2026-12-25"
+    "checks": "64/64 frame checks, 20/20 printed parts, 48/48 dressed-quad checks",
+    "tests": 50,
+    "date": "2026-12-27"
   },
   "tags": [
     "7-inch",

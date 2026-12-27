@@ -23,10 +23,9 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 
 | | |
 |---|---|
-| ![plate_bottom, 2 mm](renders/parts/plate_bottom.png)<br>plate_bottom, 2 mm | ![plate_mid, 1.5 mm](renders/parts/plate_mid.png)<br>plate_mid, 1.5 mm |
-| ![plate_top, 2 mm](renders/parts/plate_top.png)<br>plate_top, 2 mm | ![arm, 8 mm, x4](renders/parts/arm.png)<br>arm, 8 mm, x4 |
-| ![brace, 3 mm, x2](renders/parts/brace.png)<br>brace, 3 mm, x2 | ![core_nose, 8 mm](renders/parts/core_nose.png)<br>core_nose, 8 mm |
-| ![core_tail, 8 mm](renders/parts/core_tail.png)<br>core_tail, 8 mm | ![puck, 8 mm, x4](renders/parts/puck.png)<br>puck, 8 mm, x4 |
+| ![plate_bottom, 2.5 mm](renders/parts/plate_bottom.png)<br>plate_bottom, 2.5 mm | ![plate_mid, 2 mm](renders/parts/plate_mid.png)<br>plate_mid, 2 mm |
+| ![plate_top, 2 mm](renders/parts/plate_top.png)<br>plate_top, 2 mm | ![arm, 10 mm, x4](renders/parts/arm.png)<br>arm, 10 mm, x4 |
+| ![core, 10 mm](renders/parts/core.png)<br>core, 10 mm |  |
 
 ## Printed parts
 
@@ -38,11 +37,10 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![Turret pivot spacer](renders/parts/turret_spacer.png)<br>Turret pivot spacer | ![Talon (front leg), x2](renders/parts/talon_front.png)<br>Talon (front leg), x2 |
 | ![Talon (rear leg), x2](renders/parts/talon_rear.png)<br>Talon (rear leg), x2 | ![Chin bar](renders/parts/chin_bar.png)<br>Chin bar |
 | ![Companion-computer tray, 58 x 49 mm boards](renders/parts/sbc_tray.png)<br>Companion-computer tray, 58 x 49 mm boards | ![Companion-computer tray, 58 x 23 mm boards](renders/parts/sbc_tray_zero.png)<br>Companion-computer tray, 58 x 23 mm boards |
-| ![Stack-nut keeper](renders/parts/nut_keeper.png)<br>Stack-nut keeper | ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm |
-| ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm | ![Capacitor saddle (12.5 x 30 mm can)](renders/parts/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) |
-| ![Crown (GPS mast, XT60 socket and antenna holder)](renders/parts/crown.png)<br>Crown (GPS mast, XT60 socket and antenna holder) | ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 |
-| ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad | ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |  |
+| ![Camera mount, micro 19 mm](renders/parts/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Camera mount, mini 22 mm](renders/parts/camera_mount_22.png)<br>Camera mount, mini 22 mm |
+| ![Capacitor saddle (12.5 x 30 mm can)](renders/parts/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) | ![Crown (GPS mast, XT60 socket and antenna holder)](renders/parts/crown.png)<br>Crown (GPS mast, XT60 socket and antenna holder) |
+| ![Arm guard, x4](renders/parts/arm_guard.png)<br>Arm guard, x4 | ![Battery pad](renders/parts/battery_pad.png)<br>Battery pad |
+| ![Motor-wire clip, x4](renders/parts/wire_clip.png)<br>Motor-wire clip, x4 | ![Action-camera mount (GoPro prongs)](renders/parts/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |
 
 ## Printed parts in place
 
@@ -53,8 +51,7 @@ Every render of this design. The models themselves are in `cnc/` (carbon: DXF, S
 | ![Turret bracket](renders/installed/turret_bracket.png)<br>Turret bracket | ![Turret camera cradle](renders/installed/turret_cradle.png)<br>Turret camera cradle |
 | ![Turret pivot spacer](renders/installed/turret_spacer.png)<br>Turret pivot spacer | ![Talon (front leg), x2](renders/installed/talon_front.png)<br>Talon (front leg), x2 |
 | ![Talon (rear leg), x2](renders/installed/talon_rear.png)<br>Talon (rear leg), x2 | ![Chin bar](renders/installed/chin_bar.png)<br>Chin bar |
-| ![Companion-computer tray, 58 x 49 mm boards](renders/installed/sbc_tray.png)<br>Companion-computer tray, 58 x 49 mm boards | ![Stack-nut keeper](renders/installed/nut_keeper.png)<br>Stack-nut keeper |
-| ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm | ![Capacitor saddle (12.5 x 30 mm can)](renders/installed/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) |
-| ![Crown (GPS mast, XT60 socket and antenna holder)](renders/installed/crown.png)<br>Crown (GPS mast, XT60 socket and antenna holder) | ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 |
-| ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad | ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 |
-| ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |  |
+| ![Companion-computer tray, 58 x 49 mm boards](renders/installed/sbc_tray.png)<br>Companion-computer tray, 58 x 49 mm boards | ![Camera mount, micro 19 mm](renders/installed/camera_mount_19.png)<br>Camera mount, micro 19 mm |
+| ![Capacitor saddle (12.5 x 30 mm can)](renders/installed/cap_saddle.png)<br>Capacitor saddle (12.5 x 30 mm can) | ![Crown (GPS mast, XT60 socket and antenna holder)](renders/installed/crown.png)<br>Crown (GPS mast, XT60 socket and antenna holder) |
+| ![Arm guard, x4](renders/installed/arm_guard.png)<br>Arm guard, x4 | ![Battery pad](renders/installed/battery_pad.png)<br>Battery pad |
+| ![Motor-wire clip, x4](renders/installed/wire_clip.png)<br>Motor-wire clip, x4 | ![Action-camera mount (GoPro prongs)](renders/installed/gopro_mount.png)<br>Action-camera mount (GoPro prongs) |

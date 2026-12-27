@@ -1,8 +1,8 @@
-"""Tray for the companion computer: a TPU frame on the deck with four posts under the board.
+"""Tray for the companion computer: a TPU frame on the floor with four posts under the board.
 
 Two versions of one part: for the credit-card boards (Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C,
 58 x 49 mm holes) and for the Zero-size ones (58 x 23). The board is screwed into the posts;
-the tray is screwed to the deck. TPU between the two keeps the frame's vibration out of the
+the tray is screwed to the floor. TPU between the two keeps the frame's vibration out of the
 SD card and the camera connector.
 """
 
@@ -18,7 +18,7 @@ POST_D = 7.0
 PILOT = 2.1  # an M2.5 screw cuts its own thread
 RIM = 4.5  # the floor reaches this far past the hole pattern
 BAR = 9.0  # width of the floor's four sides
-Z0 = P.Z_DECK
+Z0 = P.Z_BAY
 
 
 def _tray(pattern):
@@ -44,13 +44,13 @@ def joint(name: str) -> Joint:
     return Joint(
         name,
         seats(profiles.TRAY_SCREWS, Z0 + FLOOR_T),
-        FLOOR_T + P.T_MID,
+        FLOOR_T + P.T_BOTTOM,
         "nut",
         axis=DOWN,
         first=(name,),
         covered_by=("battery", "sbc", "plate_top", "power_lead"),
         bench=True,
-        where="companion-computer tray, nut under the deck",
+        where="companion-computer tray, nut under the floor",
     )
 
 
@@ -89,6 +89,6 @@ def build() -> list[Accessory]:
             checks=own[1:2],
             joints=(joint("sbc_tray_zero"),),
             hardware=hardware,
-            notes="For Raspberry Pi Zero 2 W and Radxa Zero 3. It uses the same two deck screws.",
+            notes="For Raspberry Pi Zero 2 W and Radxa Zero 3. It uses the same two floor screws.",
         ),
     ]

@@ -1,23 +1,22 @@
 """The carbon parts of Raptor.
 
-  plate_bottom  lower skin, 2 mm      } the floor: two skins with the arms, the two core rims
-  plate_mid     deck (upper skin), 1.5 }  and four pucks between them, bolted into one sandwich
-  core_nose / core_tail / puck   8 mm fillers of that sandwich (cut from the arm sheet)
-  arm           8 mm, four of them
-  brace         3 mm, two of them: front arm to rear arm on each side
+  plate_bottom  the floor, 2.5 mm: the one plate that runs from nose to tail. The computer, the video transmitter,
+                the camera and the turret are all bolted to it
+  core          10 mm: a ring round the four stack bolts, as thick as the arms, that no arm swap touches
+  arm           10 mm, four of them; each ends just outside the core
+  plate_mid     the clamp plate, 2 mm: over the core and the arms' roots, and nowhere else
   plate_top     2 mm
 
-The body is a 74 mm wide rounded slab, 283 mm long: three bays in a row on one deck (camera
-and VTX, stack, companion computer). Corners are R12 and the tail runs out into a blunt
-arrow. The decoration is cut where it weakens nothing: fangs in the motor pads, claw marks
-in the braces, a crown and two chevrons in the top plate.
+An arm is bent between the floor and the clamp plate, so that is where the carbon is: both are closed in the middle,
+wide where the arms leave the core, and cut with their fibres along the arms. Under the computer the floor is a pair of
+rails. In plan the frame is an animal's head and neck: jaws that carry the talons and the chin bar, a neck as wide
+as the cabin on it, four limbs, and a blunt arrow of a tail under the computer's plugs.
 """
 
 from dataclasses import replace
 from functools import lru_cache
-from math import cos, radians, sin
+from math import hypot
 
-from build123d import Face, fillet
 from stinger import frame as F
 from stinger import params as P
 from stinger.frame import Sheet, _holes, _square
@@ -30,7 +29,6 @@ from stinger.outline import (
     face,
     lobe,
     mirrored,
-    polygon,
     rounded_poly,
     rounded_rect,
     scallop,
@@ -39,328 +37,223 @@ from stinger.outline import (
 
 from raptor import sizing
 
-BODY_HALF = 37.0  # the floor is a straight 74 mm strip
+BODY_HALF = 37.0  # the jaws: half the floor's width at the front talons and the chin bar
+CORNER = 12.0  # their outer corners
+NOSE_Y = 118.0  # the nose is cut square: the turret hangs under it and looks past its edge
+NECK = ((40.0, 79.0), 9.0)  # a round bite either side of the floor, behind the jaws
+FLANK = 33.0  # half the floor's width along the computer's bay
+TAIL_TIP = ((0.0, -143.5), 5.0)  # blunt arrow: it lies under the companion computer's plugs
 FILLET = 8.0  # inside corners where a leg meets the body
-CORNER = 12.0  # outside corners of the body
-NOSE_Y = 125.0  # the nose is cut square: the turret hangs under it and looks past its edge
-TAIL_CORNER_Y = -132.0  # the sides run straight down to here
-TAIL_TIP = ((0.0, -152.0), 6.0)  # blunt arrow: it lies under the companion computer's plugs
-RIM = 4.0  # width of the two core rims
-MID_F, MID_R = sizing.MID, (sizing.MID[0], -sizing.MID[1])
+WAIST = ((44.5, 0.0), 12.0)  # the bite between the front and the rear leg of one side
+CLAMP_END = ((0.0, 35.5), 13.0)  # and the clamp plate's own, between its two front (or rear) legs
 B_F, B_R = P.B, (P.B[0], -P.B[1])
-PRONG = (20.0, 141.0)  # tip of the top plate's camera fork: it ends at Y 144.4, well to the side of the lens
-FORK = ((0.0, 115.5), 11.0)
-TAIL_NOTCH = ((0.0, -137.5), 9.0)
-TRAY_SCREWS = [(22.0, -62.5), (-22.0, -62.5)]  # the companion computer's tray
+D_M4 = 4.3
+PRONG = (21.0, 135.6)  # tip of the top plate's camera fork: it ends at Y 139, well to the side of the lens
+FORK = ((0.0, 108.5), 11.0)
+TAIL_NOTCH = ((0.0, -140.5), 9.0)
+TRAY_SCREWS = [(22.0, -69.5), (-22.0, -69.5)]  # the companion computer's tray
 STRAP_SLOTS = [((sx * 19.5, sy * 32.0), 3.6, 26.0) for sx in (1, -1) for sy in (1, -1)]  # centre, w, l
 CAP_TIES = [(5.0, sizing.CAP_Y + 9.1), (5.0, sizing.CAP_Y - 9.1)]  # the capacitor's zip tie
-PILL_ROWS = (-55.0, -33.0, -11.0, 11.0, 33.0, 55.0)
-PILL_X = 8.5
-MID_PILLS = (-44.0, -22.0, 0.0, 22.0, 44.0)  # a third, narrower column between the two
-PILL = (18.0, 6.0)  # length, width
 
 
-def pill(center: XY, length: float = PILL[0], width: float = PILL[1]):
-    """A slot lying along Y."""
-    x, y = center
-    return slot((x, y - (length - width) / 2), (x, y + (length - width) / 2), width)
+def _leg_bite(half: float, off: float, sy: int):
+    """The fillet between a leg's outer edge and the body's straight side at x = `half`: `off` is the leg's
+    half-width there."""
+    x, (dx, dy) = half + FILLET, P.ARM_DIR
+    y = P.S[1] + (off + FILLET + (x - P.S[0]) * dy) / dx
+    return bite((x, sy * y), FILLET)
 
 
-def _leg_fillet(sy: int, front_edge: bool) -> XY:
-    """Centre of the fillet between the body's straight side and one edge of a right-hand leg.
-    sy: +1 front leg, -1 rear leg. front_edge: the leg's edge that faces away from the stack."""
-    dx, dy = P.ARM_DIR[0], sy * P.ARM_DIR[1]
-    nx, ny = (-dy, dx) if sy > 0 else (dy, -dx)  # normal pointing away from the stack (towards the bay)
-    if not front_edge:
-        nx, ny = -nx, -ny  # the other edge: normal pointing towards the waist
-    px, py = P.C[0] + P.LEG_R * nx, sy * P.C[1] + P.LEG_R * ny  # a point on that edge
-    cx = BODY_HALF + FILLET
-    return cx, py + (FILLET - (cx - px) * nx) / ny
+def _legs(sy: int):
+    return lobe((P.C[0], sy * P.C[1]), P.LEG_R)
 
 
-def _body(inset: float = 0.0):
-    """Outline of the floor (both skins share it). `inset` moves it inwards by that much; negative grows it."""
-    c, f, leg = CORNER - inset, FILLET + inset, P.LEG_R - inset
+@lru_cache(maxsize=1)
+def _floor_outline():
     right = [
-        lobe((BODY_HALF - CORNER, TAIL_CORNER_Y), c),
-        bite(_leg_fillet(-1, True), f),
-        lobe((P.C[0], -P.C[1]), leg),
-        bite(_leg_fillet(-1, False), f),
-        bite(_leg_fillet(1, False), f),
-        lobe(P.C, leg),
-        bite(_leg_fillet(1, True), f),
-        lobe((BODY_HALF - CORNER, NOSE_Y - CORNER), c),
+        lobe((FLANK - 8.0, P.R[1]), 8.0),
+        _leg_bite(FLANK, 10.0, -1),
+        _legs(-1),
+        bite(*WAIST),
+        _legs(1),
+        _leg_bite(31.0, 10.0, 1),
+        bite(*NECK),
+        lobe((BODY_HALF - 8.0, 97.0), 8.0),
+        lobe((BODY_HALF - CORNER, NOSE_Y - CORNER), CORNER),
     ]
-    return face(belt(mirrored(right, bottom=lobe(TAIL_TIP[0], TAIL_TIP[1] - inset))))
+    return face(belt(mirrored(right, bottom=lobe(*TAIL_TIP))))
 
 
-def body(grow: float = 0.0):
-    """The floor's outline grown outwards by `grow`: what a part that hugs the body's edge is cut against."""
-    return _body(-grow)
-
-
-def _through_holes() -> list:
+def _root_holes() -> list:
+    """What goes through the floor and the clamp plate: the stack bolts and the arms' own two."""
     return [
-        *_holes("stack", "30.5 stack bolt, clamps the arm roots", P.quad(P.S)),
-        *_holes("arm_inner", "arm bolt + standoff", P.quad(P.B)),
-        *_holes("arm_outer", "arm bolt + nyloc", P.quad(P.C)),
-        *_holes("front_standoff", "through the nose core into the standoff; turret bracket", P.pair(P.F)),
-        *_holes("nose_standoff", "through the nose core into the standoff; front talons", P.pair(sizing.NOSE)),
-        *_holes("mid_standoff", "through a puck into the standoff", P.quad(sizing.MID)),
-        *_holes("rear_standoff", "through the tail core into the standoff; rear talons", P.pair(P.R)),
-        *_holes("nose_bolt", "third turret-bracket bolt + nyloc", [sizing.NOSE_BOLT]),
+        *_holes("stack", "30.5 stack bolt, through the core", P.quad(P.S)),
+        *_holes("arm_inner", "arm bolt M3 + standoff", P.quad(P.B)),
+        *_holes("arm_outer", "arm bolt M4 + nyloc", P.quad(P.C), D_M4),
     ]
 
 
-# The lower skin is open under both bays: every nut under the deck can be reached, and the turret's
-# leads come up through the front opening. Each opening ends in a V that follows the arm roots.
-WINDOW_REAR = [(-27.0, -118.0), (27.0, -118.0), (27.0, -40.5), (0.0, -20.0), (-27.0, -40.5)]
-WINDOW_FRONT = [(-27.0, 40.5), (0.0, 20.0), (27.0, 40.5), (27.0, 96.0), (-27.0, 96.0)]
-
-
-TAIL_ARROW = [(-15.0, -126.0), (15.0, -126.0), (0.0, -141.0)]  # an arrowhead window in the tail of both skins
-
-
-@lru_cache(maxsize=1)
-def bottom_skin() -> Sheet:
-    windows = [rounded_poly(WINDOW_REAR, 5.0), rounded_poly(WINDOW_FRONT, 5.0), rounded_poly(TAIL_ARROW, 3.0)]
-    return Sheet("plate_bottom", P.T_BOTTOM, _body(), _through_holes(), windows)
+RIBBON = (89.5, 20.0, 10.0)  # the camera's ribbon and the servo's lead come up here: station, width, length
+WINDOW_SBC = (  # air under the companion computer, either side of the bar that carries its tray
+    [(-24.0, -65.0), (24.0, -65.0), (24.0, -54.0), (9.0, -44.0), (-9.0, -44.0), (-24.0, -54.0)],
+    [(-24.0, -120.5), (24.0, -120.5), (24.0, -74.0), (-24.0, -74.0)],
+)
+NOSTRIL = [(8.0, 107.0), (27.0, 107.0), (27.0, 113.6), (12.0, 113.6), (8.0, 111.0)]  # one either side of the nose bolt
+TAIL_ARROW = [(-15.0, -126.0), (15.0, -126.0), (0.0, -138.0)]
 
 
 @lru_cache(maxsize=1)
-def deck() -> Sheet:
+def floor() -> Sheet:
     holes = [
-        *_through_holes(),
-        *_holes("accessory", "action-camera mount rear screws / accessory", P.pair(P.A1)),
+        *_root_holes(),
+        *_holes("front_standoff", "35 mm standoff; turret bracket", P.pair(P.F)),
+        *_holes("neck_standoff", "35 mm standoff", P.pair(P.A1)),
+        *_holes("shoulder_standoff", "35 mm standoff", P.pair(sizing.SHOULDER)),
+        *_holes("talon", "front talon + nyloc", P.pair(sizing.TALON_F)),
+        *_holes("rear_standoff", "35 mm standoff; rear talon", P.pair(P.R)),
+        *_holes("nose_bolt", "third turret-bracket bolt + nyloc", [sizing.NOSE_BOLT]),
         *_holes("vtx_30p5", "analog VTX 30.5 x 30.5", _square((0, P.VTX_BAY_Y), P.VTX_PITCH_LARGE)),
         *_holes("vtx_20", "analog VTX 20 x 20", _square((0, P.VTX_BAY_Y), P.VTX_PITCH_SMALL)),
         *_holes("cap_tie", "zip tie of the capacitor saddle", CAP_TIES),
         *_holes("tray", "companion-computer tray, M3 + nut", TRAY_SCREWS),
     ]
     windows = [
-        rounded_rect((0.0, -74.0), 34.0, 66.0, 6.0),  # air under the companion computer
-        rounded_rect((0.0, 0.0), 20.0, 20.0, 4.0),
-        pill((0.0, P.VTX_BAY_Y), 12.0),
-        rounded_rect((0.0, 84.0), 22.0, 14.0, 3.0),  # camera ribbon and servo lead come up here
+        *(rounded_poly(w, 5.0) for w in WINDOW_SBC),
         rounded_poly(TAIL_ARROW, 3.0),
+        rounded_poly(NOSTRIL, 1.5),
+        rounded_poly([(-x, y) for x, y in NOSTRIL[::-1]], 1.5),
+        rounded_rect((0.0, P.VTX_BAY_Y), 13.0, 24.0, 5.0),
+        rounded_rect((0.0, RIBBON[0]), *RIBBON[1:], 4.0),  # camera ribbon and servo lead come up here
     ]
-    return Sheet("plate_mid", P.T_MID, _body(), holes, windows)
-
-
-def _rounded(f: Face, r: float = 1.2) -> Face:
-    """Round every sharp corner of a profile (the ends of a cut rim, the foot of a boss)."""
-    sharp = [v for v in f.vertices() if F._is_corner(f, v)]
-    if not sharp:
-        return f
-    try:
-        out = fillet(sharp, r)
-        done = out.faces()[0] if hasattr(out, "faces") else out
-        if done.is_valid and done.area > 0.8 * f.area:
-            return done
-    except Exception:  # noqa: BLE001 - OCCT refuses some corner sets; the sharp profile is still valid
-        pass
-    return f
-
-
-CORE_Y = (-122.0, 100.0)  # the tail rim starts behind this station, the nose rim ahead of it
-
-
-def _core(front: bool) -> Sheet:
-    """Rim that fills the gap between the skins round the nose (or the tail), with a boss at each bolt."""
-    far = 300.0
-    rim = _body() - _body(RIM)
-    y0 = CORE_Y[1] if front else CORE_Y[0]
-    half = (
-        [(-far, y0), (far, y0), (far, far), (-far, far)]
-        if front
-        else [(-far, -far), (far, -far), (far, y0), (-far, y0)]
-    )
-    shape = rim & face(polygon(half))
-    if front:
-        bolts = [*P.pair(P.F), *P.pair(sizing.NOSE), sizing.NOSE_BOLT]
-        webs = [*P.pair(P.F), sizing.NOSE_BOLT]  # these sit too far in to touch the rim: a web joins them to it
-    else:
-        bolts, webs = P.pair(P.R), []
-    for p in bolts:
-        shape = shape + (face(circle(p, 2 * P.LOBE_R)) & _body())
-    for p in webs:
-        shape = shape + (face(slot(p, (p[0], NOSE_Y - RIM / 2), 2 * P.LOBE_R)) & _body())
-    profile = _rounded(max(shape.faces(), key=lambda f: f.area))
-    name = "core_nose" if front else "core_tail"
-    return Sheet(name, P.T_ARM, Face(profile.outer_wire()), _holes("bolt", "bolt through both skins", bolts), [])
+    return Sheet("plate_bottom", P.T_BOTTOM, _floor_outline(), holes, windows)
 
 
 @lru_cache(maxsize=1)
-def core_nose() -> Sheet:
-    return _core(True)
+def clamp() -> Sheet:
+    (_x, y), r = CLAMP_END
+    right = [_legs(-1), bite(*WAIST), _legs(1)]
+    outline = face(belt(mirrored(right, top=bite((0.0, y), r), bottom=bite((0.0, -y), r))))
+    return Sheet("plate_mid", P.T_MID, outline, _root_holes(), [])
+
+
+CORE_R = 6.6  # round a stack bolt; the arms end just outside
+CORE_WAIST = 4.4  # its four sides bow in this much
+CORE_WINDOW = (29.2, 8.2)  # the ring's opening: side, corner
 
 
 @lru_cache(maxsize=1)
-def core_tail() -> Sheet:
-    return _core(False)
+def core() -> Sheet:
+    nodes = [lobe(p, CORE_R) for p in (P.quad(P.S)[k] for k in (2, 0, 1, 3))]
+    link = scallop(nodes[0], nodes[1], CORE_WAIST)
+    side, corner = CORE_WINDOW
+    window = rounded_rect((0.0, 0.0), side, side, corner)
+    holes = _holes("stack", "stack bolt", P.quad(P.S))
+    return Sheet("core", P.T_ARM, face(belt([replace(n, link=link) for n in nodes])), holes, [window])
 
 
-PUCK = (8.0, 16.0)  # width, length
+CROWN = [(-13.4, -101.0), (13.4, -101.0), (13.4, -85.0), (6.7, -93.0), (0.0, -83.0), (-6.7, -93.0), (-13.4, -85.0)]
+CHEVRON_Y = (78.0, 88.0)
+TAIL_CHEVRONS = (-114.0, -125.0)
+WAIST_TOP = 3.0  # and this much between the stack's front and rear standoffs
+SHOULDER = 1.5  # the sides bow in this much between the stack and the tips of the fork
+FEATHER_ROWS = tuple(13.0 * k for k in (-5, *range(-2, 6)))  # raked slots either side of a spine, under the pack; none
+# in the middle of the long bay behind the stack, where the plate carries half the pack
+FEATHER = ((4.8, -3.8), (12.2, 3.8), 6.6)  # one slot, from its inner end to its outer: offsets, and its width
+GILL_ROWS = tuple(-65.0 - 13.0 * k for k in range(5))  # the same slot again, outboard, down the sides of the tail
+GILL = ((19.0, -3.8), (26.2, 3.8))
 
 
-@lru_cache(maxsize=1)
-def puck() -> Sheet:
-    """Filler between the skins under a mid standoff, drawn round its own bolt."""
-    w, l = PUCK
-    outline = face(slot((0.0, -(l - w) / 2), (0.0, (l - w) / 2), w))
-    return Sheet("puck", P.T_ARM, outline, _holes("bolt", "bolt through both skins into the standoff", [(0, 0)]), [], 4)
-
-
-CROWN = [(-14.0, -97.0), (14.0, -97.0), (14.0, -81.0), (7.0, -89.0), (0.0, -79.0), (-7.0, -89.0), (-14.0, -81.0)]
-CHEVRON_Y = (80.0, 91.0)
+def feather(y: float, sx: int, width: float = FEATHER[2]):
+    (x0, d0), (x1, d1), _w = FEATHER
+    return slot((sx * x0, y + d0), (sx * x1, y + d1), width)
 
 
 @lru_cache(maxsize=1)
 def top_plate() -> Sheet:
     r = P.LOBE_R
-    n_r, m_r, b_r = lobe(P.R, r), lobe(MID_R, r), lobe(B_R, r)
-    b_f, m_f, ns = lobe(B_F, r), lobe(MID_F, r), lobe(sizing.NOSE, r)
-    waist = scallop(m_r, b_r, 3.0)
+    b_r, b_f, prong = lobe(B_R, r), lobe(B_F, r), lobe(PRONG, 3.0)
     right = [
-        replace(n_r, link=scallop(n_r, m_r, 3.0)),  # bowed in: the rear prop passes 2.5 mm outside this edge
-        replace(m_r, link=waist),
-        replace(b_r, link=scallop(b_r, b_f, 2.0)),
-        replace(b_f, link=waist),
-        replace(m_f, link=scallop(m_f, ns, 1.2)),  # and the front prop outside this one
-        ns,
-        lobe(PRONG, 3.4),
+        lobe(P.R, r),
+        replace(b_r, link=scallop(b_r, b_f, WAIST_TOP)),
+        replace(b_f, link=scallop(b_f, prong, SHOULDER)),
+        prong,
     ]
     outline = face(belt(mirrored(right, top=bite(*FORK), bottom=bite(*TAIL_NOTCH))))
     holes = [
         *_holes("front_standoff", "standoff; action-camera mount front screws", P.pair(P.F)),
-        *_holes("nose_standoff", "standoff", P.pair(sizing.NOSE)),
-        *_holes("mid_standoff", "standoff", P.quad(sizing.MID)),
         *_holes("stack_standoff", "standoff", P.quad(P.B)),
         *_holes("rear_standoff", "standoff; GPS and antenna crown screws", P.pair(P.R)),
-        *_holes("accessory", "action-camera mount rear screws", P.pair(P.A1)),
+        *_holes("neck_standoff", "standoff; action-camera mount rear screws", P.pair(P.A1)),
+        *_holes("shoulder_standoff", "standoff", P.pair(sizing.SHOULDER)),
     ]
-    windows = [pill((sx * PILL_X, y)) for y in PILL_ROWS for sx in (1, -1)]
-    windows += [pill((0.0, y), PILL[0], 5.0) for y in MID_PILLS]
+    windows = [feather(y, sx) for y in FEATHER_ROWS for sx in (1, -1)]
+    (x0, d0), (x1, d1) = GILL
+    windows += [slot((sx * x0, y + d0), (sx * x1, y + d1), FEATHER[2]) for y in GILL_ROWS for sx in (1, -1)]
     windows += [slot((x, y - l / 2 + w / 2), (x, y + l / 2 - w / 2), w) for (x, y), w, l in STRAP_SLOTS]
-    windows += [chevron((0.0, y), 9.0, 5.0, 4.4) for y in CHEVRON_Y]
+    windows += [chevron((0.0, y), 9.0, 5.0, 4.4) for y in (*CHEVRON_Y, *TAIL_CHEVRONS)]
     windows.append(rounded_poly(CROWN, 1.2))
     return Sheet("plate_top", P.T_TOP, outline, holes, windows)
 
 
-ARM_GUIDE_R = 2.0
-LUG_FILLET = 5.0
-LUG_REACH = 10.5  # the lug's fillets start this far either side of it
 PAD_FILLET = 9.0
-ROOT_SLOT = (27.0, 51.0, 8.0)  # from, to, width
-FANG = (8.6, 15.4, 4.0)  # base radius, tip radius, half-width of the windows in the motor pad
+PAD_BITE = (17.1, 6.6)  # the scoops between the pad's lobes: how far out their centres are, and their radius
+ROOT_R = 3.0  # corners of the root's end, beside the core
+ROOT_HOLES = ((29.0, 43.0, 57.0), 9.0)  # stations and diameter: between the two bolts, inside the sandwich
 
 
 def _pad_fillet() -> XY:
-    """Centre (u, +v) of the fillet that is tangent both to the tapering flank and to the motor pad."""
+    """Centre (u, +v) of the fillet that is tangent both to the tapering flank and to the pad's inner lobe."""
     u0, w0, u1, w1 = sizing.EDGE_U, sizing.EDGE_W / 2, P.ARM_NECK_U, sizing.NECK_W / 2
     k = (w1 - w0) / (u1 - u0)  # slope of the flank
     norm = (1 + k * k) ** 0.5
+    bolt = P.ARM_LEN - P.MOTOR_PATTERN / 2, P.MOTOR_PATTERN / 2
 
     def centre(u: float) -> XY:  # fillet centre when it touches the flank at station u
         return u + PAD_FILLET * (-k) / norm, w0 + k * (u - u0) + PAD_FILLET / norm
 
-    lo, hi = u0, P.ARM_LEN  # slide along the flank until the fillet just touches the pad circle
+    lo, hi = u0, P.ARM_LEN - P.MOTOR_PATTERN / 2  # slide along the flank until the fillet just touches the lobe
     for _ in range(60):
         mid = (lo + hi) / 2
         cx, cy = centre(mid)
         # 0.01 mm short of touching: the two arcs are then joined by a common tangent the belt can find
-        gap = ((cx - P.ARM_LEN) ** 2 + cy**2) ** 0.5 - (P.MOTOR_PAD_R + PAD_FILLET + 0.01)
+        gap = hypot(cx - bolt[0], cy - bolt[1]) - (sizing.PAD_LOBE + PAD_FILLET + 0.01)
         lo, hi = (mid, hi) if gap > 0 else (lo, mid)
     return centre((lo + hi) / 2)
 
 
-def _fang(center: XY, deg: float):
-    """Tooth-shaped window pointing away from the motor centre."""
-    base, tip, half = FANG
-    ux, uy = cos(radians(deg)), sin(radians(deg))
-    bx, by = center[0] + base * ux, center[1] + base * uy
-    pts = [
-        (center[0] + tip * ux, center[1] + tip * uy),
-        (bx - half * uy, by + half * ux),
-        (bx + half * uy, by - half * ux),
-    ]
-    return rounded_poly(pts, 1.0)
+def pad_nodes(grow: float = 0.0) -> list:
+    """The motor pad's edge, a lobe round each screw with a scoop between them, from the lobe at -135 degrees round
+    to the one at 135. `grow` moves it outwards: what a part that hugs the pad is cut against."""
+    h, (out, r) = P.MOTOR_PATTERN / 2, PAD_BITE
+    lobes = [lobe((P.ARM_LEN + a * h, b * h), sizing.PAD_LOBE + grow) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    scoops = [bite((P.ARM_LEN + a * out, b * out), r - grow) for a, b in ((0, -1), (1, 0), (0, 1))]
+    return [lobes[0], scoops[0], lobes[1], scoops[1], lobes[2], scoops[2], lobes[3]]
 
 
 @lru_cache(maxsize=1)
 def arm() -> Sheet:
-    """The arm in its own coordinates: stack bolt at the origin, motor at (ARM_LEN, 0).
-    Its width follows `sizing.arm_width`; the brace lug stands on the flank that faces the other arm."""
-    length, hw, g = P.ARM_LEN, P.arm_half_width, ARM_GUIDE_R
+    """The arm in its own coordinates: stack bolt at the origin, motor at (ARM_LEN, 0). It is the same on both sides
+    of its axis, so one part fits every corner either way up. Its width follows `sizing.arm_width`."""
+    length, hw = P.ARM_LEN, P.arm_half_width
     belly = hw(sizing.EDGE_U)  # the widest station is one round of this radius, centred on the axis
-
-    def guide(u: float, side: int, link: float = 0.0):
-        return lobe((u, side * (hw(u) - g)), g, link)
-
-    lug_v = -(hw(P.LUG_U) + P.LUG_OFFSET)
-    fx, fy = _pad_fillet()
+    (fx, fy), root = _pad_fillet(), hw(sizing.ROOT_U) - ROOT_R
     nodes = [
-        guide(sizing.ROOT_U, -1),
+        lobe((sizing.ROOT_U + ROOT_R, -root), ROOT_R),
         lobe((sizing.EDGE_U, 0.0), belly),
-        guide(P.LUG_U - LUG_REACH, -1, LUG_FILLET),
-        lobe((P.LUG_U, lug_v), P.LUG_R, LUG_FILLET),
-        guide(P.LUG_U + LUG_REACH, -1),
         bite((fx, -fy), PAD_FILLET),  # the taper runs straight into this fillet, and the fillet into the pad
-        lobe((length, 0), P.MOTOR_PAD_R),
+        *pad_nodes(),
         bite((fx, fy), PAD_FILLET),
         lobe((sizing.EDGE_U, 0.0), belly),
-        guide(sizing.ROOT_U, 1),
+        lobe((sizing.ROOT_U + ROOT_R, root), ROOT_R),
     ]
-    blank = face(belt(nodes))
-    far = 500.0
-    corners = ((P.ARM_GAP, P.ARM_GAP), (far, P.ARM_GAP), (far, far), (P.ARM_GAP, far))
-    quadrant = face(polygon([F.frame_to_arm(*p) for p in corners]))
-    stack_slot = face(slot((-45, 0), (0, 0), P.STACK_SLOT_W))
-    outline = F._round_root(((blank & quadrant) - stack_slot).faces()[0])
     holes = [
-        *_holes("arm_inner", "arm bolt + standoff", [(P.ARM_BOLT_U[0], 0)]),
-        *_holes("arm_outer", "arm bolt + nyloc", [(P.ARM_BOLT_U[1], 0)]),
-        *_holes("brace", "brace bolt + nyloc", [(P.LUG_U, lug_v)]),
+        *_holes("arm_inner", "arm bolt M3 + standoff", [(P.ARM_BOLT_U[0], 0)]),
+        *_holes("arm_outer", "arm bolt M4 + nyloc", [(P.ARM_BOLT_U[1], 0)], D_M4),
     ]
     c = (length, 0)
-    root = slot(
-        (ROOT_SLOT[0], 0.0), (ROOT_SLOT[1], 0.0), ROOT_SLOT[2]
-    )  # between the two arm bolts, inside the sandwich
-    windows = [*F.motor_slots(c), circle(c, P.MOTOR_BORE_D), *(_fang(c, 90 * k) for k in range(4)), root]
-    return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
+    windows = [*F.motor_slots(c), circle(c, P.MOTOR_BORE_D)]
+    windows += [circle((u, 0.0), ROOT_HOLES[1]) for u in ROOT_HOLES[0]]
+    return Sheet("arm", P.T_ARM, face(belt(nodes)), holes, windows, count=4)
 
 
-BRACE_BELLY = (28.0, 6.0)  # the brace is 12 mm wide between these stations, 10 mm at the lugs
-CLAW = (2.2, 3.4, 2.6, 9.0)  # half-run in X, half-run in Y, width, pitch of the three slashes
-
-
-@lru_cache(maxsize=1)
-def brace() -> Sheet:
-    """Side brace between the lugs of the front and rear arm, flat along +Y, centred on the origin."""
-    y_end, (y_b, r_b) = P.LUG[1], BRACE_BELLY
-    lo, b_lo, b_hi, hi = (
-        lobe((0, -y_end), P.LUG_R),
-        lobe((0, -y_b), r_b),
-        lobe((0, y_b), r_b),
-        lobe((0, y_end), P.LUG_R),
-    )
-    outline = face(belt([lo, b_lo, b_hi, hi, b_hi, b_lo]))
-    holes = [
-        *_holes("lug", "bolt into the arm lug", [(0, -y_end), (0, y_end)]),
-        *_holes("accessory", "skid, LED strip or antenna tube", [(0, -P.BRACE_ACC_Y), (0, P.BRACE_ACC_Y)]),
-    ]
-    dx, dy, w, pitch = CLAW
-    windows = [slot((-dx, k * pitch - dy), (dx, k * pitch + dy), w) for k in (-1, 0, 1)]
-    return Sheet("brace", P.T_BRACE, outline, holes, windows, count=2)
-
-
-SHEETS = {
-    "plate_bottom": bottom_skin,
-    "plate_mid": deck,
-    "plate_top": top_plate,
-    "arm": arm,
-    "brace": brace,
-    "core_nose": core_nose,
-    "core_tail": core_tail,
-    "puck": puck,
-}
+SHEETS = {"plate_bottom": floor, "plate_mid": clamp, "plate_top": top_plate, "arm": arm, "core": core}

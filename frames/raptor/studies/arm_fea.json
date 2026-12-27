@@ -1,0 +1,1332 @@
+{
+ "what": "quarter, half and plane models of the frame, see arm_fea.py; stiffness at the motor in N/mm, modes in Hz",
+ "solvers": {
+  "gmsh": "5.0.0",
+  "scikit-fem": "12.0.2",
+  "pypardiso": "0.4.7"
+ },
+ "carbon_mpa": {
+  "e": 60000.0,
+  "e3": 8000.0,
+  "g12": 4500.0,
+  "g13": 3500.0,
+  "nu12": 0.05,
+  "nu13": 0.3
+ },
+ "frame": {
+  "plate_bottom": {
+   "thickness_mm": 2.5,
+   "weave_deg": 45.0,
+   "area_mm2": 17864.7,
+   "turning_cm5": [
+    1959.8,
+    445.6
+   ]
+  },
+  "plate_mid": {
+   "thickness_mm": 2.0,
+   "weave_deg": 45.0,
+   "area_mm2": 8502.6,
+   "turning_cm5": [
+    187.6,
+    271.8
+   ]
+  },
+  "plate_top": {
+   "thickness_mm": 2.0,
+   "weave_deg": 0.0,
+   "area_mm2": 11833.5,
+   "turning_cm5": [
+    1292.8,
+    92.1
+   ]
+  },
+  "arm": {
+   "thickness_mm": 10.0,
+   "weave_deg": 0.0,
+   "area_mm2": 2034.6,
+   "turning_cm5": [
+    8.6,
+    385.0
+   ]
+  },
+  "core": {
+   "thickness_mm": 10.0,
+   "weave_deg": 45.0,
+   "area_mm2": 725.4,
+   "turning_cm5": [
+    16.5,
+    16.5
+   ]
+  },
+  "bolts_u_mm": [
+   18.0,
+   68.0
+  ],
+  "motor_u_mm": 142.54,
+  "load": {
+   "tip_g": 73.8,
+   "line_g": 6.0,
+   "turn_g_mm2": 35917,
+   "body": [
+    [
+     "front",
+     [
+      93.0,
+      119.0
+     ],
+     70.0
+    ],
+    [
+     "rear",
+     [
+      60.0,
+      125.0
+     ],
+     65.0
+    ]
+   ]
+  },
+  "aboard": [
+   [
+    "turret with its servo and camera",
+    "plate_bottom",
+    [
+     93.0,
+     119.0
+    ],
+    30.0,
+    33.0
+   ],
+   [
+    "front talons and the chin bar",
+    "plate_bottom",
+    [
+     93.0,
+     119.0
+    ],
+    40.0,
+    19.0
+   ],
+   [
+    "FPV camera in its mount",
+    "standoff_front",
+    [
+     93.0,
+     111.0
+    ],
+    40.0,
+    16.0
+   ],
+   [
+    "video transmitter",
+    "plate_bottom",
+    [
+     47.0,
+     83.0
+    ],
+    18.0,
+    32.0
+   ],
+   [
+    "capacitor in its saddle",
+    "plate_bottom",
+    [
+     31.0,
+     44.0
+    ],
+    17.0,
+    10.5
+   ],
+   [
+    "flight controller and ESC",
+    "core",
+    [
+     -25.0,
+     25.0
+    ],
+    25.0,
+    35.0
+   ],
+   [
+    "arm bolts and stack bolts",
+    "plate_mid",
+    [
+     -66.0,
+     66.0
+    ],
+    80.0,
+    25.0
+   ],
+   [
+    "action-camera mount",
+    "plate_top",
+    [
+     70.0,
+     108.0
+    ],
+    27.0,
+    12.5
+   ],
+   [
+    "front side panels",
+    "plate_top",
+    [
+     26.0,
+     118.0
+    ],
+    40.0,
+    12.5
+   ],
+   [
+    "rear side panels",
+    "plate_top",
+    [
+     -140.0,
+     -26.0
+    ],
+    40.0,
+    17.5
+   ],
+   [
+    "companion computer on its tray",
+    "plate_bottom",
+    [
+     -126.0,
+     -41.0
+    ],
+    40.0,
+    57.0
+   ],
+   [
+    "rear talons",
+    "plate_bottom",
+    [
+     -142.0,
+     -126.0
+    ],
+    40.0,
+    13.2
+   ],
+   [
+    "crown with GPS, receiver, XT60 and lead",
+    "plate_top",
+    [
+     -145.0,
+     -105.0
+    ],
+    40.0,
+    56.0
+   ]
+  ]
+ },
+ "cases": {
+  "v1": {
+   "note": "the frame of 318.3 g before this one, solved while its geometry was still here: 8 mm arms, 2 mm floor, 1.5 mm deck, all fibres at 0 degrees",
+   "tip_g": 75.0,
+   "line_g": 6.0,
+   "turn_g_mm2": 36152,
+   "body": [
+    [
+     "front",
+     [
+      100.0,
+      126.0
+     ],
+     70.0
+    ],
+    [
+     "rear",
+     [
+      60.0,
+      125.0
+     ],
+     65.0
+    ]
+   ],
+   "weave_deg": {},
+   "size_mm": 5.0,
+   "results": {
+    "front/in_phase/slip": {
+     "modes_hz": [
+      121.6,
+      232.8,
+      256.2,
+      534.8,
+      663.5,
+      901.6
+     ],
+     "arm_hz": 121.6,
+     "twist_hz": 232.8,
+     "body_hz": 256.2,
+     "k_up_n_mm": 57.5,
+     "pull": 5.49,
+     "k_side_n_mm": 892
+    },
+    "front/in_phase/bonded": {
+     "modes_hz": [
+      130.2,
+      255.6,
+      270.9,
+      556.4,
+      688.7,
+      916.6
+     ],
+     "arm_hz": 130.2,
+     "twist_hz": 556.4,
+     "body_hz": 255.6,
+     "k_up_n_mm": 65.8,
+     "pull": 5.43,
+     "k_side_n_mm": 1015
+    },
+    "front/opposed/slip": {
+     "modes_hz": [
+      97.2,
+      242.5,
+      437.9,
+      560.8,
+      630.0
+     ],
+     "arm_hz": 97.2,
+     "twist_hz": 242.5,
+     "body_hz": 437.9,
+     "k_up_n_mm": 36.6,
+     "pull": 5.52
+    },
+    "front/opposed/bonded": {
+     "modes_hz": [
+      103.9,
+      263.9,
+      461.7,
+      594.1,
+      651.0
+     ],
+     "arm_hz": 103.9,
+     "twist_hz": 263.9,
+     "body_hz": 461.7,
+     "k_up_n_mm": 41.8,
+     "pull": 5.3
+    },
+    "rear/in_phase/slip": {
+     "modes_hz": [
+      120.8,
+      197.2,
+      236.6,
+      534.4,
+      648.9,
+      885.0
+     ],
+     "arm_hz": 120.8,
+     "twist_hz": 236.6,
+     "body_hz": 197.2,
+     "k_up_n_mm": 56.8,
+     "pull": 5.46,
+     "k_side_n_mm": 883
+    },
+    "rear/in_phase/bonded": {
+     "modes_hz": [
+      128.8,
+      205.1,
+      262.0,
+      555.2,
+      674.6,
+      911.1
+     ],
+     "arm_hz": 128.8,
+     "twist_hz": 262.0,
+     "body_hz": 205.1,
+     "k_up_n_mm": 64.7,
+     "pull": 5.37,
+     "k_side_n_mm": 1009
+    },
+    "rear/opposed/slip": {
+     "modes_hz": [
+      96.1,
+      239.2,
+      353.4,
+      536.6,
+      583.4
+     ],
+     "arm_hz": 96.1,
+     "twist_hz": 239.2,
+     "body_hz": 353.4,
+     "k_up_n_mm": 36.0,
+     "pull": 5.46
+    },
+    "rear/opposed/bonded": {
+     "modes_hz": [
+      102.4,
+      262.6,
+      370.3,
+      567.5,
+      601.0
+     ],
+     "arm_hz": 102.4,
+     "twist_hz": 262.6,
+     "body_hz": 370.3,
+     "k_up_n_mm": 40.9,
+     "pull": 5.25
+    }
+   },
+   "nodes_front": 10210,
+   "nodes_rear": 8494,
+   "whole": {
+    "note": "the same gear and prints' masses, moved to where that frame carried them",
+    "size_mm": 5.0,
+    "nodes": 18693,
+    "results": {
+     "6S 3000 mAh/alike": [
+      [
+       135.0,
+       "tail"
+      ],
+      [
+       143.7,
+       "arms"
+      ],
+      [
+       186.0,
+       "nose"
+      ],
+      [
+       236.6,
+       "arms"
+      ],
+      [
+       244.6,
+       "arms"
+      ],
+      [
+       260.9,
+       "middle"
+      ],
+      [
+       269.7,
+       "middle"
+      ],
+      [
+       327.1,
+       "middle"
+      ],
+      [
+       398.4,
+       "middle"
+      ],
+      [
+       405.5,
+       "arms"
+      ],
+      [
+       489.8,
+       "middle"
+      ]
+     ],
+     "6S 3000 mAh/opposite": [
+      [
+       95.6,
+       "arms"
+      ],
+      [
+       202.2,
+       "tail"
+      ],
+      [
+       229.2,
+       "arms"
+      ],
+      [
+       240.1,
+       "arms"
+      ],
+      [
+       249.9,
+       "nose"
+      ],
+      [
+       355.2,
+       "tail"
+      ],
+      [
+       440.1,
+       "middle"
+      ],
+      [
+       506.7,
+       "nose"
+      ],
+      [
+       566.7,
+       "nose"
+      ],
+      [
+       586.6,
+       "tail"
+      ],
+      [
+       661.0,
+       "middle"
+      ]
+     ],
+     "6S 4000 mAh/alike": [
+      [
+       134.6,
+       "arms"
+      ],
+      [
+       140.7,
+       "arms"
+      ],
+      [
+       177.4,
+       "nose"
+      ],
+      [
+       233.8,
+       "middle"
+      ],
+      [
+       237.0,
+       "arms"
+      ],
+      [
+       244.0,
+       "arms"
+      ],
+      [
+       257.5,
+       "middle"
+      ],
+      [
+       305.6,
+       "middle"
+      ],
+      [
+       371.8,
+       "middle"
+      ],
+      [
+       398.2,
+       "arms"
+      ],
+      [
+       450.9,
+       "middle"
+      ]
+     ],
+     "6S 4000 mAh/opposite": [
+      [
+       95.5,
+       "arms"
+      ],
+      [
+       196.2,
+       "tail"
+      ],
+      [
+       229.1,
+       "arms"
+      ],
+      [
+       237.4,
+       "nose"
+      ],
+      [
+       242.2,
+       "nose"
+      ],
+      [
+       350.5,
+       "tail"
+      ],
+      [
+       420.1,
+       "middle"
+      ],
+      [
+       481.3,
+       "middle"
+      ],
+      [
+       554.2,
+       "nose"
+      ],
+      [
+       581.9,
+       "tail"
+      ],
+      [
+       608.9,
+       "middle"
+      ]
+     ]
+    },
+    "aboard": [
+     [
+      "turret with its servo and camera",
+      "plate_bottom",
+      [
+       100.0,
+       126.0
+      ],
+      30.0,
+      34.5
+     ],
+     [
+      "front talons and the chin bar",
+      "plate_bottom",
+      [
+       100.0,
+       126.0
+      ],
+      40.0,
+      23.0
+     ],
+     [
+      "FPV camera in its mount",
+      "standoff_front",
+      [
+       100.0,
+       118.0
+      ],
+      40.0,
+      16.0
+     ],
+     [
+      "video transmitter",
+      "plate_mid",
+      [
+       42.0,
+       77.0
+      ],
+      18.0,
+      32.0
+     ],
+     [
+      "capacitor in its saddle",
+      "plate_mid",
+      [
+       26.0,
+       38.0
+      ],
+      17.0,
+      10.5
+     ],
+     [
+      "flight controller and ESC",
+      "plate_mid",
+      [
+       -25.0,
+       25.0
+      ],
+      25.0,
+      35.0
+     ],
+     [
+      "arm bolts and stack bolts",
+      "plate_mid",
+      [
+       -66.0,
+       66.0
+      ],
+      80.0,
+      25.0
+     ],
+     [
+      "action-camera mount",
+      "plate_top",
+      [
+       88.0,
+       115.0
+      ],
+      27.0,
+      14.0
+     ],
+     [
+      "front side panels",
+      "plate_top",
+      [
+       62.0,
+       125.0
+      ],
+      40.0,
+      16.5
+     ],
+     [
+      "rear side panels",
+      "plate_top",
+      [
+       -140.0,
+       -26.0
+      ],
+      40.0,
+      19.5
+     ],
+     [
+      "companion computer on its tray",
+      "plate_mid",
+      [
+       -126.0,
+       -41.0
+      ],
+      40.0,
+      57.0
+     ],
+     [
+      "rear talons",
+      "plate_bottom",
+      [
+       -140.0,
+       -120.0
+      ],
+      40.0,
+      15.0
+     ],
+     [
+      "crown with GPS, receiver, XT60 and lead",
+      "plate_top",
+      [
+       -145.0,
+       -105.0
+      ],
+      40.0,
+      56.0
+     ]
+    ]
+   }
+  },
+  "v2": {
+   "tip_g": 73.8,
+   "line_g": 6.0,
+   "turn_g_mm2": 35917,
+   "body": [
+    [
+     "front",
+     [
+      93.0,
+      119.0
+     ],
+     70.0
+    ],
+    [
+     "rear",
+     [
+      60.0,
+      125.0
+     ],
+     65.0
+    ]
+   ],
+   "weave_deg": {
+    "plate_bottom": 45.0,
+    "plate_mid": 45.0,
+    "core": 45.0,
+    "plate_top": 0.0,
+    "arm": 0.0
+   },
+   "size_mm": 4.0,
+   "results": {
+    "front/in_phase/slip": {
+     "modes_hz": [
+      187.5,
+      237.6,
+      261.5,
+      294.0,
+      704.2,
+      972.6
+     ],
+     "arm_hz": 187.5,
+     "twist_hz": 294.0,
+     "body_hz": 237.6,
+     "k_up_n_mm": 130.3,
+     "pull": 6.57,
+     "k_side_n_mm": 285
+    },
+    "front/in_phase/bonded": {
+     "modes_hz": [
+      204.9,
+      250.7,
+      270.2,
+      315.1,
+      738.4,
+      974.4
+     ],
+     "arm_hz": 204.9,
+     "twist_hz": 315.1,
+     "body_hz": 250.7,
+     "k_up_n_mm": 156.1,
+     "pull": 5.69,
+     "k_side_n_mm": 332
+    },
+    "front/opposed/slip": {
+     "modes_hz": [
+      181.8,
+      239.1,
+      492.0,
+      601.7,
+      690.7
+     ],
+     "arm_hz": 181.8,
+     "twist_hz": 239.1,
+     "body_hz": 492.0,
+     "k_up_n_mm": 122.3,
+     "pull": 6.58
+    },
+    "front/opposed/bonded": {
+     "modes_hz": [
+      199.3,
+      259.5,
+      497.0,
+      642.9,
+      723.2
+     ],
+     "arm_hz": 199.3,
+     "twist_hz": 259.5,
+     "body_hz": 497.0,
+     "k_up_n_mm": 146.8,
+     "pull": 5.67
+    },
+    "rear/in_phase/slip": {
+     "modes_hz": [
+      115.7,
+      186.5,
+      240.9,
+      290.7,
+      378.8,
+      645.2
+     ],
+     "arm_hz": 186.5,
+     "twist_hz": 240.9,
+     "body_hz": 115.7,
+     "k_up_n_mm": 128.9,
+     "pull": 6.6,
+     "k_side_n_mm": 279
+    },
+    "rear/in_phase/bonded": {
+     "modes_hz": [
+      116.7,
+      204.2,
+      260.2,
+      309.9,
+      387.9,
+      646.6
+     ],
+     "arm_hz": 204.2,
+     "twist_hz": 260.2,
+     "body_hz": 116.7,
+     "k_up_n_mm": 155.3,
+     "pull": 5.75,
+     "k_side_n_mm": 323
+    },
+    "rear/opposed/slip": {
+     "modes_hz": [
+      180.7,
+      234.6,
+      303.5,
+      468.9,
+      578.8
+     ],
+     "arm_hz": 180.7,
+     "twist_hz": 234.6,
+     "body_hz": 303.5,
+     "k_up_n_mm": 121.1,
+     "pull": 6.62
+    },
+    "rear/opposed/bonded": {
+     "modes_hz": [
+      198.5,
+      256.9,
+      306.1,
+      482.3,
+      591.3
+     ],
+     "arm_hz": 198.5,
+     "twist_hz": 256.9,
+     "body_hz": 306.1,
+     "k_up_n_mm": 146.1,
+     "pull": 5.74
+    }
+   },
+   "nodes_front": 8795,
+   "nodes_rear": 7223
+  }
+ },
+ "whole": {
+  "size_mm": 4.0,
+  "nodes": 15893,
+  "results": {
+   "6S 3000 mAh/alike": [
+    [
+     80.8,
+     "tail"
+    ],
+    [
+     181.9,
+     "nose"
+    ],
+    [
+     206.8,
+     "middle"
+    ],
+    [
+     228.5,
+     "middle"
+    ],
+    [
+     239.3,
+     "middle"
+    ],
+    [
+     244.4,
+     "arms"
+    ],
+    [
+     292.2,
+     "arms"
+    ],
+    [
+     298.4,
+     "arms"
+    ],
+    [
+     355.6,
+     "middle"
+    ],
+    [
+     360.7,
+     "middle"
+    ],
+    [
+     431.7,
+     "middle"
+    ]
+   ],
+   "6S 3000 mAh/opposite": [
+    [
+     179.4,
+     "arms"
+    ],
+    [
+     189.5,
+     "tail"
+    ],
+    [
+     235.9,
+     "arms"
+    ],
+    [
+     243.5,
+     "arms"
+    ],
+    [
+     278.0,
+     "nose"
+    ],
+    [
+     303.4,
+     "tail"
+    ],
+    [
+     361.4,
+     "arms"
+    ],
+    [
+     415.2,
+     "middle"
+    ],
+    [
+     504.5,
+     "nose"
+    ],
+    [
+     544.8,
+     "tail"
+    ],
+    [
+     586.6,
+     "nose"
+    ]
+   ],
+   "6S 4000 mAh/alike": [
+    [
+     80.3,
+     "tail"
+    ],
+    [
+     179.3,
+     "nose"
+    ],
+    [
+     193.7,
+     "middle"
+    ],
+    [
+     214.6,
+     "middle"
+    ],
+    [
+     235.9,
+     "arms"
+    ],
+    [
+     243.4,
+     "arms"
+    ],
+    [
+     285.7,
+     "middle"
+    ],
+    [
+     292.2,
+     "arms"
+    ],
+    [
+     331.2,
+     "middle"
+    ],
+    [
+     347.1,
+     "middle"
+    ],
+    [
+     418.6,
+     "middle"
+    ]
+   ],
+   "6S 4000 mAh/opposite": [
+    [
+     178.1,
+     "arms"
+    ],
+    [
+     185.9,
+     "tail"
+    ],
+    [
+     235.7,
+     "arms"
+    ],
+    [
+     243.0,
+     "arms"
+    ],
+    [
+     267.1,
+     "nose"
+    ],
+    [
+     296.2,
+     "tail"
+    ],
+    [
+     355.0,
+     "middle"
+    ],
+    [
+     385.5,
+     "middle"
+    ],
+    [
+     473.6,
+     "middle"
+    ],
+    [
+     536.0,
+     "tail"
+    ],
+    [
+     568.3,
+     "nose"
+    ]
+   ]
+  }
+ },
+ "whole_aside": {
+  "size_mm": 5.0,
+  "nodes": 13121,
+  "results": {
+   "no pack/alike": [
+    [
+     83.1,
+     "tail"
+    ],
+    [
+     192.9,
+     "nose"
+    ],
+    [
+     235.8,
+     "arms"
+    ],
+    [
+     247.3,
+     "arms"
+    ],
+    [
+     290.2,
+     "arms"
+    ],
+    [
+     301.2,
+     "middle"
+    ],
+    [
+     341.6,
+     "arms"
+    ],
+    [
+     369.8,
+     "tail"
+    ],
+    [
+     459.5,
+     "middle"
+    ],
+    [
+     593.2,
+     "tail"
+    ],
+    [
+     638.2,
+     "tail"
+    ]
+   ],
+   "no pack/opposite": [
+    [
+     181.6,
+     "arms"
+    ],
+    [
+     211.3,
+     "tail"
+    ],
+    [
+     237.8,
+     "arms"
+    ],
+    [
+     245.8,
+     "arms"
+    ],
+    [
+     317.6,
+     "tail"
+    ],
+    [
+     340.1,
+     "tail"
+    ],
+    [
+     457.3,
+     "nose"
+    ],
+    [
+     545.6,
+     "tail"
+    ],
+    [
+     591.5,
+     "tail"
+    ],
+    [
+     622.0,
+     "tail"
+    ],
+    [
+     688.0,
+     "middle"
+    ]
+   ],
+   "with an action camera/alike": [
+    [
+     80.3,
+     "tail"
+    ],
+    [
+     165.3,
+     "nose"
+    ],
+    [
+     195.2,
+     "middle"
+    ],
+    [
+     212.0,
+     "middle"
+    ],
+    [
+     237.0,
+     "arms"
+    ],
+    [
+     244.2,
+     "arms"
+    ],
+    [
+     277.1,
+     "arms"
+    ],
+    [
+     293.2,
+     "arms"
+    ],
+    [
+     321.8,
+     "middle"
+    ],
+    [
+     346.8,
+     "middle"
+    ],
+    [
+     417.2,
+     "middle"
+    ]
+   ],
+   "with an action camera/opposite": [
+    [
+     176.0,
+     "tail"
+    ],
+    [
+     185.3,
+     "arms"
+    ],
+    [
+     234.9,
+     "arms"
+    ],
+    [
+     241.2,
+     "arms"
+    ],
+    [
+     251.0,
+     "arms"
+    ],
+    [
+     293.8,
+     "tail"
+    ],
+    [
+     352.9,
+     "middle"
+    ],
+    [
+     388.6,
+     "middle"
+    ],
+    [
+     460.8,
+     "nose"
+    ],
+    [
+     514.3,
+     "nose"
+    ],
+    [
+     548.2,
+     "tail"
+    ]
+   ]
+  }
+ },
+ "side_arm": {
+  "along_mpa_per_n": 0.2393,
+  "shear_mpa_per_n": 0.043
+ },
+ "mesh_check": {
+  "tip_g": 73.8,
+  "line_g": 6.0,
+  "turn_g_mm2": 35917,
+  "body": [
+   [
+    "front",
+    [
+     93.0,
+     119.0
+    ],
+    70.0
+   ],
+   [
+    "rear",
+    [
+     60.0,
+     125.0
+    ],
+    65.0
+   ]
+  ],
+  "weave_deg": {
+   "plate_bottom": 45.0,
+   "plate_mid": 45.0,
+   "core": 45.0,
+   "plate_top": 0.0,
+   "arm": 0.0
+  },
+  "size_mm": 5.0,
+  "results": {
+   "front/in_phase/slip": {
+    "modes_hz": [
+     187.5,
+     238.7,
+     264.1,
+     294.5,
+     712.6,
+     1022.3
+    ],
+    "arm_hz": 187.5,
+    "twist_hz": 238.7,
+    "body_hz": 264.1,
+    "k_up_n_mm": 130.3,
+    "pull": 6.49,
+    "k_side_n_mm": 286
+   },
+   "front/opposed/slip": {
+    "modes_hz": [
+     182.1,
+     239.9,
+     492.8,
+     604.2,
+     699.3
+    ],
+    "arm_hz": 182.1,
+    "twist_hz": 239.9,
+    "body_hz": 492.8,
+    "k_up_n_mm": 122.6,
+    "pull": 6.5
+   },
+   "rear/in_phase/slip": {
+    "modes_hz": [
+     116.2,
+     187.1,
+     241.6,
+     291.3,
+     381.8,
+     652.0
+    ],
+    "arm_hz": 187.1,
+    "twist_hz": 241.6,
+    "body_hz": 116.2,
+    "k_up_n_mm": 129.7,
+    "pull": 6.44,
+    "k_side_n_mm": 281
+   },
+   "rear/opposed/slip": {
+    "modes_hz": [
+     181.6,
+     235.2,
+     306.4,
+     470.1,
+     575.5
+    ],
+    "arm_hz": 181.6,
+    "twist_hz": 235.2,
+    "body_hz": 306.4,
+    "k_up_n_mm": 122.2,
+    "pull": 6.45
+   }
+  },
+  "nodes_front": 7356,
+  "nodes_rear": 5828
+ }
+}

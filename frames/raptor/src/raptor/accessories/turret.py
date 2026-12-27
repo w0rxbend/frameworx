@@ -40,13 +40,15 @@ from raptor import profiles, sizing
 
 PETG = "PETG"
 FLOOR_T = 5.0
+SKIN_T = 2.4  # what is left of the floor under its two hollows
+RIM = 3.0  # round their edges, and round each bolt head's recess
 HEAD_RECESS = 2.2  # the three bolt heads sit flush: the cradle swings 2 mm under this floor
 WALL_T = 4.0
-BRACKET_Y = (100.0, profiles.NOSE_Y - 0.4)
-BRACKET_REAR = (86.0, 12.0)  # behind that only a strip this wide goes on, over the servo wall
+BRACKET_Y = (93.0, profiles.NOSE_Y - 0.4)
+BRACKET_REAR = (80.0, 12.0)  # behind that only a strip this wide goes on, over the servo wall
 BRACKET_X1 = 21.0  # right edge of the floor behind the pivot cheek's tongue
-TONGUE_Y = 117.0  # the tongue starts ahead of the right front talon and the chin bar's ear
-WALL_Y = (85.5, 121.5)  # the servo wall: long enough for both ear screws
+TONGUE_Y = 110.0  # the tongue starts ahead of the right front talon and the chin bar's ear
+WALL_Y = (80.0, 114.5)  # the servo wall: long enough for both ear screws
 CHEEK_HALF = 6.0
 CHEEK_LEAN = 41.0  # deg from upright: the cheek reaches back to the axis under the talon's flange
 SIDE = [(-3.0, -13.5), (6.0, -13.5), (15.0, -4.5), (15.0, 4.5), (5.0, 13.5), (-3.0, 13.5)]  # cradle wall, (f, h)
@@ -79,6 +81,12 @@ def _bracket():
         1.5,
     )
     part = prism(plan, -FLOOR_T, 0.0)
+    # two hollows from below, either side of the third bolt: every gram out here pulls the nose's own note down
+    x0, x1 = wx1 + RIM, BRACKET_X1 - RIM
+    hollow = poly([(x0, y0 + RIM), (x1, y0 + RIM), (x1, y1 - RIM), (x0, y1 - RIM)], 1.5)
+    for x, y in BOLTS:
+        hollow -= disc((x, y), D_M3_HEAD + 2 * RIM)
+    part -= prism(hollow, -FLOOR_T - 1, -SKIN_T)
     # servo wall: a slab hanging from the floor with a slot, open downwards, that the servo case drops into
     l, w, _h = T.SERVO_BODY
     sy1 = T.TILT_Y + T.SERVO_SHAFT_BACK + 0.2
@@ -114,7 +122,7 @@ def _bracket():
 
 def joints() -> tuple[Joint, ...]:
     under = FLOOR_T - HEAD_RECESS
-    grip = under + P.Z_DECK - P.Z_BOTTOM
+    grip = under + P.T_BOTTOM
     off = ("battery", "servo", "cv_camera", "turret_cradle", "turret_spacer")
     front = Joint(
         "turret_bracket",
@@ -134,7 +142,7 @@ def joints() -> tuple[Joint, ...]:
         "nut",
         first=("turret_bracket",),
         covered_by=off,
-        where="turret bracket, nut on the deck",
+        where="turret bracket, nut on the floor",
     )
     return front, nose
 

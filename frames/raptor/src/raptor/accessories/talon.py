@@ -1,16 +1,18 @@
 """Talons: four landing legs, one under each corner of the body.
 
 The quad stands 45 mm off the ground, so the turret never touches it: it hangs lowest, 39.4 mm down,
-on its way to looking straight down. Each leg hangs on one bolt, the one that already holds a
-corner standoff, and a lip up the side of the floor stops it turning. The profile is the
-same through the whole 12 mm: it prints lying on its side with nothing overhanging.
+on its way to looking straight down. Each leg hangs on one bolt and a lip up the side of the floor stops
+it turning: the front ones have a bolt of their own through the chin bar's ears, the rear ones share the
+tail standoffs'. The profile is the same through the whole 12 mm: it prints lying on its side with nothing
+overhanging.
 """
 
 from functools import lru_cache
 from math import cos, radians, sin
 
-from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, FIT, Accessory, P, cylinder, mirror_x, poly, prism_y
+from stinger.accessories.kit import D_M3_FREE, D_M3_HEAD, FIT, Accessory, P, cylinder, face, mirror_x, poly, prism_y
 from stinger.joints import Joint, seats
+from stinger.outline import slot
 
 from raptor import payload, profiles, sizing
 
@@ -20,21 +22,22 @@ FLANGE_T = 4.0
 UNDER_HEAD = 2.0
 CHIN_T = 2.0  # the chin bar's ears lie between the front talons and the floor
 LIP_T, LIP_H = 2.4, 6.0
-INNER_X = profiles.BODY_HALF - 0.8  # the leg starts here: outside the servo, under the edge of the floor
-# the claw below the flange, as (distance outboard of INNER_X, z): outer edge top to bottom, then inner edge back up
+LIGHTER = ((4.8, -12.5), (7.4, -28.0), 3.4)  # a slot down the shank: its ends (as below) and its width
+INSET = 0.8  # the leg starts this far in from the edge of the floor
+# the claw below the flange, as (distance outboard of where the leg starts, z): outer edge down, then inner edge back up
 OUTER = [(9.3, -12.0), (13.3, -28.0), (15.3, -40.0), (15.3, -HEIGHT)]
 INNER = [(9.3, -HEIGHT), (6.3, -38.0), (2.3, -28.0), (0.0, -14.0), (0.0, -FLANGE_T)]
 
 
-def _leg(bolt, drop: float = 0.0):
-    """`drop`: how far under the floor the flange starts."""
+def _leg(bolt, half: float, drop: float = 0.0):
+    """`half`: where the floor's edge is. `drop`: how far under the floor the flange starts."""
     xb, yb = bolt
-    xe = profiles.BODY_HALF + FIT
+    xe, xi = half + FIT, half - INSET
     points = [
         (xb - 6.5, -drop),
         (xb - 6.5, -drop - FLANGE_T),
-        *[(INNER_X + dx, z) for dx, z in reversed(INNER)],
-        *[(INNER_X + dx, z) for dx, z in reversed(OUTER)],
+        *[(xi + dx, z) for dx, z in reversed(INNER)],
+        *[(xi + dx, z) for dx, z in reversed(OUTER)],
         (xe + LIP_T, -2.0),
         (xe + LIP_T, LIP_H),
         (xe, LIP_H),
@@ -43,6 +46,8 @@ def _leg(bolt, drop: float = 0.0):
     profile = poly(points, 1.0)
     # the corner the floor's edge sits in stays sharp
     profile -= poly([(xe - 2.0, -drop), (xe, -drop), (xe, 2.0 - drop), (xe - 2.0, 2.0 - drop)])
+    (a, za), (b, zb), w = LIGHTER
+    profile -= face(slot((xi + a, za), (xi + b, zb), w))
     part = prism_y(profile, yb - THICK / 2, yb + THICK / 2)
     part -= cylinder(xb, yb, -drop - FLANGE_T - 1, 1, D_M3_FREE)
     part -= cylinder(xb, yb, -drop - FLANGE_T - 1, -drop - UNDER_HEAD, D_M3_HEAD)
@@ -50,18 +55,19 @@ def _leg(bolt, drop: float = 0.0):
 
 
 def joint(tag: str, points, drop: float) -> Joint:
-    under = UNDER_HEAD + drop
+    under, front = UNDER_HEAD + drop, tag == "front"
     return Joint(
         f"talon_{tag}",
         seats(points, -under),
-        under + P.Z_DECK - P.Z_BOTTOM,
-        "standoff",
-        into="standoff_",
-        first=(f"talon_{tag}", "chin_bar") if drop else (f"talon_{tag}",),
-        replaces=("nose_standoff" if tag == "front" else "rear_standoff",),
+        under + P.T_BOTTOM,
+        "nut" if front else "standoff",
+        into="nut" if front else "standoff_rear",
+        first=("talon_front", "chin_bar") if front else ("talon_rear",),
+        replaces=() if front else ("rear_standoff",),
         covered_by=("battery", "servo", "cv_camera", "turret_cradle", "turret_spacer"),
-        where=f"{'nose' if tag == 'front' else 'tail'} standoffs, from below through the {tag} talons"
-        + (" and the chin bar, before the turret's servo goes in" if drop else ""),
+        where="front talons and the chin bar, from below, nut on the floor, before the turret's servo goes in"
+        if front
+        else "tail standoffs, from below through the rear talons",
     )
 
 
@@ -83,9 +89,12 @@ def turret_reach() -> tuple[float, float]:
 def build() -> list[Accessory]:
     reach, at = turret_reach()
     out = []
-    for tag, bolt, drop in (("front", sizing.NOSE, CHIN_T), ("rear", P.R, 0.0)):
-        right = _leg(bolt, drop)
-        foot = profiles.BODY_HALF - 0.8 + (OUTER[-1][0] + INNER[0][0]) / 2
+    for tag, bolt, half, drop in (
+        ("front", sizing.TALON_F, profiles.BODY_HALF, CHIN_T),
+        ("rear", P.R, profiles.FLANK, 0.0),
+    ):
+        right = _leg(bolt, half, drop)
+        foot = half - INSET + (OUTER[-1][0] + INNER[0][0]) / 2
         own = [
             (
                 "keeps the turret off the ground",
@@ -95,8 +104,8 @@ def build() -> list[Accessory]:
             ("TPU under the screw head", UNDER_HEAD >= 1.5, f"{UNDER_HEAD:.1f} mm"),
             (
                 "stance",
-                foot > profiles.BODY_HALF,
-                f"feet {2 * foot:.0f} mm apart across, {sizing.NOSE[1] - P.R[1]:.0f} mm along",
+                foot > half,
+                f"feet {2 * foot:.0f} mm apart across, {sizing.TALON_F[1] - P.R[1]:.0f} mm along",
             ),
         ]
         out.append(

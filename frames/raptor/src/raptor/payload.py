@@ -19,9 +19,9 @@ SBC_BOARD = (56.0, 85.0, 1.4)  # the "credit card" boards: Raspberry Pi 3/4/5, R
 SBC_HOLES = (49.0, 58.0)  # M2.5; the pattern starts 3.5 mm in from the SD-card edge
 ZERO_BOARD = (30.0, 65.0, 1.4)  # Raspberry Pi Zero 2 W, Radxa Zero 3
 ZERO_HOLES = (23.0, 58.0)
-SBC_FRONT_Y = -32.0  # the SD-card edge, just behind the stack standoffs
-SBC_LIFT = 5.0  # board underside above the deck
-SBC_Z = P.Z_DECK + SBC_LIFT
+SBC_FRONT_Y = -41.0  # the SD-card edge, just behind the clamp plate and the roots of the rear arms
+SBC_LIFT = 5.0  # board underside above the floor
+SBC_Z = P.Z_BAY + SBC_LIFT
 SBC_PORTS_H = 16.5  # the USB and Ethernet block: the tallest thing on the board
 
 
@@ -44,7 +44,7 @@ def sbc() -> Part:
 SBC_TOP = SBC_Z + SBC_BOARD[2] + SBC_PORTS_H
 
 # --- chin turret ---------------------------------------------------------------------------------
-TILT_Y, TILT_Z = 109.0, -22.5  # the tilt axis runs along X through this point, under the nose
+TILT_Y, TILT_Z = 102.0, -22.5  # the tilt axis runs along X through this point, under the nose
 TILT_RANGE = (-90.0, 15.0)  # straight down ... a little above the horizon
 TILT_SHOWN = -35.0  # how the renders and the assembly show it
 
