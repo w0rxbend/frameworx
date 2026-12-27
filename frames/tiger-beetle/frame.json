@@ -11,14 +11,14 @@
   "package": "tigerbeetle",
   "cli": "tigerbeetle",
   "role": "7-inch, reconstructed from traced parts",
-  "summary": "A measured reconstruction of a commercial 7-inch wide-X frame, traced from the owner's own parts on A4, vectorised from the ink and laid back onto the scans, with a 16-part printed kit and five side-panel variants. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
+  "summary": "A measured reconstruction of a commercial 7-inch wide-X frame, traced from the owner's own parts on A4, vectorised from the ink and laid back onto the scans, with a 43-part printed kit: five side-panel variants and four protection sets. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.",
   "hero": "exports/renders/hero.png",
   "tagline": "Traced in red pen. Measured, not imagined.",
   "highlights": [
     "Outlines vectorised straight from the owner's red-pen tracings at 300 dpi, mirror-averaged",
     "Model drawn back onto the scans: 0.05 to 0.14 mm mean deviation per part",
     "48 frame checks, including 41 bolt axes, 8 standoffs and the fit of stack, VTX, camera and battery",
-    "16-part TPU kit with five swappable side panels, carbon composite and LED among them",
+    "43-part printed kit: five swappable side panels and four protection sets for arms, sides and camera",
     "Not affiliated with or endorsed by the maker of the Tiger Beetle frame."
   ],
   "specs": {
@@ -32,7 +32,7 @@
     "Motors": "2806.5 / 2807 class, M3 on Ø19 mm",
     "Standoffs": "6 × 25 mm + 2 × 32 mm",
     "Carbon": "141.1 g",
-    "Printed kit": "16 parts, ≈ 55 g installed",
+    "Printed kit": "43 parts, ≈ 55 g installed (stock kit)",
     "Trace fidelity": "0.05–0.14 mm mean deviation"
   },
   "accent": "#FA8C0D",
@@ -53,10 +53,6 @@
       "caption": "The model drawn back onto sheet 1: camera plate and both arm tracings"
     },
     {
-      "file": "exports/renders/overlay_scan_2.png",
-      "caption": "The model drawn back onto sheet 2: bottom plate and top deck"
-    },
-    {
       "file": "exports/renders/complete_top.png",
       "caption": "From above: front arms at 33.4°, rear arms at 40.2°"
     },
@@ -69,12 +65,20 @@
       "caption": "Composite side panels: TPU frame, 1.5 mm carbon insert"
     },
     {
-      "file": "exports/renders/side_led.png",
-      "caption": "LED side panels: clear polycarbonate over a 5 mm LED strip"
+      "file": "exports/renders/set_tiger.png",
+      "caption": "Tiger protection set: stepped scoops and slanted vents"
     },
     {
-      "file": "exports/renders/side_armor.png",
-      "caption": "Armor side panels with raised tiger stripes"
+      "file": "exports/renders/set_studio.png",
+      "caption": "Studio protection set: smooth skins and one shadow-gap intake"
+    },
+    {
+      "file": "exports/renders/set_brutal.png",
+      "caption": "Brutal protection set: faceted slabs and one large intake hood"
+    },
+    {
+      "file": "exports/renders/set_crawler.png",
+      "caption": "Crawler protection set: tyre tread, rock slider and exo-cage"
     },
     {
       "file": "exports/renders/underside.png",
@@ -99,20 +103,47 @@
       "exports/cnc/side_insert_clear_1.5mm.dxf"
     ],
     "print": [
+      "exports/print/3mf/arm_armor.3mf",
+      "exports/print/3mf/arm_brutal.3mf",
+      "exports/print/3mf/arm_crawler.3mf",
       "exports/print/3mf/arm_guard.3mf",
+      "exports/print/3mf/arm_skid.3mf",
+      "exports/print/3mf/arm_studio.3mf",
       "exports/print/3mf/battery_pad.3mf",
+      "exports/print/3mf/camera_guard_left.3mf",
+      "exports/print/3mf/camera_guard_right.3mf",
+      "exports/print/3mf/camera_guard_studio_left.3mf",
+      "exports/print/3mf/camera_guard_studio_right.3mf",
       "exports/print/3mf/camera_mount.3mf",
       "exports/print/3mf/crown.3mf",
       "exports/print/3mf/foot.3mf",
       "exports/print/3mf/gopro_mount.3mf",
+      "exports/print/3mf/nose_brutal_left.3mf",
+      "exports/print/3mf/nose_brutal_right.3mf",
       "exports/print/3mf/nose_bumper.3mf",
+      "exports/print/3mf/nose_crawler_left.3mf",
+      "exports/print/3mf/nose_crawler_right.3mf",
+      "exports/print/3mf/nose_panel_left.3mf",
+      "exports/print/3mf/nose_panel_right.3mf",
+      "exports/print/3mf/nose_studio_left.3mf",
+      "exports/print/3mf/nose_studio_right.3mf",
       "exports/print/3mf/side_armor.3mf",
+      "exports/print/3mf/side_brutal_left.3mf",
+      "exports/print/3mf/side_brutal_right.3mf",
+      "exports/print/3mf/side_crawler_left.3mf",
+      "exports/print/3mf/side_crawler_right.3mf",
       "exports/print/3mf/side_frame.3mf",
       "exports/print/3mf/side_honeycomb.3mf",
       "exports/print/3mf/side_insert_carbon.3mf",
       "exports/print/3mf/side_insert_clear.3mf",
       "exports/print/3mf/side_panel_left.3mf",
       "exports/print/3mf/side_panel_right.3mf",
+      "exports/print/3mf/side_plain_studio_left.3mf",
+      "exports/print/3mf/side_plain_studio_right.3mf",
+      "exports/print/3mf/side_scoop_left.3mf",
+      "exports/print/3mf/side_scoop_right.3mf",
+      "exports/print/3mf/side_studio_left.3mf",
+      "exports/print/3mf/side_studio_right.3mf",
       "exports/print/3mf/wire_clip.3mf",
       "exports/print/3mf/xt60_holder.3mf"
     ],
@@ -129,8 +160,8 @@
     }
   ],
   "verified": {
-    "checks": "48/48 frame checks, 16/16 printed parts, 7/7 kit screw checks",
-    "tests": 50,
+    "checks": "48/48 frame checks, 43/43 printed parts, 7/7 kit screw checks",
+    "tests": 112,
     "date": "2026-12-27"
   },
   "tags": [

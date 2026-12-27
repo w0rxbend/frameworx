@@ -21,7 +21,7 @@ Twenty-eight frames is a lot of choice. This page narrows it to one: quick picks
 | Carrying things | [Orb 7"](../frames/orb/README.md) | Round drum body, a nut-grid cargo plate in the one zone no prop blows on, 60 mm legs, a servo release |
 | Computer vision | [Raptor 7"](../frames/raptor/README.md) | A bay for a Raspberry Pi or Radxa board and a servo turret that tilts a camera from +15 to -90 degrees |
 | No carbon at all | [Swan 3.5"](../frames/swan/README.md) or [Coral 5"](../frames/coral/README.md) | Printed in PA-CF with TPU soft parts; no CNC shop involved. Swan has truss arms, Coral arched T-beam arms |
-| To rebuild a Tiger Beetle you already own | [Tiger Beetle 7"](../frames/tiger-beetle/README.md) | Measured reconstruction from traced parts, with a 16-part printed kit |
+| To rebuild a Tiger Beetle you already own | [Tiger Beetle 7"](../frames/tiger-beetle/README.md) | Measured reconstruction from traced parts, with a 43-part printed kit and four protection sets |
 
 > [!NOTE]
 > "Tiger Beetle" is a commercial 7-inch frame made by a third party. The `tiger-beetle` design is a measured reconstruction traced from the owner's own parts. Tigerbee 5", Tigerbee 7" LR and Tiger Beetle V2 are new designs in its style. Not affiliated with or endorsed by the maker of the Tiger Beetle frame.
@@ -89,7 +89,7 @@ Every frame passes its own checks; the counts tell you how much each one is aske
 | Dart 5" | 63 frame, 16 printed parts, 30 dressed quad | 24 | beam model + FEA |
 | Raptor 7" | 68 frame, 20 printed parts, 52 dressed quad | 51 | beam model + FEA, 3D study of the whole frame |
 | Orb 7" | 67 frame, 15 printed parts, 44 dressed quad | 55 | beam model + FEA, 3D study of the whole frame, momentum-theory aero |
-| Tiger Beetle 7" | 48 frame, 16 printed parts, 7 kit screws | 50 | none (a reconstruction; fidelity to the scans is checked instead) |
+| Tiger Beetle 7" | 48 frame, 43 printed parts, 7 kit screws | 112 | none (a reconstruction; fidelity to the scans is checked instead) |
 | Tigerbee 5" | 63 frame, 21 printed parts, 30 dressed quad | 30 | beam model + FEA |
 | Tiger Beetle V2 6" HD | 63 frame, 20 printed parts, 31 dressed quad | 30 | beam model + FEA |
 | Tigerbee 7" LR | 63 frame, 20 printed parts, 29 dressed quad | 33 | beam model + FEA |

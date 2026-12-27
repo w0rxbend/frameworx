@@ -39,8 +39,8 @@ for the printer in `exports/print/`, assemblies and the FreeCAD document in `exp
 | Battery | a box of 40 × 110 × 42 mm on the top plate: a 6S LiPo of about 2000 mAh, at an assumed 250 Wh/l |
 | Props | 7"; the closest pair of discs keeps 4.8 mm between them |
 | Carbon | **141 g** (plus 8.5 g of aluminium standoffs) |
-| Printed kit | 16 parts: 5 side-panel variants, bumpers, feet, camera mounts, GoPro, GPS, XT60; ≈ 55 g of print in the assembly |
-| Checks | 48 frame checks and 7 on the kit's screws; each of the 16 printed parts checked on its own; no two installed parts overlap |
+| Printed kit | 43 parts: the 16 of the stock kit (≈ 55 g in the assembly) and 27 of four protection sets: Tiger, Studio, Brutal, Crawler |
+| Checks | 48 frame checks and 7 on the kit's screws; each of the 43 printed parts checked on its own; no two installed parts overlap, in the stock kit or any protection set |
 
 ## 1. How it was rebuilt, and how accurately
 
@@ -124,7 +124,7 @@ A tracing gives shapes; a frame also needs decisions. Every one of them lives in
 | Arm root | one attempt shrank it to 35 × 29 mm "so it would not overlap" | as traced; only 0.1 mm trimmed at the centre line |
 | Layout | another forced a square 305 mm X | what the holes say: front arms at 33.4°, rear arms at 40.2° |
 | Proof | individual points compared | the model laid onto both scans, deviation measured along the whole outline |
-| Accessories | arm guards, GoPro | 16 parts, 5 of them side-panel variants; each one checked for fit and for printing without supports |
+| Accessories | arm guards, GoPro | 43 parts, among them five side-panel variants and four protection sets; each one checked for fit and for printing without supports |
 
 ## 4. The checks
 
@@ -175,11 +175,53 @@ middle of the lower edge lets the motor wires through.
 The insert goes into the frame from inside: 1.4 mm TPU lips reach over its top and bottom edges. Frame
 and insert are checked against each other (no overlap) and, together, against the frame and the stack.
 
+### Protection sets: four looks, one set of mounts
+
+A set covers the parts of the quad that the stock kit leaves bare: the arms, both sides of the stack and
+both sides of the VTX bay and camera. It takes the place of the vented side panels and the wire clips;
+everything else in the kit stays on.
+
+| Set | Arm covers | Body sides with air intakes | Nose sides |
+|---|---|---|---|
+| **Tiger** | `arm_armor` | `side_scoop_*`: three stepped scoops | `nose_panel_*`: slanted vents |
+| **Studio** | `arm_studio` | `side_studio_*`: one smooth skin that lifts off the body into a shadow-gap intake | `nose_studio_*`: a centred row of eight pill slots |
+| **Brutal** | `arm_brutal` | `side_brutal_*`: one board-marked monolithic hood | `nose_brutal_*`: a stepped cornice over two deep bays |
+| **Crawler** | `arm_crawler`: mud-terrain tread | `side_crawler_*`: rock slider, two louvres and a snorkel | `nose_crawler_*`: exo-cage and bash plate |
+
+| Tiger | Studio |
+|---|---|
+| ![Tiger protection set](exports/renders/set_tiger.png) | ![Studio protection set](exports/renders/set_studio.png) |
+| ![Brutal protection set](exports/renders/set_brutal.png) | ![Crawler protection set](exports/renders/set_crawler.png) |
+| **Brutal** | **Crawler** |
+
+Extras: `arm_skid` guards the underside of an arm instead of its top (use one or the other);
+`camera_guard_*` and `camera_guard_studio_*` are short cheeks for the camera alone; `side_plain_studio_*`
+is the Studio body side with no openings.
+
+How they go on:
+
+- **Body sides** snap onto the two arm standoffs from outside, mouths towards the camera. Fit them before
+  the arm covers: with the Brutal arm covers on, a side panel can be neither fitted nor removed.
+- **Arm covers** press down over the arm and the motor wires until the hooks snap under. One print fits all
+  four arms.
+- **Nose sides** snap round the sleeve of the printed camera mount, then bolt up under the top deck on the
+  action-camera mount's bolts (the short camera guards use only the front two). Those bolts become **M3×12 with a
+  nyloc and a 7 mm washer** (DIN 125) instead of M3×10 with a 9 mm one; thread, seat, nut and a path for the driver
+  are checked for every set. With the Studio set,
+  take the body side off before the nose side.
+
+What to know before you print:
+
+- The nose sides end behind the plane of the lens over the whole 15-45° tilt range, so they never show in the
+  picture. For the same reason they guard the camera from the side, not from a head-on hit.
+- Intake sizes are open areas measured on the model. No airflow has been simulated or measured.
+- Nothing here has been printed or flown: check the snap fits with one arm cover and one side first.
+
 ### Every printed part
 
 | Part | Material | Qty | Mass, g | Size, mm | Hardware |
 |---|---|---|---|---|---|
-| `camera_mount` — FPV camera mount, 19 mm | TPU 95A | 1 | 4.8 | 47 × 18 × 25 | 2x M2x5 (the camera's own side screws), through the ports in the sleeves |
+| `camera_mount` — FPV camera mount, 19 mm | TPU 95A | 1 | 4.8 | 47 × 18 × 25 | 2x M2x5 (the camera's own side screws) |
 | `side_panel_right` — Side panel, right | TPU 95A | 1 | 3.7 | 12 × 74 × 25 | — |
 | `side_panel_left` — Side panel, left | TPU 95A | 1 | 3.7 | 12 × 74 × 25 | — |
 | `side_honeycomb` — Side panel, honeycomb *(variant)* | TPU 95A | 2 | 3.4 | 10 × 74 × 25 | — |
@@ -187,11 +229,38 @@ and insert are checked against each other (no overlap) and, together, against th
 | `side_frame` — Composite side panel, TPU frame *(variant)* | TPU 95A | 2 | 3.7 | 28 × 75 × 7 | — |
 | `side_insert_carbon` — Composite side panel, carbon insert (CNC) *(variant)* | Carbon 1.5 mm | 2 | 1.8 | 18 × 55 × 2 | — |
 | `side_insert_clear` — LED side panel, clear insert (CNC or laser) *(variant)* | Polycarbonate 1.5 mm | 2 | 1.5 | 18 × 55 × 2 | — |
+| `side_scoop_right` — Side panel with air intakes, right | TPU 95A | 1 | 4.7 | 16 × 74 × 25 | — |
+| `side_scoop_left` — Side panel with air intakes, left | TPU 95A | 1 | 4.7 | 16 × 74 × 25 | — |
+| `camera_guard_right` — Camera side guard, right *(variant)* | TPU 95A | 1 | 3.4 | 17 × 39 × 25 | 1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `camera_guard_left` — Camera side guard, left *(variant)* | TPU 95A | 1 | 3.4 | 17 × 39 × 25 | 1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `nose_panel_right` — Nose side panel (VTX bay and camera), right | TPU 95A | 1 | 5.6 | 21 × 79 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `nose_panel_left` — Nose side panel (VTX bay and camera), left | TPU 95A | 1 | 5.6 | 21 × 79 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
 | `arm_guard` — Arm guard | TPU 95A | 4 | 1.1 | 29 × 27 × 7 | — |
+| `arm_armor` — Arm armor with a wire tunnel | TPU 95A | 4 | 6.1 | 68 × 51 × 12 | — |
+| `arm_skid` — Arm skid (underside protector) *(variant)* | TPU 95A | 4 | 4.6 | 68 × 51 × 9 | — |
+| `arm_studio` — Studio arm cover with a wire tunnel | TPU 95A | 4 | 5.9 | 68 × 51 × 12 | — |
+| `side_studio_right` — Studio body side with an air intake, right | TPU 95A | 1 | 6.6 | 19 × 87 × 25 | — |
+| `side_studio_left` — Studio body side with an air intake, left | TPU 95A | 1 | 6.6 | 19 × 87 × 25 | — |
+| `side_plain_studio_right` — Studio body side, closed, right *(variant)* | TPU 95A | 1 | 5.9 | 13 × 80 × 25 | — |
+| `side_plain_studio_left` — Studio body side, closed, left *(variant)* | TPU 95A | 1 | 5.9 | 13 × 80 × 25 | — |
+| `nose_studio_right` — Studio nose side (VTX bay and camera), right | TPU 95A | 1 | 6.7 | 23 × 77 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `nose_studio_left` — Studio nose side (VTX bay and camera), left | TPU 95A | 1 | 6.7 | 23 × 77 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `camera_guard_studio_right` — Studio camera guard, right *(variant)* | TPU 95A | 1 | 4.7 | 19 × 43 × 25 | 1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `camera_guard_studio_left` — Studio camera guard, left *(variant)* | TPU 95A | 1 | 4.7 | 19 × 43 × 25 | 1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `arm_brutal` — Brutal arm cover, sawtooth roof over the wire tunnel | TPU 95A | 4 | 7.3 | 69 × 53 × 14 | — |
+| `side_brutal_right` — Brutal body side with an air intake, right | TPU 95A | 1 | 7.9 | 22 × 74 × 25 | — |
+| `side_brutal_left` — Brutal body side with an air intake, left | TPU 95A | 1 | 7.9 | 22 × 74 × 25 | — |
+| `nose_brutal_right` — Brutal nose panel (VTX bay and camera), right | TPU 95A | 1 | 9.3 | 22 × 79 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `nose_brutal_left` — Brutal nose panel (VTX bay and camera), left | TPU 95A | 1 | 9.3 | 22 × 79 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `arm_crawler` — Arm cover, tyre tread | TPU 95A | 4 | 8.0 | 70 × 54 × 14 | — |
+| `side_crawler_right` — Body side with rock slider and snorkel, right | TPU 95A | 1 | 7.8 | 21 × 74 × 25 | — |
+| `side_crawler_left` — Body side with rock slider and snorkel, left | TPU 95A | 1 | 7.8 | 21 × 74 × 25 | — |
+| `nose_crawler_right` — Nose exo-cage with bash plate, right | TPU 95A | 1 | 9.5 | 21 × 82 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
+| `nose_crawler_left` — Nose exo-cage with bash plate, left | TPU 95A | 1 | 9.5 | 21 × 82 × 25 | 2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side) |
 | `nose_bumper` — Nose bumper | TPU 95A | 1 | 1.8 | 52 × 18 × 4 | the two front-standoff bolts, 2 mm longer |
-| `foot` — Foot | TPU 95A | 6 | 0.7 | 14 × 14 × 6 | on the four arm bolts M3×18 + nyloc, on the two tail standoffs M3×10; each with a 9 mm washer (DIN 9021) and an aluminium sleeve OD 6 / ID 3.2 × 2 mm |
+| `foot` — Foot | TPU 95A | 6 | 0.7 | 14 × 14 × 6 | 4x M3x18 + nyloc + steel washer, 9 mm x 0.8 (DIN 9021 M3) + aluminium spacer, OD 6 / ID 3.2 x 2 mm; 2x M3x10 + steel washer, 9 mm x 0.8 (DIN 9021 M3) + aluminium spacer, OD 6 / ID 3.2 x 2 mm |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 6.1 | 40 × 110 × 2 | — |
-| `gopro_mount` — Action-camera mount (GoPro prongs) | TPU 95A | 1 | 16.3 | 74 × 39 × 23 | 4x M3x10 + nyloc + a 9 mm washer under the plate (its holes are 5.3 mm); M5 nut + thumbscrew |
+| `gopro_mount` — Action-camera mount (GoPro prongs) | TPU 95A | 1 | 16.3 | 74 × 39 × 23 | 4x M3x10 + nyloc + steel washer, 9 mm x 0.8 (DIN 9021 M3); M5 nut + thumbscrew |
 | `crown` — Crown (GPS tray and antenna holder) | TPU 95A | 1 | 5.3 | 57 × 33 × 19 | 2x M3x10 (in place of the two rear top-plate screws); the SMA socket's own nut |
 | `xt60_holder` — XT60 holder | TPU 95A | 1 | 3.2 | 42 × 16 × 20 | a zip tie round the socket and the holder |
 | `wire_clip` — Motor-wire clip | TPU 95A | 4 | 0.5 | 17 × 19 × 6 | — |

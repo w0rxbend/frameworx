@@ -173,8 +173,11 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
     acc_rows = {a.name: A.check(a) for a in A.build_all()}
     joint_rows = fastening.checks()
     clashes = A.clashes()
+    set_clashes = {name: A.clashes(A.fitted(name)) for name in A.SETS}
+    set_joints = {name: fastening.set_checks(name) for name in A.SETS}
     passed = all(r[1] for r in rows) and all(r[1] for rs in acc_rows.values() for r in rs) and not clashes
     passed = passed and all(r[1] for r in joint_rows)
+    passed = passed and not any(set_clashes.values()) and all(r[1] for rs in set_joints.values() for r in rs)
     manifest: dict = {
         "name": design.NAME,
         "units": "mm",
@@ -199,7 +202,14 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
         },
         "carbon": [],
         "accessories": [],
-        "checks": {"frame": [list(r) for r in rows], "joints": [list(r) for r in joint_rows], "clashes": clashes},
+        "protection_sets": {k: list(v) for k, v in A.SETS.items()},
+        "checks": {
+            "frame": [list(r) for r in rows],
+            "joints": [list(r) for r in joint_rows],
+            "clashes": clashes,
+            "set_clashes": set_clashes,
+            "set_joints": {k: [list(r) for r in v] for k, v in set_joints.items()},
+        },
         "all_checks_passed": passed,
     }
     for name, make in F.SHEETS.items():

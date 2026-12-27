@@ -79,7 +79,7 @@ What the scans cannot tell, and you should measure: **plate thickness** (2 mm as
 | Motors | 304.2 mm diagonal; front arms at 33.4 degrees to the X axis, rear arms at 40.2 |
 | Standoffs | 6 x 25 mm on the camera plate + 2 x 32 mm at the rear on the bottom plate |
 | Carbon | 141.1 g (manifest). Earlier versions said 165 g: the CAD kernel sampled the splined outlines too coarsely when it measured their volume |
-| Printed kit | 16 kinds, including five side-panel variants on the same two standoffs |
+| Printed kit | 43 kinds, including five side-panel variants on the same two standoffs and four protection sets (Tiger, Studio, Brutal, Crawler) |
 | Checks | 48 frame checks, including the fidelity numbers above as pass/fail limits, and 7 on the kit's screws |
 
 > [!NOTE]

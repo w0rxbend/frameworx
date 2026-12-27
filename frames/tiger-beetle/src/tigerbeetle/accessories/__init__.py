@@ -22,7 +22,13 @@ MODULES = (
     "camera_mount",
     "side_panel",
     "panel_variants",
+    "side_scoop",
+    "nose_panel",
     "arm_guard",
+    "arm_armor",
+    "set_studio",
+    "set_brutal",
+    "set_crawler",
     "nose_bumper",
     "foot",
     "battery_pad",
@@ -31,6 +37,13 @@ MODULES = (
     "xt60",
     "wire_clip",
 )
+STOCK = ("side_panel", "wire_clip")  # what a protection set takes the place of
+SETS = {
+    "tiger": ("arm_armor", "side_scoop_right", "side_scoop_left", "nose_panel_right", "nose_panel_left"),
+    "studio": ("arm_studio", "side_studio_right", "side_studio_left", "nose_studio_right", "nose_studio_left"),
+    "brutal": ("arm_brutal", "side_brutal_right", "side_brutal_left", "nose_brutal_right", "nose_brutal_left"),
+    "crawler": ("arm_crawler", "side_crawler_right", "side_crawler_left", "nose_crawler_right", "nose_crawler_left"),
+}
 THIN = 0.9
 EPS = 1e-3
 
@@ -110,9 +123,15 @@ def assembly() -> list[Accessory]:
     return [a for a in build_all() if a.in_assembly]
 
 
-def clashes() -> list:
+def fitted(name: str) -> list[Accessory]:
+    """The installed kit with one of the protection SETS in place of the stock side panels and wire clips."""
+    own = SETS[name]
+    return [a for a in assembly() if not a.name.startswith(STOCK)] + [a for a in build_all() if a.name in own]
+
+
+def clashes(kit: list[Accessory] | None = None) -> list:
     placed = []
-    for a in assembly():
+    for a in assembly() if kit is None else kit:
         placed += [(a.name if i == 0 else f"{a.name}#{i + 1}", p) for i, p in enumerate((a.part, *a.instances))]
     out = []
     for i, (na, pa) in enumerate(placed):

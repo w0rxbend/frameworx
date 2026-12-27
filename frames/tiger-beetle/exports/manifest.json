@@ -1027,6 +1027,408 @@
    ]
   },
   {
+   "name": "side_scoop_right",
+   "title": "Side panel with air intakes, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 4.7,
+   "print_size": [
+    15.54,
+    73.72,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Swap for the vented panel, mouths towards the camera. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 3.88 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "295 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "15.5 x 73.7 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 20), 0 mm2 of overhang (allowed 20)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "2.0% of the surface, thinnest ray 0.29 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "162 mm2 of open mouth in 3 scoops"
+    ],
+    [
+     "each scoop reaches past the one ahead",
+     true,
+     "4.5, 6, 7.5 mm, front to rear"
+    ]
+   ]
+  },
+  {
+   "name": "side_scoop_left",
+   "title": "Side panel with air intakes, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 4.7,
+   "print_size": [
+    15.54,
+    73.72,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Swap for the vented panel, mouths towards the camera. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 3.88 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "295 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "15.5 x 73.7 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 20), 0 mm2 of overhang (allowed 20)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "1.5% of the surface, thinnest ray 0.18 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "162 mm2 of open mouth in 3 scoops"
+    ],
+    [
+     "each scoop reaches past the one ahead",
+     true,
+     "4.5, 6, 7.5 mm, front to rear"
+    ]
+   ]
+  },
+  {
+   "name": "camera_guard_right",
+   "title": "Camera side guard, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 3.4,
+   "print_size": [
+    17.38,
+    39.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tab up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 2.83 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "172 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "17.4 x 39.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "3 mm2 of bridge (allowed 10), 2 mm2 of overhang (allowed 20)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.1% of the surface, thinnest ray 0.24 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ]
+   ]
+  },
+  {
+   "name": "camera_guard_left",
+   "title": "Camera side guard, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 3.4,
+   "print_size": [
+    17.38,
+    39.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tab up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 2.83 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "172 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "17.4 x 39.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "3 mm2 of bridge (allowed 10), 2 mm2 of overhang (allowed 20)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.99 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ]
+   ]
+  },
+  {
+   "name": "nose_panel_right",
+   "title": "Nose side panel (VTX bay and camera), right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 5.6,
+   "print_size": [
+    21.41,
+    79.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 4.59 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "371 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.4 x 79.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "23 mm2 of bridge (allowed 58), 12 mm2 of overhang (allowed 92)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.12 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "vents over the VTX",
+     true,
+     "6 slanted vents"
+    ]
+   ]
+  },
+  {
+   "name": "nose_panel_left",
+   "title": "Nose side panel (VTX bay and camera), left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 5.6,
+   "print_size": [
+    21.41,
+    79.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 4.59 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "371 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.4 x 79.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "23 mm2 of bridge (allowed 58), 12 mm2 of overhang (allowed 92)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.06 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "vents over the VTX",
+     true,
+     "6 slanted vents"
+    ]
+   ]
+  },
+  {
    "name": "arm_guard",
    "title": "Arm guard",
    "material": "TPU 95A",
@@ -1085,6 +1487,1463 @@
      "covers the tip",
      true,
      "from the tip to 2 mm past the motor"
+    ]
+   ]
+  },
+  {
+   "name": "arm_armor",
+   "title": "Arm armor with a wire tunnel",
+   "material": "TPU 95A",
+   "qty": 4,
+   "mass_g_each": 6.1,
+   "print_size": [
+    67.9,
+    51.19,
+    11.5
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Lay the motor wires on the arm, then press it down from above until the hooks snap under. It replaces the wire clip; use this or the arm skid, not both.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 5.00 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "1029 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "67.9 x 51.2 x 11.5 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "76 mm2 of bridge (allowed 86), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.30 mm"
+    ],
+    [
+     "follows the traced arm",
+     true,
+     "at most 0.81 mm of extra play on the narrower side"
+    ],
+    [
+     "covers the bare beam",
+     true,
+     "68 mm, 24 to 92 mm from the motor"
+    ],
+    [
+     "one print fits all four arms",
+     true,
+     "0.000 mm3 cut into the arm, either face up"
+    ]
+   ]
+  },
+  {
+   "name": "arm_skid",
+   "title": "Arm skid (underside protector)",
+   "material": "TPU 95A",
+   "qty": 4,
+   "mass_g_each": 4.6,
+   "print_size": [
+    67.9,
+    51.19,
+    8.9
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Press it on from below until the hooks snap over the arm. It takes the wire clip's place; tape the wires down between the hooks.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 3.82 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "1101 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "67.9 x 51.2 x 8.9 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "76 mm2 of bridge (allowed 86), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.36 mm"
+    ],
+    [
+     "follows the traced arm",
+     true,
+     "at most 0.81 mm of extra play on the narrower side"
+    ],
+    [
+     "covers the bare beam",
+     true,
+     "68 mm, 24 to 92 mm from the motor"
+    ],
+    [
+     "one print fits all four arms",
+     true,
+     "0.000 mm3 cut into the arm, either face up"
+    ]
+   ]
+  },
+  {
+   "name": "arm_studio",
+   "title": "Studio arm cover with a wire tunnel",
+   "material": "TPU 95A",
+   "qty": 4,
+   "mass_g_each": 5.9,
+   "print_size": [
+    67.89,
+    51.29,
+    11.5
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Lay the motor wires on the arm, then press it down from above until the hooks snap under. It replaces the wire clip.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 4.91 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "718 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "67.9 x 51.3 x 11.5 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "75 mm2 of bridge (allowed 86), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.9% of the surface, thinnest ray 0.08 mm"
+    ],
+    [
+     "one print fits all four arms",
+     true,
+     "0.000 mm3 cut into the arm, either face up"
+    ],
+    [
+     "a full wall beside the arm",
+     true,
+     "0.00 mm3 missing from 1.6 mm, end to end"
+    ]
+   ]
+  },
+  {
+   "name": "side_studio_right",
+   "title": "Studio body side with an air intake, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 6.6,
+   "print_size": [
+    19.16,
+    87.06,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside: both rings open inboard. Swap for the vented side panel.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 5.43 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "691 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "19.2 x 87.1 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "68 mm2 of bridge (allowed 68), 10 mm2 of overhang (allowed 10)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.35 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "111 mm2 of open mouth, facing forward"
+    ],
+    [
+     "the nose leaves it open",
+     true,
+     "114 mm2 between the lip and the nose"
+    ],
+    [
+     "open inboard to the stack",
+     true,
+     "930 mm2 behind the skin"
+    ],
+    [
+     "motor wires pass under it",
+     true,
+     "0.000 mm3 in the wire gap"
+    ],
+    [
+     "cannot slide on its standoffs",
+     true,
+     "meets both plates within 0.5 mm"
+    ]
+   ]
+  },
+  {
+   "name": "side_studio_left",
+   "title": "Studio body side with an air intake, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 6.6,
+   "print_size": [
+    19.16,
+    87.06,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside: both rings open inboard. Swap for the vented side panel.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 5.43 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "691 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "19.2 x 87.1 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "68 mm2 of bridge (allowed 68), 10 mm2 of overhang (allowed 10)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.40 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "111 mm2 of open mouth, facing forward"
+    ],
+    [
+     "the nose leaves it open",
+     true,
+     "114 mm2 between the lip and the nose"
+    ],
+    [
+     "open inboard to the stack",
+     true,
+     "930 mm2 behind the skin"
+    ],
+    [
+     "motor wires pass under it",
+     true,
+     "0.000 mm3 in the wire gap"
+    ],
+    [
+     "cannot slide on its standoffs",
+     true,
+     "meets both plates within 0.5 mm"
+    ]
+   ]
+  },
+  {
+   "name": "side_plain_studio_right",
+   "title": "Studio body side, closed, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 5.9,
+   "print_size": [
+    13.13,
+    80.25,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside: both rings open inboard. Swap for the vented side panel.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 4.87 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "495 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "13.1 x 80.3 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 13 mm2 of overhang (allowed 13)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.1% of the surface, thinnest ray 0.45 mm"
+    ],
+    [
+     "motor wires pass under it",
+     true,
+     "0.000 mm3 in the wire gap"
+    ],
+    [
+     "cannot slide on its standoffs",
+     true,
+     "meets both plates within 0.5 mm"
+    ]
+   ]
+  },
+  {
+   "name": "side_plain_studio_left",
+   "title": "Studio body side, closed, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 5.9,
+   "print_size": [
+    13.13,
+    80.25,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside: both rings open inboard. Swap for the vented side panel.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 4.87 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "495 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "13.1 x 80.3 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 13 mm2 of overhang (allowed 13)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.0% of the surface, thinnest ray 1.51 mm"
+    ],
+    [
+     "motor wires pass under it",
+     true,
+     "0.000 mm3 in the wire gap"
+    ],
+    [
+     "cannot slide on its standoffs",
+     true,
+     "meets both plates within 0.5 mm"
+    ]
+   ]
+  },
+  {
+   "name": "nose_studio_right",
+   "title": "Studio nose side (VTX bay and camera), right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 6.7,
+   "print_size": [
+    23.27,
+    76.76,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 5.57 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "754 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "23.3 x 76.8 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "6 mm2 of bridge (allowed 8), 43 mm2 of overhang (allowed 42)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.33 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 4.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 122.3, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "one calm curve",
+     true,
+     "0 changes between convex and hollow, tail to front"
+    ]
+   ]
+  },
+  {
+   "name": "nose_studio_left",
+   "title": "Studio nose side (VTX bay and camera), left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 6.7,
+   "print_size": [
+    23.27,
+    76.76,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 5.57 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "754 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "23.3 x 76.8 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "6 mm2 of bridge (allowed 8), 43 mm2 of overhang (allowed 42)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.2% of the surface, thinnest ray 0.33 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 4.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 122.3, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "one calm curve",
+     true,
+     "0 changes between convex and hollow, tail to front"
+    ]
+   ]
+  },
+  {
+   "name": "camera_guard_studio_right",
+   "title": "Studio camera guard, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 4.7,
+   "print_size": [
+    18.54,
+    43.26,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tab up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 3.86 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "274 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "18.5 x 43.3 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 13 mm2 of overhang (allowed 14)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.26 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 4.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 122.3, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "one calm curve",
+     true,
+     "0 changes between convex and hollow, tail to front"
+    ]
+   ]
+  },
+  {
+   "name": "camera_guard_studio_left",
+   "title": "Studio camera guard, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 4.7,
+   "print_size": [
+    18.54,
+    43.26,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "1x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tab up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 3.86 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "274 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "18.5 x 43.3 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 13 mm2 of overhang (allowed 14)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.3% of the surface, thinnest ray 0.26 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 4.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 122.3, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "one calm curve",
+     true,
+     "0 changes between convex and hollow, tail to front"
+    ]
+   ]
+  },
+  {
+   "name": "arm_brutal",
+   "title": "Brutal arm cover, sawtooth roof over the wire tunnel",
+   "material": "TPU 95A",
+   "qty": 4,
+   "mass_g_each": 7.3,
+   "print_size": [
+    68.73,
+    52.57,
+    14.4
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Fit the side panels first. Lay the motor wires on the arm, then press it down from above until the hooks snap under. It replaces the wire clip.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.00 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "386 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "68.7 x 52.6 x 14.4 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "76 mm2 of bridge (allowed 76), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.2% of the surface, thinnest ray 0.33 mm"
+    ],
+    [
+     "follows the traced arm",
+     true,
+     "at most 0.81 mm of extra play on the narrower side"
+    ],
+    [
+     "one print fits all four arms",
+     true,
+     "0.000 mm3 cut into the arm, either face up"
+    ]
+   ]
+  },
+  {
+   "name": "side_brutal_right",
+   "title": "Brutal body side with an air intake, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 7.9,
+   "print_size": [
+    21.62,
+    73.88,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside, the mouth towards the camera, before the arm covers: they are in its way. To take it off, take the covers of that side off first. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.53 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "766 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.6 x 73.9 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "13 mm2 of bridge (allowed 13), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.1% of the surface, thinnest ray 0.36 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "132 mm2 of open mouth, seen from straight ahead"
+    ],
+    [
+     "open through to the stack",
+     true,
+     "265 mm2 open through the skin"
+    ],
+    [
+     "room for the motor wires",
+     true,
+     "0.000 mm3 in the gap under the panel"
+    ]
+   ]
+  },
+  {
+   "name": "side_brutal_left",
+   "title": "Brutal body side with an air intake, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 7.9,
+   "print_size": [
+    21.62,
+    73.88,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Push it on from outside, the mouth towards the camera, before the arm covers: they are in its way. To take it off, take the covers of that side off first. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.53 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "766 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.6 x 73.9 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "13 mm2 of bridge (allowed 13), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.2% of the surface, thinnest ray 0.19 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "132 mm2 of open mouth, seen from straight ahead"
+    ],
+    [
+     "open through to the stack",
+     true,
+     "265 mm2 open through the skin"
+    ],
+    [
+     "room for the motor wires",
+     true,
+     "0.000 mm3 in the gap under the panel"
+    ]
+   ]
+  },
+  {
+   "name": "nose_brutal_right",
+   "title": "Brutal nose panel (VTX bay and camera), right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 9.3,
+   "print_size": [
+    21.57,
+    79.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 7.66 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "881 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.6 x 79.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.7% of the surface, thinnest ray 0.15 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 2.8 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "vents over the VTX",
+     true,
+     "160 mm2 open through the wall in two bays"
+    ]
+   ]
+  },
+  {
+   "name": "nose_brutal_left",
+   "title": "Brutal nose panel (VTX bay and camera), left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 9.3,
+   "print_size": [
+    21.57,
+    79.0,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt the tabs up under the top plate. Left and right are different prints.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 7.66 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "881 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.6 x 79.0 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "0 mm2 of bridge (allowed 0), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "1.1% of the surface, thinnest ray 0.05 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 2.8 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "vents over the VTX",
+     true,
+     "160 mm2 open through the wall in two bays"
+    ]
+   ]
+  },
+  {
+   "name": "arm_crawler",
+   "title": "Arm cover, tyre tread",
+   "material": "TPU 95A",
+   "qty": 4,
+   "mass_g_each": 8.0,
+   "print_size": [
+    69.76,
+    54.27,
+    13.9
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Lay the motor wires on the arm, then press it down from above until the hooks snap under. It replaces the wire clip. Print it on its tread.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.59 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "874 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "69.8 x 54.3 x 13.9 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "119 mm2 of bridge (allowed 121), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "1.3% of the surface, thinnest ray 0.10 mm"
+    ],
+    [
+     "follows the traced arm",
+     true,
+     "at most 0.81 mm of extra play on the narrower side"
+    ],
+    [
+     "one print fits all four arms",
+     true,
+     "0.000 mm3 cut into the arm, either face up"
+    ],
+    [
+     "stays under the props",
+     true,
+     "tread top 12.4 mm above the arm's lower face"
+    ]
+   ]
+  },
+  {
+   "name": "side_crawler_right",
+   "title": "Body side with rock slider and snorkel, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 7.8,
+   "print_size": [
+    21.01,
+    73.72,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Swap for the vented panel, mouths towards the camera. Left and right are different prints. Lead the motor wires out under the slider.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.48 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "306 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.0 x 73.7 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "59 mm2 of bridge (allowed 60), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.41 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "109 mm2 of open mouth in a snorkel and 2 louvres"
+    ],
+    [
+     "every mouth reaches past the one ahead",
+     true,
+     "46 mm2 see clear air straight ahead: 22, 10, 13, rear to front"
+    ],
+    [
+     "the air gets through the skin",
+     true,
+     "180 mm2 of openings inboard"
+    ],
+    [
+     "the motor-wire gap stays open",
+     true,
+     "0.000 mm3 in the gap"
+    ]
+   ]
+  },
+  {
+   "name": "side_crawler_left",
+   "title": "Body side with rock slider and snorkel, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 7.8,
+   "print_size": [
+    21.01,
+    73.72,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "",
+   "notes": "Swap for the vented panel, mouths towards the camera. Left and right are different prints. Lead the motor wires out under the slider.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 6.48 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "306 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.0 x 73.7 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "59 mm2 of bridge (allowed 60), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.5% of the surface, thinnest ray 0.41 mm"
+    ],
+    [
+     "intake area",
+     true,
+     "109 mm2 of open mouth in a snorkel and 2 louvres"
+    ],
+    [
+     "every mouth reaches past the one ahead",
+     true,
+     "46 mm2 see clear air straight ahead: 22, 10, 13, rear to front"
+    ],
+    [
+     "the air gets through the skin",
+     true,
+     "180 mm2 of openings inboard"
+    ],
+    [
+     "the motor-wire gap stays open",
+     true,
+     "0.000 mm3 in the gap"
+    ]
+   ]
+  },
+  {
+   "name": "nose_crawler_right",
+   "title": "Nose exo-cage with bash plate, right",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 9.5,
+   "print_size": [
+    21.41,
+    82.5,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt both tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 7.84 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "472 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.4 x 82.5 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "5 mm2 of bridge (allowed 5), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.3% of the surface, thinnest ray 0.19 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "open over the VTX",
+     true,
+     "214 mm2"
+    ]
+   ]
+  },
+  {
+   "name": "nose_crawler_left",
+   "title": "Nose exo-cage with bash plate, left",
+   "material": "TPU 95A",
+   "qty": 1,
+   "mass_g_each": 9.5,
+   "print_size": [
+    21.41,
+    82.5,
+    24.7
+   ],
+   "in_assembly": false,
+   "hardware": "2x M3x12 + nyloc + steel washer, 7 mm x 0.5 (DIN 125 M3) (in place of the action-camera mount's own on that side)",
+   "notes": "Snap it round the camera mount's sleeve from outside, then bolt both tabs up under the top plate. Fits only with the printed camera mount in place.",
+   "checks": [
+    [
+     "one valid solid",
+     true,
+     "1 solid(s), 7.84 cm3"
+    ],
+    [
+     "does not cut into the frame",
+     true,
+     "clear"
+    ],
+    [
+     "clear of electronics, motors and prop discs",
+     true,
+     "clear"
+    ],
+    [
+     "rests on a flat face",
+     true,
+     "472 mm2 on the bed"
+    ],
+    [
+     "fits a 180 mm bed",
+     true,
+     "21.4 x 82.5 x 24.7 mm"
+    ],
+    [
+     "prints without supports",
+     true,
+     "5 mm2 of bridge (allowed 5), 0 mm2 of overhang (allowed 0)"
+    ],
+    [
+     "no walls under 0.9 mm",
+     true,
+     "0.2% of the surface, thinnest ray 0.39 mm"
+    ],
+    [
+     "never in the camera's picture",
+     true,
+     "ends 3.7 mm behind the plane of the lens"
+    ],
+    [
+     "covers the camera body",
+     true,
+     "to Y 123.0, camera body to Y 117.0"
+    ],
+    [
+     "a straight way in for the nuts",
+     true,
+     "0.000 mm3 in the way"
+    ],
+    [
+     "open over the VTX",
+     true,
+     "214 mm2"
     ]
    ]
   },
@@ -1513,6 +3372,36 @@
    ]
   }
  ],
+ "protection_sets": {
+  "tiger": [
+   "arm_armor",
+   "side_scoop_right",
+   "side_scoop_left",
+   "nose_panel_right",
+   "nose_panel_left"
+  ],
+  "studio": [
+   "arm_studio",
+   "side_studio_right",
+   "side_studio_left",
+   "nose_studio_right",
+   "nose_studio_left"
+  ],
+  "brutal": [
+   "arm_brutal",
+   "side_brutal_right",
+   "side_brutal_left",
+   "nose_brutal_right",
+   "nose_brutal_left"
+  ],
+  "crawler": [
+   "arm_crawler",
+   "side_crawler_right",
+   "side_crawler_left",
+   "nose_crawler_right",
+   "nose_crawler_left"
+  ]
+ },
  "checks": {
   "frame": [
    [
@@ -1793,7 +3682,103 @@
     "none"
    ]
   ],
-  "clashes": []
+  "clashes": [],
+  "set_clashes": {
+   "tiger": [],
+   "studio": [],
+   "brutal": [],
+   "crawler": []
+  },
+  "set_joints": {
+   "tiger": [
+    [
+     "joint nose_panel_right",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "joint nose_panel_left",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "the kit's other 10 screws stay clear and in reach",
+     true,
+     "clear"
+    ],
+    [
+     "no two of the 14 screws touch",
+     true,
+     "none"
+    ]
+   ],
+   "studio": [
+    [
+     "joint nose_studio_right",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "joint nose_studio_left",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "the kit's other 10 screws stay clear and in reach",
+     true,
+     "clear"
+    ],
+    [
+     "no two of the 14 screws touch",
+     true,
+     "none"
+    ]
+   ],
+   "brutal": [
+    [
+     "joint nose_brutal_right",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "joint nose_brutal_left",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "the kit's other 10 screws stay clear and in reach",
+     true,
+     "clear"
+    ],
+    [
+     "no two of the 14 screws touch",
+     true,
+     "none"
+    ]
+   ],
+   "crawler": [
+    [
+     "joint nose_crawler_right",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "joint nose_crawler_left",
+     true,
+     "2 x M3 x 12 button head + nyloc, grip 7.2 mm, 4.8 mm past it"
+    ],
+    [
+     "the kit's other 10 screws stay clear and in reach",
+     true,
+     "clear"
+    ],
+    [
+     "no two of the 14 screws touch",
+     true,
+     "none"
+    ]
+   ]
+  }
  },
  "all_checks_passed": true,
  "mass_g": {
@@ -1803,7 +3788,7 @@
  "freecad": {
   "file": "assembly/TigerBeetle-7inch.FCStd",
   "gui": true,
-  "features": 59,
+  "features": 101,
   "invalid": []
  }
 }

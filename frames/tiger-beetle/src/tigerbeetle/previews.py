@@ -25,6 +25,14 @@ CAPTIONS = {
     "side_led": "LED side panels (clear insert)",
     "side_armor": "armor side panels",
     "side_honeycomb": "honeycomb side panels",
+    "set_tiger": "protection set: tiger",
+    "set_studio": "protection set: studio",
+    "set_brutal": "protection set: brutal",
+    "set_crawler": "protection set: crawler",
+    "set_tiger_nose": "tiger set, nose",
+    "set_studio_nose": "studio set, nose",
+    "set_brutal_nose": "brutal set, nose",
+    "set_crawler_nose": "crawler set, nose",
     "frame": "frame",
     "frame_top": "frame, top",
     "frame_exploded": "frame, exploded",
@@ -59,6 +67,15 @@ def _with_panels(*names: str):
             Item(p, a.color, 0.55 if a.material.startswith("Polycarbonate") else 1.0) for p in (a.part, *a.instances)
         ]
     return _frame() + _gear(("prop_", "battery")) + out
+
+
+def _with_set(name: str):
+    """The complete quad wearing one protection set."""
+    return (
+        _frame()
+        + _gear(("prop_", "battery"))
+        + [Item(p, a.color) for a in A.fitted(name) for p in (a.part, *a.instances)]
+    )
 
 
 def _exploded():
@@ -126,6 +143,8 @@ def render_all(out: Path) -> dict:
         ("side_led", _with_panels("side_frame", "side_insert_clear"), ((1.0, 0.35, 0.45), (0, 0, 1), False), fp, 1.0),
         ("side_armor", _with_panels("side_armor"), ((1.0, 0.35, 0.45), (0, 0, 1), False), fp, 1.0),
         ("side_honeycomb", _with_panels("side_honeycomb"), ((1.0, 0.35, 0.45), (0, 0, 1), False), fp, 1.0),
+        *((f"set_{n}", _with_set(n), ((1.0, 0.35, 0.45), (0, 0, 1), False), fp, 1.4) for n in A.SETS),
+        *((f"set_{n}_nose", _with_set(n), LOW_FRONT, fp, 1.9) for n in A.SETS),
         ("frame", _frame(), FRONT_ISO, None, 1.0),
         ("frame_top", _frame(), "top", None, 1.0),
         ("frame_exploded", _exploded(), FRONT_ISO, None, 1.0),

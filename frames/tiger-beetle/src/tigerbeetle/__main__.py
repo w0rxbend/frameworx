@@ -27,6 +27,10 @@ def _check() -> bool:
     ok &= C.report(fastening.checks())
     clashes = A.clashes()
     ok &= C.report([("no two installed printed parts overlap", not clashes, str(clashes or "none"))])
+    for name in A.SETS:
+        clashes = A.clashes(A.fitted(name))
+        ok &= C.report([(f"set {name}: nothing overlaps once fitted", not clashes, str(clashes or "none"))])
+        ok &= C.report([(f"set {name}: {n}", p, d) for n, p, d in fastening.set_checks(name)])
     print("ALL CHECKS PASSED" if ok else "SOME CHECKS FAILED")
     return ok
 
