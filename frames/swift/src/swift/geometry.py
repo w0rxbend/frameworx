@@ -1,11 +1,6 @@
-"""The skeleton: the 5 mm carbon plate, the 2 mm carbon deck and the stack's four bolt lines between them.
+"""Plane shapes and small solids that every module uses; the outlines of the body and the deck; and the skeleton as
+it is put together: the carbon box (carbon.py), its spacers, the deck and the stack's four bolt lines between them."""
 
-Each carbon part is a `Plate`: one face (outline, holes, windows) and a thickness. The same face goes to
-the DXF and is extruded for the model. The plate's outline is the body's spline, the four tapered arms
-and the motor pads, rounded by offsetting out and in, so every inside corner is a BLEND (2 mm) fillet.
-"""
-
-from dataclasses import dataclass
 from functools import lru_cache
 from math import hypot
 
@@ -26,24 +21,12 @@ from build123d import (
     offset,
 )
 
-from swift import params as P
+from . import params as P
 
 MIN_Z = (Align.CENTER, Align.CENTER, Align.MIN)
 
 
-@dataclass
-class Plate:
-    name: str
-    face: Sketch
-    thickness: float
-    z: float
-    count: int = 1
-
-    def solid(self) -> Part:
-        return extrude(self.face, amount=self.thickness)
-
-    def placed(self) -> Part:
-        return Pos(0, 0, self.z) * self.solid()
+MIN_WEB = 2.0  # mm: the narrowest carbon in any cut part
 
 
 # --- 2D helpers ----------------------------------------------------------------------------------
@@ -131,7 +114,7 @@ def half_width(y: float, g: float = 0.0) -> float:
 
 
 def arm_band(quad: str, u0: float, u1: float, grow: float = 0.0, steps: int = 24) -> Sketch:
-    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in (P.U_CLAMP,) if u0 < u < u1})
+    us = sorted({u0 + (u1 - u0) * i / steps for i in range(steps + 1)} | {u for u in (P.U_ROOT,) if u0 < u < u1})
     left = [P.on_arm(quad, u, P.arm_width(u) / 2 + grow) for u in us]
     right = [P.on_arm(quad, u, -(P.arm_width(u) / 2 + grow)) for u in reversed(us)]
     return poly(left + right)
@@ -139,6 +122,7 @@ def arm_band(quad: str, u0: float, u1: float, grow: float = 0.0, steps: int = 24
 
 @lru_cache
 def outline() -> Sketch:
+    """The upper skin's."""
     out = Sketch() + body_face()
     for q in P.QUADS:
         out = out + arm_band(q, 0.0, P.U_MOTOR) + disc(P.MOTORS[q], P.PAD_D)
@@ -151,60 +135,9 @@ def stack_holes() -> list:
     return [(sx * h, sy * h) for sx in (1, -1) for sy in (1, -1)]
 
 
-def motor_holes(quad: str) -> list:
-    """Both patterns' screw positions: 16x16 and 19x19 lie on the same diagonals."""
-    out = []
-    for size in P.MOTOR_HOLES:
-        h = size / 2
-        out += [P.on_arm(quad, P.U_MOTOR + a * h, b * h) for a in (1, -1) for b in (1, -1)]
-    return out
-
-
-def motor_slots(quad: str) -> list:
-    """One slot per corner, from the 16x16 hole to the 19x19 one."""
-    a, b = (s / 2 for s in P.MOTOR_HOLES)
-    return [
-        slot(P.on_arm(quad, P.U_MOTOR + sa * a, sb * a), P.on_arm(quad, P.U_MOTOR + sa * b, sb * b), P.D_M3)
-        for sa in (1, -1)
-        for sb in (1, -1)
-    ]
-
-
 def vtx_holes() -> list:
     """The VTX tray's screws (the Rush Tank Max Solo has no standard mounting pattern)."""
     return list(P.VTX_TRAY_HOLES)
-
-
-SIDE_WINDOW = (14.5, 7.0)  # beside the stack's middle: x, half length; the belly pad's plugs snap into them
-
-
-def plate_windows() -> list[Sketch]:
-    """Weight out of the body where no bolt and no shell needs it; nobody sees them."""
-    return [
-        soften(rect(-9.0, -9.0, 9.0, 9.0), 3.0),  # inside the stack
-        slot((17.6, -31.0), (17.4, -36.0), 5.0),  # beside the VTX's tray, clear of the belly's screws
-        slot((-17.6, -31.0), (-17.4, -36.0), 5.0),
-        slot((18.5, 25.0), (17.0, 36.0), 5.0),  # beside the capacitor
-        slot((-18.5, 25.0), (-17.0, 36.0), 5.0),
-        slot((0.0, -36.0), (0.0, -54.0), 10.0),  # under the VTX's tray: air to its fan
-        *(slot((sx * SIDE_WINDOW[0], -SIDE_WINDOW[1]), (sx * SIDE_WINDOW[0], SIDE_WINDOW[1]), 6.0) for sx in (1, -1)),
-    ]
-
-
-@lru_cache
-def plate() -> Plate:
-    face = outline()
-    for xy in sorted(set(stack_holes()) | set(P.STANDOFFS)) + list(P.BELLY_SCREWS):
-        face -= disc(xy, P.D_M3)
-    for xy in vtx_holes() + list(P.CRADLE_HOLES) + list(P.CAP_HOLES):
-        face -= disc(xy, P.D_M2)
-    for q in P.QUADS:
-        face -= disc(P.MOTORS[q], P.MOTOR_BORE)
-        for sl in motor_slots(q):
-            face -= sl
-    for w in plate_windows():
-        face -= w
-    return Plate("plate", face, P.T_PLATE, 0.0)
 
 
 DECK_STEP = 6.0
@@ -212,9 +145,9 @@ DECK_STEP = 6.0
 
 @lru_cache
 def deck_outline() -> Sketch:
-    """The deck follows the top shell's flat top, DECK_INSET in: a rounded inlay, flush. Its sides are chords
+    """The deck follows the top shell's flat top, DECK_INSET in: a pebble-shaped inlay, flush. Its sides are chords
     of about DECK_STEP: 0.05 mm off the true curve, and a tenth of the faces to cut the shell's rebate with."""
-    from swift import shell as S
+    from . import shell as S
 
     ys = [y for y in range(-70, 71) if S.flat_half(y) - P.DECK_INSET >= P.DECK_MIN and y <= P.DECK_Y1]
     y0, y1 = ys[0], ys[-1]
@@ -225,7 +158,9 @@ def deck_outline() -> Sketch:
 
 
 @lru_cache
-def deck() -> Plate:
+def deck():
+    from . import carbon as C
+
     face = deck_outline()
     for xy in P.STANDOFFS:
         face -= disc(xy, P.D_M3)
@@ -235,7 +170,7 @@ def deck() -> Plate:
             face -= slot((sx * P.STRAP_X, y - length / 2 + w / 2), (sx * P.STRAP_X, y + length / 2 - w / 2), w)
     face -= slot(*P.AIR, P.AIR_W)  # air to the stack, open through the battery mat
     face -= lead_slot(0.0)
-    return Plate("deck", face, P.T_DECK, P.Z_DECK)
+    return C.Plate("deck", face, P.T_DECK, P.Z_DECK)
 
 
 def lead_slot(grow: float) -> Sketch:
@@ -257,16 +192,20 @@ def lock_nut() -> Part:
 
 @lru_cache
 def build() -> dict[str, tuple[Part, str]]:
-    """The carbon and the stack's bolt lines: a lock nut on the plate, a washer between the boards, a shim on
-    them and a standoff under the deck at each corner. The boards themselves are gear, the bolts are in fastening.py."""
-    from swift import gear as G
+    """The carbon and the stack's bolt lines: a spacer between the skins, a lock nut on them, a washer between the
+    boards, a shim on them and a standoff under the deck at each corner. The boards themselves are gear, the bolts and
+    the washers under their heads are in fastening.py."""
+    from . import carbon as C
+    from . import gear as G
 
-    out = {"plate": (plate().placed(), "carbon"), "deck": (deck().placed(), "carbon")}
+    out = {n: (PLATES[n]().placed(), "carbon") for n in ("upper_skin", "lower_skin", "deck")}
+    out.update({n: (p, "carbon") for n, p in C.webs().items()})
     washer = Cylinder(3.0, P.BOARD_GAP, align=MIN_Z) - Cylinder(P.D_M3 / 2, P.BOARD_GAP, align=MIN_Z)
     shim = Cylinder(3.0, P.SHIM, align=MIN_Z) - Cylinder(P.D_M3 / 2, P.SHIM, align=MIN_Z)
     for i, (x, y) in enumerate(P.STANDOFFS):
         out[f"standoff_{i}"] = (Pos(x, y, P.Z_DECK - P.STANDOFF_L) * standoff(), "aluminium")
-        out[f"stack_nut_{i}"] = (Pos(x, y, P.T_PLATE) * lock_nut(), "steel")
+        out[f"spacer_{i}"] = (Pos(x, y, P.Z_WEB) * C.spacer(), "aluminium")
+        out[f"stack_nut_{i}"] = (Pos(x, y, P.Z_PLATE) * lock_nut(), "steel")
         out[f"stack_washer_{i}"] = (Pos(x, y, G.FC_Z - P.BOARD_GAP) * washer, "nylon")
         out[f"stack_shim_{i}"] = (Pos(x, y, G.FC_Z + P.FC_HOLE) * shim, "steel")
     for name, (part, _m) in out.items():
@@ -278,4 +217,13 @@ def parts() -> dict[str, Part]:
     return {n: p for n, (p, _m) in build().items()}
 
 
-PLATES = {"plate": plate, "deck": deck}
+def _box(name: str):
+    def make():
+        from . import carbon as C
+
+        return getattr(C, name)()
+
+    return make
+
+
+PLATES = {"upper_skin": _box("upper_skin"), "lower_skin": _box("lower_skin"), "web": _box("web"), "deck": deck}

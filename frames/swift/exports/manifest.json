@@ -1,7 +1,7 @@
 {
  "name": "Swift 7-inch",
  "units": "mm",
- "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the carbon plate",
+ "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 5 the top of the upper skin, which the stack stands on",
  "wheelbase": 290.0,
  "prop": {
   "diameter": 177.8,
@@ -27,8 +27,12 @@
   ]
  },
  "heights_z": {
-  "plate": [
-   0,
+  "lower_skin": [
+   -11.5,
+   -10.0
+  ],
+  "upper_skin": [
+   3.0,
    5.0
   ],
   "parting_line": 2.5,
@@ -36,97 +40,98 @@
    32.0,
    34.0
   ],
-  "feet": -4.4,
-  "ground_legs": -16.4
+  "ground": -24.15
  },
- "arm": {
-  "name": "taper 24 -> 14 mm (Swift)",
-  "mass": 13.1,
-  "k_vertical": 29.2,
-  "k_side": 342.2,
-  "f_vertical": 571.4,
-  "f_side": 1601.7,
-  "freq": 108.3
+ "modes_hz": {
+  "usual load, one diagonal pair against the other": 270.1,
+  "usual load, twist and swing": 279.2,
+  "heaviest load, one diagonal pair against the other": 264.1,
+  "heaviest load, twist and swing": 272.8,
+  "heaviest load, the 3D study's lowest": 264.1
  },
+ "twist_hz": 272.8,
+ "arm_gate": "264 Hz, at least 250; hover 108-138 Hz, +92 % from its top",
  "carbon": [
   {
-   "part": "plate",
-   "file": "plate_5mm_x1",
-   "thickness": 5.0,
+   "part": "upper_skin",
+   "file": "upper_skin_2mm_x1_weave0",
+   "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 15523.0,
-   "mass_g": 120.3
+   "area_mm2": 16319.4,
+   "mass_g": 50.59,
+   "weave": "fibres along the drawing's X axis",
+   "cut_length_mm": 3696
+  },
+  {
+   "part": "lower_skin",
+   "file": "lower_skin_1.5mm_x1_weave0",
+   "thickness": 1.5,
+   "qty": 1,
+   "area_mm2": 14082.0,
+   "mass_g": 32.74,
+   "weave": "fibres along the drawing's X axis",
+   "cut_length_mm": 3380
+  },
+  {
+   "part": "web",
+   "file": "web_2mm_x8_weave0",
+   "thickness": 2.0,
+   "qty": 8,
+   "area_mm2": 1587.3,
+   "mass_g": 4.92,
+   "weave": "fibres along the drawing's X axis",
+   "cut_length_mm": 651
   },
   {
    "part": "deck",
-   "file": "deck_2mm_x1",
+   "file": "deck_2mm_x1_weave0",
    "thickness": 2.0,
    "qty": 1,
-   "area_mm2": 2632.3,
-   "mass_g": 8.2
+   "area_mm2": 2632.7,
+   "mass_g": 8.16,
+   "weave": "fibres along the drawing's X axis",
+   "cut_length_mm": 575
   }
  ],
- "carbon_mass_g": 128.5,
+ "carbon_mass_g": 130.8,
+ "glue_mass_g": 4.3,
+ "frame_mass_g": 285.8,
  "hardware": [
   {
    "item": "M2 x 5 pan head screw",
-   "qty": 2,
-   "mass_g": 0.4,
-   "where": "camera"
-  },
-  {
-   "item": "M2 x 6 pan head screw",
-   "qty": 8,
-   "mass_g": 1.9,
-   "where": "cup"
-  },
-  {
-   "item": "M2 x 8 pan head screw",
-   "qty": 26,
-   "mass_g": 7.3,
-   "where": "leg, camera, vtx, cap"
+   "qty": 12,
+   "mass_g": 2.6,
+   "where": "camera, vtx, cap"
   },
   {
    "item": "M3 x 5 button head screw",
-   "qty": 4,
-   "mass_g": 1.9,
-   "where": "stack"
-  },
-  {
-   "item": "M3 x 10 button head screw",
-   "qty": 16,
-   "mass_g": 11.2,
-   "where": "motor"
+   "qty": 20,
+   "mass_g": 9.5,
+   "where": "stack, motor"
   },
   {
    "item": "M3 x 12 button head screw",
    "qty": 4,
    "mass_g": 3.2,
-   "where": "belly"
+   "where": "hull"
   },
   {
-   "item": "M3 x 28 button head screw",
+   "item": "M3 x 40 button head screw",
    "qty": 4,
-   "mass_g": 6.1,
+   "mass_g": 8.3,
    "where": "stack"
   },
   {
    "item": "M3 nyloc nut",
    "qty": 4,
    "mass_g": 2.4,
-   "where": "belly"
-  },
-  {
-   "item": "M2 washer, 5 mm",
-   "qty": 16,
-   "mass_g": 0.6,
-   "where": "leg"
+   "where": "hull"
   },
   {
    "item": "M3 washer, 7 mm",
-   "qty": 16,
-   "mass_g": 2.0,
-   "where": "motor"
+   "qty": 4,
+   "mass_g": 0.5,
+   "where": "stack"
   },
   {
    "item": "clear CA or epoxy",
@@ -141,7 +146,7 @@
    "where": "battery_pad"
   },
   {
-   "item": "M3 thin nut, 2.4 mm (locks each stack bolt to the plate)",
+   "item": "M3 thin nut, 2.4 mm (locks each stack bolt to the carbon)",
    "qty": 4,
    "mass_g": 1.4,
    "where": "stack"
@@ -159,156 +164,82 @@
    "where": "stack"
   },
   {
+   "item": "aluminium spacer, 6 x 13 mm, for M3 (between the skins)",
+   "qty": 4,
+   "mass_g": 2.8,
+   "where": "stack"
+  },
+  {
    "item": "M3 x 7 mm aluminium hex standoff, 5 mm across flats",
    "qty": 4,
    "mass_g": 1.3,
    "where": "stack"
   }
  ],
- "hardware_mass_g": 40.1,
+ "hardware_mass_g": 32.4,
  "printed": [
   {
    "part": "shell_top",
    "title": "Top shell",
    "qty": 1,
    "material": "PETG",
-   "volume_cm3": 14.44,
-   "mass_g_solid": 18.3,
+   "volume_cm3": 16.85,
+   "mass_g_solid": 21.4,
    "size_mm": [
-    61.9,
-    147.6,
-    31.8
+    94.1,
+    148.1,
+    31.5
    ],
    "hardware": "",
-   "notes": "prints standing on its rim; the bridges are the ceiling's flat terraces; camera window, vent holes",
+   "notes": "prints standing on its rim; bridges are the flat ceiling terraces and the ceilings over the leads; the four arms' roots are part of it",
    "in_assembly": true
   },
   {
-   "part": "shell_belly",
-   "title": "Belly shell",
+   "part": "hull",
+   "title": "Hull",
    "qty": 1,
    "material": "PETG",
-   "volume_cm3": 4.8,
-   "mass_g_solid": 6.1,
+   "volume_cm3": 13.79,
+   "mass_g_solid": 17.5,
    "size_mm": [
-    61.8,
+    94.1,
     148.1,
-    6.9
+    16.3
    ],
-   "hardware": "4x M3x12 button head from below, through the plate, into nyloc nuts held by the camera cradle and the VTX tray",
-   "notes": "prints sole-down: a flat sole, a 45 degree chamfer, a straight skirt",
+   "hardware": "4x M3x12 button head from below, through the upper skin, into nyloc nuts held by the camera cradle and the VTX tray",
+   "notes": "prints sole-down: a flat sole open along the carbon X, a 45 degree chamfer, a straight skirt",
    "in_assembly": true
   },
   {
-   "part": "sleeve_top_a",
-   "title": "Arm sleeve, top, A: front right and rear left",
-   "qty": 2,
-   "material": "PETG",
-   "volume_cm3": 5.7,
-   "mass_g_solid": 7.2,
-   "size_mm": [
-    73.1,
-    85.0,
-    8.9
-   ],
-   "hardware": "",
-   "notes": "the motor wires run in a channel inside; its ceiling is a 14.6-24.6 mm bridge",
-   "in_assembly": true
-  },
-  {
-   "part": "sleeve_top_b",
-   "title": "Arm sleeve, top, B: front left and rear right",
-   "qty": 2,
-   "material": "PETG",
-   "volume_cm3": 5.7,
-   "mass_g_solid": 7.2,
-   "size_mm": [
-    73.1,
-    85.0,
-    8.9
-   ],
-   "hardware": "",
-   "notes": "the motor wires run in a channel inside; its ceiling is a 14.6-24.6 mm bridge",
-   "in_assembly": true
-  },
-  {
-   "part": "sleeve_bottom_a",
-   "title": "Arm sleeve, bottom, A: front right and rear left",
-   "qty": 2,
-   "material": "PETG",
-   "volume_cm3": 4.2,
-   "mass_g_solid": 5.3,
-   "size_mm": [
-    78.9,
-    85.0,
-    5.1
-   ],
-   "hardware": "",
-   "notes": "",
-   "in_assembly": true
-  },
-  {
-   "part": "sleeve_bottom_b",
-   "title": "Arm sleeve, bottom, B: front left and rear right",
-   "qty": 2,
-   "material": "PETG",
-   "volume_cm3": 4.2,
-   "mass_g_solid": 5.3,
-   "size_mm": [
-    78.9,
-    85.0,
-    5.1
-   ],
-   "hardware": "",
-   "notes": "",
-   "in_assembly": true
-  },
-  {
-   "part": "pod_top",
-   "title": "Motor cup",
+   "part": "cover",
+   "title": "Arm cover",
    "qty": 4,
    "material": "PETG",
-   "volume_cm3": 1.98,
-   "mass_g_solid": 2.5,
+   "volume_cm3": 8.95,
+   "mass_g_solid": 11.4,
    "size_mm": [
-    41.2,
-    41.2,
-    8.5
+    97.6,
+    97.6,
+    29.0
    ],
    "hardware": "",
-   "notes": "",
+   "notes": "prints standing on its rim. One file for all four arms. Boot on and prop off first, then press it down over both skins until its four hooks click; it comes off straight up, pulled by the cup",
    "in_assembly": true
   },
   {
-   "part": "pod_foot",
-   "title": "Motor foot",
-   "qty": 4,
-   "material": "PETG-CF or PA-CF",
-   "volume_cm3": 5.0,
-   "mass_g_solid": 6.4,
-   "size_mm": [
-    41.2,
-    41.2,
-    6.9
-   ],
-   "hardware": "the motor's own 4x M3x10 button head with M3 washers clamp it; 2x M2x6 from the cup's lugs",
-   "notes": "prints foot-down. It carries the motor screws' preload: do not print it in plain PETG or PLA",
-   "in_assembly": true
-  },
-  {
-   "part": "leg",
-   "title": "Landing leg",
+   "part": "boot",
+   "title": "Motor boot and landing leg",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 3.34,
-   "mass_g_solid": 4.0,
+   "volume_cm3": 3.46,
+   "mass_g_solid": 4.2,
    "size_mm": [
-    34.4,
-    34.4,
-    12.0
+    36.1,
+    36.1,
+    15.7
    ],
-   "hardware": "4x M2x8 pan head with M2 washers, from below into the foot",
-   "notes": "prints flange-down on the bed; the cone narrows 23 degrees going up; its flutes leave the motor's screws open from below",
+   "hardware": "",
+   "notes": "prints as it stands, on the leg's foot; the cone opens at 45 degrees. Goes on before the cover: push it up from below until its rim snaps over the carbon's edge all round; the motor's screws stay in reach through its wells",
    "in_assembly": true
   },
   {
@@ -332,15 +263,15 @@
    "title": "Light bar light pipe",
    "qty": 1,
    "material": "PETG, clear",
-   "volume_cm3": 1.17,
-   "mass_g_solid": 1.5,
+   "volume_cm3": 1.07,
+   "mass_g_solid": 1.4,
    "size_mm": [
-    27.2,
-    6.4,
-    9.4
+    28.0,
+    5.1,
+    9.9
    ],
    "hardware": "",
-   "notes": "prints on the flange's back face; push it in from inside before the shell goes on, glue it along the flange; a short LED strip on tape sits behind it",
+   "notes": "prints on its flat back; push it into the hull's nose from inside, glue it to the wall; a short LED strip on tape sits on its back",
    "in_assembly": true
   },
   {
@@ -371,24 +302,8 @@
     14.6,
     19.4
    ],
-   "hardware": "2x M2x8 from below through the plate; 2x M2x5 camera side screws, before the shell goes on; 2x M3 nyloc nuts, dropped into the pockets before it goes on the plate",
+   "hardware": "2x M2x5 from below through the upper skin; 2x M2x5 camera side screws, before the shell goes on; 2x M3 nyloc nuts, dropped into the pockets before it goes on the skin",
    "notes": "",
-   "in_assembly": true
-  },
-  {
-   "part": "belly_pad",
-   "title": "Belly pad",
-   "qty": 1,
-   "material": "TPU 95A",
-   "volume_cm3": 10.12,
-   "mass_g_solid": 12.2,
-   "size_mm": [
-    42.1,
-    128.4,
-    10.5
-   ],
-   "hardware": "",
-   "notes": "clips into the belly's window and the plate's side windows from below; pull it out by hand to reach the stack's bolts",
    "in_assembly": true
   },
   {
@@ -436,7 +351,7 @@
     41.0
    ],
    "hardware": "",
-   "notes": "prints tip-down; push it into the tail's hole up to the collar; the antenna wire runs up the bore",
+   "notes": "prints tip down; push it into its tail hole up to the collar; the antenna wire runs up the bore",
    "in_assembly": true
   },
   {
@@ -444,14 +359,14 @@
    "title": "VTX tray",
    "qty": 1,
    "material": "PETG",
-   "volume_cm3": 3.32,
+   "volume_cm3": 3.29,
    "mass_g_solid": 4.2,
    "size_mm": [
     43.4,
-    48.2,
+    48.0,
     7.5
    ],
-   "hardware": "4x M2x8 from below through the plate; 2x M3 nyloc nuts, dropped into the pockets before it goes on the plate; a 10 mm strap through the slots",
+   "hardware": "4x M2x5 from below through the upper skin; 2x M3 nyloc nuts, dropped into the pockets before it goes on the skin; a 10 mm strap through the slots",
    "notes": "",
    "in_assembly": true
   },
@@ -467,19 +382,15 @@
     17.0,
     8.0
    ],
-   "hardware": "4x M2x8 from below through the plate; a 2.5 mm zip tie",
+   "hardware": "4x M2x5 from below through the upper skin; a 2.5 mm zip tie",
    "notes": "",
    "in_assembly": true
   }
  ],
- "skin_mass_g": 155.9,
+ "skin_mass_g": 118.9,
  "printed_clashes": [],
- "arm_first_mode": {
-  "state": "OPEN",
-  "text": "arm's first bending mode 87 Hz (5232 rpm), target 250 Hz: missed by 163 Hz. Accepted for this revision, not fixed"
- },
  "freecad": {
-  "objects": 138,
+  "objects": 118,
   "gui": 1
  }
 }

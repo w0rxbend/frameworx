@@ -2,9 +2,9 @@
 
 from build123d import Cylinder, Pos
 
-from swift import gear as G
-from swift import params as P
-from swift.accessories.base import Accessory, box, cyl
+from .. import gear as G
+from .. import params as P
+from .base import Accessory, box, cyl
 
 LENGTH = 16.0
 W = 17.0  # along y: it holds the capacitor's lower half, 2 mm of wall each side
@@ -13,7 +13,7 @@ D_PILOT = 1.8
 
 def build() -> list[Accessory]:
     d, _length, y = G.CAP
-    z0, zc = P.T_PLATE, G.CAP_Z + d / 2
+    z0, zc = P.Z_PLATE, G.CAP_Z + d / 2
     part = box(-LENGTH / 2, y - W / 2, z0, LENGTH / 2, y + W / 2, zc)
     part = part - Pos(0, y, zc) * Cylinder(d / 2 + 0.2, LENGTH + 2, rotation=(0, 90, 0))
     part = part - box(-1.6, y - W / 2 - 1, z0 + 1.0, 1.6, y + W / 2 + 1, z0 + 2.4)  # the zip tie's tunnel
@@ -27,6 +27,6 @@ def build() -> list[Accessory]:
             holds=("capacitor",),
             bridges=50.0,
             overhang=60.0,
-            hardware="4x M2x8 from below through the plate; a 2.5 mm zip tie",
+            hardware="4x M2x5 from below through the upper skin; a 2.5 mm zip tie",
         )
     ]

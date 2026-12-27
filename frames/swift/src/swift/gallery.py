@@ -4,19 +4,30 @@ from pathlib import Path
 
 from build123d import Pos
 
-from swift import accessories as ACC
-from swift import fastening as FS
-from swift import gear as G
-from swift import geometry as GEO
-from swift.hardware import body
-from swift.render import Item, render
+from . import accessories as ACC
+from . import fastening as FS
+from . import gear as G
+from . import geometry as GEO
+from . import params as P
+from .hardware import body
+from .render import Item, render
 
 OUT = Path(__file__).resolve().parents[2] / "exports" / "renders"
 
 
 def _frame(explode: float = 0.0) -> list[Item]:
     items = []
-    lift = {"plate": 0, "stack_nut": 0.5, "stack_washer": 0.8, "stack_shim": 1.0, "standoff": 1.2, "deck": 2}
+    lift = {
+        "lower_skin": -2.2,
+        "web": -1.1,
+        "spacer": -1.0,
+        "upper_skin": 0,
+        "stack_nut": 0.5,
+        "stack_washer": 0.8,
+        "stack_shim": 1.0,
+        "standoff": 1.2,
+        "deck": 2,
+    }
     for name, (part, mat) in GEO.build().items():
         k = next(v for key, v in lift.items() if name.startswith(key))
         p = part.translate((0, 0, k * explode)) if explode else part
@@ -27,24 +38,18 @@ def _frame(explode: float = 0.0) -> list[Item]:
 LIFT = {
     "shell_top": 1.6,
     "rx_tube": 1.6,
+    "light_pipe": -3.6,
     "vtx_tray": 0.6,
     "cap_cradle": 0.6,
-    "sleeve_top_a": 1.0,
-    "sleeve_top_b": 1.0,
-    "pod_top": 1.0,
+    "cover": 2.0,
     "battery_pad": 2.6,
     "camera_cradle": 0.6,
-    "shell_belly": -1.6,
-    "sleeve_bottom_a": -1.0,
-    "sleeve_bottom_b": -1.0,
-    "pod_foot": -1.0,
-    "leg": -1.8,
-    "light_pipe": 1.6,
-    "belly_pad": -2.6,
+    "hull": -3.6,
+    "boot": -3.4,
     "lead_grommet": 2.6,
     "usb_plug": 1.6,
 }
-SCREW_LIFT = {"stack/bolt": -1.4, "stack/deck": 3.2, "motor": -2.6, "cup": 1.6, "leg": -2.6, "belly": -2.2}
+SCREW_LIFT = {"stack/bolt": -3.0, "stack/deck": 3.2, "motor": -1.4, "hull": -4.4}
 
 
 def _screws(explode: float = 0.0) -> list[Item]:
@@ -88,7 +93,13 @@ def frame_renders() -> list[Path]:
         (_frame() + _accessories(), "skin.png", "front_iso", 1.0),
         (_frame(), "frame.png", "iso", 1.0),
         (_frame(), "frame_top.png", "top", 1.0),
-        (_frame(14.0) + _accessories(14.0) + _screws(14.0), "frame_exploded.png", "iso", 1.0),
+        (
+            [Item(p, "carbon") for n, p in GEO.parts().items() if n.startswith(("lower_skin", "web"))],
+            "box_open.png",
+            "iso",
+            1.0,
+        ),
+        (_frame(20.0) + _accessories(20.0) + _screws(20.0), "frame_exploded.png", "iso", 0.8),
         ([Item(p, "shell", 0.35, False) for i in _accessories() for p in (i.part,)] + _frame(), "xray.png", "iso", 1.0),
     ]
     out = [render(items, OUT / name, view, zoom=zoom) for items, name, view, zoom in shots]
@@ -98,26 +109,26 @@ def frame_renders() -> list[Path]:
     tail = [a.part for a in ACC.assembly() if a.name == "rx_tube"]
     out.append(render(full, OUT / "tail.png", "tail", zoom=1.0, focus=tail))
     pipe = [a.part for a in ACC.assembly() if a.name == "light_pipe"]
-    out.append(render(full, OUT / "light_bar.png", ((0.45, 1.0, 0.12), (0, 0, 1), False), zoom=1.6, focus=pipe))
-    pod = [a.part for a in ACC.assembly() if a.name in ("pod_top", "pod_foot", "leg")]
+    out.append(render(full, OUT / "light_bar.png", ((0.45, 1.0, 0.12), (0, 0, 1), False), zoom=0.6, focus=pipe))
+    pod = [a.part for a in ACC.assembly() if a.name in ("cover", "boot")]
     bare = _frame() + _accessories() + _gear(False) + _screws()
     out.append(render(bare, OUT / "pod.png", "front_iso", zoom=1.0, focus=pod))
-    out.append(render(bare, OUT / "foot.png", "under", zoom=1.0, focus=pod))
+    out.append(render(bare, OUT / "boot.png", "under", zoom=1.0, focus=pod))
     return out
 
 
 def cut_sheet() -> Path:
+    """Every cut part as often as it is needed, as it lies on the sheet: its fibres left to right."""
     items, x = [], 0.0
     for make in GEO.PLATES.values():
         plate = make()
         solid = plate.solid()
         bb = solid.bounding_box()
-        copies = 1 if plate.count == 1 else min(plate.count, 8)
-        for k in range(copies):
-            dy = k * (bb.size.Y + 6)
-            items.append(Item(Pos(x - bb.min.X, dy - bb.min.Y, 0) * solid, "carbon"))
-        x += bb.size.X + 12
-    return render(items, OUT / "cut_sheet.png", "top", size=(1800, 900))
+        step = 1.55 * (P.WEB_H + P.T_UPPER + P.T_LOWER)  # the webs lie slanted, one beside the other
+        for k in range(plate.count):
+            items.append(Item(Pos(x + k * step - bb.min.X, -(bb.min.Y + bb.max.Y) / 2, 0) * solid, "carbon"))
+        x += bb.size.X + (plate.count - 1) * step + 14
+    return render(items, OUT / "cut_sheet.png", "top", size=(1800, 700), zoom=1.9)
 
 
 def accessory_renders() -> list[Path]:
@@ -168,21 +179,23 @@ def gallery_md() -> Path:
     parts = [
         '# Swift 7" gallery\n',
         img("hero.png", "Assembled, from the front"),
-        img("complete_rear.png", "From behind"),
-        img("nose.png", "The nose: the camera window"),
+        img("complete_rear.png", "From the rear"),
+        img("nose.png", "Nose: the camera window"),
         img("light_bar.png", "The light bar under the camera window"),
-        img("complete_top.png", "From above: the carbon deck flush with the shell"),
+        img("complete_top.png", "From above: the carbon deck sits flush with the shell"),
         img("complete_side.png", "From the side"),
         img("low.png", "Low angle"),
-        img("belly.png", "From below: the belly and the four landing legs"),
-        img("skin.png", "Without the electronics: the whole skin"),
-        img("xray.png", "Through the skin: the carbon skeleton inside"),
-        img("pod.png", "A motor's cup, foot and landing leg"),
-        img("tail.png", "The tail: the video antenna's SMA, the receiver's two antenna tubes, the VTX fan's grille"),
-        img("frame.png", "The carbon skeleton"),
+        img("belly.png", "From below: the carbon X in the hull's open floor, and the four landing legs"),
+        img("skin.png", "No electronics: the whole skin"),
+        img("xray.png", "X-ray: the carbon box inside the skin"),
+        img("pod.png", "A cover with the motor's cup on its end"),
+        img("boot.png", "Under a motor: its four screws stay in reach through the landing leg"),
+        img("tail.png", "Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan"),
+        img("frame.png", "The carbon box"),
+        img("box_open.png", "The box without its upper skin: eight identical webs"),
         img("frame_top.png", "The skeleton from above"),
-        img("frame_exploded.png", "Exploded: the skin lifted up and down from the parting line"),
-        img("cut_sheet.png", "Cut sheet"),
+        img("frame_exploded.png", "Exploded"),
+        img("cut_sheet.png", "Cut sheet, the fibres left to right"),
         img("accessories.png", "Every printed part"),
         "## Every part in place\n",
     ]
@@ -195,6 +208,8 @@ def gallery_md() -> Path:
 
 
 def render_all() -> list[Path]:
+    for old in OUT.rglob("*.png"):  # the pictures of parts that are gone go too
+        old.unlink()
     out = frame_renders()
     out.append(cut_sheet())
     out += accessory_renders()

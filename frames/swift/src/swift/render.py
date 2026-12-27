@@ -10,7 +10,7 @@ PALETTE = {
     "aluminium": (0.72, 0.74, 0.77),
     "steel": (0.42, 0.43, 0.46),
     "shell": (0.27, 0.28, 0.30),  # the skin: graphite, the way a camera drone's body is one dark colour
-    "accent": (0.95, 0.42, 0.08),  # orange: the top arm sleeves
+    "accent": (0.95, 0.42, 0.08),  # orange: the arms' covers
     "clear": (0.90, 0.95, 1.0),  # the clear PETG light pipe
     "soft": (0.17, 0.17, 0.18),  # TPU: near black for what touches the ground or the battery
     "pcb": (0.13, 0.40, 0.30),

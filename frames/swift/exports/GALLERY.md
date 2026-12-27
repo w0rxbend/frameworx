@@ -4,21 +4,21 @@
 
 ![Assembled, from the front](renders/hero.png)
 
-### From behind
+### From the rear
 
-![From behind](renders/complete_rear.png)
+![From the rear](renders/complete_rear.png)
 
-### The nose: the camera window
+### Nose: the camera window
 
-![The nose: the camera window](renders/nose.png)
+![Nose: the camera window](renders/nose.png)
 
 ### The light bar under the camera window
 
 ![The light bar under the camera window](renders/light_bar.png)
 
-### From above: the carbon deck flush with the shell
+### From above: the carbon deck sits flush with the shell
 
-![From above: the carbon deck flush with the shell](renders/complete_top.png)
+![From above: the carbon deck sits flush with the shell](renders/complete_top.png)
 
 ### From the side
 
@@ -28,41 +28,49 @@
 
 ![Low angle](renders/low.png)
 
-### From below: the belly and the four landing legs
+### From below: the carbon X in the hull's open floor, and the four landing legs
 
-![From below: the belly and the four landing legs](renders/belly.png)
+![From below: the carbon X in the hull's open floor, and the four landing legs](renders/belly.png)
 
-### Without the electronics: the whole skin
+### No electronics: the whole skin
 
-![Without the electronics: the whole skin](renders/skin.png)
+![No electronics: the whole skin](renders/skin.png)
 
-### Through the skin: the carbon skeleton inside
+### X-ray: the carbon box inside the skin
 
-![Through the skin: the carbon skeleton inside](renders/xray.png)
+![X-ray: the carbon box inside the skin](renders/xray.png)
 
-### A motor's cup, foot and landing leg
+### A cover with the motor's cup on its end
 
-![A motor's cup, foot and landing leg](renders/pod.png)
+![A cover with the motor's cup on its end](renders/pod.png)
 
-### The tail: the video antenna's SMA, the receiver's two antenna tubes, the VTX fan's grille
+### Under a motor: its four screws stay in reach through the landing leg
 
-![The tail: the video antenna's SMA, the receiver's two antenna tubes, the VTX fan's grille](renders/tail.png)
+![Under a motor: its four screws stay in reach through the landing leg](renders/boot.png)
 
-### The carbon skeleton
+### Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan
 
-![The carbon skeleton](renders/frame.png)
+![Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan](renders/tail.png)
+
+### The carbon box
+
+![The carbon box](renders/frame.png)
+
+### The box without its upper skin: eight identical webs
+
+![The box without its upper skin: eight identical webs](renders/box_open.png)
 
 ### The skeleton from above
 
 ![The skeleton from above](renders/frame_top.png)
 
-### Exploded: the skin lifted up and down from the parting line
+### Exploded
 
-![Exploded: the skin lifted up and down from the parting line](renders/frame_exploded.png)
+![Exploded](renders/frame_exploded.png)
 
-### Cut sheet
+### Cut sheet, the fibres left to right
 
-![Cut sheet](renders/cut_sheet.png)
+![Cut sheet, the fibres left to right](renders/cut_sheet.png)
 
 ### Every printed part
 
@@ -74,37 +82,17 @@
 
 ![Top shell](renders/installed/shell_top.png)
 
-### Belly shell
+### Hull
 
-![Belly shell](renders/installed/shell_belly.png)
+![Hull](renders/installed/hull.png)
 
-### Arm sleeve, top, A: front right and rear left
+### Arm cover
 
-![Arm sleeve, top, A: front right and rear left](renders/installed/sleeve_top_a.png)
+![Arm cover](renders/installed/cover.png)
 
-### Arm sleeve, top, B: front left and rear right
+### Motor boot and landing leg
 
-![Arm sleeve, top, B: front left and rear right](renders/installed/sleeve_top_b.png)
-
-### Arm sleeve, bottom, A: front right and rear left
-
-![Arm sleeve, bottom, A: front right and rear left](renders/installed/sleeve_bottom_a.png)
-
-### Arm sleeve, bottom, B: front left and rear right
-
-![Arm sleeve, bottom, B: front left and rear right](renders/installed/sleeve_bottom_b.png)
-
-### Motor cup
-
-![Motor cup](renders/installed/pod_top.png)
-
-### Motor foot
-
-![Motor foot](renders/installed/pod_foot.png)
-
-### Landing leg
-
-![Landing leg](renders/installed/leg.png)
+![Motor boot and landing leg](renders/installed/boot.png)
 
 ### USB window plug
 
@@ -117,10 +105,6 @@
 ### Camera cradle
 
 ![Camera cradle](renders/installed/camera_cradle.png)
-
-### Belly pad
-
-![Belly pad](renders/installed/belly_pad.png)
 
 ### Battery mat
 

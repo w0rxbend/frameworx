@@ -3,8 +3,8 @@
 import importlib
 from functools import lru_cache
 
-from swift.accessories.base import Accessory, check  # noqa: F401
-from swift.checks import overlap
+from ..checks import overlap
+from .base import Accessory, check  # noqa: F401
 
 MODULES = ("shells", "camera_cradle", "pads", "antennas", "cap_cradle")
 
@@ -13,7 +13,7 @@ MODULES = ("shells", "camera_cradle", "pads", "antennas", "cap_cradle")
 def build_all() -> tuple:
     out = []
     for m in MODULES:
-        for acc in importlib.import_module(f"swift.accessories.{m}").build():
+        for acc in importlib.import_module(f".{m}", __name__).build():
             acc.part.label = acc.name
             out.append(acc)
     return tuple(out)
@@ -21,6 +21,13 @@ def build_all() -> tuple:
 
 def assembly() -> list:
     return [a for a in build_all() if a.in_assembly]
+
+
+def grams(a: Accessory) -> float:
+    """One piece, printed solid: an upper bound."""
+    from ..checks import PETG, TPU
+
+    return a.part.volume * (TPU if a.material.startswith("TPU") else PETG)
 
 
 def placed() -> dict:

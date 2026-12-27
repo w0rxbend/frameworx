@@ -1,106 +1,18 @@
-"""Why Swift is shaped the way it is: two small studies, numbers only.
+"""Why Swift is shaped the way it is, in numbers.
 
-wheelbase_study()  how small the quad can be: the props' tip gap, and how far each prop disc stays from
-                   the body (the top shell's widest outline, wherever it is inside the props' band).
-resonance()        the same arm's first bending mode with everything that really rides on it: the bare tip mass
-                   flatters it, and even so it misses the target.
-arm_study()        the 5 mm arm as a cantilever from the body to the motor: uniform widths against the
-                   fully stressed taper. Beam theory (Euler-Bernoulli), woven carbon: E 60 GPa, 600 MPa.
-"""
+wheelbase_study()  how small the quad can be: the props' tip gap, and how far each prop disc stays from the body (the
+                   top shell's widest outline, wherever it is inside the props' band).
+study()            the arms: how they ring and what they hold (arm.py)."""
 
 from dataclasses import dataclass
 from functools import lru_cache
-from math import hypot, pi, sqrt
+from math import hypot, sqrt
 
-import numpy as np
+from . import arm as A
+from . import geometry as GEO
+from . import params as P
 
-from swift import geometry as GEO
-from swift import params as P
-
-E = P.E_CARBON
-STRENGTH = P.STRENGTH
-RHO = 1.55e-3
-TIP_MASS = 60.0  # g: a 2806.5 motor and a 7" prop, light ones
-TIP_GEAR = 55.0 + 9.5 + 2.0  # g: a 2806.5 with its leads, a three-blade 7" prop, its nut
-F_TARGET = 250.0  # Hz: above the props' first harmonic band at any throttle
-F_ACCEPTED = 87.0  # Hz: an open defect, accepted for this revision. The arms miss the target and need a new
-# skeleton; checks.arm_mode() reports it on every run and fails if the arm gets worse, or if this line goes stale
-F_BAND = (110.0, 190.0)  # Hz: where a 7" prop's once-per-turn shake sits between hover and full throttle
-
-
-@dataclass
-class Arm:
-    name: str
-    mass: float
-    k_vertical: float
-    k_side: float
-    f_vertical: float
-    f_side: float
-    freq: float
-
-
-def beam(name: str, width, t: float = P.T_PLATE, n: int = 400) -> Arm:
-    u = np.linspace(P.U_CLAMP, P.U_MOTOR, n)
-    b = np.array([width(x) for x in u])
-    m = P.U_MOTOR - u
-    du = u[1] - u[0]
-    iv, iside = b * t**3 / 12, t * b**3 / 12
-    k_v = 1 / np.trapezoid(m**2 / (E * iv), dx=du)
-    k_s = 1 / np.trapezoid(m**2 / (E * iside), dx=du)
-    with np.errstate(divide="ignore"):
-        fv = STRENGTH * b * t**2 / (6 * m)
-        fs = STRENGTH * t * b**2 / (6 * m)
-    mass = RHO * t * np.trapezoid(b, dx=du)
-    freq = sqrt(k_v * 1000 / ((TIP_MASS + 0.24 * mass) / 1000)) / (2 * pi)
-    return Arm(name, mass, k_v, k_s, float(fv[:-1].min()), float(fs[:-1].min()), freq)
-
-
-@dataclass
-class Carried:
-    """What one arm really carries, g; the prints as solid, the way the mass table counts them."""
-
-    gear: float  # motor, prop, nut
-    pad: float  # the carbon round the motor beyond the arm's own strip
-    prints: float  # the cup, the foot and the leg
-    screws: float
-    sleeves: float  # spread along the arm
-
-    @property
-    def tip(self) -> float:
-        return self.gear + self.pad + self.prints + self.screws
-
-
-@lru_cache(maxsize=1)
-def carried() -> Carried:
-    from swift import accessories as ACC
-    from swift.checks import PETG, TPU
-    from swift.fastening import tip_hardware_mass
-
-    grams = {
-        a.name: a.part.volume * (TPU if a.material.startswith("TPU") else PETG)
-        for a in ACC.assembly()
-        if a.name in ("pod_top", "pod_foot", "leg", "sleeve_top_a", "sleeve_bottom_a")
-    }
-    pad = (pi / 4 * P.PAD_D**2 - P.W_MIN * P.PAD_D / 2) * P.T_PLATE * RHO
-    sleeves = grams.pop("sleeve_top_a") + grams.pop("sleeve_bottom_a")
-    return Carried(TIP_GEAR, pad, sum(grams.values()), tip_hardware_mass(), sleeves)
-
-
-def resonance() -> float:
-    """First bending mode of the arm, Hz, with the full tip mass, and the sleeves as mass along the arm."""
-    a, c = chosen(), carried()
-    return sqrt(a.k_vertical * 1000 / ((c.tip + 0.24 * (a.mass + c.sleeves)) / 1000)) / (2 * pi)
-
-
-def arm_study() -> list[Arm]:
-    rows = [beam(f"uniform {w:g} mm", lambda x, w=w: w) for w in (12.0, 16.0, P.W_CLAMP)]
-    rows.append(beam(f"taper {P.W_CLAMP:g} -> {P.W_MIN:g} mm, 4 mm thick", P.arm_width, t=4.0))
-    rows.append(beam(f"taper {P.W_CLAMP:g} -> {P.W_MIN:g} mm (Swift)", P.arm_width))
-    return rows
-
-
-def chosen() -> Arm:
-    return arm_study()[-1]
+mode_ok, TWIST_MIN = A.mode_ok, A.MODE_MIN  # what the repository's audit asks a table of modes for
 
 
 @dataclass
@@ -113,7 +25,8 @@ class Wheelbase:
 def wheelbase_study() -> list[Wheelbase]:
     out = []
     pts = GEO.body_points()
-    skin = P.GAP + P.T_SHELL  # the top shell's footprint is the plate's body grown by this
+    skin = P.GAP + P.T_SHELL  # the top shell's footprint is the carbon's body grown by this; the arms' roots end far
+    # below the props
     for wb in (280.0, 285.0, P.WHEELBASE, 300.0, 310.0):
         a = wb / 2 / sqrt(2)
         clear = (
@@ -125,31 +38,64 @@ def wheelbase_study() -> list[Wheelbase]:
     return out
 
 
+@lru_cache(maxsize=1)
+def study() -> dict:
+    """The arms of the frame as it is drawn: Hz, N, g."""
+    from .checks import frame_mass
+
+    g = frame_mass()["frame"]
+    usual, heavy = A.modes(A.USUAL), A.lowest_modes()
+    swing = "twist and swing"
+    lo, hi = A.hover_band(g)
+    return {
+        "modes_hz": {
+            "usual load, one diagonal pair against the other": round(usual["one diagonal pair against the other"], 1),
+            "usual load, twist and swing": round(usual[swing], 1),
+            "heaviest load, one diagonal pair against the other": round(
+                heavy["one diagonal pair against the other"], 1
+            ),
+            "heaviest load, twist and swing": round(heavy[swing], 1),
+            "heaviest load, the 3D study's lowest": round(P.ARM_3D["heavy"], 1),
+        },
+        "twist_hz": round(heavy[swing], 1),
+        "gate_hz": round(A.gate(g), 1),
+        "hover_hz": [round(lo, 1), round(hi, 1)],
+        "hover_frame_g": round(g, 1),
+        "study_hz": P.ARM_3D,
+        "root_springs_n_m_per_rad": list(P.ARM_ROOT),
+        "rigid_root_hz": round(A.Beam().bending(1e15, A.lumps()), 1),
+        "kept_up_to_m_s": A.kept_up_to(g, min(heavy.values())),
+        "level_25_m_s_hz": round(A.level_flight(g, 25.0), 1),
+        "holds_n": {k: round(v) for k, v in A.strength().items()},
+        "tabs": {k: [[u, round(q, 2), round(n)] for u, q, n in rows] for k, rows in A.tab_loads().items()},
+        "carried_g": {k: round(v, 1) for k, v in A.carried().items()},
+    }
+
+
 def tables() -> str:
-    out = [
-        "wheelbase  tip gap  body clearance (footprint, all heights)",
-        "-" * 60,
-    ]
+    out = ["wheelbase  tip gap  body clearance (footprint, all heights)", "-" * 60]
     for w in wheelbase_study():
         out.append(f"{w.wheelbase:9.1f} {w.tip_gap:8.1f} {w.body_clearance:10.1f}")
-    out += [""]
-    head = f"{'arm, body to motor':36s} {'g':>5s} {'k up':>6s} {'k side':>7s} {'F up':>6s} {'F side':>7s} {'f1 Hz':>6s}"
-    out += [head, "-" * len(head)]
-    for a in arm_study():
-        out.append(
-            f"{a.name:36s} {a.mass:5.1f} {a.k_vertical:6.1f} {a.k_side:7.1f} {a.f_vertical:6.0f} {a.f_side:7.0f}"
-            f" {a.freq:6.0f}"
-        )
-    c, f = carried(), resonance()
-    where = "inside" if F_BAND[0] <= f <= F_BAND[1] else "below" if f < F_BAND[0] else "above"
-    out += [
-        "",
-        "first bending mode with all the arm carries",
-        "-" * 43,
-        f"at the tip: motor, prop, nut {c.gear:.1f} + pad {c.pad:.1f} + cup, foot, leg {c.prints:.1f}"
-        f" + screws {c.screws:.1f} = {c.tip:.1f} g; sleeves along the arm {c.sleeves:.1f} g",
-        f"f1 = {f:.0f} Hz: {'meets' if f >= F_TARGET else 'MISSES'} the {F_TARGET:g} Hz target;"
-        f" {where} the props' {F_BAND[0]:g}-{F_BAND[1]:g} Hz band",
-        f"a prop shakes it once per turn at {60 * f:.0f} rpm",
-    ]
+    s = study()
+    out += ["", "the arms, a beam on root springs fitted to the 3D study (studies/arm_fea.py)", "-" * 76]
+    out += [f"{name:52s} {hz:6.1f} Hz" for name, hz in s["modes_hz"].items()]
+    out += [f"{'on a rigid root, usual load':52s} {s['rigid_root_hz']:6.1f} Hz"]
+    out += ["", "the 3D study alone, the lowest mode of the free aircraft", "-" * 57]
+    names = {
+        "usual": f"{A.USUAL.motor:g} g motors, {A.USUAL.pack:g} g pack",
+        "heavy": f"{A.HEAVY.motor:g} g motors, {A.HEAVY.pack:g} g pack",
+        "soft": "the same, laminate of 50 GPa instead of 60",
+        "empty": "the same, every tab slot empty",
+        "together": "the same, the mode of all four arms together",
+        "old": "the 5 mm plate this box replaced, usual load",
+    }
+    out += [f"{names[k]:52s} {hz:6.1f} Hz" for k, hz in s["study_hz"].items()]
+    lowest = min(A.lowest_modes().values())
+    ok, text = A.mode_ok(lowest, s["hover_frame_g"])
+    out += ["", f"the gate, heaviest load: {text}: {'met' if ok else 'MISSED'}", *A.notes(s["hover_frame_g"])]
+    out += ["", "N at the motor at which each part alone gives", "-" * 45]
+    out += [f"{name:52s} {n:6d} N" for name, n in s["holds_n"].items()]
+    c = s["carried_g"]
+    out += ["", f"on each pad besides motor and prop: boot {c['boot']} + cup {c['cup']} + screws {c['screws']} = "
+            f"{c['pad']} g; cover along the arm {c['line']} g"]  # fmt: skip
     return "\n".join(out)

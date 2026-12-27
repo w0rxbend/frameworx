@@ -6,18 +6,18 @@ from math import cos, radians, sin
 
 from build123d import Axis, Cylinder, Part, Plane, Pos, RectangleRounded, extrude
 
-from swift import params as P
-from swift.geometry import MIN_Z, box, cyl
+from . import params as P
+from .geometry import MIN_Z, box, cyl
 
 ESC = (46.0, 44.5, 8.5)  # SpeedyBee BLS 55A class 4-in-1 (45.6 x 44 x 8.1), 30.5 holes, on gummies
-ESC_Z = P.T_PLATE + P.LOCK_NUT[1]  # on the nuts that lock the stack's bolts to the plate
+ESC_Z = P.Z_PLATE + P.LOCK_NUT[1]  # on the nuts that lock the stack's bolts to the carbon
 FC = (42.0, 40.0, 8.0)  # SpeedyBee F405 V4 class FC (41.6 x 39.4 x 7.8)
 FC_Z = ESC_Z + P.ESC_HOLE + P.BOARD_GAP  # grommet on washer on grommet
 RX = (18.0, 13.0, 4.0)  # an ELRS receiver, on top of the FC
 RX_Y = -6.0
 RX_Z = FC_Z + FC[2] + 0.5
 VTX = (25.0, 41.0, 12.0)  # Rush Tank Max Solo (40 x 24 x 10.5 listed) with its fan, lengthwise, in its tray
-VTX_Z = P.T_PLATE + 1.5
+VTX_Z = P.Z_PLATE + 1.5
 PACKS = {  # what the deck is checked with: across, along, up
     "6S LiPo up to 45 x 80 x 45": (45.0, 80.0, 45.0),
     "6S1P 21700 Li-ion, 3 x 2 cells": (66.0, 72.0, 45.0),  # 21.5 mm cells lying along the frame, plus wrap
@@ -26,7 +26,7 @@ BATTERY = PACKS["6S LiPo up to 45 x 80 x 45"]
 BATTERY_Y = 0.0
 PAD_T = 2.8  # thicker than the deck screws' heads, which stay reachable through the mat's holes
 CAP = (13.0, 27.0, 31.0)  # the ESC's low-ESR capacitor (1000 uF 35 V / 680 uF 50 V, 12.5 x 25): d, length, y
-CAP_Z = P.T_PLATE + 1.5  # it lies across the frame in front of the stack, in its cradle
+CAP_Z = P.Z_PLATE + 1.5  # it lies across the frame in front of the stack, in its cradle
 
 
 def capacitor() -> Part:
@@ -39,8 +39,8 @@ def capacitor() -> Part:
 CAMERA = (22.0, 5.0, 9.0, 14.0, 12.0)
 CAM_PIVOT = (0.0, 51.0, 21.4)  # low enough that the 20 deg tilt clears the flat ceiling behind the deck
 TILT = (20.0, 45.0)
-EYE = (12.5, 14.5, 5.0, -3.0, 32.0)  # the nose's window: half width, half height, corner radius, from / to
-# (half height 14.5, not Droplet's 17: the window's lower edge rises and leaves the light bar a web under it)
+EYE = (12.5, 17.0, 20.0, 5.0, -3.0, 32.0)  # the nose's window, off the camera's middle axis: half width, how far up and
+# down, corner radius, from / to. Its sill lies low: the lens reaches out over it, and the shell has to lift off past it
 
 
 def camera(tilt: float = 30.0, grow: float = 0.0, lens_extra: float = 0.0) -> Part:
@@ -62,9 +62,11 @@ def eye() -> Part:
     """The nose's window: a rounded-rectangle tunnel along the camera's middle tilt."""
     a = radians((TILT[0] + TILT[1]) / 2)
     ax = (0.0, cos(a), sin(a))
-    rx, rz, r, d0, d1 = EYE
+    rx, up, down, r, d0, d1 = EYE
     o = tuple(CAM_PIVOT[i] + d0 * ax[i] for i in range(3))
-    return extrude(Plane(origin=o, x_dir=(1, 0, 0), z_dir=ax) * RectangleRounded(2 * rx, 2 * rz, r), amount=d1 - d0)
+    plane = Plane(origin=o, x_dir=(1, 0, 0), z_dir=ax)
+    middle = (up - down) / 2 * (1 if plane.y_dir.Z > 0 else -1)
+    return extrude(plane * Pos(0, middle) * RectangleRounded(2 * rx, up + down, r), amount=d1 - d0)
 
 
 LOLLIPOP = (30.0, 26.0, 12.0)  # the VTX antenna on the SMA: stem length, head diameter, head thickness
@@ -72,7 +74,7 @@ LOLLIPOP = (30.0, 26.0, 12.0)  # the VTX antenna on the SMA: stem length, head d
 
 def lollipop() -> Part:
     """The single analog VTX antenna, straight out of the tail's SMA bulkhead."""
-    from swift import shell as S
+    from . import shell as S
 
     mouth, d = S.sma_axis()
     s0 = P.SMA[4]  # it screws onto the bulkhead's thread, at the boss's outer face
@@ -80,14 +82,14 @@ def lollipop() -> Part:
     return S.along(mouth, d, s0, s0 + stem, 8.0) + S.along(mouth, d, s0 + stem, s0 + stem + head_t, head_d)
 
 
-# a short LED strip behind the light bar's pipe (a 5 mm wide WS2812-2020 strip, 4 LEDs, on tape): length,
-# thickness with the tape, height, its back y, its middle z (0.3 below the bar's: the camera's low front
-# edge sweeps just above it at 20 deg; a 6 mm strip there would touch it)
-LED = (24.0, 2.2, 5.0, 57.1, 8.7)
+# a short LED strip on the back of the light bar's pipe, inside the hull's nose (a 5 mm wide WS2812-2020 strip, 4 LEDs,
+# on tape): length, thickness with the tape, height, its back y
+LED = (24.0, 2.2, 5.0, 57.1)
 
 
 def led_strip() -> Part:
-    length, t, h, y0, zc = LED
+    length, t, h, y0 = LED
+    zc = P.Z_MID - P.LIGHT_BAR[1] / 2 - 0.9
     return box(-length / 2, y0, zc - h / 2, length / 2, y0 + t, zc + h / 2)
 
 
@@ -115,12 +117,12 @@ def xt60() -> Part:
 
 
 def motor(xy) -> Part:
-    top = P.T_PLATE + P.MOTOR_H
-    return cyl(*xy, P.T_PLATE, top, P.MOTOR_D) + cyl(*xy, top, top + 12, 5.0)
+    top = P.Z_PLATE + P.MOTOR_H
+    return cyl(*xy, P.Z_PLATE, top, P.MOTOR_D) + cyl(*xy, top, top + 12, 5.0)
 
 
 def bell(xy) -> Part:
-    return cyl(*xy, P.T_PLATE + 0.8, P.T_PLATE + P.MOTOR_H, P.MOTOR_D + 0.6)
+    return cyl(*xy, P.Z_PLATE + 0.8, P.Z_PLATE + P.MOTOR_H, P.MOTOR_D + 0.6)
 
 
 def prop(xy) -> Part:
@@ -155,6 +157,8 @@ def stacked(size, z, at_hole: float) -> Part:
 
 @lru_cache(maxsize=1)
 def build() -> dict[str, tuple[Part, str, float]]:
+    from . import covers as K
+
     out = {
         "esc": (stacked(ESC, ESC_Z, P.ESC_HOLE), "pcb", 1.0),
         "fc": (stacked(FC, FC_Z, P.FC_HOLE), "pcb", 1.0),
@@ -162,13 +166,14 @@ def build() -> dict[str, tuple[Part, str, float]]:
         "vtx": (_board(VTX, VTX_Z, P.VTX_Y), "pcb", 1.0),
         "camera": (camera(), "camera", 1.0),
         "capacitor": (capacitor(), "battery", 1.0),
-        "led": (led_strip(), "pcb", 1.0),
         "battery": (battery(), "battery", 1.0),
         "lollipop": (lollipop(), "camera", 1.0),
+        "led": (led_strip(), "pcb", 1.0),
         "lead": (lead(), "battery", 1.0),
         "xt60": (xt60(), "accent", 1.0),
     }
     for q, xy in P.MOTORS.items():
         out[f"motor_{q}"] = (motor(xy), "motor", 1.0)
+        out[f"wires_{q}"] = (K.leads(q) + K.lead_sleeve(q), "camera", 1.0)
         out[f"prop_{q}"] = (prop(xy), "prop", 0.25)
     return out

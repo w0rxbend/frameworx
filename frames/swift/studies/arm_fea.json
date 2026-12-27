@@ -1,0 +1,504 @@
+{
+ "what": "half model of the free aircraft, see arm_fea.py; modes in Hz, N/mm and N m/rad at the motor",
+ "solvers": {
+  "gmsh": "5.0.0",
+  "scikit-fem": "12.0.2",
+  "pypardiso": "0.4.7"
+ },
+ "carbon_mpa": {
+  "e": 60000.0,
+  "e3": 8000.0,
+  "g12": 4500.0,
+  "g13": 3500.0,
+  "nu12": 0.05,
+  "nu13": 0.3
+ },
+ "inputs": {
+  "upper_skin": {
+   "z_mm": [
+    3.0,
+    5.0
+   ],
+   "thickness_mm": 2.0,
+   "weave_deg": 45.0,
+   "area_mm2": 16319.4,
+   "turning_cm5": [
+    1224.7,
+    1224.7
+   ]
+  },
+  "lower_skin": {
+   "z_mm": [
+    -11.5,
+    -10.0
+   ],
+   "thickness_mm": 1.5,
+   "weave_deg": 45.0,
+   "area_mm2": 14082.0,
+   "turning_cm5": [
+    863.0,
+    863.0
+   ]
+  },
+  "web": {
+   "z_mm": [
+    -10.0,
+    3.0
+   ],
+   "thickness_mm": 2.0,
+   "weave_deg": 45.0,
+   "area_mm2": 1587.3,
+   "turning_cm5": [
+    31.5,
+    31.5
+   ]
+  },
+  "web_line": [
+   8.549,
+   153.0,
+   7.352,
+   11.267
+  ],
+  "spacer": [
+   6.0,
+   13.0
+  ],
+  "bolts_u_mm": 21.57,
+  "motor_u_mm": 145.0,
+  "motor_circle_mm": 19.0,
+  "pad_usual": [
+   [
+    55.0,
+    10.0,
+    5807.1
+   ],
+   [
+    11.5,
+    24.5,
+    5818.8
+   ],
+   [
+    4.3,
+    -20.7,
+    453.2
+   ],
+   [
+    3.2,
+    -5.2,
+    562.5
+   ],
+   [
+    1.9,
+    -2.0,
+    85.7
+   ]
+  ],
+  "pad_heavy": [
+   [
+    59.0,
+    10.0,
+    6229.4
+   ],
+   [
+    11.5,
+    24.5,
+    5818.8
+   ],
+   [
+    4.3,
+    -20.7,
+    453.2
+   ],
+   [
+    3.2,
+    -5.2,
+    562.5
+   ],
+   [
+    1.9,
+    -2.0,
+    85.7
+   ]
+  ],
+  "line": [
+   50.4,
+   125.0,
+   8.8
+  ]
+ },
+ "cases": {
+  "usual": {
+   "lowest_hz": 270.1,
+   "modes": [
+    {
+     "hz": 270.1,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 279.2,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 296.2,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 305.8,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 322.4,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 351.3,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 352.1,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 417.3,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 540.5,
+     "kind": "side",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 575.3,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    }
+   ],
+   "together_hz": 352.1,
+   "carbon_and_spacers_g": 130.0,
+   "body_g_gmm2": [
+    514,
+    1666532,
+    1265702
+   ],
+   "size_mm": 5.0,
+   "unknowns": 135669,
+   "k_up_opposed": 290.2,
+   "k_side": 408.0,
+   "k_twist": 175.8
+  },
+  "heavy": {
+   "lowest_hz": 264.1,
+   "modes": [
+    {
+     "hz": 264.1,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 273.0,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 285.6,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 288.1,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 304.3,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 309.5,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 335.5,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 412.4,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 535.3,
+     "kind": "side",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 567.2,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    }
+   ],
+   "together_hz": 335.5,
+   "carbon_and_spacers_g": 130.0,
+   "body_g_gmm2": [
+    644,
+    2131614,
+    1816400
+   ],
+   "size_mm": 5.0,
+   "unknowns": 135663
+  },
+  "soft": {
+   "lowest_hz": 243.6,
+   "modes": [
+    {
+     "hz": 243.6,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 262.5,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 271.8,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 272.8,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 291.6,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 294.2,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 310.2,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 398.4,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 513.2,
+     "kind": "side",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 537.9,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    }
+   ],
+   "together_hz": 310.2,
+   "carbon_and_spacers_g": 130.0,
+   "body_g_gmm2": [
+    644,
+    2131614,
+    1816400
+   ],
+   "size_mm": 5.0,
+   "unknowns": 135672
+  },
+  "empty": {
+   "lowest_hz": 244.7,
+   "modes": [
+    {
+     "hz": 244.7,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 250.7,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 258.5,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 260.3,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 277.2,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 281.7,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 311.1,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 370.6,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 495.7,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 522.3,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    }
+   ],
+   "together_hz": 311.1,
+   "carbon_and_spacers_g": 123.8,
+   "body_g_gmm2": [
+    644,
+    2131614,
+    1816400
+   ],
+   "size_mm": 6.5,
+   "unknowns": 230799
+  },
+  "old plate": {
+   "lowest_hz": 57.7,
+   "modes": [
+    {
+     "hz": 57.7,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 67.9,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 107.7,
+     "kind": "bend",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 117.5,
+     "kind": "bend",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 120.2,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 138.1,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 142.2,
+     "kind": "twist",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 159.6,
+     "kind": "twist",
+     "front_and_rear": "opposed",
+     "left_and_right": "opposed"
+    },
+    {
+     "hz": 289.1,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "alike"
+    },
+    {
+     "hz": 316.4,
+     "kind": "side",
+     "front_and_rear": "alike",
+     "left_and_right": "opposed"
+    }
+   ],
+   "together_hz": 67.9,
+   "carbon_and_spacers_g": 120.8,
+   "body_g_gmm2": [
+    514,
+    1666532,
+    1265702
+   ],
+   "size_mm": 5.0,
+   "unknowns": 89667
+  }
+ }
+}

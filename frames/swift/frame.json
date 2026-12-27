@@ -11,40 +11,40 @@
   "package": "swift",
   "cli": "swift",
   "role": "7-inch shell, camera-drone style",
-  "summary": "Low faceted graphite body, orange arm sleeves, a light bar across the nose, short legs; analog VTX, one lollipop antenna, 19-22 mm camera.",
+  "summary": "Low faceted graphite body over a glued carbon box, orange arm covers, a light bar across the nose, four short legs; analog VTX, one lollipop antenna, 19-22 mm camera.",
   "hero": "exports/renders/hero.png",
   "tagline": "Long-range bones in a faceted camera-drone suit",
   "highlights": [
-    "290 mm wheelbase: the smallest round size whose props clear the body",
-    "Faceted graphite skin, flat top flush with the 2 mm carbon deck, no carbon edge on show",
-    "Clear PETG light bar across the nose with a short LED strip behind it",
-    "Stands on four TPU landing legs, belly 12 mm up; motor screws and USB in reach with the skin on",
-    "Analog VTX inside, one SMA pigtail, one lollipop, 19-22 mm camera in the nose"
+    "A glued carbon box, two skins and eight identical webs: the arms' lowest mode is 264 Hz by a 3D study, with the heaviest motor and pack; the 5 mm plate before it rang at 58 Hz",
+    "An arm holds 1205 N upward at the motor on its bare tabs, by hand calculation; the plate held 571 N",
+    "One orange cover and one TPU boot with its landing leg fit all four arms and hold by their shape: no screw to a cracked cup or a worn leg. The hull rides 10.4 mm up",
+    "Clear PETG light bar across the nose with a short LED strip behind it, set into the hull: the top shell lifts off over the camera",
+    "285.8 g with solid prints and glue, 39 g less than before; motor, stack and hull screws stay in reach with everything fitted"
   ],
   "specs": {
-    "Wheelbase": "290 mm",
-    "Props": "7\"",
-    "Motors": "2806.5 / 2807",
-    "Stack": "30.5 x 30.5",
-    "Skeleton": "5 mm carbon plate + 2 mm carbon deck",
-    "Carbon mass": "128.5 g + 40.1 g hardware",
-    "Printed skin": "19 parts, 35 pieces, <= 155.9 g solid",
-    "Camera": "19-22 mm analog, 20-45 deg",
-    "VTX": "Analog, Rush Tank Max Solo class",
+    "Wheelbase": "290 mm, true X",
+    "Props": "7\" (177.8 mm), 27.3 mm tip gap",
+    "Motors": "2807, M3 on a 19 mm circle, leads towards the body",
+    "Stack": "30.5 x 30.5 (SpeedyBee F405 V4 + BLS 55A class)",
+    "Skeleton": "Glued carbon box: 2 mm and 1.5 mm skins, eight 2 mm webs; 2 mm deck",
+    "Carbon": "130.9 g + 4.3 g glue + 32.4 g hardware",
+    "Printed skin": "<= 118.3 g solid (PETG 93.1 g, TPU 25.2 g)",
+    "Frame mass": "285.8 g, prints solid, glue included",
+    "VTX": "Analog, Rush Tank Max Solo class, one SMA lollipop",
+    "Camera": "19-22 mm analog, 20-45 deg tilt",
     "Battery": "6S LiPo up to 45 x 80 x 45 mm, or 6S1P 21700 (3 x 2 cells)",
-    "Belly clearance": "12 mm",
-    "Arm first mode": "87 Hz by calculation: misses the 250 Hz target (open defect)"
+    "Arm first mode": "264 Hz by calculation with the heaviest load; gate 250 Hz, hover 108-138 Hz"
   },
   "accent": "#F26B14",
   "materials": [
-    "Carbon fibre 5 mm plate",
-    "Carbon fibre 2 mm deck",
-    "Aluminium standoffs",
-    "PETG/ASA graphite shells",
-    "PETG/ASA orange top sleeves",
+    "Carbon fibre 2 mm: upper skin, eight webs, deck",
+    "Carbon fibre 1.5 mm: lower skin",
+    "Toughened two-part epoxy",
+    "PETG or ASA, graphite: top shell and hull",
+    "PETG or ASA, orange: arm covers",
     "Clear PETG light pipe",
-    "TPU 95A legs, pads and antenna tubes",
-    "PETG-CF or PA-CF motor feet"
+    "TPU 95A boots with landing legs, battery mat, grommet, plugs, camera shims and antenna tubes",
+    "Steel screws and nuts, short aluminium standoffs and spacers"
   ],
   "gallery": [
     {
@@ -57,11 +57,11 @@
     },
     {
       "file": "exports/renders/nose.png",
-      "caption": "The nose: the camera window"
+      "caption": "The nose: the camera window and the light bar"
     },
     {
       "file": "exports/renders/light_bar.png",
-      "caption": "The light bar under the camera window"
+      "caption": "The light bar in the hull's nose, under the seam"
     },
     {
       "file": "exports/renders/complete_top.png",
@@ -69,60 +69,71 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "From below: the belly and the four landing legs"
-    },
-    {
-      "file": "exports/renders/skin.png",
-      "caption": "Without the electronics: the whole skin"
+      "caption": "From below: the carbon X in the hull's open floor, and the four landing legs"
     },
     {
       "file": "exports/renders/xray.png",
-      "caption": "Through the skin: the carbon skeleton inside"
+      "caption": "X-ray: the carbon box inside the skin"
     },
     {
       "file": "exports/renders/tail.png",
-      "caption": "The tail: the video antenna's SMA, the receiver's two antenna tubes, the VTX fan's grille"
+      "caption": "Tail: the video SMA, two receiver antenna tubes, the grille over the VTX fan"
+    },
+    {
+      "file": "exports/renders/box_open.png",
+      "caption": "The box without its upper skin: eight identical webs"
     },
     {
       "file": "exports/renders/frame_exploded.png",
-      "caption": "Exploded: the skin lifted up and down from the parting line"
+      "caption": "Exploded"
     },
     {
-      "file": "exports/renders/frame.png",
-      "caption": "The carbon skeleton"
+      "file": "exports/renders/accessories.png",
+      "caption": "Every printed part, in its print pose"
     },
     {
-      "file": "exports/renders/foot.png",
-      "caption": "Under a motor: its four screws clamp the foot and stay in reach"
+      "file": "exports/renders/boot.png",
+      "caption": "Under a motor: its four screws stay in reach through the landing leg"
     }
   ],
   "downloads": {
     "cnc": [
-      "exports/cnc/plate_5mm_x1.dxf",
-      "exports/cnc/deck_2mm_x1.dxf",
-      "exports/cnc/plate_5mm_x1.step",
-      "exports/cnc/deck_2mm_x1.step"
+      "exports/cnc/deck_2mm_x1_weave0.dxf",
+      "exports/cnc/lower_skin_1.5mm_x1_weave0.dxf",
+      "exports/cnc/upper_skin_2mm_x1_weave0.dxf",
+      "exports/cnc/web_2mm_x8_weave0.dxf",
+      "exports/cnc/deck_2mm_x1_weave0.step",
+      "exports/cnc/lower_skin_1.5mm_x1_weave0.step",
+      "exports/cnc/upper_skin_2mm_x1_weave0.step",
+      "exports/cnc/web_2mm_x8_weave0.step"
     ],
     "print": [
       "exports/print/3mf/battery_pad.3mf",
-      "exports/print/3mf/belly_pad.3mf",
+      "exports/print/3mf/boot.3mf",
       "exports/print/3mf/camera_cradle.3mf",
       "exports/print/3mf/camera_shim.3mf",
       "exports/print/3mf/cap_cradle.3mf",
+      "exports/print/3mf/cover.3mf",
+      "exports/print/3mf/hull.3mf",
       "exports/print/3mf/lead_grommet.3mf",
-      "exports/print/3mf/leg.3mf",
       "exports/print/3mf/light_pipe.3mf",
-      "exports/print/3mf/pod_foot.3mf",
-      "exports/print/3mf/pod_top.3mf",
       "exports/print/3mf/rx_tube.3mf",
-      "exports/print/3mf/shell_belly.3mf",
       "exports/print/3mf/shell_top.3mf",
-      "exports/print/3mf/sleeve_bottom_a.3mf",
-      "exports/print/3mf/sleeve_bottom_b.3mf",
-      "exports/print/3mf/sleeve_top_a.3mf",
-      "exports/print/3mf/sleeve_top_b.3mf",
       "exports/print/3mf/usb_plug.3mf",
-      "exports/print/3mf/vtx_tray.3mf"
+      "exports/print/3mf/vtx_tray.3mf",
+      "exports/print/stl/battery_pad.stl",
+      "exports/print/stl/boot.stl",
+      "exports/print/stl/camera_cradle.stl",
+      "exports/print/stl/camera_shim.stl",
+      "exports/print/stl/cap_cradle.stl",
+      "exports/print/stl/cover.stl",
+      "exports/print/stl/hull.stl",
+      "exports/print/stl/lead_grommet.stl",
+      "exports/print/stl/light_pipe.stl",
+      "exports/print/stl/rx_tube.stl",
+      "exports/print/stl/shell_top.stl",
+      "exports/print/stl/usb_plug.stl",
+      "exports/print/stl/vtx_tray.stl"
     ],
     "assembly": [
       "exports/assembly/Swift-7inch.FCStd",
@@ -133,7 +144,7 @@
   "lineage": [
     {
       "slug": "droplet",
-      "relation": "carbon skeleton and shell engine derived from"
+      "relation": "glued box skeleton and shell engine derived from"
     },
     {
       "slug": "stingray",
@@ -141,9 +152,9 @@
     }
   ],
   "verified": {
-    "checks": "44/44 frame checks, 17/17 joint checks, 19/19 printed parts (7/7 each, 8/8 for the ones printed more than once), 3/3 skin checks, no clashes; 1 open defect: the arms' first mode, 87 Hz against a 250 Hz target",
-    "tests": 44,
-    "date": "2026-12-25"
+    "checks": "55/55 skeleton checks, 11/11 box checks, 17/17 joint checks, 13/13 printed parts (7/7 each, 8/8 for the ones printed more than once), 3/3 skin checks, 11/11 service checks, 6/6 arm checks, no clashes; calculated with assumed material values, nothing built",
+    "tests": 110,
+    "date": "2026-12-27"
   },
   "tags": [
     "long-range",
