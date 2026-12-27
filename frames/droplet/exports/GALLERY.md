@@ -24,41 +24,49 @@
 
 ![Low angle](renders/low.png)
 
-### From below: the belly pad and the four motor feet
+### From below: the carbon X in the hull's open floor, and the four boots
 
-![From below: the belly pad and the four motor feet](renders/belly.png)
+![From below: the carbon X in the hull's open floor, and the four boots](renders/belly.png)
 
 ### No electronics: the whole skin
 
 ![No electronics: the whole skin](renders/skin.png)
 
-### X-ray: the carbon skeleton inside the skin
+### X-ray: the carbon box inside the skin
 
-![X-ray: the carbon skeleton inside the skin](renders/xray.png)
+![X-ray: the carbon box inside the skin](renders/xray.png)
 
-### Motor cup and foot
+### A cover with the motor's cup on its end
 
-![Motor cup and foot](renders/pod.png)
+![A cover with the motor's cup on its end](renders/pod.png)
+
+### Under a motor: its four screws stay in reach through the boot
+
+![Under a motor: its four screws stay in reach through the boot](renders/boot.png)
 
 ### Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan
 
 ![Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan](renders/tail.png)
 
-### The carbon skeleton
+### The carbon box
 
-![The carbon skeleton](renders/frame.png)
+![The carbon box](renders/frame.png)
+
+### The box without its upper skin: eight identical webs
+
+![The box without its upper skin: eight identical webs](renders/box_open.png)
 
 ### The skeleton from above
 
 ![The skeleton from above](renders/frame_top.png)
 
-### Exploded: the skin parts up and down from the parting line
+### Exploded
 
-![Exploded: the skin parts up and down from the parting line](renders/frame_exploded.png)
+![Exploded](renders/frame_exploded.png)
 
-### Cut sheet
+### Cut sheet, the fibres left to right
 
-![Cut sheet](renders/cut_sheet.png)
+![Cut sheet, the fibres left to right](renders/cut_sheet.png)
 
 ### Every printed part
 
@@ -70,33 +78,17 @@
 
 ![Top shell](renders/installed/shell_top.png)
 
-### Belly shell
+### Hull
 
-![Belly shell](renders/installed/shell_belly.png)
+![Hull](renders/installed/hull.png)
 
-### Arm sleeve, top, A: front right and rear left
+### Arm cover
 
-![Arm sleeve, top, A: front right and rear left](renders/installed/sleeve_top_a.png)
+![Arm cover](renders/installed/cover.png)
 
-### Arm sleeve, top, B: front left and rear right
+### Motor boot
 
-![Arm sleeve, top, B: front left and rear right](renders/installed/sleeve_top_b.png)
-
-### Arm sleeve, bottom, A: front right and rear left
-
-![Arm sleeve, bottom, A: front right and rear left](renders/installed/sleeve_bottom_a.png)
-
-### Arm sleeve, bottom, B: front left and rear right
-
-![Arm sleeve, bottom, B: front left and rear right](renders/installed/sleeve_bottom_b.png)
-
-### Motor cup
-
-![Motor cup](renders/installed/pod_top.png)
-
-### Motor foot
-
-![Motor foot](renders/installed/pod_foot.png)
+![Motor boot](renders/installed/boot.png)
 
 ### USB window plug
 
@@ -105,10 +97,6 @@
 ### Camera cradle
 
 ![Camera cradle](renders/installed/camera_cradle.png)
-
-### Belly pad
-
-![Belly pad](renders/installed/belly_pad.png)
 
 ### Battery mat
 

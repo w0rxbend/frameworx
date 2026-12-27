@@ -1,9 +1,10 @@
 """How Droplet is held together: every screw, every part trapped by its shape and every glued face, and the
 checks that each of them is real (hardware.py does the geometry).
 
-The positions come from params.py, the features (bosses, lugs, pilots, recesses, nut pockets) from shell.py and
-accessories; a screw declared here that does not find its hole, its thread, its seat, room for its head and a
-path for its driver fails `droplet check`."""
+The box's webs are glued: carbon.py draws their tabs and checks.box_checks() tests them. Everything else is here.
+The positions come from params.py, the features (bosses, pilots, recesses, nut pockets) from covers.py and
+accessories; a screw declared here that does not find its hole, its thread, its seat, room for its head and a path for
+its driver fails `droplet check`."""
 
 from functools import lru_cache
 from itertools import pairwise
@@ -11,14 +12,15 @@ from math import hypot
 
 from build123d import Plane, SlotCenterToCenter, extrude
 
-from droplet import accessories as ACC
-from droplet import gear as G
-from droplet import geometry as GEO
-from droplet import params as P
-from droplet import shell as S
-from droplet.accessories import camera_cradle as CC
-from droplet.accessories.shells import sleeve_at
-from droplet.hardware import (
+from . import accessories as ACC
+from . import carbon as C
+from . import gear as G
+from . import geometry as GEO
+from . import params as P
+from . import shell as S
+from .accessories import camera_cradle as CC
+from .hardware import (
+    SIZES,
     Bond,
     Capture,
     Screw,
@@ -30,6 +32,7 @@ from droplet.hardware import (
     hardware_list,
     load_paths,
     mass,
+    rod,
 )
 
 Row = tuple[str, bool, str]
@@ -55,10 +58,11 @@ def screws() -> tuple[Screw, ...]:
     z_post = P.Z_DECK - P.STANDOFF_L
     for i, (x, y) in enumerate(P.STANDOFFS):
         out.append(
-            Screw(f"stack/bolt_{i}", "M3", "button", P.STACK_BOLT, (x, y, 0.0), UP, z_post,
-                  ("plate", f"stack_nut_{i}", "esc", f"stack_washer_{i}", "fc", f"stack_shim_{i}"),
-                  f"standoff_{i}", "tapped",
-                  covered_by=("belly_pad",), note="tighten its lock nut on the plate first, then stack the boards")
+            Screw(f"stack/bolt_{i}", "M3", "button", P.STACK_BOLT, (x, y, P.Z_BOX), UP, z_post - P.Z_BOX,
+                  ("lower_skin", f"spacer_{i}", "upper_skin", f"stack_nut_{i}", "esc", f"stack_washer_{i}", "fc",
+                   f"stack_shim_{i}"),
+                  f"standoff_{i}", "tapped", washer=True,
+                  note="its lock nut goes on the upper skin first, then the boards; in reach with everything fitted")
         )  # fmt: skip
         out.append(
             Screw(f"stack/deck_{i}", "M3", "button", 5.0, (x, y, P.Z_FLAT), DOWN, P.T_DECK, ("deck",),
@@ -66,27 +70,16 @@ def screws() -> tuple[Screw, ...]:
                   note="through the battery mat's holes")
         )  # fmt: skip
     for q in P.QUADS:
-        foot = f"pod_foot:{q}"
-        for size in P.MOTOR_HOLES:
-            h = size / 2
-            for k, (a, b) in enumerate((a, b) for a in (1, -1) for b in (1, -1)):
-                x, y = P.on_arm(q, P.U_MOTOR + a * h, b * h)
-                out.append(
-                    Screw(f"motor/{q}_{size:g}_{k}", "M3", "button", P.MOTOR_SCREW, (x, y, -P.FOOT_FLOOR), UP,
-                          P.FOOT_FLOOR + P.T_PLATE, (foot, "plate"), f"motor_{q}", "device", washer=True,
-                          alt=size != P.MOTOR_HOLES[-1],
-                          note="clamps the motor, the carbon and the foot; reached with everything fitted")
-                )  # fmt: skip
-        for i, (x, y) in enumerate(S.pod_ears(q)):
-            top = P.POD_EAR["top"]
+        for k, (x, y) in enumerate(C.motor_screws(q)):
             out.append(
-                Screw(f"cup/{q}_{i}", "M2", "pan", P.POD_EAR["screw"], (x, y, P.Z_MID + top), DOWN, top,
-                      (f"pod_top:{q}",), foot, "self_tap", covered_by=("prop_",), note="from above, prop off")
+                Screw(f"motor/{q}_{k}", "M3", "button", P.MOTOR_SCREW, (x, y, P.Z_UPPER), UP, P.T_UPPER,
+                      ("upper_skin",), f"motor_{q}", "device",
+                      note="inside the box, through the lower skin's hole; medium threadlocker")
             )  # fmt: skip
-    for i, (x, y) in enumerate(P.BELLY_SCREWS):
+    for i, (x, y) in enumerate(P.HULL_SCREWS):
         out.append(
-            Screw(f"belly/{i}", "M3", "button", P.BELLY_SCREW, (x, y, P.BELLY_SEAT), UP, P.T_PLATE - P.BELLY_SEAT,
-                  ("shell_belly", "plate"), "nut", "nut",
+            Screw(f"hull/{i}", "M3", "button", P.HULL_SCREW, (x, y, P.HULL_SEAT), UP, P.Z_PLATE - P.HULL_SEAT,
+                  ("hull", "upper_skin"), "nut", "nut",
                   note="its nut waits in the camera cradle or the VTX tray")
         )  # fmt: skip
     cheek = CC.IN + CC.T
@@ -100,8 +93,8 @@ def screws() -> tuple[Screw, ...]:
         part = {"camera": "camera_cradle", "vtx": "vtx_tray", "cap": "cap_cradle"}[name]
         for i, (x, y) in enumerate(holes):
             out.append(
-                Screw(f"{name}/base_{i}", "M2", "pan", 8.0, (x, y, 0.0), UP, P.T_PLATE, ("plate",), part, "self_tap",
-                      covered_by=("belly_pad", "shell_belly"))
+                Screw(f"{name}/base_{i}", "M2", "pan", P.TRAY_SCREW, (x, y, P.Z_UPPER), UP, P.T_UPPER, ("upper_skin",),
+                      part, "self_tap", covered_by=("hull",))
             )  # fmt: skip
     return tuple(out)
 
@@ -112,8 +105,7 @@ PACK_GEAR = ("lead", "xt60")  # what comes away with the pack
 @lru_cache(maxsize=1)
 def captures() -> tuple[Capture, ...]:
     out = [
-        Capture("top shell under the deck", ("shell_top",), ("deck", "plate", "shell_belly")),
-        Capture("pad in the belly's window", ("belly_pad",), ("shell_belly", "plate")),
+        Capture("top shell under the deck", ("shell_top",), ("deck", "upper_skin", "hull")),
         Capture("grommet in the deck", ("lead_grommet",), ("deck",)),
     ]
     for side, sx in (("right", 1), ("left", -1)):
@@ -127,15 +119,9 @@ def captures() -> tuple[Capture, ...]:
         across = (d[1] * level[2] - d[2] * level[1], d[2] * level[0], d[0] * level[1] - d[1] * level[0])
         out.append(Capture(f"tube in its hole {side}", (f"rx_tube:{side}",), ("shell_top",), frame=(d, level, across)))
     for q in P.QUADS:
-        ends = (f"pod_top:{q}", f"pod_foot:{q}")
-        out.append(
-            Capture(f"top sleeve {q}", (sleeve_at("top", q),), ("plate", "shell_top", *ends), frame=_arm_frame(q))
-        )
-        out.append(
-            Capture(
-                f"bottom sleeve {q}", (sleeve_at("bottom", q),), ("plate", "shell_belly", *ends), frame=_arm_frame(q)
-            )
-        )
+        carbon, frame = ("upper_skin", "lower_skin"), _arm_frame(q)
+        out.append(Capture(f"cover {q}", (f"cover:{q}",), (*carbon, "shell_top", "hull", f"boot:{q}"), frame=frame))
+        out.append(Capture(f"boot {q}", (f"boot:{q}",), (*carbon, f"cover:{q}"), frame=frame))
     return tuple(out)
 
 
@@ -170,16 +156,20 @@ def paths() -> dict:
 
 
 def orphan_holes() -> list[str]:
-    """Round bolt holes in the carbon that no screw uses, and screws through the carbon that have none."""
+    """Round bolt holes in the carbon that no screw uses, and screws through the carbon that have none. In the lower
+    skin a key hole belongs to the screw whose head it lets through."""
     out = []
-    for name, make in GEO.PLATES.items():
+    for name in ("upper_skin", "lower_skin", "deck"):
+        make = GEO.PLATES[name]
         used = {(round(s.at[0], 2), round(s.at[1], 2)) for s in screws() if name in s.clamps}
-        used = {xy for xy in used if name == "deck" or all(hypot(xy[0] - m[0], xy[1] - m[1]) > 14 for m in _motors())}
+        if name == "lower_skin":
+            used |= {(round(x, 2), round(y, 2)) for q in P.QUADS for x, y in C.motor_screws(q)}
+            used |= {(round(x, 2), round(y, 2)) for x, y in C.key_holes()}
         cut = set()
         for w in make().face.faces()[0].inner_wires():
             bb = w.bounding_box()
             round_ = abs(bb.size.X - bb.size.Y) < 1e-3 and len(w.edges()) == 1
-            if round_ and bb.size.X < 4.0:
+            if round_ and bb.size.X < 7.0:
                 cut.add((round(bb.center().X, 2), round(bb.center().Y, 2)))
         near = lambda p, group: any(hypot(p[0] - g[0], p[1] - g[1]) < 0.05 for g in group)  # noqa: E731
         out += [f"{name}: hole at {p} without a screw" for p in cut if not near(p, used)]
@@ -187,14 +177,11 @@ def orphan_holes() -> list[str]:
     return out
 
 
-def _motors() -> list:
-    return list(P.MOTORS.values())
-
-
 STACK_PARTS = {  # what the four stack bolts pass through or into, besides the boards: name, item, g/cm3
-    "stack_nut_": ("M3 thin nut, 2.4 mm (locks each stack bolt to the plate)", 7.85),
+    "stack_nut_": ("M3 thin nut, 2.4 mm (locks each stack bolt to the carbon)", 7.85),
     "stack_washer_": (f"M3 nylon washer, {P.BOARD_GAP:g} mm (between the boards)", 1.15),
     "stack_shim_": (f"M3 shim, 3 x 6 mm, DIN 988, {P.SHIM:g} mm (on the FC; pick them to your own boards)", 7.85),
+    "spacer_": (f"aluminium spacer, {P.SPACER_D:g} x {P.WEB_H:g} mm, for M3 (between the skins)", 2.7),
     "standoff_": (f"M3 x {P.STANDOFF_L:g} mm aluminium hex standoff, {P.STANDOFF_AF:g} mm across flats", 2.7),
 }
 
@@ -213,8 +200,8 @@ def hardware_mass() -> float:
 
 
 def tip_hardware_mass(q: str = P.QUADS[0]) -> float:
-    """Screws and washers that ride on one motor pad."""
-    return sum(mass(s) for s in screws() if not s.alt and s.name.startswith((f"motor/{q}_", f"cup/{q}_")))
+    """The screws that ride on one motor pad."""
+    return sum(mass(s) for s in screws() if s.name.startswith(f"motor/{q}_"))
 
 
 USB_PLUG = (12.0, 6.5)  # a slim USB-C plug's moulded body
@@ -259,17 +246,21 @@ CONTACT = 0.02  # mm: two faces nearer than this touch
 
 def _span(part, xy) -> tuple[float, float]:
     """From where to where a part reaches along a stack bolt, in the ring just outside the bolt's holes."""
-    ring = GEO.cyl(*xy, -5.0, P.Z_FLAT + 5.0, P.STANDOFF_AF) - GEO.cyl(*xy, -6.0, P.Z_FLAT + 6.0, P.D_M3 + 0.4)
+    z0, z1 = P.Z_GROUND, P.Z_FLAT + 5.0
+    ring = GEO.cyl(*xy, z0, z1, P.STANDOFF_AF) - GEO.cyl(*xy, z0 - 1.0, z1 + 1.0, P.D_M3 + 0.4)
     bb = (part & ring).bounding_box()
     return bb.min.Z, bb.max.Z
 
 
 def stack_rows(w: dict) -> list[Row]:
-    """Whether each stack bolt really clamps something: face on face, from the plate up to the deck, no gap."""
+    """Whether each stack bolt really clamps something: face on face, from its washer up to the deck, no gap."""
     bad, grip = [], ""
     for i, xy in enumerate(P.STANDOFFS):
         names = (
-            "plate",
+            "washer",
+            "lower_skin",
+            f"spacer_{i}",
+            "upper_skin",
             f"stack_nut_{i}",
             "esc",
             f"stack_washer_{i}",
@@ -278,14 +269,16 @@ def stack_rows(w: dict) -> list[Row]:
             f"standoff_{i}",
             "deck",
         )
-        spans = [_span(w[n], xy) for n in names]
+        bolt = next(s for s in screws() if s.name == f"stack/bolt_{i}")
+        washer = rod(bolt.at, bolt.axis, -SIZES["M3"].washer[1], 0.0, SIZES["M3"].washer[0])
+        spans = [_span(washer if n == "washer" else w[n], xy) for n in names]
         for (a, (_a0, a1)), (b, (b0, _b1)) in pairwise(zip(names, spans, strict=True)):
             if abs(b0 - a1) > CONTACT:
                 bad.append(f"{a} / {b}: {b0 - a1:+.2f} mm")
-        between = spans[2:-2]
+        between = spans[5:-2]
         grip = " + ".join(f"{z1 - z0:.1f}" for z0, z1 in between) + f" = {between[-1][1] - between[0][0]:.1f} mm"
     detail = "; ".join(bad) or f"between nut and standoff: ESC, washer, FC, shims {grip}"
-    return [("the stack is clamped with no gap, from the plate to the deck", not bad, detail)]
+    return [("the stack is clamped with no gap, from the bolts' washers to the deck", not bad, detail)]
 
 
 def pack_rows(w: dict, packs: dict | None = None) -> list[Row]:

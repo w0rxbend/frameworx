@@ -1,19 +1,18 @@
 # Droplet 7"
 
-> Seven inches of long range in a seamless white pebble. Carbon on the inside, two small screws at each
-> motor on the outside.
+> Seven inches of long range in a seamless white pebble. Carbon on the inside, and from above not one screw on the arms.
 
 ![Droplet 7", assembled, from the front](exports/renders/hero.png)
 
-Droplet is a 7" long-range frame built for long, calm flights. Inside sits a carbon skeleton; outside, a
-smooth printed skin, like a river pebble or the back of a phone. It is the [Pearl 5"](../pearl/) scaled up to
-seven inches: same style, hardware sized for a 7". Every check is green, with one defect open; the numbers
-below come from the last run.
+Droplet is a 7" long-range frame for long, calm flights. Inside sits a carbon skeleton; outside, a smooth printed skin,
+like a river pebble. It is the [Pearl 5"](../pearl/) scaled up to seven inches: same style, hardware sized for a 7".
 
-> [!WARNING]
-> **Open defect: the arms ring too low.** Their first bending mode is **90 Hz** by calculation, and the target is
-> 250 Hz. This revision accepts the miss and does not fix it. `droplet check` prints it as `OPEN`, apart from the checks
-> that pass: see [the arms ring too low](#the-arms-ring-too-low).
+This revision has a new skeleton. The 5 mm plate with its soft arms is gone. In its place stands a **glued carbon box**,
+and the arms' first mode, an open defect until now, meets its gate.
+
+> [!IMPORTANT]
+> Every figure here is geometry and arithmetic with assumed material values. **Nothing has been cut, glued, printed or
+> flown.** Read [what is not proven](#what-is-not-proven) before you order carbon.
 
 ## At a glance
 
@@ -22,40 +21,140 @@ below come from the last run.
 | Class | 7" long range, fully shelled (Shell Line) |
 | Props | 7" (177.8 mm), 27.3 mm between tips |
 | Wheelbase | 290 mm, true X |
-| Motors | 2806.5 / 2807, 16 × 16 and 19 × 19 M3 (one slot per corner takes both) |
-| Skeleton | 5 mm carbon plate + 2 mm carbon deck on 4 standoffs, screwed to the ends of the stack's bolts |
-| Carbon | 127.8 g (plate 119.6 + deck 8.2) |
-| Hardware | 35 g of screws, nuts, washers and standoffs, [listed below](#hardware) |
-| Skin | ≤ 137.8 g if printed solid: PETG ≤ 117.3 g, TPU ≤ 20.5 g |
+| Motors | 2807, M3 on a 19 mm circle, leads towards the body |
+| Skeleton | a glued box: 2 mm upper skin, 1.5 mm lower skin, eight identical 2 mm webs; a 2 mm deck on 4 standoffs |
+| Lowest arm mode | **265 Hz** with 59 g motors and a 450 g pack; the gate is 250 Hz. Hover: 109 to 138 Hz |
+| An arm holds | **1205 N** up and **2592 N** sideways at the motor, every glue line in shear left out |
+| Frame mass | **295.3 g**: 131.0 g carbon, 4.3 g glue (an estimate), 32.4 g hardware, 127.6 g prints (solid) |
 | Stack | 30.5 × 30.5, SpeedyBee F405 V4 + BLS 55A class |
 | Video | analog, Rush Tank Max Solo class VTX, one SMA pigtail, one lollipop antenna |
 | Camera | 19-22 mm analog, 20-45° tilt, inside the nose |
 | Battery | on the deck, two straps: a 6S LiPo up to 45 × 80 × 45 mm, or a 6S1P 21700 Li-ion pack (3 × 2 cells, 66 × 72 × 45 mm) |
+| Arms' prints | one cover and one boot, the same on all four arms, no screws |
 | Print bed | everything fits 180 × 180 mm |
-| Arm first mode | **90 Hz, target 250 Hz: missed**; a prop shakes it once per turn at 5,378 rpm |
-| Checks | skeleton 42/42, joints 17/17, printed parts 17/17 (7/7 each, 8/8 for the ones printed more than once), skin 2/2, clashes: none; 42 tests passed; **1 open defect**: the arms' first mode |
+| Checks | skeleton 53/53, box 11/11, joints 17/17, skin 3/3, service 11/11, arms 6/6, 12 printed parts (8 with 7/7, 4 with 8/8), no clashes |
 
 Masses come from [`exports/manifest.json`](exports/manifest.json).
 
-## What's inside
+## What changed, and why
 
-- **Analog VTX**, Rush Tank Max Solo class: in the tail, in a printed tray.
-- **One SMA pigtail**: through a bulkhead boss in the tail.
-- **One lollipop antenna**: back and up, clear of every prop disc.
-- **Analog camera, 19-22 mm**: in the nose, inside the skin.
-- **30.5 stack**: SpeedyBee F405 V4 + BLS 55A.
-- **ELRS receiver** with two antenna tubes.
-- **The ESC's big capacitor**, in its own cradle.
+| | The 5 mm plate | The box |
+|---|---:|---:|
+| Lowest mode of the free aircraft, 3D study, 55 g motors and a 320 g pack | 57 Hz | **271 Hz** |
+| Upward load on an arm | 571 N | **1205 N** |
+| Sideways load on an arm | 1602 N | **2592 N** |
+| Frame, prints solid, glue included | 300.6 g | **295.3 g** |
+| Skeleton: carbon, spacers, standoffs, glue | 129.1 g | 139.4 g, limit 140 g |
+| Screws fitted | 48 of 7 kinds | **40 of 4 kinds** |
+| Prints on the arms | 16 pieces, 6 designs | **8 pieces, 2 designs** |
+| Screws to a cracked motor cup | 2 | **0** |
+| Screws to a worn foot | 6 | **0** |
+| Top shell thinner than 0.9 mm | 5.8 % of its surface, limit 6 % | **1.6 %**, limit now 3 % |
 
-## The idea behind the style
+The box costs something too:
 
-- **The look:** a calm pebble or a modern smartphone. One parting line, and from above only two small
-  screws at each motor and the battery. This describes a look; it copies no product and no brand.
-- **Carbon is the bones.** A 5 mm plate makes the body, the four arms and the motor pads. A 2 mm deck sits
-  on top.
-- **Plastic is the face.** Top shell, belly, arm sleeves, motor cups: all printed.
-- **The plate's edge is hidden.** The shells' skirts wrap over it from above and below.
-- **The carbon deck is flush with the top shell**, and a soft TPU mat under the battery covers it.
+- **An arm is wide and deep**: 31 mm over the cover and 24 to 27 mm deep, where it was 17 to 27 mm by 13.
+  It shades more of the prop's disc and shows a larger front.
+- **Somebody has to glue it.** An evening's work, and the glue decides more than any dimension.
+- **A broken arm still costs the whole skeleton**, as it did before.
+- **More cutting**: 12.8 m of cut edge, most of it in the webs.
+
+Two things were wrong before, not only weak:
+
+- **The arms' 90 Hz was too kind.** It came from a beam on a rigid root. The plate between the arms gives as well, and
+  the 3D study finds 57 Hz for the same plate.
+- **The motor holes did not fit a motor.** They were drilled on the corners of a 16 and a 19 mm *square*. Makers put them
+  on a *circle* of 19 mm (2807), 9.5 mm from the axis and not 13.4. The pads now fit that circle, and only that one.
+
+![The box without its upper skin: eight identical webs between the skins](exports/renders/box_open.png)
+
+## The carbon box
+
+- **Upper skin, 2 mm:** the body, the arms, the motor pads. The stack, the motors and the prints stand on it.
+- **Lower skin, 1.5 mm:** the arms' X alone, with wide rounds in its crotches at nose and tail.
+- **Eight webs, 2 mm, all alike:** straight strips on edge, two to an arm. They stand *outside* the motor's screws, so the
+  box reaches the motor whole, and draw together towards the hub, where neighbours meet with 0.24 mm between their corners.
+- **Tabs:** 15 on each web, 8 mm long, through both skins. Beside each one the cutter dips 1 mm into the web's edge. A 2 mm
+  bit leaves no round in the tab's root that way, and the web sits flat on the skin.
+- **Windows** between the webs, three to an arm in both skins, take the weight out where it does least.
+- **The motor bolts to the upper skin alone**, with four M3 × 5 from below. The lower skin has a hole under each for the
+  head and the key. No plastic in the grip, no washer.
+
+**Mind the fibres.** Every file in [`exports/cnc/`](exports/cnc/) is `weave0`: the cloth runs along the drawing's X axis.
+The skins are already turned by 45 degrees, so their arms lie along X and Y, and the web is turned so that its cloth runs
+at 45 degrees to its length. The cutter must not rotate a part to save sheet.
+
+![Cut sheet, the fibres left to right](exports/renders/cut_sheet.png)
+
+### How the arms ring
+
+A 7" prop shakes its arm once per turn. In a hover that is 109 to 138 Hz with this frame, from the lightest pack to the
+heaviest. The gate is 250 Hz, and at least 27 % above the top of that band, whichever is higher, **with the heaviest
+motor and pack the frame names**. `droplet check` fails if an arm misses it.
+
+| Lowest mode of the free aircraft | 3D study | Beam on fitted root springs |
+|---|---:|---:|
+| 55 g motors, 320 g pack | 271 Hz | 271 Hz |
+| **59 g motors, 450 g pack: the gate** | **265 Hz** | **265 Hz** |
+| The same, every tab slot empty (gate 175 Hz) | 246 Hz | |
+| The same, a laminate of 50 GPa instead of 60 | 244 Hz | |
+| The old 5 mm plate, 55 g motors, 320 g pack | 57 Hz | |
+
+The study is [`studies/arm_fea.py`](studies/arm_fea.py): the right half of the aircraft, free in the air, with each motor
+and prop as a rigid body at its real height. `droplet check` uses the beam in [`src/droplet/arm.py`](src/droplet/arm.py),
+whose root springs are fitted to the study, and takes the lower of the two. A test fails if the box and the study no longer
+belong together.
+
+What the gate does not say:
+
+- **A softer laminate misses it.** At 50 GPa the mode falls to 244 Hz. That is **open**, and the check prints it so. It
+  is still well above the hover. A tap test on a real skeleton decides.
+- **Fast flight comes closer.** By an estimate, the 27 % last up to a level speed of 23 m/s. At 25 m/s the props turn at
+  231 Hz, 13 % below the lowest mode. At full throttle they pass through the modes, as on every 7" frame of this
+  mass. The flight controller's RPM filter belongs to the build.
+- **The blades' own beat**, three per turn, covers 327 to 414 Hz in a hover. The mode in which all four arms move together lies
+  at 336 Hz, inside it. How loud that is depends on the damping, which nobody knows.
+
+### What an arm holds
+
+By hand, at the motor, with 600 MPa for the carbon and Longbow's figures for tabs and slots. "Bare tabs" means no glue holds
+in shear anywhere; only the slots' round ends are filled.
+
+| Part | Gives at, N |
+|---|---:|
+| Up: lower tabs, bare | 1205 |
+| Up: upper tabs, bare | 1550 |
+| Up: lower skin | 2171 |
+| Up: upper skin | 2922 |
+| Up: pad, from the screws to the webs | 7537 |
+| Up: webs in shear | 8850 |
+| Side: both skins, slots empty | 2592 |
+
+Every tab is counted with its own load, not with an equal share: the outermost lower one carries 0.75 N for each newton at
+the motor. The limits are 1000 N up and 1600 N sideways.
+
+## The skin
+
+- **One limb from the body to the motor.** The body's shells grow out into each arm's root, with a high crest that runs down
+  into the cover. The seam between them is an arc, and the parting line runs on as a fine groove to the motor's cup.
+- **One cover, one boot, four places.** The body is not the same fore and aft, so its shells carry the roots, and what is left
+  of an arm is the same everywhere.
+- **The seam is flush.** Root and cover are cut from the same solid, and `droplet check` measures their heights on both sides of
+  the seam at eleven places on each arm: at most 0.01 mm apart. A printer adds its own error to that.
+- **The cover** snaps over both skins from above. Four small hooks, 0.8 mm deep, reach under the lower skin's edge. Both their
+  faces lean at 45 degrees: one leads the hook in, the other lets it go again. By a solid model
+  ([`studies/snap_fea.py`](studies/snap_fea.py), printed PETG at 1.9 GPa, friction 0.3, both assumed) 32 N on the roof push a
+  cover on, 20 N pull it off, and its walls see 0.3 % of strain. Prop off, pull at the cup, and the motor's leads lie open
+  from the motor to the body.
+- **The boot** is TPU and snaps over the lower skin's edge from below. It goes on before the cover: the cup leaves its rim only
+  0.15 mm, and the rim has to open by 1 mm. The motor's screws stay in reach through it.
+- **The hull** replaces the belly shell and its pad: a flat sole, a chamfer, a skirt. Its floor is open along the carbon X, so
+  every stack bolt is in reach with everything fitted, and holes in the tail let air to the VTX's fan. The sole closes round
+  the four screws' recesses.
+- **The top shell's nose and tail are thicker.** Its cavity used to be drawn in from the sides only, so the wall thinned where
+  the outline runs across the frame. It now follows the carbon's true offset.
+
+![From below: the carbon X in the hull's open floor, and the four boots](exports/renders/belly.png)
 
 ![Tail: the video SMA, the receiver's two antenna tubes, the grille over the VTX fan](exports/renders/tail.png)
 
@@ -72,18 +171,20 @@ Every envelope is a published size, rounded up a little.
 | ELRS receiver | 18 × 13 × 4 | typical | medium |
 | Capacitor | Ø13 × 27 | 1000 µF 35 V or 680 µF 50 V, Ø12.5 × 25 | high |
 | Lollipop antenna | stem Ø8 × 30, head Ø26 × 12 | typical 5.8 GHz | medium |
-| Motor | Ø34 × 20 | 2806.5 / 2807 | high |
+| Motor | Ø34 × 20, four M3 on a 19 mm circle, lead sleeve 7.4 wide out to 22.5 from the axis | drawing of a Hobbywing 2807; T-Motor states the same circle for its 2807 | high |
+| Motor leads | three, Ø2.4, side by side | 18 AWG silicone | medium |
 | LiPo battery | 45 × 80 × 45 | the largest 6S LiPo the deck is checked with | medium |
 | Li-ion battery | 66 × 72 × 45 | 6S1P: 3 × 2 cells of 21.7 × 70 mm, plus their wrap | medium |
 | Battery lead | two Ø4.5 wires, XT60 pair 16.4 × 8.6 × 34 | 12 AWG silicone wire | medium |
 
-**There is no "SpeedyBee F407".** No such model could be found: SpeedyBee makes the F405 (V4, V5, Mini,
-AIO). The frame takes a 30.5 stack of the F405 V4 / BLS 55A class. Running something else? Open an issue
-with its dimensions and it gets re-measured.
+**Check your motor.** Its screws must lie 9.5 mm from the axis and at 45 degrees to its leads. Not checked: 2806.5 motors.
+Heavier ones than 59 g are outside what was calculated.
 
-**Rush Tank Max Solo:** the dimensions come from a seller, not the manufacturer, and the VTX has no standard
-mounting holes. It lies in a printed tray on four M2 screws and is held by a strap. **Test-fit your VTX
-before you print the tray.**
+**There is no "SpeedyBee F407".** No such model could be found: SpeedyBee makes the F405 (V4, V5, Mini, AIO). The frame takes a
+30.5 stack of the F405 V4 / BLS 55A class.
+
+**Rush Tank Max Solo:** the dimensions come from a seller, and the VTX has no standard mounting holes. It lies in a printed
+tray on four M2 screws and is held by a strap. **Test-fit your VTX before you print the tray.**
 
 ## Design decisions, and why
 
@@ -98,321 +199,222 @@ before you print the tray.**
   | 300 | 34.3 | +6.9 |
   | 310 | 41.4 | +11.6 |
 
-- **The arm tapers from 24 to 14 mm**, following the bending moment. 13.1 g per arm. Upward it holds 571 N,
-  the same as a full 24 mm arm (19.5 g). Sideways it holds 1602 N (the full-width arm: 2743 N). Model:
-  Euler-Bernoulli cantilever, woven carbon at E = 60 GPa and 600 MPa. Not verified by a physical test.
-
-  | Arm, body to motor | g | k up, N/mm | k side, N/mm | F up, N | F side, N | f1, Hz |
-  |---|---:|---:|---:|---:|---:|---:|
-  | uniform 12 mm | 9.8 | 19.4 | 112.0 | 286 | 686 | 89 |
-  | uniform 16 mm | 13.0 | 25.9 | 265.4 | 381 | 1219 | 102 |
-  | uniform 24 mm | 19.5 | 38.9 | 895.6 | 571 | 2743 | 123 |
-  | taper 24 → 14 mm, 4 mm thick | 10.5 | 15.0 | 273.8 | 366 | 1281 | 78 |
-  | **taper 24 → 14 mm (Droplet)** | **13.1** | **29.2** | **342.2** | **571** | **1602** | **108** |
-
-- **The parting line is the plate's mid-plane.** The upper parts sit on it from above, the lower ones from
-  below, and every one of them prints standing on that rim, without supports.
-- **The SMA is raked 45° up**, so the lollipop runs back and up and touches no prop disc. The Ø12 boss
-  stands 3 mm proud with a Ø6.6 bore for the nut; the antenna screws on at the boss's outer face.
-- **The camera** sits in a cradle on the nose, tilting 20-45°. Its side screws go in before the top shell
-  does, which is why the nose has no screws at all. A 19 mm camera gets two 1.5 mm TPU shims.
-- **The VTX** lives in the tail, MMCX to SMA. A slot in the plate below it and a grille above it feed its fan.
-- **It stands on five points:** the belly pad and the four motor feet share one plane.
-
-### The arms ring too low
-
-The arm table loads the arm with a bare motor and prop, and gives 108 Hz. With everything that really rides out
-there, the same model says **90 Hz**. The target is 250 Hz, so **this frame misses it**. A
-7" prop shakes its arm once per turn, in flight at about 110-190 Hz (an estimate, not a measurement). The mode sits just
-under that, at 5,378 rpm, so every spool-up crosses it.
-
-`at the tip: motor, prop, nut 66.5 + pad 6.7 + cup, foot 8.9 + screws 3.8 = 85.9 g; sleeves along the arm 12.7 g`
-
-The skin adds that mass and no stiffness. Fixing it takes thicker, wider arms or a brace bolted over their roots:
-a new skeleton. The decision for this revision is to leave the skeleton alone and keep the miss on record as an open
-defect. `droplet check` ends with it, as `OPEN` and not as a pass, and fails if the arm ever drops below the 90 Hz
-written down here. Until it is fixed, keep the boards on their grommets, soft-mount the camera, set the filters from a
-log, and do not expect jello-free video. The figure is a beam calculation, not a measurement.
+- **A box and not a thicker plate.** The plate's hub was as soft as its arms. A box is 16.5 mm deep, grows downward and
+  leaves the stack, the props and the deck where they were.
+- **The webs outside the motor's screws.** Between them the box would end short of the motor. That makes the arm 28 mm wide.
+- **The parting line** stays at half the height of the old plate. The top shell sits on it from above, the hull hangs under it.
+- **The SMA is raked 45° up**, so the lollipop runs back and up and touches no prop disc.
+- **The camera** sits in a cradle on the nose, tilting 20-45°. Its side screws go in before the top shell does, which is why
+  the nose has no screws. A 19 mm camera gets two 1.5 mm TPU shims.
+- **It stands on four boots**, 2.1 mm lower than the lowest screw head.
 
 ## How it is held together
 
-Every joint is in the model, and `uv run --frozen droplet check` tests each one: the hole, the thread, the screw's
-length, its seat, room for its head and a straight path for its driver. A part without screws is shaken 0.6 mm
-in six directions and must run into something every time. Every printed piece (28 of them) has to trace
-a chain of joints back to the carbon.
+`droplet check` tests every joint: the hole, the thread, the screw's length, its seat, room for its head and a straight path
+for its driver. A part without screws is shaken 0.6 mm in six directions and must run into something every time. Every
+printed piece (19 of them) has to trace a chain of joints back to the carbon.
 
-| Joint | How it holds |
-|---|---|
-| Motor foot (`pod_foot`) | clamped between the motor's own four M3 x 10 screws and the carbon, through a 1.5 mm floor, with a washer under each head. |
-| Motor cup (`pod_top`) | two M2 x 6 screws from above, through its lugs into the foot |
-| Arm sleeves | two prints of each, A for the front right and rear left arms, B for the other two. Trapped: at the motor end between the cup's lip and the foot's shelf, at the body end inside the shells |
-| Belly shell | four M3 x 12 screws from below, through the plate, into nyloc nuts that wait in pockets in the camera cradle and the VTX tray |
-| Top shell | trapped under the deck's edge; four M3 x 5 screws pull the deck down onto the stack's posts |
-| Stack | four M3 x 28 bolts from below. Each one passes the plate, a thin nut that locks it to the carbon, the ESC, a 1 mm nylon washer, the FC and shims, and ends in a 7 mm hex standoff that clamps the boards on their grommets and carries the deck. [The clamp depends on your boards' height](#the-clamp-depends-on-your-boards) |
-| Belly pad | clips over the belly's window and into two slots in the plate. No glue: pull it out by hand |
-| Battery mat | contact adhesive on the deck |
-| Battery lead | leaves the shell behind the pack through a slot in the deck, lined by a TPU grommet |
-| Camera, capacitor and VTX holders | M2 x 8 screws from below, into printed bosses |
+| Joint | How it holds | What locks it |
+|---|---|---|
+| Webs to skins | 8 mm tabs through both skins, epoxy on tabs and edges | the glue |
+| Hub | four M3 × 40 stack bolts from below: washer, lower skin, 13 mm aluminium spacer, upper skin | a thin nut on the upper skin |
+| Stack | the same bolts go on through the ESC, a 1 mm nylon washer, the FC and shims into 7 mm hex standoffs. [The clamp depends on your boards](#the-clamp-depends-on-your-boards) | the standoff |
+| Motors | four M3 × 5 each, from below, into the motor through the upper skin | medium threadlocker |
+| Hull | four M3 × 12 from below, through the upper skin, into nuts that wait in the camera cradle and the VTX tray | nyloc |
+| Top shell | trapped under the deck's edge; four M3 × 5 pull the deck down onto the standoffs | medium threadlocker |
+| Cover | four hooks under the lower skin's edge, the motor's cup, the body's root | its shape |
+| Boot | a rim over the lower skin's edge; the cup round it keeps it from opening | its shape |
+| Battery mat | contact adhesive on the deck | |
+| Camera cradle, capacitor cradle, VTX tray | M2 × 5 screws from below, into printed bosses | |
 
 ### Hardware
 
-The motors, the electronics, the zip tie and the straps are not in this list. Each M2 screw cuts its own
-thread in the plastic; the camera's go into threads the maker put there.
+The motors, the electronics, the zip tie and the straps are not in this list. Each M2 screw cuts its own thread in the
+plastic; the camera's go into threads the maker put there.
 
 | What | Qty | g | Where |
 |---|---:|---:|---|
-| M2 x 5 pan head screw | 2 | 0.4 | camera |
-| M2 x 6 pan head screw | 8 | 1.9 | cup |
-| M2 x 8 pan head screw | 10 | 2.8 | camera, vtx, cap |
-| M3 x 5 button head screw | 4 | 1.9 | stack |
-| M3 x 10 button head screw | 16 | 11.2 | motor |
-| M3 x 12 button head screw | 4 | 3.2 | belly |
-| M3 x 28 button head screw | 4 | 6.1 | stack |
-| M3 nyloc nut | 4 | 2.4 | belly |
-| M3 washer, 7 mm | 16 | 2 | motor |
+| M2 x 5 pan head screw | 12 | 2.6 | camera, vtx, cap |
+| M3 x 5 button head screw | 20 | 9.5 | stack, motor |
+| M3 x 12 button head screw | 4 | 3.2 | hull |
+| M3 x 40 button head screw | 4 | 8.3 | stack |
+| M3 nyloc nut | 4 | 2.4 | hull |
+| M3 washer, 7 mm | 4 | 0.5 | stack |
 | contact adhesive | - | - | battery_pad |
-| M3 thin nut, 2.4 mm (locks each stack bolt to the plate) | 4 | 1.4 | stack |
+| M3 thin nut, 2.4 mm (locks each stack bolt to the carbon) | 4 | 1.4 | stack |
 | M3 nylon washer, 1 mm (between the boards) | 4 | 0.1 | stack |
 | M3 shim, 3 x 6 mm, DIN 988, 0.5 mm (on the FC; pick them to your own boards) | 4 | 0.3 | stack |
+| aluminium spacer, 6 x 13 mm, for M3 (between the skins) | 4 | 2.8 | stack |
 | M3 x 7 mm aluminium hex standoff, 5 mm across flats | 4 | 1.3 | stack |
 
-That is 35 g in all, standoffs included. M3 x 28 is not in every shop: cut an M3 x 30
-down by 2 mm. A longer one meets the deck's screw inside the standoff.
+That is 32.4 g in all, and 4.3 g of epoxy on top.
 
 ### The clamp depends on your boards
 
 A bolt does not clamp a board at its overall height. It clamps the silicone grommet in the board's hole, which also
-soft-mounts it. The standoffs carry the deck, so their height is fixed, and what lies under them has to fill the
-space exactly:
+soft-mounts it. The standoffs carry the deck, so their height is fixed, and what lies under them has to fill the space:
 
 | Between the lock nut and the standoff | mm | Where the number comes from |
 |---|---:|---|
-| the ESC, at its grommets | 8.1 | sellers' packing lists for the SpeedyBee F405 V4 / BLS 55A stack: M3 x 8.1 mm silicone grommets |
+| the ESC, at its grommets | 8.1 | sellers' packing lists for the SpeedyBee F405 V4 / BLS 55A stack |
 | nylon washer | 1.0 | |
-| the FC, at its grommets | 8.0 | the same lists: M3 x 8 mm silicone grommets, and 16.1 mm for the two boards together |
+| the FC, at its grommets | 8.0 | the same lists, and 16.1 mm for the two boards together |
 | shims, 3 × 6 mm, DIN 988 | 0.5 | they come in 0.1, 0.2, 0.3 and 0.5 mm |
 | **together** | **17.6** | the check fails on any gap over 0.02 mm |
 
-**Measure your own boards** and pick shims to reach 17.6 mm. A stack that is already taller than that without shims
-does not fit. The thickness of the bare circuit board is not published and does not matter here: the grommet grips it.
-How firmly the soft grommets hold is not proven. The two grommet heights are what sellers list; no drawing from
-the maker was found, so treat them as medium confidence.
+**Measure your own boards** and pick shims to reach 17.6 mm. A stack that is already taller than that without shims does
+not fit. How firmly the soft grommets hold is not proven.
 
-![Under a motor: its four screws clamp the foot and stay in reach](exports/renders/foot.png)
+![Under a motor: its four screws stay in reach through the boot](exports/renders/boot.png)
 
 ## Getting at things
 
 | Job | What comes off |
 |---|---|
-| Motor screws | nothing: four open recesses in each foot |
+| A cracked cover or cup | the prop. Pull the cover straight up by its cup: no screw |
+| A worn boot | the prop and the cover. Then peel the boot off downward: no screw |
+| Tighten a motor's screws, the stack's bolts or the hull's | nothing |
+| A motor off its arm | the prop, the cover, its four screws |
+| Its leads off the ESC | the same, and the battery, the deck and the top shell |
+| The hull | its four screws, then straight down |
 | USB to the flight controller | one TPU plug, on either flank |
-| Belly screws | nothing |
-| Stack bolts | the belly pad, by hand |
 | Deck screws | the battery: they are open through holes in the mat |
-| Tighten a motor's screws, or lift the motor | the prop and its four screws. They also hold the foot, so on that arm the foot, the cup and the lower sleeve come loose with them |
-| Replace a motor | the same, and the battery, the deck and the top shell: its wires are soldered to the ESC, under the flight controller |
 | The camera, its tilt and the boards | the battery, the deck, the top shell |
+| A broken arm | everything: it moves over to a new box |
 
-Two things are not solved. The VTX's SMA pigtail and the receiver's two antennas still pass through the top shell.
-It lifts off, but it stays on a tether until the SMA nut is undone and the antennas are pulled out of their tubes.
+**The top shell does not come straight up**: the camera's lens reaches out over the sill of its window. Lift it 10 mm, push it 3 mm
+forward, then lift it off. Fitting it is the same way back. `droplet check` moves the shell along that path, and the hull,
+a cover and a boot along theirs, in steps of 2 mm past everything that is still fitted. The camera stands at 20, 30 and 45 degrees.
 
-The deck stays on the battery lead for good: once its XT60 is soldered on, the plug (16.4 × 8.6 mm) does not pass the
-deck's slot (12 × 7.4 mm) or the grommet in it. Lay the deck beside the frame on its lead, or unsolder the plug.
+The VTX's SMA pigtail and the receiver's two antennas still pass through the top shell: it lifts off, but it stays on a
+tether until the SMA nut is undone and the antennas are pulled out of their tubes. The deck stays on the battery lead for
+good: once its XT60 is soldered on, the plug does not pass the deck's slot.
 
-## What changed in this revision
+## Checks
 
-| Fault | Before | Now |
-|---|---|---|
-| Nothing held the lower skin | the belly and the feet could drop straight off; the README only said to glue in the pad | clamped, screwed or trapped, as in the table above |
-| The battery lead had no way out | its slot lay under the mat and the pack | a slot behind the pack, with a clear 10 mm path from the ESC |
-| The stack could not be fitted | 5 mm standoffs ran through the boards' 4 mm holes, and the model hid it by drilling the boards to 5.6 mm | M3 bolts through boards modelled with 4 mm holes, clamped from the lock nut to the standoff with no gap, on their grommets; the standoffs are hex, so a spanner holds them |
-| The 6S2P 21700 pack does not exist at that size | twelve cells were claimed for a 45 × 80 × 45 mm box that holds four | a 45 × 80 × 45 mm LiPo and a real 6S1P 21700 pack, 66 × 72 × 45 mm, are each checked on the deck against the props and every part. The 21700 pack hangs 12 mm over the deck on each side. No strap is modelled |
-| One strap | one 12 mm strap at the middle | two 15 mm straps, near the pack's two ends |
-| Routine jobs meant a strip-down | motor screws behind the foot, no USB opening, a glued pad | see [Getting at things](#getting-at-things) |
-| The assembly files were wrong | `droplet_frame.step` and `droplet_complete.step` had the deck and the standoffs moved twice, so the deck floated over the frame | every part sits where the model has it, and a test compares them |
-| Half of the arm sleeves could not be fitted | one `sleeve_top` and one `sleeve_bottom` were exported, 4 of each; the left front and right rear arms need the mirror image, and there the print cut into the plate | two prints of each, `_a` and `_b`, two of each; the root is cut to fit both of its arms |
+`uv run --frozen droplet check` ends with every row passed: skeleton 53/53, box 11/11, joints 17/17, skin 3/3, service 11/11, arms 6/6, 12 printed parts (8 with 7/7, 4 with 8/8), no clashes.
 
-The checks changed too:
+- **Skeleton:** solids, overlaps, bolt holes, props, gear, mass with the glue.
+- **Box:** no carbon narrower than 2 mm, no inside corner a 2 mm bit cannot cut, every tab in its slot and flush, the webs
+  closed round the hub, the fibres, the motor's own hole circle, heads and keys, the maker's lead sleeve, nothing else opening
+  into the closed box.
+- **Joints:** 40 screw positions, 14 trapped parts, 19 printed pieces traced back to the carbon.
+- **Printed parts:** one valid solid, clear of carbon and gear, flat on the bed, printable without support, no walls under
+  0.9 mm beyond its allowance, and the one print fits at every place it goes.
+- **Skin:** upper skin 450/454, lower skin 384/388, halfway 384/388 points hidden, looking level at both edges and halfway.
+- **Service:** the hooks' slopes and the walls' strain, the way on and off for a boot, a cover, the hull and the top shell, the flush
+  seams, the closed recesses in the hull, the vents clear of the arms' roots.
+- **Arms:** the gate, the empty slots, the grams an arm may carry, both strengths.
 
-- **Joints:** no check looked at retention before. There are now 17, and each has a test that breaks a joint on
-  purpose: a wrong screw length, a covered driver path, a sleeve without its cup, a pad without its clips.
-- **Copies.** Before, the copies of a part were drawn afresh at each arm, so a mirrored one went unnoticed. Now every copy
-  is the one printed solid, moved, and an eighth check on each part printed more than once sets it down at all its places
-  and wants no overlap. A test puts the right-hand sleeve on all four arms and sees it fail.
-- **The stack's clamp** was only checked for overlap, so a gap passed. Now every face from the plate to the deck must touch
-  the next one. A test makes a board 0.5 mm lower and sees it fail.
-- **Batteries:** each battery is now checked on the assembled aircraft, against the four prop discs and every part. A pack
-  that is too long, or low enough to meet the props, fails.
-- **The arms' first mode** was only printed by `analyse`. Now `check` ends with it, as an open defect.
-- **Overlap checks** now cut the big shells into blocks and add up the blocks near the other part. The volume is
-  the same, and a test compares the two.
-- **A part swallowed whole.** The geometry kernel sometimes reports a part as wholly inside another that it does not
-  touch. Before, one of its corners testing inside was enough to believe that. It is not: a single corner can test wrong,
-  and a pin that pokes out at both ends has no corner inside. Now a quarter of the part's surface has to lie inside. A
-  test covers all three cases: outside, inside and poking out.
-- **Side walls** are measured with the same line cuts at the same limit; touching pieces of one wall now count as
-  one wall instead of two thin ones.
-- **The thin-wall check** shoots 40,000 rays into each part instead of 1,200, at the same limits. With 1,200 the share of
-  thin surface was only good to 0.7 points, so one shell could pass or fail with its triangulation. With 1,200 this
-  top shell read 6.3 % under 0.9 mm and failed the 6 % limit; with 40,000 it reads 5.8 %, and 5.7 to 6.0 % over eight
-  sets of rays. It passes, but only just. Most of the thin surface is at the tips of the nose and the tail.
-- **STL and 3MF files** are now written from one mesh, and only if it is sound: every edge shared by two triangles, no
-  triangle without area, and a volume within 1 % of the solid's. The skin's meshes had micron cracks where two faces
-  meet; they are welded shut first, and a test covers both ways: a crack closes, a real hole does not. Triangles without
-  area are turned away, and the mesh is twice as fine as before: at 0.02 mm some sleeves were 1.9 % off in volume.
-  The two assembly STLs are for looking at, not for printing: touching parts share faces there.
-- **The STEP files** wrote the top shell's whole outer surface out again for each of its 60 patches, and that surface
-  carried over a thousand knots along every section. Now each patch has only its own piece, and the loft drops every
-  knot it can lose without moving the surface by more than 0.002 mm; tests hold both, and the size of the file.
+104 tests hold the checks to their word: skins laid square on the sheet, a tab without its slot, a web without its half
+rounds, motor holes on a square or on the arm's axes, webs that stop short in the hub, a cover without its hooks or with a
+square lip, a cover 0.3 mm proud at its seam, a boot without its rim, 20 g more on a pad: each of them has to fail.
 
-These print limits moved, because the parts grew features. All the others are as they were:
+### The declared print limits
 
-| Part | Bridges, mm² | Overhang, mm² | Why |
-|---|---:|---:|---|
-| `belly_pad` | 0 -> 90 | 0 | the undersides of its clips: steps of 0.5 and 1.25 mm |
-| `camera_cradle` | 3 -> 38 | 5 | the roofs of its two nut pockets |
-| `lead_grommet` | 40 | 0 | new part: the lip under the deck |
-| `pod_foot` | 0 -> 190 | 20 | the floor the motor's screws clamp and the shelf under the sleeve |
-| `rx_tube` | 30 -> 40 | 40 | the bead that stops it falling out |
-| `shell_belly` | 0 -> 95 | 20 | the seats of its four screws |
-| `shell_top` | 2000 | 230 -> 240 | the edges of the two USB windows |
-| `usb_plug` | 12 | 0 | new part: the beads behind the wall |
-| `vtx_tray` | 120 -> 135 | 10 | the same strap slots, and the roofs of two nut pockets |
+| Part | Bridges, mm² | Overhang, mm² | Under 0.9 mm | What it is |
+|---|---:|---:|---:|---|
+| `shell_top` | 1784 of 2000 | 21 of 240 | 1.6 % of 3 % | the ceiling's flat terraces, the ceilings over the leads, the window's edges |
+| `hull` | 84 of 95 | 0 of 20 | 0.9 % of 3 % | the seats of its four screws |
+| `cover` | 1567 of 1600 | 4 of 40 | 1.7 % of 2 % | the ceiling over the leads, 15 to 21 mm wide |
+| `boot` | 114 of 120 | 0 of 5 | 1.3 % of 2 % | the rim that snaps over the carbon |
+| `usb_plug` | 5 of 12 | 0 of 0 | 0.2 % of 2 % | the beads behind the wall |
+| `camera_shim` | 0 of 0 | 0 of 0 | 1.2 % of 2 % |  |
+| `camera_cradle` | 39 of 38 | 5 of 5 | 1.0 % of 2 % | two nut pockets |
+| `battery_pad` | 0 of 0 | 0 of 0 | 1.6 % of 2 % |  |
+| `lead_grommet` | 39 of 40 | 0 of 0 | 0.0 % of 2 % | the lip under the deck |
+| `rx_tube` | 35 of 40 | 0 of 40 | 0.0 % of 2 % | the collar and the bead inside the shell |
+| `vtx_tray` | 131 of 135 | 0 of 10 | 0.9 % of 2 % | the strap slots, two nut pockets |
+| `cap_cradle` | 41 of 50 | 0 of 60 | 1.4 % of 2 % | the zip tie's tunnel, the bottom of the saddle |
 
-## What the checks found earlier, and what got fixed
-
-The honest engineering log from the pass that brought Droplet to green:
-
-- **At 20° the camera grazed the top shell's ceiling** (1.7 mm³). The camera axis came down 0.6 mm
-  (Z 22 → 21.4).
-- **The camera cradle touched the nose** (0.02 mm³). The same 0.6 mm drop cleared it.
-- **The belly's wall was thin at the nose and the tail** (~0.6 mm): its inner contour was only shifted in X.
-  It now follows the true normal, and the share of "thin" samples fell from 6.2 % to 3.1 %.
-- **The belly wall check measured nothing**: its probes landed on the arm roots. They moved to
-  y = −60, −5, 5, 55, and it now reads 1.26 mm.
-- **The camera shim had a 0.7 mm web** over its pivot hole. It is 1.7 mm now.
-- **The 105 g carbon mass limit was inherited from the 5".** For a 7" it is 140 g: 145 mm arms and a 290 mm
-  wheelbase carry ~30 % more plate, and a typical open 7" long-range frame runs roughly 140-180 g of carbon.
-- **The lollipop joined the renders, the FreeCAD assembly and the printed-part clash checks.**
-
-And one from moving into frameworx: **the headless FreeCAD export died** with "Could not initialize GLX"
-(the FreeCAD AppImage's bundled Qt cannot always get GLX from Xvfb), so no `.FCStd` was written. The export
-now starts FreeCAD with Qt's GL integration off and skips the thumbnail it could not render anyway; it also
-replaces the old document instead of leaving a dated `.FCBak` behind.
-
-![X-ray: the carbon skeleton inside the skin](exports/renders/xray.png)
-
-## Checks (last run of `uv run droplet check`)
-
-- **Skeleton: 42/42.** Bolts, props, the lollipop clear of every disc (4/4), FC, ESC, receiver, Rush Tank,
-  camera at 20-45°, both batteries, the battery lead, capacitor, narrowest carbon webs (plate 2.50 mm, deck 2.07 mm),
-  mass.
-- **Joints: 17/17.** 64 screw positions, 15 trapped parts, 28 printed pieces traced back to the carbon, no bolt
-  hole left over, the battery lead's way out and a USB plug's way in.
-- **Printed parts: 17/17, each 7/7, or 8/8 if printed more than once.** One valid solid; does not cut into the carbon; clear of the
-  electronics, motors and prop discs; lies on a flat face; fits the bed; prints without support within its
-  declared limits; no walls under 0.9 mm beyond its allowance.
-- **Printed parts clashing with each other: none.**
-- **The skin hides the plate's edge: 1166/1184 sample points.** The rest fall in the 0.3 mm seams between
-  parts. At the front of each front arm's root the seam opens to about 1.2 mm: one sleeve has to suit two arms.
-- **Body shells' side walls, measured by exact line cuts:** top 1.31 mm, belly 1.26 mm.
-- **Tests:** 42 passed (`uv run pytest -q`). **Lint:** `ruff` clean.
-
-### The declared print limits, honestly
-
-"Prints without support" is checked against an allowance each part declares up front. Here they are, and
-what each one actually is:
-
-| Part | Bridges, mm² | Overhang, mm² | What it is |
-|---|---:|---:|---|
-| `shell_top` | 2000 | 240 | the ceiling's flat terraces (span ≤ 16 mm); the edges of the camera window, the USB windows, the grille and the SMA boss |
-| `shell_belly` | 95 | 20 | the seats of its four screws |
-| `sleeve_top_a`, `sleeve_top_b` | 1600 | 40 | the wire channel's ceiling: a 14.6-24.6 mm span, ~80 mm long |
-| `sleeve_bottom_a`, `sleeve_bottom_b` | 1780 | 40 | its face under the arm: the same span |
-| `pod_top` | 155 | 20 | the 1.1 mm ring over the motor pad, plus the wire channel's end |
-| `pod_foot` | 190 | 20 | the floor the motor's screws clamp, the shelf under the sleeve |
-| `rx_tube` | 40 | 40 | the collar and the bead inside the shell: the tube prints tip down |
-| `vtx_tray` | 135 | 10 | the strap slots, the roofs of two nut pockets |
-| `camera_cradle` | 38 | 5 | the roofs of two nut pockets |
-| `belly_pad` | 90 | 0 | the undersides of its clips |
-| `lead_grommet` | 40 | 0 | the lip under the deck |
-| `usb_plug` | 12 | 0 | the beads behind the wall |
-| `cap_cradle` | 50 | 60 | the zip tie's tunnel, the bottom of the saddle |
-
-The sleeve and cup allowances are bigger than the Pearl's because the arms are longer and wider and the
-motor is bigger. The spans stay within an ordinary PETG bridge (≤ 25 mm).
-
-Thin walls (< 0.9 mm): 6 % of the surface is allowed for the top shell and the belly, 2 % for everything
-else. The ray test reads cut edges as thin; the real side-wall thickness is what the exact line-cut check
-above measures.
+The first figure is what the part has, the second what it may have. The top shell's thin-wall limit went down from 6 to 3 %.
+No limit of an older part went up. The check allows 3 mm² on top of both areas for the measuring, as it did before; the camera
+cradle uses 1 of them.
 
 ## Printing and cutting
 
-**Carbon:** one 5 mm plate and one 2 mm deck. DXF for the router, STEP and STL to check against, all in
-[`exports/cnc/`](exports/cnc/). The cut sheet:
+**Carbon:** [`exports/cnc/`](exports/cnc/): the upper skin and the deck from 2 mm, the eight webs from the same sheet, the lower
+skin from 1.5 mm. 0/90 cloth, a bit of 2 mm or less, **no part turned on the sheet**.
 
-![Cut sheet: the 5 mm plate and the 2 mm deck](exports/renders/cut_sheet.png)
-
-**Printed parts:** STL, 3MF and STEP in [`exports/print/`](exports/print/), already oriented in their print
-pose. Holes and fits are modelled to come out right on a 0.4 mm nozzle. Everything fits a 180 × 180 mm bed.
+**Prints:** STL, 3MF and STEP in [`exports/print/`](exports/print/), already in their print pose.
 
 | Part | Material | Qty | Prints |
 |---|---|---:|---|
 | `shell_top` | PETG / ASA | 1 | standing on its rim |
-| `shell_belly` | PETG / ASA | 1 | sole down |
-| `sleeve_top_a`, `sleeve_top_b`, `sleeve_bottom_a`, `sleeve_bottom_b` | PETG / ASA | 2 + 2 + 2 + 2 | on its rim / upside down |
-| `pod_top` | PETG / ASA | 4 | on its rim |
-| `pod_foot` | **PETG-CF or PA-CF**: the motor's screws clamp it | 4 | foot down |
+| `hull` | PETG / ASA | 1 | sole down |
+| `cover` | PETG / ASA | 4 | standing on its rim |
+| `boot` | TPU 95A | 4 | as it stands |
 | `camera_cradle` | PETG | 1 | flat |
 | `camera_shim` | TPU 95A | 2 | flat, only for a 19 mm camera |
 | `vtx_tray` | PETG | 1 | flat |
 | `cap_cradle` | PETG | 1 | flat |
-| `belly_pad` | TPU 95A | 1 | flat |
 | `battery_pad` | TPU 95A | 1 | upside down |
 | `rx_tube` | TPU 95A | 2 | tip down |
 | `lead_grommet` | TPU 95A | 1 | flat |
 | `usb_plug` | TPU 95A | 2 | outside down |
 
-The skin is one colour on purpose: a soft white, the way a phone's back is one colour. The TPU parts are a
-quiet grey: they are what touches the ground and the battery.
+**Handle the loose hull by its nose or tail.** Its two flanks hang on the floor straps under the arms, 2.1 mm thick. By the same
+solid model, 10 N on a flank's top edge push it 3.2 mm aside. Screwed on, it lies against the carbon.
 
 ![Every printed part](exports/renders/accessories.png)
 
 ## Assembly
 
-1. **The holders.** Drop an M3 nyloc nut into each of the two pockets in the camera cradle and in the VTX tray. Screw
-   both, and the capacitor cradle, to the plate from below with M2×8.
-2. **The stack.** Solder the battery lead to the ESC first, with **no XT60 on it yet**. Push the four M3×28 bolts up through
-   the plate and lock each one with its thin nut. Press the silicone grommets into both boards. Then the ESC, a
-   1 mm nylon washer on each bolt, the FC, and shims until the pile on each nut is 17.6 mm high (with the boards
-   modelled here: 0.5 mm of shims). Screw the four 7 mm hex standoffs on with a drop of medium threadlocker until their
-   tops are 27.0 mm above the plate: there the deck sits. Lead the battery lead up behind the boards.
-3. The capacitor into its cradle, zip tie. The VTX into its tray, strap. The camera into its cradle; the side
-   screws go in now (a 19 mm camera with the shims).
-4. **The motors.** Lay the lower sleeve (A on the front right and rear left arms, B on the
-   other two) and the foot under the arm, the motor on top, and run four M3×10 screws with
-   washers up through the foot and the plate. Check that they do not touch the windings: they reach about 3 mm
-   into the motor. Put each motor's wires along its arm.
-5. **The belly:** four M3×12 screws from below, into the waiting nuts. Clip the belly pad in.
-6. The USB plugs into their windows. The SMA pigtail through the boss in the tail, nut on the outside. The receiver's
-   antennas into the tubes, the tubes into the tail.
-7. **From above:** the top sleeves over the wires (A and B as below), then the cups: two M2×6 each, into the foot. The top shell.
-   Push the grommet into the deck's tail slot, pull the battery lead's two wires through it, and screw the deck to the
-   standoffs with four M3×5. **Solder the XT60 on last**: it does not pass the slot.
-8. Glue the mat to the deck, its holes over the deck's screws. The pack on top, a strap at each end, the XT60
-    behind it.
-9. After the first two or three packs, tighten the motor screws again: they clamp a printed floor, and plastic
-    settles.
+**The box.** Use a toughened two-part epoxy with a glass transition above 80 °C, not a 5 or 30 minute hobby epoxy: the box
+lives in the sun and under a warm ESC.
 
-You also need a zip tie for the capacitor, a strap for the VTX, and two 15 mm straps for the battery. The screws are
-[listed above](#hardware).
+1. Dry-fit the eight webs. Every edge touches both skins, every tab ends flush. If one stands off, look for a root that the
+   cutter left round.
+2. Sand and degrease the faces. Break the windows' edges: the motors' leads pass over them. Put the four M3 × 40 bolts with
+   their washers through the lower skin and lay it on a flat, waxed board with a hole under each head. The bolts are the jig,
+   and they stay.
+3. Glue in the webs, the longer tabs up. A drop in each corner of the hub where neighbours meet. Fillet both sides of each
+   web, but not within 6 mm of a motor screw. Fill the slots' ends: a tab bears on its slot through that glue.
+4. Spacers onto the bolts. Glue the upper edges, lay on the upper skin, thin nuts on, weights over the pads. All four pads
+   within 0.3 mm of one plane. Fill the upper slots.
+5. Clear the glue from the motors' screw holes and key holes. Weigh the box: 127 g with its glue, bolts left out.
+   Cure as the glue's sheet says. **Tap each arm, record it, and write the frequency down**: that is the test this page cannot do.
 
-![Exploded: the skin parts up and down from the parting line](exports/renders/frame_exploded.png)
+**The aircraft.**
+
+1. An M3 nyloc nut into each of the two pockets in the camera cradle and in the VTX tray. Screw both, and the capacitor
+   cradle, on from below with M2 × 5.
+2. Solder the battery lead to the ESC, with **no XT60 on it yet**. Press the grommets into both boards. On each bolt: the ESC, a
+   1 mm nylon washer, the FC, and shims until the pile on each nut is 17.6 mm high. Screw the four 7 mm standoffs on with
+   medium threadlocker until their tops are 27.0 mm above the upper skin.
+3. The capacitor into its cradle, zip tie. The VTX into its tray, strap. The camera into its cradle with its side screws.
+4. The motors, leads towards the body, 4 × M3 × 5 each from below with medium threadlocker. They reach 3 mm into the motor.
+   Lay the leads along the arms in a braided sleeve and solder them to the ESC.
+5. The hull, four M3 × 12 into the waiting nuts. Then into the loose top shell: the USB plugs into their windows, the SMA
+   pigtail through the boss in the tail, nut on the outside, the receiver's antennas into the tubes, the tubes into the tail.
+6. The top shell: hold it 10 mm up and 3 mm forward, so that its nose passes the lens, then back and down. The grommet
+   into the deck's tail slot, the battery lead's wires through it, the deck onto the standoffs with
+   four M3 × 5. **Solder the XT60 on last**: it does not pass the slot.
+7. **The boots first**, from below, until each rim sits over the carbon's edge all round. Then the covers over the motors from
+   above: press on the roof until all four hooks click. Glue the mat to the deck, its holes over
+   the deck's screws. Props last.
+
+![Exploded](exports/renders/frame_exploded.png)
 
 > [!CAUTION]
-> Props off on the bench, always. Charge and store LiPo and Li-ion packs in a safe bag or box, and never
-> leave a charging pack alone. A 7" long-range quad carries a lot of energy: know and follow your local
-> rules for where and how far you may fly.
+> Props off on the bench, always. Charge and store LiPo and Li-ion packs in a safe bag or box, and never leave a charging pack
+> alone. A 7" long-range quad carries a lot of energy: know and follow your local rules for where and how far you may fly.
+
+## What is not proven
+
+- **Every material value is assumed**: 60 GPa and 600 MPa for the carbon, the glue, the bearing of a tab on its slot.
+- **The glue decides.** With every slot empty the arms still pass their gate for that case, but the long bond along the webs'
+  edges must hold. Nobody has glued one of these, and epoxy ages. Its 4.3 g are an estimate; a careless hand doubles part of it.
+- **The skeleton stands 0.6 g under its 140 g limit.** There is no mass left to buy a stiffer box.
+- **Crashes are not calculated.** Two thin skins with windows may split where a 5 mm plate only chips.
+- **The covers may buzz.** They have 0.3 mm of air round the carbon and sit on an arm that shakes. Their hooks'
+  force is calculated, for a perfect print; what a real one takes, and how often it lasts, only a print shows.
+- **The wide arms cost thrust and speed.** How much is not measured, and not claimed here.
+- **Rush Tank Max Solo:** seller dimensions. Test-fit it before printing the tray.
+- **Heat:** the VTX is enclosed by the skin. The grille, the slot under its tray and the holes in the hull's tail give its fan
+  air, but there is no thermal model. Do not run full power on the ground.
+- **No battery strap is modelled.** The 21700 pack hangs 12 mm over the deck on each side.
+- **The joints are checked as geometry, not as strength.**
 
 ## Rebuild it yourself
 
@@ -420,56 +422,41 @@ Everything in `exports/` is generated by the code in `src/droplet/`. From this d
 
 ```bash
 uv sync
-uv run droplet check        # skeleton, joints, printed parts, clashes, skin: about 15 minutes
-uv run droplet analyse      # the wheelbase and arm studies
-FREECAD_APPRUN=/path/to/FreeCAD/AppRun uv run droplet export   # without the variable: everything but the .FCStd
-xvfb-run -a uv run droplet render
-xvfb-run -a uv run droplet all   # check, analyse, export and render in one go
-uv run pytest -q            # about as long as the check
+uv run --frozen droplet check        # about 15 minutes
+uv run --frozen droplet analyse      # the wheelbase and the arms
+FREECAD_APPRUN=/path/to/FreeCAD/AppRun uv run --frozen droplet export   # without the variable: everything but the .FCStd
+xvfb-run -a uv run --frozen droplet render
+uv run --frozen pytest -q            # six files that do not need each other: run them side by side if you like
 ```
 
-The skin is slow to build, so the full check and the test suite each take a while (and much longer on a
-busy machine). Renders need an off-screen display (`xvfb-run`). The `.FCStd` is built by FreeCAD 1.1
-itself: `export` starts it under its own `xvfb-run` with Qt's GL integration switched off, so a headless box
-without GLX is fine.
+The two studies need a mesher and a solver that are not among the frame's dependencies. Run the first after any change to the
+carbon, the second after any change to the cover or the hull, and copy the lines they print into `src/droplet/params.py`:
 
-## What's in `exports/`
+```bash
+uv run --frozen --with gmsh==5.0.0 --with scikit-fem==12.0.2 --with pypardiso==0.4.7 python studies/arm_fea.py
+uv run --frozen --with gmsh==5.0.0 --with scikit-fem==12.0.2 python studies/snap_fea.py
+```
 
 ```
 exports/
-  cnc/          DXF + STEP + STL of the plate (5 mm) and the deck (2 mm)
+  cnc/          DXF + STEP + STL of both skins, the web and the deck, as they lie on the sheet
   print/        stl/, 3mf/, step/: the printed parts, in their print pose
   assembly/     droplet_frame.*, droplet_complete.*, Droplet-7inch.FCStd (FreeCAD 1.1)
-  analysis/     studies.json / studies.txt: the wheelbase and arm studies
+  analysis/     studies.json / studies.txt: the wheelbase and the arms
   renders/      every picture, plus parts/ and installed/ for each printed part
   GALLERY.md    the full gallery (generated)
-  manifest.json masses, sizes, hardware and notes for every part (generated)
+  manifest.json masses, sizes, modes, hardware and notes for every part (generated)
 ```
 
 Browse the full [gallery](exports/GALLERY.md), or grab everything in one zip from the latest release:
 [`droplet-exports.zip`](https://github.com/w0rxbend/frameworx/releases/latest/download/droplet-exports.zip).
 
-## Open questions
-
-- **"SpeedyBee F407"** does not exist. The F405 V4 / BLS 55A is what is modelled.
-- **Rush Tank Max Solo:** seller dimensions. Test-fit it before printing the tray.
-- **Mass:** ~301 g without electronics (127.8 + 35 + ≤ 137.8). The skin is counted as solid, so that is an
-  upper bound. The belly pad (11.6 g of TPU) and the battery mat (6.0 g) can print at 20-30 % infill.
-- **Heat:** the VTX is enclosed by the skin. The grille and the plate slot give its fan air, but there is no
-  thermal model. Do not run full power on the ground.
-- **The 140 g limit** is an estimate for the 7" class, not a standard.
-- **No battery strap is modelled.** The checks cover the pack's box, not what holds it down. The 21700 pack hangs 12 mm over the deck on each side.
-- **The joints are checked as geometry, not as strength.** Nothing here has been printed, pulled or flown. Least
-  certain are the belly pad's TPU clips, the thread the M2 screws cut in plastic, and how the feet's floors hold the
-  motor screws' preload when hot.
-- **The arms' first mode** is an open defect, 90 Hz against a 250 Hz target: see [above](#the-arms-ring-too-low).
-- **The maths is statics.** Printability is checked geometrically, not on a printer.
+![X-ray: the carbon box inside the skin](exports/renders/xray.png)
 
 ## Family
 
-Droplet belongs to the Shell Line: carbon skeletons fully clad in printed shells. It is the
-[Pearl 5"](../pearl/) grown to 7", and its carbon plate carries over unchanged into the
-[Stingray 7"](../stingray/).
+Droplet belongs to the Shell Line: carbon skeletons fully clad in printed shells. It is the [Pearl 5"](../pearl/) grown to 7",
+and the first of the line on the glued box. The [Stingray 7"](../stingray/) and the others still stand on a single plate.
 
 ## Licence
 

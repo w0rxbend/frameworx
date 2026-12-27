@@ -4,12 +4,15 @@ import sys
 
 
 def check() -> bool:
-    from droplet import accessories as ACC
-    from droplet.checks import frame_checks, report, report_arm, skin_checks
-    from droplet.fastening import fastening_checks
+    from . import accessories as ACC
+    from . import arm
+    from .checks import box_checks, frame_checks, frame_mass, report, skin_checks
+    from .fastening import fastening_checks
+    from .service import service_checks
 
-    ok = report(frame_checks())
-    fastened = report(fastening_checks())
+    ok = report("skeleton", frame_checks())
+    ok &= report("box", box_checks())
+    ok &= report("joints", fastening_checks())
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)
@@ -20,9 +23,14 @@ def check() -> bool:
             print(f"    FAIL {r[0]}: {r[2]}")
     clashes = ACC.clashes()
     print("printed parts clash:", clashes or "none")
-    skin = report(skin_checks())
-    arm = report_arm()  # last, so that it is the line in view
-    return ok and fastened and not bad and not clashes and skin and arm
+    ok &= report("skin", skin_checks())
+    ok &= report("service", service_checks())
+    m = frame_mass()
+    print("mass: " + ", ".join(f"{k} {v:.1f} g" for k, v in m.items()))
+    ok &= report("arms", arm.checks(m["frame"]))
+    for line in arm.notes(m["frame"]):
+        print(line)
+    return ok and not bad and not clashes
 
 
 def main() -> int:
@@ -30,16 +38,16 @@ def main() -> int:
     if cmd in ("check", "all") and not check():
         return 1
     if cmd in ("analyse", "all"):
-        from droplet import analysis
+        from . import analysis
 
         print(analysis.tables())
     if cmd in ("export", "all"):
-        from droplet.export import export_all
+        from .export import export_all
 
         m = export_all()
         print(f"exported; carbon {m['carbon_mass_g']} g, skin {m['skin_mass_g']} g; FreeCAD: {m['freecad']}")
     if cmd in ("render", "all"):
-        from droplet.gallery import render_all
+        from .gallery import render_all
 
         print(f"{len(render_all())} pictures")
     return 0

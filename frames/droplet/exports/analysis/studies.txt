@@ -6,16 +6,37 @@ wheelbase  tip gap  body clearance (footprint, all heights)
     300.0     34.3        6.9
     310.0     41.4       11.6
 
-arm, body to motor                       g   k up  k side   F up  F side  f1 Hz
--------------------------------------------------------------------------------
-uniform 12 mm                          9.8   19.4   112.0    286     686     89
-uniform 16 mm                         13.0   25.9   265.4    381    1219    102
-uniform 24 mm                         19.5   38.9   895.6    571    2743    123
-taper 24 -> 14 mm, 4 mm thick         10.5   15.0   273.8    366    1281     78
-taper 24 -> 14 mm (Droplet)           13.1   29.2   342.2    571    1602    108
+the arms, a beam on root springs fitted to the 3D study (studies/arm_fea.py)
+----------------------------------------------------------------------------
+usual load, one diagonal pair against the other       270.9 Hz
+usual load, twist and swing                           278.9 Hz
+heaviest load, one diagonal pair against the other    264.8 Hz
+heaviest load, twist and swing                        272.5 Hz
+heaviest load, the 3D study's lowest                  264.8 Hz
+on a rigid root, usual load                           352.3 Hz
 
-first bending mode with all the arm carries
--------------------------------------------
-at the tip: motor, prop, nut 66.5 + pad 6.7 + cup, foot 8.9 + screws 3.8 = 85.9 g; sleeves along the arm 12.7 g
-f1 = 90 Hz: MISSES the 250 Hz target; below the props' 110-190 Hz band
-a prop shakes it once per turn at 5378 rpm
+the 3D study alone, the lowest mode of the free aircraft
+---------------------------------------------------------
+55 g motors, 320 g pack                               270.9 Hz
+59 g motors, 450 g pack                               264.8 Hz
+the same, laminate of 50 GPa instead of 60            244.2 Hz
+the same, every tab slot empty                        245.6 Hz
+the 5 mm plate this box replaced, usual load           57.3 Hz
+the same, the mode of all four arms together          336.4 Hz
+
+the gate, heaviest load: 265 Hz, at least 250; hover 109-138 Hz, +92 % from its top: met
+OPEN  a laminate of 50 GPa instead of 60, heaviest load: 244 Hz against 250. A tap test decides
+NOTE  level flight, an estimate: the lowest mode stays 27 % above the props' turns up to 23 m/s; at 25 m/s they reach 231 Hz, 13 % below it
+NOTE  the blades' own beat in a hover, three per turn: 327-414 Hz. The mode in which all four arms move together lies at 336 Hz. How loud it is depends on the damping, which nobody knows
+
+N at the motor at which each part alone gives
+---------------------------------------------
+up: upper skin                                         2922 N
+up: lower skin                                         2171 N
+up: webs in shear                                      8850 N
+up: lower tabs, bare                                   1205 N
+up: upper tabs, bare                                   1550 N
+up: pad, from the screws to the webs                   7537 N
+side: both skins, slots empty                          2592 N
+
+on each pad besides motor and prop: boot 3.3 + cup 3.1 + screws 1.9 = 8.3 g; cover along the arm 10.6 g

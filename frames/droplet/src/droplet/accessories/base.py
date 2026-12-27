@@ -10,11 +10,11 @@ from math import atan2, degrees
 
 from build123d import Axis, Location, Part, Plane, Pos, RegularPolygon, Rot, Vector, extrude
 
-from droplet import gear as G
-from droplet import geometry as GEO
-from droplet import params as P
-from droplet.checks import overlap
-from droplet.hardware import SIZES
+from .. import gear as G
+from .. import geometry as GEO
+from .. import params as P
+from ..checks import overlap
+from ..hardware import SIZES
 
 FIT = 0.2
 WALL = 1.6
@@ -92,21 +92,21 @@ def mirror_x(part: Part) -> Part:
     return part.mirror(Plane.YZ)
 
 
-# a belly screw's nyloc nut sits on the plate, inside a pocket of whatever is bolted down beside it: a flat on
+# a hull screw's nyloc nut sits on the upper skin, inside a pocket of whatever is bolted down beside it: a flat on
 # each side stops it turning, the roof stops it lifting while the screw finds the thread from below
 NUT_ROOM, NUT_ROOF = 0.2, 1.2
 
 
 def nut_ear(xy) -> Part:
     flats, h = SIZES["M3"].nut
-    return cyl(*xy, P.T_PLATE, P.T_PLATE + h + NUT_ROOM + NUT_ROOF, flats + 3.6)
+    return cyl(*xy, P.Z_PLATE, P.Z_PLATE + h + NUT_ROOM + NUT_ROOF, flats + 3.6)
 
 
 def nut_pocket(xy) -> Part:
     flats, h = SIZES["M3"].nut
     hexagon = Pos(*xy) * RegularPolygon((flats + NUT_ROOM) / 2, 6, major_radius=False, rotation=30)
-    pocket = prism(hexagon, P.T_PLATE - 1, P.T_PLATE + h + NUT_ROOM)
-    return pocket + cyl(*xy, P.T_PLATE, P.T_PLATE + 20, SIZES["M3"].clear)
+    pocket = prism(hexagon, P.Z_PLATE - 1, P.Z_PLATE + h + NUT_ROOM)
+    return pocket + cyl(*xy, P.Z_PLATE, P.Z_PLATE + 20, SIZES["M3"].clear)
 
 
 def lay_on_bed(part: Part, bed) -> Part:
@@ -136,7 +136,7 @@ _OBST = None
 def one_print(acc: Accessory, others: dict | None = None) -> tuple[bool, str]:
     """The printed solid itself, set down at every place the parts list gives it: enough places for its quantity,
     and nothing of the frame or of another printed part in its way at any of them."""
-    from droplet import accessories as ACC
+    from .. import accessories as ACC
 
     copies = acc.placed()
     if len(copies) != acc.qty:
@@ -154,7 +154,7 @@ def one_print(acc: Accessory, others: dict | None = None) -> tuple[bool, str]:
 
 
 def check(acc: Accessory) -> list:
-    from droplet import printcheck as PC
+    from .. import printcheck as PC
 
     global _OBST
     if _OBST is None:

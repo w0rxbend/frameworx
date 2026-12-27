@@ -12,7 +12,7 @@ from math import pi
 
 from build123d import Circle, Part, Plane, extrude
 
-from droplet.checks import bites, moved, overlap
+from .checks import bites, moved, overlap
 
 EPS = 1e-3
 STEEL = 7.85e-3  # g/mm3
@@ -20,6 +20,7 @@ BRASS = 8.5e-3
 DRIVER_REACH = 45.0  # mm of straight, clear path behind a head for the key
 SEAT = 0.6  # share of the ring under a head that must bear on the part
 WALL = 0.85  # share of the ring round an insert, a pilot or a thread that must be material
+METAL = 0.97  # the same round a thread in a standoff: a screw that leaves it at the far end is too long
 FILL = 0.6  # share of the ring round the shank, head to thread, that the clamped parts must fill
 
 
@@ -63,8 +64,8 @@ NUT_CORNERS = 1.1547  # across corners over across flats
 
 @dataclass(frozen=True)
 class Screw:
-    """One screw. `at` is the seat (where the underside of the head meets the first clamped part), `axis` the
-    unit vector from the head into the thread, `grip` the distance from the seat to where the thread starts
+    """One screw. `at` is the seat (where the underside of the head, or of its washer, meets the first clamped part),
+    `axis` the unit vector from the head into the thread, `grip` the distance from the seat to where the thread starts
     (the insert's mouth, the standoff's face, the nut, the pilot)."""
 
     name: str
@@ -85,8 +86,13 @@ class Screw:
     note: str = ""
 
     @property
+    def reach(self) -> float:
+        """How far past the seat the screw ends: a washer under the head takes its thickness off the length."""
+        return self.length - (SIZES[self.size].washer[1] if self.washer else 0.0)
+
+    @property
     def engagement(self) -> float:
-        return self.length - self.grip
+        return self.reach - self.grip
 
 
 @dataclass(frozen=True)
@@ -139,7 +145,7 @@ def head_top(s: Screw) -> float:
 
 
 def shank(s: Screw, d: float | None = None, s0: float = 0.0, s1: float | None = None) -> Part:
-    return rod(s.at, s.axis, s0, s.length if s1 is None else s1, SIZES[s.size].d if d is None else d)
+    return rod(s.at, s.axis, s0, s.reach if s1 is None else s1, SIZES[s.size].d if d is None else d)
 
 
 def nut(s: Screw) -> Part:
@@ -155,7 +161,7 @@ def driver(s: Screw) -> Part:
 
 def body(s: Screw) -> Part:
     """The screw as it is drawn in the assembly: head, shank, and its nut if it has one."""
-    out = head(s) + shank(s)
+    out = head(s) + shank(s, s0=s.reach - s.length)
     return out + nut(s) if s.thread == "nut" else out
 
 
@@ -236,17 +242,17 @@ def check_screw(s: Screw, world: dict) -> list[tuple[str, str]]:
     elif s.thread == "self_tap":
         pilot, wall, least = z.pilot
         tgt = world[s.into]
-        if (v := overlap(tgt, rod(s.at, ax, s.grip, s.length + 0.3, pilot - 0.2))) > EPS:
+        if (v := overlap(tgt, rod(s.at, ax, s.grip, s.reach + 0.3, pilot - 0.2))) > EPS:
             out.append(("thread", f"{s.into}: no {pilot:g} mm pilot, or too shallow ({v:.2f} mm3 in it)"))
-        if (f := _share(tgt, rod(s.at, ax, s.grip, s.length, z.d + 0.2 + 2 * wall, z.d + 0.2))) < WALL:
+        if (f := _share(tgt, rod(s.at, ax, s.grip, s.reach, z.d + 0.2 + 2 * wall, z.d + 0.2))) < WALL:
             out.append(("thread", f"{s.into}: only {100 * f:.0f}% of a {wall:g} mm wall round the pilot"))
         if e < least:
             out.append(("length", f"{e:.1f} mm of thread in plastic, {least:g} mm wanted"))
     elif s.thread == "tapped":
         tgt = world[s.into]
-        if (v := overlap(tgt, rod(s.at, ax, s.grip, s.length + 0.3, z.d - 0.7))) > EPS:
+        if (v := overlap(tgt, rod(s.at, ax, s.grip, s.reach + 0.3, z.d - 0.7))) > EPS:
             out.append(("thread", f"{s.into}: no bore on the screw's axis ({v:.2f} mm3 in it)"))
-        if (f := _share(tgt, rod(s.at, ax, s.grip, s.length, z.d + 1.6, z.d + 0.2))) < WALL:
+        if (f := _share(tgt, rod(s.at, ax, s.grip, s.reach, z.d + 1.6, z.d + 0.2))) < METAL:
             out.append(("thread", f"{s.into}: only {100 * f:.0f}% of the thread's wall is there"))
         if e < z.tapped:
             out.append(("length", f"{e:.1f} mm in the thread, {z.tapped:g} mm wanted"))

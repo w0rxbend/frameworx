@@ -16,14 +16,15 @@ from build123d import Compound, ExportDXF, Location, Mesher, Part, Unit, export_
 from OCP.BRepGProp import BRepGProp
 from OCP.GProp import GProp_GProps
 
-from droplet import accessories as ACC
-from droplet import analysis as AN
-from droplet import fastening as FS
-from droplet import gear as G
-from droplet import geometry as GEO
-from droplet import params as P
-from droplet.checks import CARBON, PETG, TPU, arm_mode
-from droplet.hardware import body
+from . import accessories as ACC
+from . import analysis as AN
+from . import arm as A
+from . import fastening as FS
+from . import gear as G
+from . import geometry as GEO
+from . import params as P
+from .checks import CARBON, PETG, TPU, frame_mass
+from .hardware import body
 
 OUT = Path(__file__).resolve().parents[2] / "exports"
 FREECAD = os.environ.get("FREECAD_APPRUN", "")
@@ -177,6 +178,23 @@ def parted(points: list, triangles: list) -> list:
     return [list(t) for t in tris]
 
 
+CRACK = 0.003  # mm: how high a triangle may be that closes a crack; a real hole is wider
+
+
+def filled(points: list, triangles: list) -> list:
+    """The mesh with its last cracks closed: where one face's edge has a point that its neighbour's has not, a hole of
+    three edges is left, thousandths of a millimetre high. One more triangle fills it."""
+    edges = {(t[i], t[(i + 1) % 3]) for t in triangles for i in range(3)}
+    after = {b: a for a, b in edges if (b, a) not in edges}  # along each open edge, against its triangle's own way
+    more = []
+    for a, b in after.items():
+        c = after.get(b)
+        if c is not None and after.get(c) == a and a == min(a, b, c):
+            if FLAT < _height(points[a], points[b], points[c])[0] <= CRACK:
+                more.append([a, b, c])
+    return triangles + more
+
+
 def _gap(a, b, x, y) -> float:
     """How far apart the lines a-b and x-y pass."""
     n = _cross(a, b, x, y)
@@ -221,7 +239,7 @@ def sound_mesh(part: Part) -> tuple[list, list]:
     for (lin, ang), weld in product(MESHES, WELDS):
         points, triangles = Mesher._mesh_shape(copy.deepcopy(part), lin, ang)
         points, triangles = welded([struct.unpack("<3f", struct.pack("<3f", *p)) for p in points], triangles, weld)
-        triangles = parted(points, unfolded(mended(points, triangles)))
+        triangles = filled(points, parted(points, unfolded(mended(points, triangles))))
         if not (wrong := fault(points, triangles, volume)):
             return points, triangles
         faults.append(f"{lin}/{ang}/{weld}: {wrong}")
@@ -247,11 +265,16 @@ def _write_3mf(points: list, triangles: list, path: Path):
     m.write(str(path))
 
 
+def named(stem: Path, kind: str) -> Path:
+    """The file of this kind: not Path.with_suffix, which takes the end of "1.5mm" for a suffix and drops it."""
+    return stem.with_name(f"{stem.name}.{kind}")
+
+
 def _solid_files(part: Part, stem: Path, three_mf: Path | None = None):
     stem.parent.mkdir(parents=True, exist_ok=True)
-    export_step(part, str(stem.with_suffix(".step")))
+    export_step(part, str(named(stem, "step")))
     mesh = sound_mesh(part)
-    _write_stl(*mesh, stem.with_suffix(".stl"))
+    _write_stl(*mesh, named(stem, "stl"))
     if three_mf is not None:
         three_mf.parent.mkdir(parents=True, exist_ok=True)
         _write_3mf(*mesh, three_mf)
@@ -261,11 +284,11 @@ def cut_files() -> list[dict]:
     rows = []
     for key, make in GEO.PLATES.items():
         plate = make()
-        stem = OUT / "cnc" / f"{key}_{plate.thickness:g}mm_x{plate.count}"
+        stem = OUT / "cnc" / plate.stem
         stem.parent.mkdir(parents=True, exist_ok=True)
         dxf = ExportDXF(unit=Unit.MM)
-        dxf.add_shape(plate.face)
-        dxf.write(str(stem.with_suffix(".dxf")))
+        dxf.add_shape(plate.cut_face)
+        dxf.write(str(named(stem, "dxf")))
         _solid_files(plate.solid(), stem)
         area = plate.face.area
         rows.append(
@@ -275,7 +298,9 @@ def cut_files() -> list[dict]:
                 "thickness": plate.thickness,
                 "qty": plate.count,
                 "area_mm2": round(area, 1),
-                "mass_g": round(area * plate.thickness * CARBON, 1),
+                "mass_g": round(area * plate.thickness * CARBON, 2),
+                "weave": "fibres along the drawing's X axis",
+                "cut_length_mm": round(plate.cut_length),
             }
         )
     return rows
@@ -340,11 +365,11 @@ def assemblies() -> dict[str, Path]:
 
 
 def _color(group: str, name: str):
-    from droplet.render import PALETTE
+    from .render import PALETTE
 
     if group == "frame":
         steel = name.startswith(("stack_nut", "stack_shim"))
-        return PALETTE["carbon" if name in GEO.PLATES else "steel" if steel else "aluminium"]
+        return PALETTE["carbon" if name in GEO.PLATES or name.startswith("web_") else "steel" if steel else "aluminium"]
     if group == "hardware":
         return PALETTE["steel"]
     if group == "accessories":
@@ -422,44 +447,46 @@ def freecad_document(index: Path) -> dict:
 
 
 def manifest(cut: list, prints: list) -> dict:
-    arm = AN.chosen()
+    study = AN.study()
+    mass = frame_mass()
+    lowest = min(study["modes_hz"].values())
     return {
         "name": "Droplet 7-inch",
         "units": "mm",
-        "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 0 underside of the carbon plate",
+        "datum": "origin = centre of the stack; +X right, +Y front, +Z up; Z = 5 the top of the upper skin, "
+        "which the stack stands on",
         "wheelbase": P.WHEELBASE,
         "prop": {"diameter": P.PROP_D, "margin": P.PROP_MARGIN, "tip_gap": round(P.WHEELBASE / 2**0.5 - P.PROP_D, 1)},
         "motors": {q: [round(v, 3) for v in xy] for q, xy in P.MOTORS.items()},
-        "heights_z": {"plate": [0, P.T_PLATE], "parting_line": P.Z_MID, "deck": [P.Z_DECK, P.Z_FLAT], "feet": P.Z_FOOT},
-        "arm": {k: round(v, 1) if isinstance(v, float) else v for k, v in arm.__dict__.items()},
+        "heights_z": {
+            "lower_skin": [P.Z_BOX, P.Z_WEB],
+            "upper_skin": [P.Z_UPPER, P.Z_PLATE],
+            "parting_line": P.Z_MID,
+            "deck": [P.Z_DECK, P.Z_FLAT],
+            "ground": P.Z_GROUND,
+        },
+        "modes_hz": study["modes_hz"],
+        "twist_hz": study["twist_hz"],
+        "arm_gate": A.mode_ok(lowest, study["hover_frame_g"])[1],
         "carbon": cut,
         "carbon_mass_g": round(sum(r["mass_g"] * r["qty"] for r in cut), 1),
+        "glue_mass_g": round(mass["glue"], 1),
+        "frame_mass_g": round(mass["frame"], 1),
         "hardware": FS.hardware(),
         "hardware_mass_g": FS.hardware_mass(),
         "printed": prints,
         "skin_mass_g": round(sum(r["mass_g_solid"] * r["qty"] for r in prints), 1),
         "printed_clashes": ACC.clashes(),
-        "arm_first_mode": dict(zip(("state", "text"), arm_mode(), strict=True)),
     }
 
 
 def analysis() -> dict:
     data = {
-        "model": "Euler-Bernoulli cantilever from the body to the motor; prop discs against the shell's footprint",
-        "E_MPa": AN.E,
-        "strength_MPa": AN.STRENGTH,
-        "tip_mass_g": AN.TIP_MASS,
-        "arms": [r.__dict__ for r in AN.arm_study()],
+        "model": "a beam on root springs fitted to the 3D study; prop discs against the shell's footprint",
+        "E_MPa": A.E,
+        "strength_MPa": A.SIGMA,
+        **AN.study(),
         "wheelbase": [r.__dict__ for r in AN.wheelbase_study()],
-        "chosen_arm": AN.chosen().__dict__,
-        "resonance": {
-            "carried_g": {**AN.carried().__dict__, "tip": AN.carried().tip},
-            "f1_Hz": AN.resonance(),
-            "f1_rpm": 60 * AN.resonance(),
-            "accepted_Hz": AN.F_ACCEPTED,
-            "target_Hz": AN.F_TARGET,
-            "meets_target": bool(AN.resonance() >= AN.F_TARGET),
-        },
     }
     (OUT / "analysis").mkdir(parents=True, exist_ok=True)
     (OUT / "analysis" / "studies.json").write_text(json.dumps(data, indent=1))
@@ -467,7 +494,15 @@ def analysis() -> dict:
     return data
 
 
+def swept() -> None:
+    """The files of parts that are gone go too."""
+    for sub in ("cnc", "print/step", "print/3mf", "print/stl"):
+        for f in (OUT / sub).glob("*.*"):
+            f.unlink()
+
+
 def export_all() -> dict:
+    swept()
     cut = cut_files()
     prints = print_files()
     files = assemblies()
