@@ -1,5 +1,5 @@
 """What Orb carries besides the usual FPV gear: a Zero-size companion computer in the rear
-bay and a load under the base. These envelopes go into the renders and the clearance checks.
+bay and a load under the belly. These envelopes go into the renders and the clearance checks.
 """
 
 from build123d import Axis, Part, Plane, revolve
@@ -36,7 +36,7 @@ def sbc() -> Part:
 CARGO_Z = -6.0  # underside of the cargo plate: what a load is bolted or strapped against
 CRATE = (90.0, 90.0, 45.0)  # the load the renders show and the legs are checked against
 FEET_Z = -60.0
-SHADOW_R = sizing.MOTOR_R - sizing.PROP_D / 2  # 88.1: nothing inside this circle is under a propeller
+SHADOW_R = sizing.MOTOR_R - sizing.PROP_D / 2  # 81.6: nothing inside this circle is under a propeller
 
 
 def crate() -> Part:

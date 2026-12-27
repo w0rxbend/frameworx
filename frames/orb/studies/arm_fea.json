@@ -1,0 +1,1194 @@
+{
+ "what": "quarter, half and plane models of the frame, see arm_fea.py; stiffness in N/mm, modes in Hz",
+ "solvers": {
+  "gmsh": "5.0.0",
+  "scikit-fem": "12.0.2",
+  "pypardiso": "0.4.7"
+ },
+ "carbon_mpa": {
+  "e": 60000.0,
+  "e3": 8000.0,
+  "g12": 4500.0,
+  "g13": 3500.0,
+  "nu12": 0.05,
+  "nu13": 0.3
+ },
+ "frame": {
+  "plate_bottom": {
+   "thickness_mm": 4.0,
+   "weave_deg": 45.0,
+   "area_mm2": 7485.8,
+   "turning_cm5": [
+    542.1,
+    542.1
+   ]
+  },
+  "plate_mid": {
+   "thickness_mm": 2.5,
+   "weave_deg": 45.0,
+   "area_mm2": 16044.7,
+   "turning_cm5": [
+    706.0,
+    711.9
+   ]
+  },
+  "plate_top": {
+   "thickness_mm": 1.5,
+   "weave_deg": 0.0,
+   "area_mm2": 9792.8,
+   "turning_cm5": [
+    252.6,
+    125.7
+   ]
+  },
+  "arm": {
+   "thickness_mm": 12.0,
+   "weave_deg": 0.0,
+   "area_mm2": 1611.9,
+   "turning_cm5": [
+    8.4,
+    284.1
+   ]
+  },
+  "puck": {
+   "thickness_mm": 12.0,
+   "weave_deg": 0.0,
+   "area_mm2": 70.5,
+   "turning_cm5": [
+    0.2,
+    0.2
+   ]
+  },
+  "bolts_u_mm": [
+   38.0,
+   81.0
+  ],
+  "motor_u_mm": 148.93,
+  "load": {
+   "tip_g": 73.2,
+   "line_g": 6.0,
+   "turn_g_mm2": 39270
+  },
+  "aboard": [
+   [
+    "FPV camera in its mount",
+    "standoff_front",
+    [
+     50.0,
+     62.0
+    ],
+    40.0,
+    15.0
+   ],
+   [
+    "video transmitter",
+    "plate_mid",
+    [
+     22.0,
+     51.0
+    ],
+    20.0,
+    32.0
+   ],
+   [
+    "capacitor in its saddle",
+    "plate_mid",
+    [
+     27.0,
+     61.0
+    ],
+    40.0,
+    10.5
+   ],
+   [
+    "flight controller, ESC and stack bolts",
+    "puck",
+    [
+     -25.0,
+     25.0
+    ],
+    25.0,
+    50.0
+   ],
+   [
+    "shell",
+    "plate_mid",
+    [
+     -76.0,
+     76.0
+    ],
+    80.0,
+    39.0
+   ],
+   [
+    "companion computer on its tray",
+    "plate_mid",
+    [
+     -62.0,
+     -40.0
+    ],
+    34.0,
+    18.0
+   ],
+   [
+    "legs and the arm bolts",
+    "plate_bottom",
+    [
+     -76.0,
+     76.0
+    ],
+    80.0,
+    73.0
+   ],
+   [
+    "cargo plate with its nuts and keeper",
+    "plate_bottom",
+    [
+     -30.0,
+     30.0
+    ],
+    30.0,
+    49.0
+   ],
+   [
+    "perch with GPS, receiver, XT60 and lead",
+    "plate_top",
+    [
+     -75.0,
+     -58.0
+    ],
+    40.0,
+    53.0
+   ],
+   [
+    "the standoffs' screws",
+    "plate_top",
+    [
+     -75.0,
+     62.0
+    ],
+    50.0,
+    10.0
+   ]
+  ]
+ },
+ "cases": {
+  "v1": {
+   "tip_g": 73.2,
+   "line_g": 6.0,
+   "turn_g_mm2": 39270,
+   "weave_deg": {},
+   "size_mm": 5.0,
+   "results": {
+    "front/in_phase/parted": {
+     "modes_hz": [
+      121.3,
+      227.3,
+      321.1,
+      603.5,
+      731.1,
+      766.6
+     ],
+     "arm_hz": 121.3,
+     "twist_hz": 227.3,
+     "k_up_n_mm": 55.2,
+     "pull": 7.35,
+     "k_side_n_mm": 363
+    },
+    "front/in_phase/slip": {
+     "modes_hz": [
+      123.2,
+      230.5,
+      321.3,
+      610.5,
+      922.3,
+      963.3
+     ],
+     "arm_hz": 123.2,
+     "twist_hz": 230.5,
+     "k_up_n_mm": 57.0,
+     "pull": 7.23,
+     "k_side_n_mm": 363
+    },
+    "front/opposed/parted": {
+     "modes_hz": [
+      94.5,
+      217.2,
+      559.1,
+      733.8,
+      1143.5
+     ],
+     "arm_hz": 94.5,
+     "twist_hz": 217.2,
+     "k_up_n_mm": 33.6,
+     "pull": 6.09
+    },
+    "front/opposed/slip": {
+     "modes_hz": [
+      99.6,
+      228.8,
+      575.8,
+      754.1,
+      1179.5
+     ],
+     "arm_hz": 99.6,
+     "twist_hz": 228.8,
+     "k_up_n_mm": 37.3,
+     "pull": 5.59
+    },
+    "rear/in_phase/parted": {
+     "modes_hz": [
+      121.2,
+      227.6,
+      321.5,
+      601.1,
+      725.3,
+      757.6
+     ],
+     "arm_hz": 121.2,
+     "twist_hz": 227.6,
+     "k_up_n_mm": 55.2,
+     "pull": 7.33,
+     "k_side_n_mm": 364
+    },
+    "rear/in_phase/slip": {
+     "modes_hz": [
+      122.9,
+      230.6,
+      321.7,
+      609.5,
+      921.3,
+      958.2
+     ],
+     "arm_hz": 122.9,
+     "twist_hz": 230.6,
+     "k_up_n_mm": 56.8,
+     "pull": 7.24,
+     "k_side_n_mm": 364
+    },
+    "rear/opposed/parted": {
+     "modes_hz": [
+      92.5,
+      215.5,
+      554.7,
+      716.3,
+      1104.7
+     ],
+     "arm_hz": 92.5,
+     "twist_hz": 215.5,
+     "k_up_n_mm": 32.2,
+     "pull": 5.98
+    },
+    "rear/opposed/slip": {
+     "modes_hz": [
+      97.6,
+      227.3,
+      570.6,
+      736.4,
+      1170.9
+     ],
+     "arm_hz": 97.6,
+     "twist_hz": 227.3,
+     "k_up_n_mm": 35.9,
+     "pull": 5.53
+    }
+   },
+   "nodes_front": 9153,
+   "nodes_rear": 8242,
+   "what": "the frame before this one: 8 mm arms between a 2 mm disc and a 1.5 mm deck, on ten pucks, 354 mm wheelbase"
+  },
+  "v2": {
+   "tip_g": 73.2,
+   "line_g": 6.0,
+   "turn_g_mm2": 39270,
+   "weave_deg": {
+    "plate_bottom": 45.0,
+    "plate_mid": 45.0,
+    "plate_top": 0.0,
+    "arm": 0.0,
+    "puck": 0.0
+   },
+   "size_mm": 4.0,
+   "results": {
+    "front/in_phase/parted": {
+     "modes_hz": [
+      223.7,
+      229.7,
+      283.6,
+      686.7,
+      947.9,
+      1040.4
+     ],
+     "arm_hz": 223.7,
+     "twist_hz": 229.7,
+     "k_up_n_mm": 189.9,
+     "pull": 4.51,
+     "k_side_n_mm": 235
+    },
+    "front/in_phase/slip": {
+     "modes_hz": [
+      229.6,
+      232.0,
+      284.2,
+      707.2,
+      948.4,
+      1093.3
+     ],
+     "arm_hz": 229.6,
+     "twist_hz": 232.0,
+     "k_up_n_mm": 199.7,
+     "pull": 4.81,
+     "k_side_n_mm": 237
+    },
+    "front/in_phase/bonded": {
+     "modes_hz": [
+      241.8,
+      247.4,
+      301.2,
+      718.2,
+      949.3,
+      1102.5
+     ],
+     "arm_hz": 241.8,
+     "twist_hz": 247.4,
+     "k_up_n_mm": 222.2,
+     "pull": 4.51,
+     "k_side_n_mm": 273
+    },
+    "front/opposed/parted": {
+     "modes_hz": [
+      214.4,
+      224.4,
+      676.6,
+      909.5,
+      1158.8
+     ],
+     "arm_hz": 214.4,
+     "twist_hz": 224.4,
+     "k_up_n_mm": 175.2,
+     "pull": 4.55
+    },
+    "front/opposed/slip": {
+     "modes_hz": [
+      220.0,
+      233.1,
+      695.5,
+      911.0,
+      1163.1
+     ],
+     "arm_hz": 220.0,
+     "twist_hz": 233.1,
+     "k_up_n_mm": 183.9,
+     "pull": 4.84
+    },
+    "front/opposed/bonded": {
+     "modes_hz": [
+      230.9,
+      247.8,
+      704.8,
+      940.7,
+      1165.9
+     ],
+     "arm_hz": 230.9,
+     "twist_hz": 247.8,
+     "k_up_n_mm": 202.9,
+     "pull": 4.52
+    },
+    "rear/in_phase/parted": {
+     "modes_hz": [
+      223.1,
+      229.0,
+      282.4,
+      684.4,
+      943.7,
+      1028.9
+     ],
+     "arm_hz": 223.1,
+     "twist_hz": 229.0,
+     "k_up_n_mm": 188.8,
+     "pull": 4.51,
+     "k_side_n_mm": 233
+    },
+    "rear/in_phase/slip": {
+     "modes_hz": [
+      229.0,
+      231.1,
+      283.1,
+      706.0,
+      944.3,
+      1140.0
+     ],
+     "arm_hz": 229.0,
+     "twist_hz": 231.1,
+     "k_up_n_mm": 198.7,
+     "pull": 4.81,
+     "k_side_n_mm": 235
+    },
+    "rear/in_phase/bonded": {
+     "modes_hz": [
+      241.5,
+      246.5,
+      299.9,
+      717.4,
+      945.1,
+      1161.1
+     ],
+     "arm_hz": 241.5,
+     "twist_hz": 246.5,
+     "k_up_n_mm": 221.4,
+     "pull": 4.51,
+     "k_side_n_mm": 270
+    },
+    "rear/opposed/parted": {
+     "modes_hz": [
+      214.3,
+      225.7,
+      677.5,
+      927.4,
+      1345.3
+     ],
+     "arm_hz": 214.3,
+     "twist_hz": 225.7,
+     "k_up_n_mm": 175.0,
+     "pull": 4.54
+    },
+    "rear/opposed/slip": {
+     "modes_hz": [
+      220.0,
+      234.6,
+      696.6,
+      929.5,
+      1380.3
+     ],
+     "arm_hz": 220.0,
+     "twist_hz": 234.6,
+     "k_up_n_mm": 184.0,
+     "pull": 4.83
+    },
+    "rear/opposed/bonded": {
+     "modes_hz": [
+      231.1,
+      249.2,
+      706.1,
+      959.8,
+      1400.8
+     ],
+     "arm_hz": 231.1,
+     "twist_hz": 249.2,
+     "k_up_n_mm": 203.2,
+     "pull": 4.52
+    }
+   },
+   "nodes_front": 7681,
+   "nodes_rear": 7065
+  }
+ },
+ "whole": {
+  "parted": {
+   "size_mm": 5.0,
+   "nodes": 12027,
+   "results": {
+    "no load/alike": [
+     [
+      212.5,
+      "pack"
+     ],
+     [
+      225.6,
+      "arms"
+     ],
+     [
+      228.6,
+      "pack"
+     ],
+     [
+      243.9,
+      "pack"
+     ],
+     [
+      267.5,
+      "nose"
+     ],
+     [
+      282.1,
+      "arms"
+     ],
+     [
+      308.3,
+      "pack"
+     ],
+     [
+      335.9,
+      "nose"
+     ],
+     [
+      375.1,
+      "pack"
+     ],
+     [
+      410.5,
+      "pack"
+     ],
+     [
+      549.1,
+      "nose"
+     ]
+    ],
+    "no load/opposite": [
+     [
+      207.7,
+      "arms"
+     ],
+     [
+      217.6,
+      "arms"
+     ],
+     [
+      231.7,
+      "arms"
+     ],
+     [
+      271.5,
+      "arms"
+     ],
+     [
+      312.8,
+      "nose"
+     ],
+     [
+      367.5,
+      "arms"
+     ],
+     [
+      406.9,
+      "pack"
+     ],
+     [
+      438.8,
+      "pack"
+     ],
+     [
+      528.1,
+      "tail"
+     ],
+     [
+      550.1,
+      "nose"
+     ],
+     [
+      645.9,
+      "middle"
+     ]
+    ],
+    "300 g of load/alike": [
+     [
+      212.1,
+      "pack"
+     ],
+     [
+      225.2,
+      "arms"
+     ],
+     [
+      228.4,
+      "pack"
+     ],
+     [
+      243.3,
+      "pack"
+     ],
+     [
+      266.1,
+      "nose"
+     ],
+     [
+      282.1,
+      "arms"
+     ],
+     [
+      305.9,
+      "pack"
+     ],
+     [
+      318.0,
+      "nose"
+     ],
+     [
+      334.6,
+      "pack"
+     ],
+     [
+      382.6,
+      "nose"
+     ],
+     [
+      537.1,
+      "nose"
+     ]
+    ],
+    "300 g of load/opposite": [
+     [
+      207.3,
+      "arms"
+     ],
+     [
+      217.3,
+      "arms"
+     ],
+     [
+      231.6,
+      "arms"
+     ],
+     [
+      270.8,
+      "arms"
+     ],
+     [
+      312.0,
+      "nose"
+     ],
+     [
+      336.4,
+      "arms"
+     ],
+     [
+      395.5,
+      "pack"
+     ],
+     [
+      437.1,
+      "pack"
+     ],
+     [
+      525.4,
+      "nose"
+     ],
+     [
+      544.7,
+      "nose"
+     ],
+     [
+      625.1,
+      "middle"
+     ]
+    ],
+    "600 g of load/alike": [
+     [
+      211.8,
+      "pack"
+     ],
+     [
+      224.7,
+      "arms"
+     ],
+     [
+      228.2,
+      "pack"
+     ],
+     [
+      242.6,
+      "pack"
+     ],
+     [
+      264.6,
+      "nose"
+     ],
+     [
+      282.1,
+      "arms"
+     ],
+     [
+      296.5,
+      "pack"
+     ],
+     [
+      306.0,
+      "nose"
+     ],
+     [
+      317.3,
+      "pack"
+     ],
+     [
+      371.1,
+      "nose"
+     ],
+     [
+      526.7,
+      "pack"
+     ]
+    ],
+    "600 g of load/opposite": [
+     [
+      206.8,
+      "arms"
+     ],
+     [
+      217.1,
+      "arms"
+     ],
+     [
+      231.6,
+      "arms"
+     ],
+     [
+      270.1,
+      "arms"
+     ],
+     [
+      309.5,
+      "tail"
+     ],
+     [
+      321.6,
+      "nose"
+     ],
+     [
+      382.5,
+      "pack"
+     ],
+     [
+      435.0,
+      "pack"
+     ],
+     [
+      522.0,
+      "nose"
+     ],
+     [
+      539.2,
+      "nose"
+     ],
+     [
+      602.8,
+      "middle"
+     ]
+    ]
+   }
+  },
+  "slip": {
+   "size_mm": 5.0,
+   "nodes": 12027,
+   "results": {
+    "no load/alike": [
+     [
+      217.4,
+      "pack"
+     ],
+     [
+      226.9,
+      "arms"
+     ],
+     [
+      231.4,
+      "pack"
+     ],
+     [
+      248.9,
+      "pack"
+     ],
+     [
+      271.1,
+      "arms"
+     ],
+     [
+      282.8,
+      "arms"
+     ],
+     [
+      322.8,
+      "pack"
+     ],
+     [
+      345.3,
+      "nose"
+     ],
+     [
+      381.9,
+      "pack"
+     ],
+     [
+      426.9,
+      "pack"
+     ],
+     [
+      565.9,
+      "nose"
+     ]
+    ],
+    "no load/opposite": [
+     [
+      214.4,
+      "arms"
+     ],
+     [
+      226.5,
+      "arms"
+     ],
+     [
+      234.6,
+      "arms"
+     ],
+     [
+      272.8,
+      "arms"
+     ],
+     [
+      313.9,
+      "nose"
+     ],
+     [
+      369.1,
+      "arms"
+     ],
+     [
+      420.9,
+      "pack"
+     ],
+     [
+      445.7,
+      "pack"
+     ],
+     [
+      541.3,
+      "tail"
+     ],
+     [
+      563.6,
+      "nose"
+     ],
+     [
+      667.5,
+      "pack"
+     ]
+    ],
+    "300 g of load/alike": [
+     [
+      217.1,
+      "pack"
+     ],
+     [
+      226.5,
+      "arms"
+     ],
+     [
+      231.2,
+      "pack"
+     ],
+     [
+      248.3,
+      "pack"
+     ],
+     [
+      270.2,
+      "nose"
+     ],
+     [
+      282.8,
+      "arms"
+     ],
+     [
+      314.9,
+      "pack"
+     ],
+     [
+      323.5,
+      "nose"
+     ],
+     [
+      349.2,
+      "pack"
+     ],
+     [
+      402.7,
+      "nose"
+     ],
+     [
+      550.1,
+      "nose"
+     ]
+    ],
+    "300 g of load/opposite": [
+     [
+      213.9,
+      "arms"
+     ],
+     [
+      226.3,
+      "arms"
+     ],
+     [
+      234.5,
+      "arms"
+     ],
+     [
+      272.2,
+      "arms"
+     ],
+     [
+      313.2,
+      "nose"
+     ],
+     [
+      337.9,
+      "arms"
+     ],
+     [
+      410.6,
+      "pack"
+     ],
+     [
+      444.3,
+      "pack"
+     ],
+     [
+      538.0,
+      "nose"
+     ],
+     [
+      556.3,
+      "nose"
+     ],
+     [
+      648.5,
+      "pack"
+     ]
+    ],
+    "600 g of load/alike": [
+     [
+      216.8,
+      "pack"
+     ],
+     [
+      226.1,
+      "arms"
+     ],
+     [
+      231.0,
+      "pack"
+     ],
+     [
+      247.6,
+      "pack"
+     ],
+     [
+      269.1,
+      "nose"
+     ],
+     [
+      282.8,
+      "arms"
+     ],
+     [
+      300.6,
+      "pack"
+     ],
+     [
+      310.4,
+      "nose"
+     ],
+     [
+      337.4,
+      "pack"
+     ],
+     [
+      391.9,
+      "nose"
+     ],
+     [
+      540.7,
+      "nose"
+     ]
+    ],
+    "600 g of load/opposite": [
+     [
+      213.5,
+      "arms"
+     ],
+     [
+      226.1,
+      "arms"
+     ],
+     [
+      234.4,
+      "arms"
+     ],
+     [
+      271.5,
+      "arms"
+     ],
+     [
+      310.7,
+      "tail"
+     ],
+     [
+      322.8,
+      "nose"
+     ],
+     [
+      398.8,
+      "pack"
+     ],
+     [
+      442.8,
+      "pack"
+     ],
+     [
+      534.0,
+      "nose"
+     ],
+     [
+      548.7,
+      "nose"
+     ],
+     [
+      627.7,
+      "pack"
+     ]
+    ]
+   }
+  }
+ },
+ "tie_check": {
+  "size_mm": 5.0,
+  "what": "Hz, front/opposed/parted",
+  "results": {
+   "3.5 mm": 204.3,
+   "4.5 mm": 213.5,
+   "6 mm": 223.2
+  }
+ },
+ "side_arm": {
+  "along_mpa_per_n": 0.2077,
+  "shear_mpa_per_n": 0.0421
+ },
+ "mesh_check": {
+  "tip_g": 73.2,
+  "line_g": 6.0,
+  "turn_g_mm2": 39270,
+  "weave_deg": {
+   "plate_bottom": 45.0,
+   "plate_mid": 45.0,
+   "plate_top": 0.0,
+   "arm": 0.0,
+   "puck": 0.0
+  },
+  "size_mm": 5.0,
+  "results": {
+   "front/in_phase/parted": {
+    "modes_hz": [
+     222.7,
+     229.6,
+     282.6,
+     692.0,
+     959.5,
+     1040.0
+    ],
+    "arm_hz": 222.7,
+    "twist_hz": 229.6,
+    "k_up_n_mm": 188.3,
+    "pull": 4.51,
+    "k_side_n_mm": 233
+   },
+   "front/in_phase/slip": {
+    "modes_hz": [
+     228.5,
+     232.0,
+     283.3,
+     713.2,
+     960.0,
+     1095.1
+    ],
+    "arm_hz": 228.5,
+    "twist_hz": 232.0,
+    "k_up_n_mm": 198.1,
+    "pull": 4.81,
+    "k_side_n_mm": 235
+   },
+   "front/opposed/parted": {
+    "modes_hz": [
+     213.5,
+     224.0,
+     680.8,
+     907.6,
+     1160.2
+    ],
+    "arm_hz": 213.5,
+    "twist_hz": 224.0,
+    "k_up_n_mm": 173.5,
+    "pull": 4.55
+   },
+   "front/opposed/slip": {
+    "modes_hz": [
+     219.3,
+     233.0,
+     700.9,
+     909.2,
+     1164.4
+    ],
+    "arm_hz": 219.3,
+    "twist_hz": 233.0,
+    "k_up_n_mm": 182.4,
+    "pull": 4.84
+   },
+   "rear/in_phase/parted": {
+    "modes_hz": [
+     222.2,
+     229.3,
+     282.6,
+     689.9,
+     955.2,
+     1027.2
+    ],
+    "arm_hz": 222.2,
+    "twist_hz": 229.3,
+    "k_up_n_mm": 188.2,
+    "pull": 4.55,
+    "k_side_n_mm": 232
+   },
+   "rear/in_phase/slip": {
+    "modes_hz": [
+     227.8,
+     231.8,
+     283.4,
+     712.0,
+     956.0,
+     1142.5
+    ],
+    "arm_hz": 227.8,
+    "twist_hz": 231.8,
+    "k_up_n_mm": 198.2,
+    "pull": 4.87,
+    "k_side_n_mm": 234
+   },
+   "rear/opposed/parted": {
+    "modes_hz": [
+     214.1,
+     225.2,
+     682.6,
+     928.7,
+     1348.8
+    ],
+    "arm_hz": 214.1,
+    "twist_hz": 225.2,
+    "k_up_n_mm": 174.3,
+    "pull": 4.59
+   },
+   "rear/opposed/slip": {
+    "modes_hz": [
+     220.0,
+     234.6,
+     702.7,
+     930.9,
+     1384.1
+    ],
+    "arm_hz": 220.0,
+    "twist_hz": 234.6,
+    "k_up_n_mm": 183.5,
+    "pull": 4.9
+   }
+  },
+  "nodes_front": 6428,
+  "nodes_rear": 5818
+ }
+}

@@ -1,58 +1,72 @@
 """Cargo deck and release: what the load is fastened to.
 
-  cargo_plate  a PETG disc under the base, on the four inner arm bolts. The bolts clamp the arms through
-               metal sleeves; the wide washers under their heads only hold the plate. It carries a
-               15 mm grid of captive M3 nuts (the middle four make a 30.5 mm square) and four
-               slots for two straps at right angles. A load is bolted to it, strapped to it, or
-               hung from the release.
+  cargo_plate  a PETG disc under the belly, on four bolts of its own: it comes off without touching an arm, and
+               an arm comes off without touching it. It carries a 15 mm grid of captive M3 nuts (the middle
+               four make a 30.5 mm square) and four slots for two straps at right angles. A load is
+               bolted to it, strapped to it, or hung from the release.
+  cargo_keeper a PETG ring under the deck with four feet that stand on the belly. Each foot is a socket over one of
+               those bolts' nylocs, so nobody has to reach a spanner into the gap, and no nut can lift, turn or
+               fall out, whichever way up the frame lies.
   cargo_hook   a servo release for a slung load. The load's ring sits between two jaws on a 3 mm
                steel pin; a 9 g servo pulls the pin. The jaws carry the load, the servo only
                moves the pin, so a small servo is enough.
 
-Everything hangs inside the 88 mm circle no propeller reaches, under the centre of thrust.
+Everything hangs inside the 82 mm circle no propeller reaches, under the centre of thrust.
 """
 
 from math import hypot, pi, radians, sin
 
-from build123d import Axis, Vector
+from build123d import Axis, Cone, Pos, Vector
 from stinger import checks as C
+from stinger import equipment as E
+from stinger import frame as F
 from stinger.accessories.kit import (
     D_M3_FREE,
     D_M3_HEAD,
     M3_NUT_AF,
     Accessory,
     P,
+    box,
     cylinder,
     disc,
     hex_pocket,
+    hexagon,
+    hull,
     poly,
     prism,
     prism_x,
     prism_y,
 )
-from stinger.joints import (
-    TRAPPED_BORE,
-    TRAPPED_RECESS,
-    WASHER_T,
-    Joint,
-    seats,
-    sleeve_and_washer,
-)
+from stinger.joints import NYLOC_H, Joint, seats
 from stinger.outline import circle, face, slot
 
 from orb import payload as L
+from orb import profiles
 
 PETG = "PETG"
 PLATE_R = 48.0
 PLATE_T = 4.0
-GAP = 2.0  # the plate hangs this far under the base, clear of the stack bolts' heads
-BOSS_D = 16.0
-SLEEVE_L = 3.0  # PETG between the washer and the base: the sleeve is as long
+GAP = 2.0  # the plate hangs this far under the belly, clear of the stack bolts' heads
+BOSS_D = 12.0
+SEAT_Z = -3.9  # the heads of its bolts bear here: PETG from there up to the belly
 HEAD_H = 1.65
 PITCH = 15.0
-NUT_DEPTH = 2.6
+NUT_H = 2.4  # a plain M3 nut
+NUT_FLOOR = 1.2  # PETG under it
+FIT_NUT = 0.1  # room on each side of a nut
+TAB = (
+    2.6,
+    0.3,
+    0.15,
+)  # a nut clicks in under three of these: width, how far each stands into the pocket, its upright lip
 STRAP = (40.0, 24.0, 4.0)  # each strap slot: distance from the centre, length, width
 Z_TOP = L.CARGO_Z + PLATE_T
+BOLTS = profiles.CARGO_BOLTS
+KEEPER_H = 2.0  # the ring, up against the deck
+KEEPER_RIM = 1.6  # PETG round a puck
+SOCKET = (5.0, NYLOC_H + 0.3)  # a foot's radius round the nut, and the height of its socket
+ROOF, FOOT_BORE = 1.4, 6.8  # PETG over the nut; from there a cone opens to this bore up to the deck
+PLAY = 0.15  # between the keeper and each plate
 
 
 def grid() -> list[tuple[float, float]]:
@@ -71,16 +85,44 @@ def grid() -> list[tuple[float, float]]:
     return out
 
 
+def _tabs(xy, z: float):
+    """Three small wedges at the mouth of a nut's pocket, their undersides on a slope that prints, up to height z."""
+    width, reach, lip = TAB
+    wall = M3_NUT_AF / 2
+    section = poly([(wall - reach, z - lip), (wall + 0.5, z - lip - reach - 0.5), (wall + 0.5, z), (wall - reach, z)])
+    one = prism_y(section, -width / 2, width / 2)
+    return [one.rotate(Axis.Z, a).translate((*xy, 0.0)) for a in (90.0, 210.0, 330.0)]
+
+
+def grid_nut(xy, up: float = 0.0):
+    """A nut of the grid in its pocket, or `up` mm over its floor."""
+    z = L.CARGO_Z + NUT_FLOOR + up
+    return prism(hexagon((0.0, 0.0), M3_NUT_AF - 2 * FIT_NUT), z, z + NUT_H).translate((*xy, 0.0))
+
+
+def loose_nuts(plate) -> list:
+    """The nuts of the grid that the plate alone lets go: lifted by 1 to 2.6 mm they meet nothing of it."""
+    return [xy for xy in grid() if any(C.overlap(plate, grid_nut(xy, up)) < 0.1 for up in (1.0, 1.8, 2.6))]
+
+
+def nyloc(xy, up: float = 0.0):
+    """One of the plate's own nylocs on the belly, or `up` mm over it."""
+    return prism(hexagon((0.0, 0.0), M3_NUT_AF - 2 * FIT_NUT), P.Z_ARM + up, P.Z_ARM + up + NYLOC_H).translate(
+        (*xy, 0.0)
+    )
+
+
 def _plate():
     part = prism(face(circle((0.0, 0.0), 2 * PLATE_R)), L.CARGO_Z, Z_TOP)
-    for xy in P.quad(P.B):
+    for xy in BOLTS:
         part += cylinder(*xy, Z_TOP - 0.01, 0.0, BOSS_D)
-    for xy in P.quad(P.B):
-        part -= cylinder(*xy, L.CARGO_Z - 1, 1, TRAPPED_BORE)
-        part -= cylinder(*xy, L.CARGO_Z - 1, -SLEEVE_L, TRAPPED_RECESS)
+    for xy in BOLTS:
+        part -= cylinder(*xy, L.CARGO_Z - 1, 1, D_M3_FREE)
+        part -= cylinder(*xy, L.CARGO_Z - 1, SEAT_Z, D_M3_HEAD)
     for xy in grid():
         part -= cylinder(*xy, L.CARGO_Z - 1, Z_TOP + 1, D_M3_FREE)
-        part -= hex_pocket(xy, Z_TOP - NUT_DEPTH, Z_TOP + 1, M3_NUT_AF)
+        part -= hex_pocket(xy, L.CARGO_Z + NUT_FLOOR, Z_TOP + 1, M3_NUT_AF)
+        part += _tabs(xy, Z_TOP)
     r, length, w = STRAP
     h = (length - w) / 2
     for s in (1, -1):
@@ -144,20 +186,38 @@ def _hook():
     return part
 
 
+def _keeper():
+    """A ring under the deck round the four pucks, and a foot down to the belly over each nyloc. The deck stops it
+    above and the belly below; the nut is shut in between the belly and the roof of its foot."""
+    z1 = P.Z_MID - PLAY
+    z0, foot = z1 - KEEPER_H, P.Z_ARM + PLAY
+    arm = box(-P.S[0], -2.2, z0, P.S[0], 2.2, z1)
+    part = None
+    for k in range(4):
+        x, y = profiles.quarter([(0.0, P.S[0] + 2.4)], k)[0]
+        bar = arm.rotate(Axis.Z, 90.0 * k).translate((x, y, 0.0))
+        part = bar if part is None else part + bar
+    for puck, bolt in zip(P.quad(P.S), BOLTS, strict=True):
+        part += prism(hull([(puck, profiles.PUCK_D / 2 + KEEPER_RIM), (bolt, SOCKET[0])]), z0, z1)
+        part += cylinder(*bolt, foot, z1, 2 * SOCKET[0])
+    for puck, bolt in zip(P.quad(P.S), BOLTS, strict=True):
+        part -= cylinder(*puck, foot - 1, z1 + 1, profiles.PUCK_D + 0.3)
+        part -= cylinder(*bolt, foot, z1 + 1, D_M3_FREE)
+        part -= prism(hexagon((0.0, 0.0), M3_NUT_AF), foot - 1, P.Z_ARM + SOCKET[1]).translate((*bolt, 0.0))
+        z, r0, r1 = P.Z_ARM + SOCKET[1] + ROOF, D_M3_FREE / 2, FOOT_BORE / 2
+        funnel = Pos(*bolt, z) * Cone(r0, r1, r1 - r0, align=E.MIN_Z)
+        part -= funnel + cylinder(*bolt, z + r1 - r0, z1 + 1, FOOT_BORE)
+    return part
+
+
 def plate_joint() -> Joint:
-    stack = SLEEVE_L + WASHER_T
     return Joint(
         "cargo_plate",
-        seats(P.quad(P.B), -stack),
-        stack + P.Z_DECK - P.Z_BOTTOM,
-        "arm_standoff",
-        into="standoff_stack",
-        arm=True,
-        first=("cargo_plate_washer", "cargo_plate_sleeve"),
-        bushes=sleeve_and_washer("cargo_plate", 0.0, SLEEVE_L),
-        traps="cargo_plate",
-        replaces=("arm_inner",),
-        where="inner arm bolts, from below through the cargo plate into the stack standoffs",
+        seats(BOLTS, SEAT_Z),
+        P.Z_ARM - SEAT_Z,
+        "nut",
+        first=("cargo_plate",),
+        where="cargo plate, from below, nut on the belly in its keeper",
     )
 
 
@@ -166,7 +226,7 @@ def hook_joint() -> Joint:
     return Joint(
         "cargo_hook",
         seats(MOUNTS, seat),
-        Z_TOP - NUT_DEPTH - seat,
+        L.CARGO_Z + NUT_FLOOR - seat,
         "plain_nut",
         first=("cargo_hook", "cargo_plate"),
         size="M3 plain",
@@ -174,12 +234,32 @@ def hook_joint() -> Joint:
     )
 
 
+def held_rows(keeper) -> list:
+    """The frame may lie on its back while the plate goes on: neither the keeper nor a nut in it may move."""
+    deck, belly = F.parts()["plate_mid"], F.parts()["plate_bottom"]
+    ways = {"up": (deck, 1.0), "down": (belly, -1.0)}
+    free = [w for w, (plate, by) in ways.items() if C.overlap(keeper.translate((0.0, 0.0, by)), plate) < 1.0]
+    out = [xy for xy in BOLTS if C.overlap(keeper, nyloc(xy, 1.0)) < 1.0 or C.overlap(keeper, nyloc(xy)) > C.EPS]
+    return [
+        (
+            "the keeper stands between the belly and the deck",
+            not free,
+            f"free to go {free}" if free else f"pushed 1 mm up or down it meets a plate; {2 * PLAY:g} mm of play",
+        ),
+        (
+            "no nut leaves its socket, whichever way up the frame lies",
+            not out,
+            f"loose at {out}" if out else "each nyloc, lifted 1 mm off the belly, meets the roof of its foot",
+        ),
+    ]
+
+
 def build() -> list[Accessory]:
-    plate, hook, servo = _plate(), _hook(), _servo()
+    plate, hook, servo, keeper = _plate(), _hook(), _servo(), _keeper()
     nuts = grid()
     reach = max(hypot(*xy) for xy in nuts)
-    under = PLATE_T - NUT_DEPTH
-    sunk = -(SLEEVE_L + WASHER_T + HEAD_H) - L.CARGO_Z
+    loose = loose_nuts(plate)
+    sunk = SEAT_Z - HEAD_H - L.CARGO_Z
     plate_checks = [
         (
             "captive nuts",
@@ -187,7 +267,12 @@ def build() -> list[Accessory]:
             f"{len(nuts)} M3 nuts on a {PITCH:g} mm grid, a 30.5 mm square in the middle",
         ),
         ("a load lies flat over the screw heads", sunk >= 0.4, f"heads {sunk:.2f} mm inside the plate"),
-        ("PETG under every nut", under >= 1.2, f"{under:.1f} mm"),
+        ("PETG under every nut", NUT_FLOOR >= 1.2, f"{NUT_FLOOR:.1f} mm"),
+        (
+            "every nut is held in the plate itself, belly or no belly",
+            not loose and all(C.overlap(plate, grid_nut(xy)) < C.EPS for xy in nuts),
+            f"let go at {loose}" if loose else f"{len(nuts)} nuts lifted by 1 to 2.6 mm, each meets its three tabs",
+        ),
         (
             "the load hangs where no propeller blows",
             reach + 45.0 < L.SHADOW_R * 2**0.5,
@@ -195,9 +280,14 @@ def build() -> list[Accessory]:
         ),
         (
             "the plate's bolts are in the grid's gaps",
-            all(hypot(x - bx, y - by) > 9.0 for x, y in nuts for bx, by in P.quad(P.B)),
+            all(hypot(x - bx, y - by) > 9.0 for x, y in nuts for bx, by in BOLTS),
             "clear",
         ),
+    ]
+    turned = C.overlap(keeper, nyloc((0.0, 0.0)).rotate(Axis.Z, 12.0).translate((*BOLTS[0], 0.0)))
+    keeper_checks = [
+        ("a nut cannot turn in it", turned > 0.2, f"a nut turned 12 deg cuts {turned:.2f} mm3 into the ring"),
+        *held_rows(keeper),
     ]
     stroke = 2 * L.HORN_R * sin(radians(SWING))
     need = 2 * JAW[0] + ENGAGED + 1.0
@@ -227,15 +317,29 @@ def build() -> list[Accessory]:
             color="petg",
             holds=("cargo",),
             checks=plate_checks,
-            ceilings=4 * pi / 4 * (TRAPPED_RECESS**2 - TRAPPED_BORE**2) + 1.0,  # the shelf each washer bears on
+            ceilings=4 * pi / 4 * (D_M3_HEAD**2 - D_M3_FREE**2) + 1.0,  # the shelf each head bears on
             overhang=8.0,
             joints=(plate_joint(),),
             hardware=f"{len(nuts)}x M3 nut in the grid",
             notes=(
-                "PETG or ASA, 4 perimeters, 40 % infill. Press an M3 nut into every pocket before the plate goes on: "
-                "they are then held between the plate and the base. Each of the plate's own bolts takes a washer and a "
-                "sleeve: the bolts also hold the arms, so they must clamp metal on carbon. Bolt a load on "
-                "from below, or strap it through the four slots."
+                "PETG or ASA, 4 perimeters, 40 % infill. Press an M3 nut into every pocket from above until it clicks "
+                "in under the three tabs at its mouth; if one is stiff, pull it in with a screw from below. The "
+                "plate's own four bolts hold nothing else. Bolt a load "
+                "on from below, or strap it through the four slots."
+            ),
+        ),
+        Accessory(
+            "cargo_keeper",
+            "Cargo-nut keeper",
+            keeper,
+            bed=(0, 0, 1),
+            material=PETG,
+            color="petg",
+            checks=keeper_checks,
+            notes=(
+                "Press an M3 nyloc into each foot, then set it on the belly round the four pucks, feet down, before "
+                "the deck goes on. Belly and deck then shut it in with its nuts, and the cargo plate goes on and comes "
+                "off with a key from below, whichever way up the frame lies. Print it ring down, feet up, solid."
             ),
         ),
         Accessory(

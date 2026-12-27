@@ -2,23 +2,23 @@
  "name": "Orb 7-inch",
  "units": "mm",
  "datum": "origin = centre of the 30.5 stack; +X right, +Y front, +Z up; Z = 0 underside of the bottom plate",
- "wheelbase": 354.0,
+ "wheelbase": 341.0,
  "motors": {
   "front_right": [
-   125.158,
-   125.158
+   120.562,
+   120.562
   ],
   "front_left": [
-   -125.158,
-   125.158
+   -120.562,
+   120.562
   ],
   "rear_right": [
-   125.158,
-   -125.158
+   120.562,
+   -120.562
   ],
   "rear_left": [
-   -125.158,
-   -125.158
+   -120.562,
+   -120.562
   ]
  },
  "prop": {
@@ -28,31 +28,31 @@
  "stack_up_z": {
   "plate_bottom": [
    0.0,
-   2.0
+   4.0
   ],
   "arms": [
-   2.0,
-   10.0
+   4.0,
+   16.0
   ],
   "plate_mid": [
-   10.0,
-   11.5
+   16.0,
+   18.5
   ],
   "standoffs_stack": [
-   11.5,
-   46.5
+   18.5,
+   43.5
   ],
   "standoffs_bay": [
-   11.5,
-   46.5
+   18.5,
+   43.5
   ],
   "plate_top": [
-   46.5,
-   48.5
+   43.5,
+   45.0
   ],
   "braces": [
-   0.0,
-   2.0
+   2.0,
+   4.0
   ]
  },
  "equipment": {
@@ -71,788 +71,618 @@
   {
    "part": "plate_bottom",
    "qty": 1,
-   "thickness": 2.0,
+   "thickness": 4.0,
    "size": [
-    160.0,
-    160.0
+    160.05,
+    160.05
    ],
-   "mass_g_each": 46.1,
+   "mass_g_each": 46.4,
    "files": [
-    "cnc/plate_bottom_2mm.dxf",
-    "cnc/plate_bottom_2mm.step",
-    "cnc/plate_bottom_2mm.stl"
+    "cnc/plate_bottom_4mm.dxf",
+    "cnc/plate_bottom_4mm.step",
+    "cnc/plate_bottom_4mm.stl"
    ],
    "holes": [
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": 15.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": -15.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": 15.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": -15.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": 26.564,
-     "y": 26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": 42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": -26.564,
-     "y": 26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": -42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": 26.564,
-     "y": -26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": 42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": -26.564,
-     "y": -26.564,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 62.626,
-     "y": 62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -62.626,
-     "y": 62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 62.626,
-     "y": -62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -62.626,
-     "y": -62.626,
+     "purpose": "arm bolt M3 + standoff",
+     "x": -42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 71.111,
-     "y": 71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": 72.526,
+     "y": 72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -71.111,
-     "y": 71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": -72.526,
+     "y": 72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 71.111,
-     "y": -71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": 72.526,
+     "y": -72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -71.111,
-     "y": -71.111,
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": -72.526,
+     "y": -72.526,
+     "d": 4.3
+    },
+    {
+     "name": "cargo",
+     "purpose": "cargo plate, M3 + nyloc",
+     "x": 23.735,
+     "y": 23.735,
      "d": 3.2
     },
     {
-     "name": "camera_standoff",
-     "purpose": "through a puck into the standoff",
-     "x": 15.5,
-     "y": 62.0,
+     "name": "cargo",
+     "purpose": "cargo plate, M3 + nyloc",
+     "x": -23.735,
+     "y": 23.735,
      "d": 3.2
     },
     {
-     "name": "camera_standoff",
-     "purpose": "through a puck into the standoff",
-     "x": -15.5,
-     "y": 62.0,
+     "name": "cargo",
+     "purpose": "cargo plate, M3 + nyloc",
+     "x": 23.735,
+     "y": -23.735,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 19.5,
-     "y": 71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -19.5,
-     "y": 71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 71.385,
-     "y": -19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -71.385,
-     "y": -19.5,
+     "name": "cargo",
+     "purpose": "cargo plate, M3 + nyloc",
+     "x": -23.735,
+     "y": -23.735,
      "d": 3.2
     }
-   ]
+   ],
+   "weave_deg": 45.0
   },
   {
    "part": "plate_mid",
    "qty": 1,
-   "thickness": 1.5,
+   "thickness": 2.5,
    "size": [
-    160.0,
-    160.0
+    160.05,
+    160.05
    ],
-   "mass_g_each": 48.1,
+   "mass_g_each": 62.2,
    "files": [
-    "cnc/plate_mid_1.5mm.dxf",
-    "cnc/plate_mid_1.5mm.step",
-    "cnc/plate_mid_1.5mm.stl"
+    "cnc/plate_mid_2.5mm.dxf",
+    "cnc/plate_mid_2.5mm.step",
+    "cnc/plate_mid_2.5mm.stl"
    ],
    "holes": [
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": 15.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": -15.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": 15.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "stack",
-     "purpose": "30.5 stack bolt, clamps the arm roots",
+     "purpose": "30.5 stack bolt, through a puck",
      "x": -15.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": 26.564,
-     "y": 26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": 42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": -26.564,
-     "y": 26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": -42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": 26.564,
-     "y": -26.564,
+     "purpose": "arm bolt M3 + standoff",
+     "x": 42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff; cargo plate",
-     "x": -26.564,
-     "y": -26.564,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 62.626,
-     "y": 62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -62.626,
-     "y": 62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 62.626,
-     "y": -62.626,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -62.626,
-     "y": -62.626,
+     "purpose": "arm bolt M3 + standoff",
+     "x": -42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 71.111,
-     "y": 71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": 72.526,
+     "y": 72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -71.111,
-     "y": 71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": -72.526,
+     "y": 72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": 71.111,
-     "y": -71.111,
-     "d": 3.2
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": 72.526,
+     "y": -72.526,
+     "d": 4.3
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc; landing leg",
-     "x": -71.111,
-     "y": -71.111,
+     "purpose": "arm bolt M4 + nyloc; landing leg",
+     "x": -72.526,
+     "y": -72.526,
+     "d": 4.3
+    },
+    {
+     "name": "camera_standoff",
+     "purpose": "standoff; camera mount",
+     "x": 17.5,
+     "y": 56.0,
      "d": 3.2
     },
     {
      "name": "camera_standoff",
-     "purpose": "through a puck into the standoff",
-     "x": 15.5,
-     "y": 62.0,
+     "purpose": "standoff; camera mount",
+     "x": -17.5,
+     "y": 56.0,
      "d": 3.2
     },
     {
-     "name": "camera_standoff",
-     "purpose": "through a puck into the standoff",
-     "x": -15.5,
-     "y": 62.0,
+     "name": "rear_standoff",
+     "purpose": "standoff under the perch",
+     "x": 16.5,
+     "y": -69.0,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 19.5,
-     "y": 71.385,
+     "name": "rear_standoff",
+     "purpose": "standoff under the perch",
+     "x": -16.5,
+     "y": -69.0,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -19.5,
-     "y": 71.385,
+     "name": "middle_standoff",
+     "purpose": "standoff under the pack",
+     "x": 26.2,
+     "y": 0.0,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": 71.385,
-     "y": -19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "through a puck into the standoff; bumper",
-     "x": -71.385,
-     "y": -19.5,
+     "name": "middle_standoff",
+     "purpose": "standoff under the pack",
+     "x": -26.2,
+     "y": 0.0,
      "d": 3.2
     },
     {
      "name": "vtx_20",
      "purpose": "VTX 20 x 20, behind the camera",
      "x": 10.0,
-     "y": 53.0,
+     "y": 46.5,
      "d": 3.2
     },
     {
      "name": "vtx_20",
      "purpose": "VTX 20 x 20, behind the camera",
      "x": -10.0,
-     "y": 53.0,
+     "y": 46.5,
      "d": 3.2
     },
     {
      "name": "vtx_20",
      "purpose": "VTX 20 x 20, behind the camera",
      "x": 10.0,
-     "y": 33.0,
+     "y": 26.5,
      "d": 3.2
     },
     {
      "name": "vtx_20",
      "purpose": "VTX 20 x 20, behind the camera",
      "x": -10.0,
-     "y": 33.0,
+     "y": 26.5,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": 63.25,
+     "x": 62.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": 32.75,
+     "x": 31.75,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": 63.25,
+     "x": 62.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": 32.75,
+     "x": 31.75,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": -32.75,
+     "x": -31.75,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": -63.25,
+     "x": -62.25,
      "y": 15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": -32.75,
+     "x": -31.75,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "bay_30p5",
      "purpose": "side bay, 30.5 x 30.5: VTX, receiver",
-     "x": -63.25,
+     "x": -62.25,
      "y": -15.25,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": 58.0,
+     "x": 57.0,
      "y": 10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": 38.0,
+     "x": 37.0,
      "y": 10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": 58.0,
+     "x": 57.0,
      "y": -10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": 38.0,
+     "x": 37.0,
      "y": -10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": -38.0,
+     "x": -37.0,
      "y": 10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": -58.0,
+     "x": -57.0,
      "y": 10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": -38.0,
+     "x": -37.0,
      "y": -10.0,
      "d": 3.2
     },
     {
      "name": "bay_20",
      "purpose": "side bay, 20 x 20",
-     "x": -58.0,
+     "x": -57.0,
      "y": -10.0,
      "d": 3.2
     },
     {
      "name": "cap_tie",
      "purpose": "zip tie of the capacitor saddle",
-     "x": 37.3,
-     "y": 54.0,
+     "x": 21.9,
+     "y": 51.4,
      "d": 3.2
     },
     {
      "name": "cap_tie",
      "purpose": "zip tie of the capacitor saddle",
-     "x": 19.9,
-     "y": 54.0,
+     "x": 39.7,
+     "y": 51.4,
      "d": 3.2
     },
     {
      "name": "tray",
      "purpose": "companion-computer tray, M3 + nut",
      "x": 12.0,
-     "y": -46.0,
+     "y": -48.5,
      "d": 3.2
     },
     {
      "name": "tray",
      "purpose": "companion-computer tray, M3 + nut",
      "x": -12.0,
-     "y": -46.0,
+     "y": -48.5,
      "d": 3.2
     }
-   ]
+   ],
+   "weave_deg": 45.0
   },
   {
    "part": "plate_top",
    "qty": 1,
-   "thickness": 2.0,
+   "thickness": 1.5,
    "size": [
-    160.0,
-    177.83
+    120.0,
+    168.6
    ],
-   "mass_g_each": 50.3,
+   "mass_g_each": 22.8,
    "files": [
-    "cnc/plate_top_2mm.dxf",
-    "cnc/plate_top_2mm.step",
-    "cnc/plate_top_2mm.stl"
+    "cnc/plate_top_1.5mm.dxf",
+    "cnc/plate_top_1.5mm.step",
+    "cnc/plate_top_1.5mm.stl"
    ],
    "holes": [
     {
      "name": "camera_standoff",
      "purpose": "standoff",
-     "x": 15.5,
-     "y": 62.0,
+     "x": 17.5,
+     "y": 56.0,
      "d": 3.2
     },
     {
      "name": "camera_standoff",
      "purpose": "standoff",
-     "x": -15.5,
-     "y": 62.0,
+     "x": -17.5,
+     "y": 56.0,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": 19.5,
-     "y": 71.385,
+     "name": "rear_standoff",
+     "purpose": "standoff; perch",
+     "x": 16.5,
+     "y": -69.0,
      "d": 3.2
     },
     {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": -19.5,
-     "y": 71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": 19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": -19.5,
-     "y": -71.385,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": 71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": -71.385,
-     "y": 19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": 71.385,
-     "y": -19.5,
-     "d": 3.2
-    },
-    {
-     "name": "rim_standoff",
-     "purpose": "standoff; rear pair also takes the GPS and antenna perch",
-     "x": -71.385,
-     "y": -19.5,
+     "name": "rear_standoff",
+     "purpose": "standoff; perch",
+     "x": -16.5,
+     "y": -69.0,
      "d": 3.2
     },
     {
      "name": "stack_standoff",
      "purpose": "standoff",
-     "x": 26.564,
-     "y": 26.564,
+     "x": 42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "stack_standoff",
      "purpose": "standoff",
-     "x": -26.564,
-     "y": 26.564,
+     "x": -42.12,
+     "y": 42.12,
      "d": 3.2
     },
     {
      "name": "stack_standoff",
      "purpose": "standoff",
-     "x": 26.564,
-     "y": -26.564,
+     "x": 42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
      "name": "stack_standoff",
      "purpose": "standoff",
-     "x": -26.564,
-     "y": -26.564,
+     "x": -42.12,
+     "y": -42.12,
      "d": 3.2
     },
     {
-     "name": "accessory",
-     "purpose": "accessory",
-     "x": 15.5,
-     "y": 50.0,
+     "name": "middle_standoff",
+     "purpose": "standoff",
+     "x": 26.2,
+     "y": 0.0,
      "d": 3.2
     },
     {
-     "name": "accessory",
-     "purpose": "accessory",
-     "x": -15.5,
-     "y": 50.0,
+     "name": "middle_standoff",
+     "purpose": "standoff",
+     "x": -26.2,
+     "y": 0.0,
      "d": 3.2
     }
-   ]
+   ],
+   "weave_deg": 0.0
   },
   {
    "part": "arm",
    "qty": 4,
-   "thickness": 8.0,
+   "thickness": 12.0,
    "size": [
-    192.24,
-    37.0
+    130.93,
+    29.0
    ],
-   "mass_g_each": 37.4,
+   "mass_g_each": 30.0,
    "files": [
-    "cnc/arm_8mm_x4.dxf",
-    "cnc/arm_8mm_x4.step",
-    "cnc/arm_8mm_x4.stl"
+    "cnc/arm_12mm_x4.dxf",
+    "cnc/arm_12mm_x4.step",
+    "cnc/arm_12mm_x4.stl"
    ],
    "holes": [
     {
      "name": "arm_inner",
-     "purpose": "arm bolt + standoff",
-     "x": 16.0,
-     "y": 0,
-     "d": 3.2
-    },
-    {
-     "name": "arm_leg",
-     "purpose": "arm bolt + nyloc",
-     "x": 67.0,
+     "purpose": "arm bolt M3 + standoff",
+     "x": 38.0,
      "y": 0,
      "d": 3.2
     },
     {
      "name": "arm_outer",
-     "purpose": "arm bolt + nyloc",
-     "x": 79.0,
+     "purpose": "arm bolt M4 + nyloc",
+     "x": 81.0,
      "y": 0,
-     "d": 3.2
+     "d": 4.3
     }
-   ]
+   ],
+   "weave_deg": 0.0
   },
   {
    "part": "puck",
-   "qty": 10,
-   "thickness": 8.0,
+   "qty": 4,
+   "thickness": 12.0,
    "size": [
-    9.6,
-    9.6
+    10.0,
+    10.0
    ],
-   "mass_g_each": 0.8,
+   "mass_g_each": 1.3,
    "files": [
-    "cnc/puck_8mm_x10.dxf",
-    "cnc/puck_8mm_x10.step",
-    "cnc/puck_8mm_x10.stl"
+    "cnc/puck_12mm_x4.dxf",
+    "cnc/puck_12mm_x4.step",
+    "cnc/puck_12mm_x4.stl"
    ],
    "holes": [
     {
      "name": "bolt",
-     "purpose": "bolt through both skins into the standoff",
+     "purpose": "stack bolt",
      "x": 0,
      "y": 0,
      "d": 3.2
     }
-   ]
+   ],
+   "weave_deg": 0.0
   }
  ],
  "accessories": [
   {
-   "name": "hull_a",
-   "title": "Hull panel A (front right, rear left)",
-   "module": "hull",
+   "name": "shell_a",
+   "title": "Shell quarter A (front right, rear left)",
+   "module": "shell",
    "material": "TPU 95A",
    "qty": 2,
-   "mass_g_each": 12.2,
+   "mass_g_each": 9.7,
    "print_size": [
-    69.79,
-    81.68,
-    34.7
+    78.75,
+    82.8,
+    29.3
    ],
-   "triangles": 3468,
+   "triangles": 5104,
    "hardware": "",
-   "notes": "Push it on along the arm: both rings open towards the middle of the quad. Print it standing on its lower edge, as it sits on the deck. The gate at the foot is where the motor wires come in over the arm.",
+   "notes": "Turn the propeller so that no blade points at the body. Push the quarter on along the arm until the groove sits on the edge of the deck and both latches click. To take it off, press the latches down from below, pull it out from under the top plate and lift it. Print it standing on its rim, with a brim.",
    "in_assembly": true,
    "files": [
-    "print/stl/hull_a.stl",
-    "print/3mf/hull_a.3mf",
-    "print/step/hull_a.step"
+    "print/stl/shell_a.stl",
+    "print/3mf/shell_a.3mf",
+    "print/step/shell_a.step"
    ],
    "checks": [
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 10.04 cm3"
+     "detail": "1 solid(s), 8.01 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -867,71 +697,81 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "253 mm2 on the bed"
+     "detail": "655 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "69.8 x 81.7 x 34.7 mm"
+     "detail": "78.8 x 82.8 x 29.3 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "51 mm2 of bridge (allowed 64), 9 mm2 of overhang (allowed 14)"
+     "detail": "53 mm2 of bridge (allowed 52), 0 mm2 of overhang (allowed 20)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "1.5% of the surface, thinnest ray 0.03 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.8% of the surface, thinnest ray 0.27 mm (walls are designed at 1.6 mm or more)"
+    },
+    {
+     "name": "no sliver of a face or an edge",
+     "passed": true,
+     "detail": "shortest edge 0.20 mm, smallest face 3.6 mm2"
     },
     {
      "name": "never leans further than it can print",
      "passed": true,
-     "detail": "40 deg from upright, top and bottom"
+     "detail": "45 deg from upright at most"
     },
     {
-     "name": "blade tips pass the widest point of the hull",
+     "name": "stays below the propellers out at the rim",
      "passed": true,
-     "detail": "3.1 mm at R 85.0"
+     "detail": "rim to Z 24.5, blades from Z 33"
     },
     {
-     "name": "shell passes outside the standoffs",
+     "name": "blade tips pass the rim",
      "passed": true,
-     "detail": "0.10 mm"
+     "detail": "2.6 mm at R 79"
     },
     {
-     "name": "gills",
+     "name": "the top plate covers the dome's edge",
      "passed": true,
-     "detail": "3 slots 3.3 x 17 mm over the side bay"
+     "detail": "R 58.8 under R 60"
+    },
+    {
+     "name": "the rim holds the edge of the deck",
+     "passed": true,
+     "detail": "4.0 mm of TPU under it, 3.7 outside"
     }
    ]
   },
   {
-   "name": "hull_b",
-   "title": "Hull panel B (front left, rear right)",
-   "module": "hull",
+   "name": "shell_b",
+   "title": "Shell quarter B (front left, rear right)",
+   "module": "shell",
    "material": "TPU 95A",
    "qty": 2,
-   "mass_g_each": 12.2,
+   "mass_g_each": 9.7,
    "print_size": [
-    69.79,
-    81.68,
-    34.7
+    78.75,
+    82.8,
+    29.3
    ],
-   "triangles": 3468,
+   "triangles": 5104,
    "hardware": "",
-   "notes": "Push it on along the arm: both rings open towards the middle of the quad. Print it standing on its lower edge, as it sits on the deck. The gate at the foot is where the motor wires come in over the arm.",
+   "notes": "Turn the propeller so that no blade points at the body. Push the quarter on along the arm until the groove sits on the edge of the deck and both latches click. To take it off, press the latches down from below, pull it out from under the top plate and lift it. Print it standing on its rim, with a brim.",
    "in_assembly": true,
    "files": [
-    "print/stl/hull_b.stl",
-    "print/3mf/hull_b.3mf",
-    "print/step/hull_b.step"
+    "print/stl/shell_b.stl",
+    "print/3mf/shell_b.3mf",
+    "print/step/shell_b.step"
    ],
    "checks": [
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 10.04 cm3"
+     "detail": "1 solid(s), 8.01 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -946,111 +786,52 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "253 mm2 on the bed"
+     "detail": "655 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "69.8 x 81.7 x 34.7 mm"
+     "detail": "78.8 x 82.8 x 29.3 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "51 mm2 of bridge (allowed 64), 9 mm2 of overhang (allowed 14)"
+     "detail": "53 mm2 of bridge (allowed 52), 0 mm2 of overhang (allowed 20)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "1.2% of the surface, thinnest ray 0.03 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.7% of the surface, thinnest ray 0.31 mm (walls are designed at 1.6 mm or more)"
+    },
+    {
+     "name": "no sliver of a face or an edge",
+     "passed": true,
+     "detail": "shortest edge 0.20 mm, smallest face 3.6 mm2"
     },
     {
      "name": "never leans further than it can print",
      "passed": true,
-     "detail": "40 deg from upright, top and bottom"
+     "detail": "45 deg from upright at most"
     },
     {
-     "name": "blade tips pass the widest point of the hull",
+     "name": "stays below the propellers out at the rim",
      "passed": true,
-     "detail": "3.1 mm at R 85.0"
+     "detail": "rim to Z 24.5, blades from Z 33"
     },
     {
-     "name": "shell passes outside the standoffs",
+     "name": "blade tips pass the rim",
      "passed": true,
-     "detail": "0.10 mm"
+     "detail": "2.6 mm at R 79"
     },
     {
-     "name": "gills",
+     "name": "the top plate covers the dome's edge",
      "passed": true,
-     "detail": "3 slots 3.3 x 17 mm over the side bay"
-    }
-   ]
-  },
-  {
-   "name": "bumper",
-   "title": "Rim bumper",
-   "module": "bumper",
-   "material": "TPU 95A",
-   "qty": 4,
-   "mass_g_each": 9.1,
-   "print_size": [
-    96.01,
-    28.71,
-    13.4
-   ],
-   "triangles": 1428,
-   "hardware": "8x M3x18 (in place of the frame's own)",
-   "notes": "Print it flange down. The four segments are the same; each goes between two fingers of the base.",
-   "in_assembly": true,
-   "files": [
-    "print/stl/bumper.stl",
-    "print/3mf/bumper.3mf",
-    "print/step/bumper.step"
-   ],
-   "checks": [
-    {
-     "name": "one valid solid",
-     "passed": true,
-     "detail": "1 solid(s), 7.53 cm3"
+     "detail": "R 58.8 under R 60"
     },
     {
-     "name": "does not cut into the frame",
+     "name": "the rim holds the edge of the deck",
      "passed": true,
-     "detail": "clear"
-    },
-    {
-     "name": "clear of electronics, motors and prop discs",
-     "passed": true,
-     "detail": "clear"
-    },
-    {
-     "name": "rests on a flat face",
-     "passed": true,
-     "detail": "1346 mm2 on the bed"
-    },
-    {
-     "name": "fits a 180 mm bed",
-     "passed": true,
-     "detail": "96.0 x 28.7 x 13.4 mm"
-    },
-    {
-     "name": "prints without supports",
-     "passed": true,
-     "detail": "0 mm2 of bridge (allowed 0), 0 mm2 of overhang (allowed 0)"
-    },
-    {
-     "name": "no walls under 0.9 mm",
-     "passed": true,
-     "detail": "0.1% of the surface, thinnest ray 0.89 mm (walls are designed at 1.6 mm or more)"
-    },
-    {
-     "name": "covers the open edge between the skins",
-     "passed": true,
-     "detail": "wall Z -2 to 11.4"
-    },
-    {
-     "name": "stays below the propellers",
-     "passed": true,
-     "detail": "top at Z 11.4, blades from Z 28"
+     "detail": "4.0 mm of TPU under it, 3.7 outside"
     }
    ]
   },
@@ -1060,15 +841,15 @@
    "module": "leg",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 18.0,
+   "mass_g_each": 11.5,
    "print_size": [
-    44.37,
-    64.23,
-    16.0
+    44.02,
+    63.44,
+    15.0
    ],
-   "triangles": 2840,
-   "hardware": "8x M3x20 + nyloc + aluminium spacer, OD 6 / ID 3.2 x 2 mm + steel washer, 9 mm x 0.8 (DIN 9021 M3) (in place of the frame's own)",
-   "notes": "Print it lying on the side without the nut slots, 4 perimeters, 40 % infill or more. Drop a sleeve into each hole of the roof, slide a washer and under it a nyloc in from the side, then run the arm bolts down into them from the deck. The bolts must clamp on the sleeves: without them the TPU creeps and the arm works loose.",
+   "triangles": 3260,
+   "hardware": "4x M4x30, class 10.9 + nyloc + aluminium spacer, OD 7 / ID 4.3 x 2.4 mm + steel washer, 12 mm x 1 (DIN 9021 M4) (in place of the frame's own)",
+   "notes": "Print it lying on the side without the nut slot, 4 perimeters, 40 % infill or more. Drop the sleeve into the hole of the roof, slide the washer and under it the nyloc in from the side, set the peg into the belly, then run the arm bolt down into them from the deck. The bolt must clamp on the sleeve: without it the TPU creeps and the arm works loose.",
    "in_assembly": true,
    "files": [
     "print/stl/leg.stl",
@@ -1079,7 +860,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 14.87 cm3"
+     "detail": "1 solid(s), 9.53 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1094,22 +875,22 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "990 mm2 on the bed"
+     "detail": "686 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "44.4 x 64.2 x 16.0 mm"
+     "detail": "44.0 x 63.4 x 15.0 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "7 mm2 of bridge (allowed 10), 19 mm2 of overhang (allowed 24)"
+     "detail": "9 mm2 of bridge (allowed 10), 24 mm2 of overhang (allowed 24)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.0% of the surface, thinnest ray 1.87 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.0% of the surface, thinnest ray 1.30 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "a 45 mm load lands on the legs, not on itself",
@@ -1117,19 +898,24 @@
      "detail": "feet Z -60, load to Z -51"
     },
     {
-     "name": "stands under its arm",
+     "name": "stands under its arm's finger",
      "passed": true,
-     "detail": "16 mm wide under a 18.6 mm arm"
+     "detail": "15 mm wide under a 15 mm finger"
     },
     {
-     "name": "wall round the washers' slots",
+     "name": "wall round the washer's slot",
      "passed": true,
-     "detail": "1.9 mm at the thinnest"
+     "detail": "2.0 mm at the thinnest"
+    },
+    {
+     "name": "a peg keeps it from turning",
+     "passed": true,
+     "detail": "4.8 mm, 11.5 mm from the bolt"
     },
     {
      "name": "stance",
      "passed": true,
-     "detail": "feet on a 219 mm circle, 155 mm apart"
+     "detail": "feet on a 223 mm circle, 158 mm apart"
     }
    ]
   },
@@ -1139,15 +925,15 @@
    "module": "cargo",
    "material": "PETG",
    "qty": 1,
-   "mass_g_each": 33.1,
+   "mass_g_each": 33.2,
    "print_size": [
     96.0,
     96.0,
     6.0
    ],
-   "triangles": 30384,
-   "hardware": "4x M3x22 + steel washer, 9 mm x 0.8 (DIN 9021 M3) + aluminium spacer, OD 6 / ID 3.2 x 3 mm (in place of the frame's own); 21x M3 nut in the grid",
-   "notes": "PETG or ASA, 4 perimeters, 40 % infill. Press an M3 nut into every pocket before the plate goes on: they are then held between the plate and the base. Each of the plate's own bolts takes a washer and a sleeve: the bolts also hold the arms, so they must clamp metal on carbon. Bolt a load on from below, or strap it through the four slots.",
+   "triangles": 31392,
+   "hardware": "4x M3x14 + nyloc; 21x M3 nut in the grid",
+   "notes": "PETG or ASA, 4 perimeters, 40 % infill. Press an M3 nut into every pocket from above until it clicks in under the three tabs at its mouth; if one is stiff, pull it in with a screw from below. The plate's own four bolts hold nothing else. Bolt a load on from below, or strap it through the four slots.",
    "in_assembly": true,
    "files": [
     "print/stl/cargo_plate.stl",
@@ -1158,7 +944,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 26.05 cm3"
+     "detail": "1 solid(s), 26.12 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1178,7 +964,7 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "6388 mm2 on the bed"
+     "detail": "6557 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
@@ -1188,12 +974,12 @@
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "168 mm2 of bridge (allowed 170), 0 mm2 of overhang (allowed 8)"
+     "detail": "84 mm2 of bridge (allowed 85), 0 mm2 of overhang (allowed 8)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.0% of the surface, thinnest ray 1.40 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.3% of the surface, thinnest ray 0.22 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "captive nuts",
@@ -1203,22 +989,101 @@
     {
      "name": "a load lies flat over the screw heads",
      "passed": true,
-     "detail": "heads 0.55 mm inside the plate"
+     "detail": "heads 0.45 mm inside the plate"
     },
     {
      "name": "PETG under every nut",
      "passed": true,
-     "detail": "1.4 mm"
+     "detail": "1.2 mm"
+    },
+    {
+     "name": "every nut is held in the plate itself, belly or no belly",
+     "passed": true,
+     "detail": "21 nuts lifted by 1 to 2.6 mm, each meets its three tabs"
     },
     {
      "name": "the load hangs where no propeller blows",
      "passed": true,
-     "detail": "rotor-free circle R 88.1 mm, plate R 48"
+     "detail": "rotor-free circle R 81.6 mm, plate R 48"
     },
     {
      "name": "the plate's bolts are in the grid's gaps",
      "passed": true,
      "detail": "clear"
+    }
+   ]
+  },
+  {
+   "name": "cargo_keeper",
+   "title": "Cargo-nut keeper",
+   "module": "cargo",
+   "material": "PETG",
+   "qty": 1,
+   "mass_g_each": 4.7,
+   "print_size": [
+    57.47,
+    57.47,
+    11.7
+   ],
+   "triangles": 12888,
+   "hardware": "",
+   "notes": "Press an M3 nyloc into each foot, then set it on the belly round the four pucks, feet down, before the deck goes on. Belly and deck then shut it in with its nuts, and the cargo plate goes on and comes off with a key from below, whichever way up the frame lies. Print it ring down, feet up, solid.",
+   "in_assembly": true,
+   "files": [
+    "print/stl/cargo_keeper.stl",
+    "print/3mf/cargo_keeper.3mf",
+    "print/step/cargo_keeper.step"
+   ],
+   "checks": [
+    {
+     "name": "one valid solid",
+     "passed": true,
+     "detail": "1 solid(s), 3.71 cm3"
+    },
+    {
+     "name": "does not cut into the frame",
+     "passed": true,
+     "detail": "clear"
+    },
+    {
+     "name": "clear of electronics, motors and prop discs",
+     "passed": true,
+     "detail": "clear"
+    },
+    {
+     "name": "rests on a flat face",
+     "passed": true,
+     "detail": "840 mm2 on the bed"
+    },
+    {
+     "name": "fits a 180 mm bed",
+     "passed": true,
+     "detail": "57.5 x 57.5 x 11.7 mm"
+    },
+    {
+     "name": "prints without supports",
+     "passed": true,
+     "detail": "0 mm2 of bridge (allowed 0), 0 mm2 of overhang (allowed 0)"
+    },
+    {
+     "name": "no walls under 0.9 mm",
+     "passed": true,
+     "detail": "0.0% of the surface, thinnest ray 1.44 mm (walls are designed at 1.6 mm or more)"
+    },
+    {
+     "name": "a nut cannot turn in it",
+     "passed": true,
+     "detail": "a nut turned 12 deg cuts 1.72 mm3 into the ring"
+    },
+    {
+     "name": "the keeper stands between the belly and the deck",
+     "passed": true,
+     "detail": "pushed 1 mm up or down it meets a plate; 0.3 mm of play"
+    },
+    {
+     "name": "no nut leaves its socket, whichever way up the frame lies",
+     "passed": true,
+     "detail": "each nyloc, lifted 1 mm off the belly, meets the roof of its foot"
     }
    ]
   },
@@ -1324,7 +1189,7 @@
     5.0
    ],
    "triangles": 7184,
-   "hardware": "2x M3x8 + nyloc; 4x M2.5x6 self-tapping (board to the posts)",
+   "hardware": "2x M3x10 + nyloc; 4x M2.5x6 self-tapping (board to the posts)",
    "notes": "For Raspberry Pi Zero / Zero 2 W and Radxa Zero / Zero 3W / 3E (58 x 23 mm holes), across the bay.",
    "in_assembly": true,
    "files": [
@@ -1386,7 +1251,7 @@
     {
      "name": "room above the board",
      "passed": true,
-     "detail": "25.1 mm to the top plate: the battery lead passes over it"
+     "detail": "15.1 mm to the top plate: the battery lead passes over it"
     }
    ]
   },
@@ -1465,13 +1330,13 @@
    "module": "camera_mount",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 5.7,
+   "mass_g_each": 4.6,
    "print_size": [
-    40.0,
-    18.5,
-    26.8
+    44.0,
+    17.5,
+    24.85
    ],
-   "triangles": 3568,
+   "triangles": 3908,
    "hardware": "2x M2x5 (the camera's own side screws)",
    "notes": "Slide the two sleeves over the front standoffs before the top plate goes on. Set the tilt, then tighten the camera's side screws. Tilt range 15-45 deg.",
    "in_assembly": true,
@@ -1484,7 +1349,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 4.70 cm3"
+     "detail": "1 solid(s), 3.80 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1504,27 +1369,32 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "357 mm2 on the bed"
+     "detail": "235 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "40.0 x 18.5 x 26.8 mm"
+     "detail": "44.0 x 17.5 x 24.9 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "2 mm2 of bridge (allowed 6), 6 mm2 of overhang (allowed 8)"
+     "detail": "2 mm2 of bridge (allowed 6), 7 mm2 of overhang (allowed 8)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.0% of the surface, thinnest ray 1.60 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.0% of the surface, thinnest ray 1.84 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "micro 19 mm camera swings 15-45 deg without touching the mount",
      "passed": true,
      "detail": "0.000 mm3"
+    },
+    {
+     "name": "and without touching the plates, the VTX or the pack",
+     "passed": true,
+     "detail": "clear, with 0.3 mm all round"
     },
     {
      "name": "side screw holes are on the tilt axis",
@@ -1534,7 +1404,7 @@
     {
      "name": "TPU left between the camera and each standoff",
      "passed": true,
-     "detail": "3.15 mm"
+     "detail": "5.15 mm"
     }
    ]
   },
@@ -1544,13 +1414,13 @@
    "module": "camera_mount",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 5.1,
+   "mass_g_each": 4.4,
    "print_size": [
-    40.0,
-    18.5,
-    26.8
+    44.0,
+    17.5,
+    24.85
    ],
-   "triangles": 3584,
+   "triangles": 3880,
    "hardware": "2x M2x5 (the camera's own side screws)",
    "notes": "Slide the two sleeves over the front standoffs before the top plate goes on. Set the tilt, then tighten the camera's side screws. Tilt range 15-45 deg.",
    "in_assembly": false,
@@ -1563,7 +1433,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 4.20 cm3"
+     "detail": "1 solid(s), 3.66 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1583,27 +1453,32 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "384 mm2 on the bed"
+     "detail": "238 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "40.0 x 18.5 x 26.8 mm"
+     "detail": "44.0 x 17.5 x 24.9 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "2 mm2 of bridge (allowed 6), 6 mm2 of overhang (allowed 8)"
+     "detail": "2 mm2 of bridge (allowed 6), 7 mm2 of overhang (allowed 8)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.0% of the surface, thinnest ray 1.60 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.0% of the surface, thinnest ray 1.84 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "mini 22 mm camera swings 15-45 deg without touching the mount",
      "passed": true,
      "detail": "0.000 mm3"
+    },
+    {
+     "name": "and without touching the plates, the VTX or the pack",
+     "passed": true,
+     "detail": "clear, with 0.3 mm all round"
     },
     {
      "name": "side screw holes are on the tilt axis",
@@ -1613,7 +1488,7 @@
     {
      "name": "TPU left between the camera and each standoff",
      "passed": true,
-     "detail": "1.65 mm"
+     "detail": "3.65 mm"
     }
    ]
   },
@@ -1682,17 +1557,17 @@
     {
      "name": "short leads to the ESC",
      "passed": true,
-     "detail": "12.4 mm from the can to the ESC"
+     "detail": "7.2 mm from the can to the ESC"
     },
     {
      "name": "a deck hole for the zip tie on each side",
      "passed": true,
-     "detail": "at ((37.3, 54.0), (19.9, 54.0))"
+     "detail": "at ((21.9, 51.4), (39.7, 51.4))"
     },
     {
      "name": "the tie crosses the middle half of the can",
      "passed": true,
-     "detail": "4.6 mm off the middle of a 30 mm can"
+     "detail": "7.4 mm off the middle of a 30 mm can"
     }
    ]
   },
@@ -1702,13 +1577,13 @@
    "module": "perch",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 14.8,
+   "mass_g_each": 14.7,
    "print_size": [
-    52.5,
+    49.5,
     33.6,
     44.0
    ],
-   "triangles": 4510,
+   "triangles": 4550,
    "hardware": "2x M3x10 (in place of the frame's own); 2.5 mm zip tie round the socket, the SMA socket's own nut",
    "notes": "Solder the XT60, push it in from behind until it stops, put a drop of CA beside it and pull a 2.5 mm zip tie tight through the two holes over its roof and round under the block. The GPS module presses under the two lips, its lead runs down inside the riser. The VTX pigtail goes through the tab on the left, its antenna pointing back; the receiver's antenna ends go in the tubes.",
    "in_assembly": true,
@@ -1721,7 +1596,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 12.27 cm3"
+     "detail": "1 solid(s), 12.19 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1741,12 +1616,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "934 mm2 on the bed"
+     "detail": "907 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "52.5 x 33.6 x 44.0 mm"
+     "detail": "49.5 x 33.6 x 44.0 mm"
     },
     {
      "name": "prints without supports",
@@ -1756,12 +1631,12 @@
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "1.2% of the surface, thinnest ray 0.38 mm (walls are designed at 1.6 mm or more)"
+     "detail": "1.2% of the surface, thinnest ray 0.20 mm (walls are designed at 1.6 mm or more)"
     },
     {
      "name": "sits behind the battery",
      "passed": true,
-     "detail": "ears to Y -66.4, battery from Y -66.0"
+     "detail": "ears to Y -64.0, battery from Y -64.0"
     },
     {
      "name": "the GPS module fits its pocket and rests on a ledge",
@@ -1786,7 +1661,7 @@
     {
      "name": "the battery's plug stands out far enough to grip",
      "passed": true,
-     "detail": "13.0 mm behind the block"
+     "detail": "13.1 mm behind the block"
     },
     {
      "name": "the VTX antenna passes the plug",
@@ -1801,15 +1676,15 @@
    "module": "arm_guard",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 4.3,
+   "mass_g_each": 2.7,
    "print_size": [
-    40.06,
-    40.06,
-    11.3
+    40.47,
+    40.47,
+    14.5
    ],
-   "triangles": 2628,
+   "triangles": 4556,
    "hardware": "",
-   "notes": "Stretch it over the arm tip before the motor goes on: the lip snaps over the pad edge and the floor keys onto the four screw heads. The motor screws stay as in the parts list.",
+   "notes": "Stretch it over the arm tip before the motor goes on: the lips snap over the lobes of the pad and the floor keys onto the screw heads. The motor screws stay as in the parts list.",
    "in_assembly": true,
    "files": [
     "print/stl/arm_guard.stl",
@@ -1820,7 +1695,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 3.51 cm3"
+     "detail": "1 solid(s), 2.23 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1835,27 +1710,32 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "839 mm2 on the bed"
+     "detail": "505 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "40.1 x 40.1 x 11.3 mm"
+     "detail": "40.5 x 40.5 x 14.5 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "63 mm2 of bridge (allowed 63), 0 mm2 of overhang (allowed 0)"
+     "detail": "8 mm2 of bridge (allowed 27), 0 mm2 of overhang (allowed 0)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.1% of the surface, thinnest ray 0.84 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.5% of the surface, thinnest ray 0.21 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "lip clears a 34.6 mm motor base",
+     "name": "lips clear a 34.6 mm motor base",
      "passed": true,
      "detail": "0.50 mm radial gap"
+    },
+    {
+     "name": "a lip holds every lobe it reaches",
+     "passed": true,
+     "detail": "0.84 mm over the pad's edge"
     },
     {
      "name": "screw heads bear on carbon, not TPU",
@@ -1870,15 +1750,15 @@
    "module": "pad",
    "material": "TPU 95A",
    "qty": 1,
-   "mass_g_each": 14.8,
+   "mass_g_each": 14.0,
    "print_size": [
     46.0,
-    132.0,
+    126.5,
     4.2
    ],
-   "triangles": 7748,
+   "triangles": 5892,
    "hardware": "",
-   "notes": "Print it top side down; the four pegs drop into the plate's slots. Strap through the four slots.",
+   "notes": "Print it top side down; the four pegs drop into the plate's slots. The straps go through the four slots beside it.",
    "in_assembly": true,
    "files": [
     "print/stl/battery_pad.stl",
@@ -1889,7 +1769,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 12.26 cm3"
+     "detail": "1 solid(s), 11.58 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1909,12 +1789,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "5060 mm2 on the bed"
+     "detail": "4652 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "46.0 x 132.0 x 4.2 mm"
+     "detail": "46.0 x 126.5 x 4.2 mm"
     },
     {
      "name": "prints without supports",
@@ -1924,12 +1804,12 @@
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.1% of the surface, thinnest ray 0.76 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.0% of the surface, thinnest ray 1.41 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "covers the battery footprint",
+     "name": "no strap slot is under the pack",
      "passed": true,
-     "detail": "46 x 132 mm"
+     "detail": "straps go down 2.2 mm beside it"
     },
     {
      "name": "the pack clears the screw heads under it",
@@ -1949,10 +1829,10 @@
    "module": "wire_clip",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 0.7,
+   "mass_g_each": 0.6,
    "print_size": [
-    22.07,
-    22.07,
+    22.3,
+    22.3,
     6.0
    ],
    "triangles": 836,
@@ -1968,7 +1848,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 0.57 cm3"
+     "detail": "1 solid(s), 0.54 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1983,12 +1863,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "94 mm2 on the bed"
+     "detail": "89 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "22.1 x 22.1 x 6.0 mm"
+     "detail": "22.3 x 22.3 x 6.0 mm"
     },
     {
      "name": "prints without supports",
@@ -2003,12 +1883,12 @@
     {
      "name": "stays under the props",
      "passed": true,
-     "detail": "top at Z 15.0, props from Z 28"
+     "detail": "top at Z 21.0, props from Z 33"
     },
     {
      "name": "hooks leave a mouth the arm can pass",
      "passed": true,
-     "detail": "1.4 mm hooks on a 14.4 mm arm"
+     "detail": "1.4 mm hooks on a 10.8 mm arm"
     }
    ]
   }
@@ -2018,66 +1898,56 @@
    {
     "part": "plate_bottom",
     "qty": 1,
-    "thickness_mm": 2.0,
-    "file": "cnc/plate_bottom_2mm.dxf"
+    "thickness_mm": 4.0,
+    "file": "cnc/plate_bottom_4mm.dxf"
    },
    {
     "part": "plate_mid",
     "qty": 1,
-    "thickness_mm": 1.5,
-    "file": "cnc/plate_mid_1.5mm.dxf"
+    "thickness_mm": 2.5,
+    "file": "cnc/plate_mid_2.5mm.dxf"
    },
    {
     "part": "plate_top",
     "qty": 1,
-    "thickness_mm": 2.0,
-    "file": "cnc/plate_top_2mm.dxf"
+    "thickness_mm": 1.5,
+    "file": "cnc/plate_top_1.5mm.dxf"
    },
    {
     "part": "arm",
     "qty": 4,
-    "thickness_mm": 8.0,
-    "file": "cnc/arm_8mm_x4.dxf"
+    "thickness_mm": 12.0,
+    "file": "cnc/arm_12mm_x4.dxf"
    },
    {
     "part": "puck",
-    "qty": 10,
-    "thickness_mm": 8.0,
-    "file": "cnc/puck_8mm_x10.dxf"
+    "qty": 4,
+    "thickness_mm": 12.0,
+    "file": "cnc/puck_12mm_x4.dxf"
    }
   ],
   "standoffs": [
    {
-    "item": "M3 x 35 mm round standoff, OD 5",
-    "qty": 14,
-    "where": "front, stack front, stack rear, rear, nose, side front, side rear"
+    "item": "M3 x 25 mm round standoff, OD 5",
+    "qty": 10,
+    "where": "front, stack front, stack rear, rear, middle"
    }
   ],
   "screws": [
    {
-    "item": "M3 x 35 button head + M3 nut",
+    "item": "M3 x 40 button head + M3 nut",
     "qty": 4,
-    "where": "stack bolts: through the 11.5 mm floor, nut on the deck in the nut keeper, then the stack"
+    "where": "stack bolts: through belly, puck and deck, 18.5 mm, then the stack"
    },
    {
-    "item": "M3 x 22 button head",
+    "item": "M3 x 25 button head, class 10.9",
     "qty": 4,
-    "where": "inner arm bolts, from below through the cargo plate into the stack standoffs"
+    "where": "inner arm bolts, from below into the stack standoffs"
    },
    {
-    "item": "M3 x 20 button head + nyloc",
-    "qty": 8,
-    "where": "outer arm bolts, from the deck down into the legs"
-   },
-   {
-    "item": "M3 x 18 button head",
-    "qty": 8,
-    "where": "rim standoffs, from below through the bumper"
-   },
-   {
-    "item": "M3 x 16 button head",
-    "qty": 2,
-    "where": "front standoffs, from below"
+    "item": "M3 x 14 button head + nyloc",
+    "qty": 4,
+    "where": "cargo plate, from below, nut on the belly in its keeper"
    },
    {
     "item": "M3 x 10 button head",
@@ -2085,19 +1955,29 @@
     "where": "tail part and top plate into the rear standoffs"
    },
    {
-    "item": "M3 x 8 button head",
-    "qty": 12,
-    "where": "top plate into the standoffs"
-   },
-   {
-    "item": "M3 x 8 button head + nyloc",
+    "item": "M3 x 10 button head + nyloc",
     "qty": 2,
     "where": "companion-computer tray, nut under the deck"
    },
    {
-    "item": "M3 x 12",
+    "item": "M3 x 8 button head",
+    "qty": 6,
+    "where": "camera standoffs, from under the deck; rear standoffs, from under the deck; middle standoffs, from under the deck"
+   },
+   {
+    "item": "M3 x 6 button head",
+    "qty": 8,
+    "where": "top plate into the standoffs"
+   },
+   {
+    "item": "M3 x 16",
     "qty": 16,
     "where": "motors, 19 x 19 mm: check your motor's thread depth"
+   },
+   {
+    "item": "M4 x 30 button head, class 10.9 + nyloc",
+    "qty": 4,
+    "where": "outer arm bolts, from the deck down into the legs"
    },
    {
     "item": "M2 x 5 pan head",
@@ -2105,191 +1985,136 @@
     "where": "camera, through the cheeks of its mount"
    },
    {
-    "item": "aluminium spacer, OD 6 / ID 3.2 x 2 mm",
-    "qty": 8,
+    "item": "aluminium spacer, OD 7 / ID 4.3 x 2.4 mm",
+    "qty": 4,
     "where": "outer arm bolts, from the deck down into the legs"
    },
    {
-    "item": "aluminium spacer, OD 6 / ID 3.2 x 3 mm",
+    "item": "steel washer, 12 mm x 1 (DIN 9021 M4)",
     "qty": 4,
-    "where": "inner arm bolts, from below through the cargo plate into the stack standoffs"
-   },
-   {
-    "item": "steel washer, 9 mm x 0.8 (DIN 9021 M3)",
-    "qty": 12,
-    "where": "outer arm bolts, from the deck down into the legs; inner arm bolts, from below through the cargo plate into the stack standoffs"
+    "where": "outer arm bolts, from the deck down into the legs"
    }
   ]
  },
  "mass_g": {
-  "carbon": 302.2,
-  "standoffs": 19.5
+  "carbon": 256.5,
+  "standoffs": 9.9
  },
  "frame_checks": [
   {
    "name": "wheelbase",
    "passed": true,
-   "detail": "354.000 mm"
+   "detail": "341.000 mm"
   },
   {
    "name": "prop tips clear each other",
    "passed": true,
-   "detail": "72.5 mm side to side, 72.5 mm front to rear"
+   "detail": "63.3 mm side to side, 63.3 mm front to rear"
   },
   {
    "name": "plate_bottom: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 29745 mm3"
+   "detail": "1 solid(s), 29943 mm3"
   },
   {
    "name": "plate_mid: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 31062 mm3"
+   "detail": "1 solid(s), 40112 mm3"
   },
   {
    "name": "plate_top: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 32434 mm3"
+   "detail": "1 solid(s), 14689 mm3"
   },
   {
    "name": "arm_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 24151 mm3"
+   "detail": "1 solid(s), 19343 mm3"
   },
   {
    "name": "arm_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 24151 mm3"
+   "detail": "1 solid(s), 19343 mm3"
   },
   {
    "name": "arm_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 24151 mm3"
+   "detail": "1 solid(s), 19343 mm3"
   },
   {
    "name": "arm_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 24151 mm3"
+   "detail": "1 solid(s), 19343 mm3"
   },
   {
-   "name": "puck_camera_right: one valid solid",
+   "name": "puck_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 846 mm3"
   },
   {
-   "name": "puck_camera_left: one valid solid",
+   "name": "puck_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 846 mm3"
   },
   {
-   "name": "puck_nose_right: one valid solid",
+   "name": "puck_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 846 mm3"
   },
   {
-   "name": "puck_nose_left: one valid solid",
+   "name": "puck_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_tail_right: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_tail_left: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_side_front_right: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_side_front_left: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_side_rear_right: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "puck_side_rear_left: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 846 mm3"
   },
   {
    "name": "standoff_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_stack_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_stack_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_stack_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_stack_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "standoff_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
-   "name": "standoff_nose_right: one valid solid",
+   "name": "standoff_middle_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
-   "name": "standoff_nose_left: one valid solid",
+   "name": "standoff_middle_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "standoff_side_front_right: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "standoff_side_front_left: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "standoff_side_rear_right: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
-  },
-  {
-   "name": "standoff_side_rear_left: one valid solid",
-   "passed": true,
-   "detail": "1 solid(s), 515 mm3"
+   "detail": "1 solid(s), 368 mm3"
   },
   {
    "name": "no two frame parts overlap",
@@ -2322,99 +2147,64 @@
    "detail": "all bores open and walled"
   },
   {
-   "name": "camera_puck bolts pass every layer (2 axes)",
+   "name": "middle_standoff bolts pass every layer (2 axes)",
    "passed": true,
    "detail": "all bores open and walled"
   },
   {
-   "name": "tail_puck bolts pass every layer (2 axes)",
-   "passed": true,
-   "detail": "all bores open and walled"
-  },
-  {
-   "name": "nose_standoff bolts pass every layer (2 axes)",
-   "passed": true,
-   "detail": "all bores open and walled"
-  },
-  {
-   "name": "side_standoff bolts pass every layer (4 axes)",
-   "passed": true,
-   "detail": "all bores open and walled"
-  },
-  {
-   "name": "arm_leg bolts pass every layer (4 axes)",
+   "name": "cargo bolts pass every layer (4 axes)",
    "passed": true,
    "detail": "all bores open and walled"
   },
   {
    "name": "standoff_front_right fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_front_left fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_stack_front_right fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_stack_front_left fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_stack_rear_right fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_stack_rear_left fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_rear_right fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "standoff_rear_left fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
-   "name": "standoff_nose_right fully seated on plate_mid and under plate_top",
+   "name": "standoff_middle_right fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
-   "name": "standoff_nose_left fully seated on plate_mid and under plate_top",
+   "name": "standoff_middle_left fully seated on plate_mid and under plate_top",
    "passed": true,
-   "detail": "Z 11.5-46.5"
-  },
-  {
-   "name": "standoff_side_front_right fully seated on plate_mid and under plate_top",
-   "passed": true,
-   "detail": "Z 11.5-46.5"
-  },
-  {
-   "name": "standoff_side_front_left fully seated on plate_mid and under plate_top",
-   "passed": true,
-   "detail": "Z 11.5-46.5"
-  },
-  {
-   "name": "standoff_side_rear_right fully seated on plate_mid and under plate_top",
-   "passed": true,
-   "detail": "Z 11.5-46.5"
-  },
-  {
-   "name": "standoff_side_rear_left fully seated on plate_mid and under plate_top",
-   "passed": true,
-   "detail": "Z 11.5-46.5"
+   "detail": "Z 18.5-43.5"
   },
   {
    "name": "prop front_right: body stays 2.5 mm outside the disc",
@@ -2474,7 +2264,7 @@
   {
    "name": "plate_bottom: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.40 mm near (13.9, 62.0)"
+   "detail": "narrowest 5.35 mm near (70.4, 72.5)"
   },
   {
    "name": "plate_bottom: no corner tighter than R1",
@@ -2484,7 +2274,7 @@
   {
    "name": "plate_mid: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.40 mm near (10.4, -46.0)"
+   "detail": "narrowest 2.10 mm near (-67.7, -26.6)"
   },
   {
    "name": "plate_mid: no corner tighter than R1",
@@ -2494,7 +2284,7 @@
   {
    "name": "plate_top: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.00 mm near (2.5, -15.5)"
+   "detail": "narrowest 2.50 mm near (15.0, -6.8)"
   },
   {
    "name": "plate_top: no corner tighter than R1",
@@ -2504,17 +2294,17 @@
   {
    "name": "arm: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 2.96 mm near (166.4, 8.7)"
+   "detail": "narrowest 2.10 mm near (140.5, 0.0)"
   },
   {
    "name": "arm: no corner tighter than R1",
    "passed": true,
-   "detail": "smallest arc R1.00"
+   "detail": "smallest arc R1.60"
   },
   {
    "name": "puck: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 3.20 mm near (-1.6, 0.0)"
+   "detail": "narrowest 3.40 mm near (-1.6, 0.0)"
   },
   {
    "name": "puck: no corner tighter than R1",
@@ -2522,9 +2312,9 @@
    "detail": "smallest arc R1.60"
   },
   {
-   "name": "frame mass under 330 g",
+   "name": "frame mass under 256.8 g",
    "passed": true,
-   "detail": "302.2 g carbon + 19.5 g standoffs"
+   "detail": "256.5 g carbon + 9.9 g standoffs"
   }
  ],
  "accessory_clashes": [],
@@ -2532,22 +2322,22 @@
   {
    "name": "a 19 mm camera's lens is not what hits first",
    "passed": true,
-   "detail": "6.0 mm behind the line from bumper to fork at worst (15 deg tilt), 3 wanted"
+   "detail": "6.8 mm behind the line from bumper to fork at worst (15 deg tilt), 3 wanted"
   },
   {
    "name": "a 22 mm camera's lens is not what hits first",
    "passed": true,
-   "detail": "3.6 mm behind the line from bumper to fork at worst (15 deg tilt), 3 wanted"
+   "detail": "4.3 mm behind the line from bumper to fork at worst (15 deg tilt), 3 wanted"
   },
   {
    "name": "the camera fork keeps out of the middle of the picture",
    "passed": true,
-   "detail": "prong tips 44.7 deg off the axis of a 19 mm camera at 30 deg tilt (props 38.1), 44 wanted: a lens that sees more than 89 deg across has them in the picture"
+   "detail": "prong tips 45.0 deg off the axis of a 19 mm camera at 30 deg tilt (props 33.5), 44 wanted: a lens that sees more than 90 deg across has them in the picture"
   },
   {
    "name": "a prong of the camera fork carries a tip load",
    "passed": true,
-   "detail": "206 N up or down, 1045 N sideways at 600 MPa, 33 mm ahead of the screw; 50 N wanted (beam estimate, static)"
+   "detail": "147 N up or down, 1438 N sideways at 600 MPa, 36 mm ahead of the screw; 50 N wanted (beam estimate, static)"
   },
   {
    "name": "the GPS sees over the battery",
@@ -2557,72 +2347,72 @@
   {
    "name": "room for a hand round the battery's plug",
    "passed": true,
-   "detail": "24 x 22 x 12 mm clear, 1.0 mm more to perch"
+   "detail": "24 x 22 x 12 mm clear, 1.1 mm more to perch"
   },
   {
    "name": "joint stack",
    "passed": true,
-   "detail": "4 x M3 x 35 button head + M3 nut, grip 11.5 mm, 23.5 mm past it"
+   "detail": "4 x M3 x 40 button head + M3 nut, grip 18.5 mm, 21.5 mm past it"
+  },
+  {
+   "name": "joint arm_inner",
+   "passed": true,
+   "detail": "4 x M3 x 25 button head, class 10.9, grip 18.5 mm, 6.5 mm past it"
   },
   {
    "name": "joint front_standoff",
    "passed": true,
-   "detail": "2 x M3 x 16 button head, grip 11.5 mm, 4.5 mm past it"
+   "detail": "2 x M3 x 8 button head, grip 2.5 mm, 5.5 mm past it"
   },
   {
    "name": "joint top_front",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 6 button head, grip 1.5 mm, 4.5 mm past it"
   },
   {
    "name": "joint top_stack_front",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 6 button head, grip 1.5 mm, 4.5 mm past it"
   },
   {
    "name": "joint top_stack_rear",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 6 button head, grip 1.5 mm, 4.5 mm past it"
   },
   {
-   "name": "joint top_nose",
+   "name": "joint rear_standoff",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 8 button head, grip 2.5 mm, 5.5 mm past it"
   },
   {
-   "name": "joint top_side_front",
+   "name": "joint middle_standoff",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 8 button head, grip 2.5 mm, 5.5 mm past it"
   },
   {
-   "name": "joint top_side_rear",
+   "name": "joint top_middle",
    "passed": true,
-   "detail": "2 x M3 x 8 button head, grip 2.0 mm, 6.0 mm past it"
+   "detail": "2 x M3 x 6 button head, grip 1.5 mm, 4.5 mm past it"
   },
   {
    "name": "joint motor",
    "passed": true,
-   "detail": "16 x M3 x 12, grip 8.0 mm, 4.0 mm past it"
-  },
-  {
-   "name": "joint bumper",
-   "passed": true,
-   "detail": "8 x M3 x 18 button head, grip 13.5 mm, 4.5 mm past it"
+   "detail": "16 x M3 x 16, grip 12.0 mm, 4.0 mm past it"
   },
   {
    "name": "joint leg",
    "passed": true,
-   "detail": "8 x M3 x 20 button head + nyloc, grip 14.3 mm, 5.7 mm past it"
+   "detail": "4 x M4 x 30 button head, class 10.9 + nyloc, grip 21.9 mm, 8.1 mm past it"
   },
   {
    "name": "joint cargo_plate",
    "passed": true,
-   "detail": "4 x M3 x 22 button head, grip 15.3 mm, 6.7 mm past it"
+   "detail": "4 x M3 x 14 button head + nyloc, grip 7.9 mm, 6.1 mm past it"
   },
   {
    "name": "joint sbc_tray",
    "passed": true,
-   "detail": "2 x M3 x 8 button head + nyloc, grip 3.1 mm, 4.9 mm past it"
+   "detail": "2 x M3 x 10 button head + nyloc, grip 4.1 mm, 5.9 mm past it"
   },
   {
    "name": "joint camera_mount_19_right",
@@ -2637,17 +2427,17 @@
   {
    "name": "joint perch",
    "passed": true,
-   "detail": "2 x M3 x 10 button head, grip 5.0 mm, 5.0 mm past it"
+   "detail": "2 x M3 x 10 button head, grip 4.5 mm, 5.5 mm past it"
   },
   {
-   "name": "no two of the 60 screws touch",
+   "name": "no two of the 52 screws touch",
    "passed": true,
    "detail": "none"
   },
   {
    "name": "no screw head touches the ground",
    "passed": true,
-   "detail": "feet to Z -60.00, lowest screw leg/1 to Z -8.50"
+   "detail": "feet to Z -60.00, lowest screw leg/1 to Z -11.50"
   },
   {
    "name": "every bolt hole in the plates has its screw",
@@ -2655,14 +2445,14 @@
    "detail": "none left over"
   },
   {
-   "name": "each of the four arms slides out with its 3 bolts undone and the stack bolts slackened",
+   "name": "each of the four arms slides out with its 2 bolts undone and the stack bolts slackened",
    "passed": true,
    "detail": "70 mm along its own axis, clear"
   },
   {
    "name": "variant cargo_hook, joint cargo_hook",
    "passed": true,
-   "detail": "2 x M3 x 8 button head + M3 nut, grip 3.8 mm, 4.2 mm past it"
+   "detail": "2 x M3 x 8 button head + M3 nut, grip 3.6 mm, 4.4 mm past it"
   },
   {
    "name": "variant camera_mount_22, joint camera_mount_22_right",
@@ -2673,16 +2463,71 @@
    "name": "variant camera_mount_22, joint camera_mount_22_left",
    "passed": true,
    "detail": "1 x M2 x 5 pan head, grip 2.8 mm, 2.2 mm past it"
+  },
+  {
+   "name": "every piece of gear has its place to itself",
+   "passed": true,
+   "detail": "15 pieces, nothing cut"
+  },
+  {
+   "name": "each quarter of the shell pulls off along its arm once its two latches are pressed",
+   "passed": true,
+   "detail": "33 mm out, then up: no screw, and nothing else is touched"
+  },
+  {
+   "name": "a quarter of the shell passes its propeller, one blade turned straight away from the body",
+   "passed": true,
+   "detail": "a blade within 35 deg of the line to the body is in the way; with one turned outwards none is"
+  },
+  {
+   "name": "the shell cannot work loose with its latches home",
+   "passed": true,
+   "detail": "out, aside, back aside, up, down: it meets the deck within 0.7 mm"
+  },
+  {
+   "name": "an arm comes out with the cargo plate, the shell and the stack left alone",
+   "passed": true,
+   "detail": "each of the four: one M3 from below, one M4 with the leg from above"
+  },
+  {
+   "name": "the cargo plate comes off on four screws that hold nothing else",
+   "passed": true,
+   "detail": "straight down, clear; the next bolt is 12.0 mm away"
+  },
+  {
+   "name": "the lowest arm mode on its supported root (rear opposed parted) is 10 % above the hover band",
+   "passed": true,
+   "detail": "214 Hz; hover 139-185 Hz with 1440 to 2040 g, +16 % from its top"
+  },
+  {
+   "name": "an arm's twist is 10 % above the hover band",
+   "passed": true,
+   "detail": "224 Hz; hover 139-185 Hz with 1440 to 2040 g, +22 % from its top"
+  },
+  {
+   "name": "the lowest mode of the whole frame, loaded or not, by the 3D study, is 10 % above the hover band",
+   "passed": true,
+   "detail": "207 Hz; hover 139-185 Hz with 1440 to 2040 g, +12 % from its top"
+  },
+  {
+   "name": "an arm's joint takes 400 N up at the motor, its bolts free to tilt",
+   "passed": true,
+   "detail": "547 N, first to go: the plates at the stack bolts; 635 N with clamped heads"
+  },
+  {
+   "name": "an arm's joint takes 2000 N sideways, its bolts free to tilt",
+   "passed": true,
+   "detail": "2101 N, first to go: M3 at 38 mm, the bolt bends once; 2346 N with clamped heads"
   }
  ],
  "gps_sky_hidden_by_battery_deg": 13,
  "off_the_camera_axis_deg": {
-  "fork": 44.7,
-  "props": 38.1
+  "fork": 45.0,
+  "props": 33.5
  },
  "prong_tip_load_n": {
-  "up": 206,
-  "side": 1045
+  "up": 147,
+  "side": 1438
  },
  "all_checks_passed": true,
  "assembly": {
@@ -2700,7 +2545,8 @@
  "freecad": {
   "file": "assembly/Orb-7inch.FCStd",
   "gui": true,
-  "features": 78,
+  "features": 65,
   "invalid": []
- }
+ },
+ "weave": "weave_deg: the sheet's fibres, in degrees from the X axis of the part's own cut file"
 }

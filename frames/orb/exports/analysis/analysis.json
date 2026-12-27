@@ -13,51 +13,217 @@
  },
  "beam": {
   "name": "orb",
-  "mass": 8.815555445683962,
-  "stress_v": 0.32078082737723573,
-  "stress_h": 0.13561871013257085,
+  "mass": 8.141387385664874,
+  "stress_v": 0.17732759147244806,
+  "stress_h": 0.16921845149432468,
   "where_v": 0.0,
-  "where_h": 25.81430488228044,
-  "stiff_v": 423.7607752295091,
-  "stiff_h": 1796.7446484470254,
-  "freq_v": 414.7970800315192,
-  "freq_h": 854.7816634647489,
-  "load_v": 1870.4359761950632,
-  "load_h": 4424.168312863942,
-  "energy_v": 4.1279549046864625,
-  "energy_h": 5.446868946421263,
-  "twist": 3166.8031665285557,
-  "evenness_v": 0.8272659464461578,
-  "evenness_h": 0.9784566374330785
+  "where_h": 30.545951306590947,
+  "stiff_v": 1445.7535396721198,
+  "stiff_h": 1305.1592840895835,
+  "freq_v": 705.6329859044491,
+  "freq_h": 670.8952265683812,
+  "load_v": 3383.568202882989,
+  "load_h": 3545.7126259078373,
+  "energy_v": 3.959365642001892,
+  "energy_h": 4.81630027031219,
+  "twist": 4463.664385172249,
+  "evenness_v": 0.8445871754480271,
+  "evenness_h": 0.9619664819469983
  },
  "fea": {
   "design": "orb",
-  "thickness": 8.0,
-  "free_length": 68.4332431738103,
-  "mass": 37.43361575958079,
-  "nodes": 8929,
-  "elements": 34454,
+  "thickness": 12.0,
+  "free_length": 60.4332431738103,
+  "mass": 29.980988831646588,
+  "nodes": 7196,
+  "elements": 28200,
   "vertical": {
-   "stiffness": 333.1289215988361,
-   "stress": 0.35581457039693704,
-   "shear": 0.025539024326799435,
-   "load": 1686.2715861541487,
+   "stiffness": 950.0175039029172,
+   "stress": 0.22761171759375448,
+   "shear": 0.020569466906124642,
+   "load": 2636.068153006476,
    "governs": "fibre stress",
-   "where": 88.91876271589807
+   "where": 89.81744223251175
   },
   "side": {
-   "stiffness": 1119.8528946703968,
-   "stress": 0.1460448199370983,
-   "shear": 0.011764279134770295,
-   "load": 4108.327842496713,
+   "stiffness": 835.4839463473596,
+   "stress": 0.18554628242739035,
+   "shear": 0.016718470654215542,
+   "load": 3233.6945378293817,
    "governs": "fibre stress",
-   "where": 104.91104220661238
+   "where": 90.17676622815272
   },
   "frequencies": [
-   331.0336168537879,
-   595.2640090482334,
-   666.896821574531,
-   2309.7216564763607
+   480.397005496329,
+   524.114270959037,
+   732.123312293819,
+   2509.7391215534913
+  ]
+ },
+ "note": "beam and fea hold the arm rigidly at the edge of the plates; supported_root is the frame's figure",
+ "supported_root": {
+  "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
+  "tip_g": 73.2,
+  "line_g": 6.0,
+  "tip_turn_g_mm2": 39270,
+  "frame_g": {
+   "carbon": 256.5,
+   "standoffs": 9.9,
+   "prints": 178.2,
+   "screws": 60.9
+  },
+  "all_up_g": {
+   "no load": 1440,
+   "300 g of load": 1740,
+   "600 g of load": 2040
+  },
+  "hover_hz": [
+   138.7,
+   184.5
+  ],
+  "modes_hz": {
+   "front/in_phase/parted": 223.7,
+   "front/in_phase/slip": 229.6,
+   "front/in_phase/bonded": 241.8,
+   "front/opposed/parted": 214.4,
+   "front/opposed/slip": 220.0,
+   "front/opposed/bonded": 230.9,
+   "rear/in_phase/parted": 223.1,
+   "rear/in_phase/slip": 229.0,
+   "rear/in_phase/bonded": 241.5,
+   "rear/opposed/parted": 214.3,
+   "rear/opposed/slip": 220.0,
+   "rear/opposed/bonded": 231.1
+  },
+  "k_up_n_mm": {
+   "front/in_phase/parted": 184.0,
+   "front/in_phase/slip": 194.0,
+   "front/in_phase/bonded": 215.5,
+   "front/opposed/parted": 168.8,
+   "front/opposed/slip": 177.9,
+   "front/opposed/bonded": 196.2,
+   "rear/in_phase/parted": 183.0,
+   "rear/in_phase/slip": 192.9,
+   "rear/in_phase/bonded": 214.9,
+   "rear/opposed/parted": 168.7,
+   "rear/opposed/slip": 177.9,
+   "rear/opposed/bonded": 196.6
+  },
+  "root_nm_rad": {
+   "front/in_phase/parted": 3058.2,
+   "front/in_phase/slip": 3305.2,
+   "front/in_phase/bonded": 3883.0,
+   "front/opposed/parted": 2705.3,
+   "front/opposed/slip": 2912.8,
+   "front/opposed/bonded": 3362.3,
+   "rear/in_phase/parted": 3034.2,
+   "rear/in_phase/slip": 3279.2,
+   "rear/in_phase/bonded": 3867.5,
+   "rear/opposed/parted": 2701.7,
+   "rear/opposed/slip": 2912.8,
+   "rear/opposed/bonded": 3371.2
+  },
+  "twist_hz": 224.4,
+  "whole_frame_hz": {
+   "next": 206.8
+  },
+  "side_arm_n": {
+   "the arm's rails beside a window": 2626,
+   "the arm's walls between two windows": 2346,
+   "the arm at the outer bolt": 3382
+  },
+  "rigid_root": {
+   "mode_hz": 390.1,
+   "k_up_n_mm": 589.7,
+   "note": "not reached in the frame"
+  },
+  "arm_bolts_class": "10.9",
+  "joint": "N at the motor for each bearing strength: [bolts free to tilt, heads clamped]",
+  "up_n": {
+   "300 MPa": [
+    547,
+    635
+   ],
+   "400 MPa": [
+    616,
+    762
+   ]
+  },
+  "side_n": {
+   "300 MPa": [
+    2101,
+    2346
+   ],
+   "400 MPa": [
+    2346,
+    2346
+   ]
+  },
+  "outer_bolt_gives_up_n": {
+   "300 MPa": [
+    549,
+    620
+   ],
+   "400 MPa": [
+    639,
+    826
+   ]
+  },
+  "former_frame": {
+   "up_n": {
+    "300 MPa": [
+     290,
+     290
+    ],
+    "400 MPa": [
+     360,
+     370
+    ]
+   },
+   "side_n": {
+    "300 MPa": [
+     1164,
+     1164
+    ],
+    "400 MPa": [
+     1164,
+     1164
+    ]
+   },
+   "side_arm_n": {
+    "the arm's rails beside a window": 1164,
+    "the arm at the outer bolt": 3944
+   },
+   "note": "three M3 bolts an arm, two of them near its outer end; its modes are in the study"
+  },
+  "rated_load_g": 600.0,
+  "load_the_modes_allow_g": 678,
+  "checks": [
+   {
+    "name": "the lowest arm mode on its supported root (rear opposed parted) is 10 % above the hover band",
+    "passed": true,
+    "detail": "214 Hz; hover 139-185 Hz with 1440 to 2040 g, +16 % from its top"
+   },
+   {
+    "name": "an arm's twist is 10 % above the hover band",
+    "passed": true,
+    "detail": "224 Hz; hover 139-185 Hz with 1440 to 2040 g, +22 % from its top"
+   },
+   {
+    "name": "the lowest mode of the whole frame, loaded or not, by the 3D study, is 10 % above the hover band",
+    "passed": true,
+    "detail": "207 Hz; hover 139-185 Hz with 1440 to 2040 g, +12 % from its top"
+   },
+   {
+    "name": "an arm's joint takes 400 N up at the motor, its bolts free to tilt",
+    "passed": true,
+    "detail": "547 N, first to go: the plates at the stack bolts; 635 N with clamped heads"
+   },
+   {
+    "name": "an arm's joint takes 2000 N sideways, its bolts free to tilt",
+    "passed": true,
+    "detail": "2101 N, first to go: M3 at 38 mm, the bolt bends once; 2346 N with clamped heads"
+   }
   ]
  }
 }

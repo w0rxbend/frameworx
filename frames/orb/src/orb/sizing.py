@@ -2,66 +2,71 @@
 
 A cargo quad is sized from the load outwards:
 
-  - the load hangs under the centre of thrust, so the body is round and the layout a true X:
-    the same from every side, with the load in the one place no propeller blows on;
-  - the body's widest point (the bulge of its barrel sides, 84.3 mm out) and the 7 inch
-    propellers fix the motor circle at 177 mm: 2.5 mm between a blade tip and the hull;
-  - the arm is the one already sized for Raptor (8 mm, 20 mm wide at the sandwich, 12 mm at the
-    motor, 68 mm of free length), so the floor reaches out along each arm in a finger to hold
-    the first 87 mm of it. See the README, "Calculation", for the finite-element figures.
+  - the load hangs under the centre of thrust, so the body is round and the layout a true X: the same from every side,
+    with the load in the one place no propeller blows on;
+  - the body's widest point (the rim of its shell, 79 mm out) and the 7 inch propellers fix the motor circle at
+    170.5 mm: 2.6 mm between a blade tip and the rim;
+  - an arm rings on what holds it, not on its own stiffness. Most of its flex under the motor is in the two plates it
+    is bolted between (see `analysis`, studies/arm_fea.py and the README, "Calculation"). So the arms are 12 mm thick,
+    which puts those plates that far apart, and slim; the plate below them is 4 mm thick but only a cross; and
+    nothing that does not work in bending fills the gap between the two.
 """
 
-from math import asin, cos, degrees, radians, sin, sqrt
+from math import cos, radians, sin, sqrt
 
 # --- airframe ---------------------------------------------------------------------------------
-MOTOR_R = 177.0  # motor circle
+MOTOR_R = 170.5  # motor circle
 WHEELBASE = 2 * MOTOR_R
 MOTOR_X = MOTOR_R / sqrt(2)  # true X
 PROP_D = 177.8  # 7 inch
-PROP_Z = (28.0, 44.0)  # blade band on a 28xx motor, flex included
 
 # --- sheet stock ------------------------------------------------------------------------------
-T_ARM = 8.0
-T_BOTTOM = 2.0  # lower skin: the cargo hangs from it
-T_DECK = 1.5  # upper skin: the floor every board stands on
-T_TOP = 2.0
-STANDOFF_H = 35.0  # all fourteen standoffs are the same
+T_ARM = 12.0
+T_BOTTOM = 4.0  # the belly cross, under the arms' roots: the cargo hangs from it
+T_DECK = 2.5  # the deck, over them: the one floor every board stands on
+T_TOP = 1.5
+STANDOFF_H = 25.0  # all ten are the same
+PROP_Z = (T_BOTTOM + T_ARM + 17.0, T_BOTTOM + T_ARM + 33.0)  # blade band on a 28xx motor, flex included
+
+WEAVE = {  # degrees of the fibres from the part's own X axis: what the shop must know besides the outline
+    "plate_bottom": 45.0,  # both plates that hold the arms are cut from the sheet turned by 45 degrees, so that their
+    "plate_mid": 45.0,  # fibres run along the arms
+    "plate_top": 0.0,
+    "arm": 0.0,  # along the arm
+    "puck": 0.0,
+}
 
 # --- arm ----------------------------------------------------------------------------------------
-ARM_BOLT_U = (16.0, 79.0)
-# a third bolt through every arm: with the outer one it carries a landing leg. It stands just outside the
-# hull, so a driver reaches it from above
-LEG_BOLT_U = 67.0
-LEG_R = 8.0  # the fingers of the floor are 16 mm wide
-PAD_R = 18.5
+ARM_BOLT_U = (38.0, 81.0)  # M3 into a standoff, M4 into a nyloc in the leg
+ROOT_U = 32.5  # the arm starts here, just inside its first bolt: it reaches neither the stack bolts nor the load's
+LEG_R = 7.5  # round the outer bolt: the ends of the plates' fingers
 MOTOR_PATTERN = 19.0  # 19 x 19 M3: 28xx motors
-MOTOR_BORE = 8.0
-NECK_BACK = 24.0
-ROOT_U = -45.0
-ROOT_W = 11.0  # inside the sandwich the arm is only a core
-EDGE_W = 20.0  # widest: where the sandwich lets go of the arm
-NECK_W = 12.0
-EDGE_U = ARM_BOLT_U[1] + LEG_R  # 87: station where the fingers end
-TIP_MASS = 62.0  # g: a 2806.5 / 2807 motor, a 7 inch prop, screws
+PAD_LOBE = 5.0  # carbon round a motor screw
+PAD_R = MOTOR_PATTERN / 2**0.5 + PAD_LOBE  # 18.4: reach of the motor pad's four lobes
+MOTOR_BORE = 16.8  # hardly any stress there, and nowhere does a gram cost the arm more hertz
+NECK_BACK = 21.0
+ROOT_W = 13.0
+EDGE_W = 14.2  # where the plates let go of the arm and it is bent the hardest
+NECK_W = 8.0
+EDGE_U = ARM_BOLT_U[1] + LEG_R  # 88.5: station where the plates end
 
 # --- body ----------------------------------------------------------------------------------------
-BODY_R = 80.0  # the carbon discs
-RING_R = 74.0  # the eight rim standoffs stand on this circle, in four pairs
-PAIR_X = 19.5  # half the distance between the two standoffs of a pair
-PAIR_DEG = degrees(asin(PAIR_X / RING_R))  # 15.3: each pair sits this far either side of a main axis
-PAIR_Y = RING_R * cos(radians(PAIR_DEG))
-NOSE = (PAIR_X, PAIR_Y)  # nose pair; the tail pair mirrors it, the side pairs are it turned 90 deg
-SIDE = (PAIR_Y, PAIR_X)
-CAM = (15.5, 62.0)  # the camera's own pair, inside the nose pair
-A1 = (15.5, 50.0)  # accessory holes in the top plate
-VTX_Y = 43.0  # 20 x 20 VTX behind the camera
-SIDE_BAY_X = 48.0  # middle of each side bay: 30.5 x 30.5 and 20 x 20 patterns
+BODY_R = 75.0  # the deck
+TOP_R = 60.0  # the top plate: the shell leans in between the two
+CAM = (17.5, 56.0)  # the camera hangs between these two standoffs
+CAM_LIFT = 11.5  # its tilt axis over the deck: a 22 mm one dips into the deck's window and rises into the fork
+REAR = (16.5, -69.0)  # and the perch stands on these: just inside the deck's rim
+MIDDLE = (26.2, 0.0)  # one pair under the middle of the pack, between the ESC and the boards of the side bays
+VTX_Y = 36.5  # 20 x 20 VTX behind the camera
+SIDE_BAY_X = 47.0  # middle of each side bay: 30.5 x 30.5 and 20 x 20 patterns
 SBC_Y = -46.0  # middle of the companion computer, across the rear bay
+CARGO_U = 12.0  # the cargo plate's own bolts, on the arms' axes between the stack bolts and the arms' roots
+LEG_PEG_U = 69.5  # a peg on each leg goes in here, so that one bolt is enough to hold it
 
 
 def arm_width(u: float, neck_u: float) -> float:
-    """Full width of the arm at station u (mm from the stack bolt): it swells to the sandwich
-    edge, then tapers straight to the neck. `neck_u` is where the neck starts."""
+    """Full width of the arm at station u (mm from the stack bolt): it swells a little to the edge of the plates,
+    then tapers straight to the neck. `neck_u` is where the neck starts."""
     if u <= ROOT_U:
         return ROOT_W
     if u <= EDGE_U:
