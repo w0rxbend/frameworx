@@ -58,9 +58,8 @@ class Arm:
     root_w: float
     edge_w: float  # widest: where the sandwich lets go of the arm
     neck_w: float
-    diamond: tuple[float, float, float] = (10.6, 5.0, 6.4)  # distance past the motor centre, width, length
+    diamond_w: float = 6.4  # the diamond past the motor, across the arm; its length is what the pad has room for
     pad_fillet: float = 8.0
-    relief_d: float = 5.5
 
 
 STYLE: Style | None = None
@@ -297,9 +296,9 @@ def arm() -> Sheet:
         *_holes("arm_outer", "arm bolt + nyloc", [(P.ARM_BOLT_U[1], 0)]),
     ]
     c = (length, 0)
-    off, w, l = a.diamond
-    relief = [circle((length + dx * 10.2, dy * 10.2), a.relief_d) for dx, dy in ((-1, 0), (0, 1), (0, -1))]
-    windows = [*F.motor_slots(c), circle(c, P.MOTOR_BORE_D), _diamond((length + off, 0.0), w, l), *relief]
+    r, d = F.pad_window()
+    relief = [circle((length + dx * r, dy * r), d) for dx, dy in ((-1, 0), (0, 1), (0, -1))]
+    windows = [*F.motor_slots(c), circle(c, P.MOTOR_BORE_D), _diamond((length + r, 0.0), a.diamond_w, d), *relief]
     return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
-from stinger import design, dressed, fastening, structure
+from stinger import design, dressed, fastening, motors, structure
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
@@ -30,6 +30,16 @@ def test_the_engine_is_configured_for_this_design():
     assert lengths == {(P.Z_BAY, 35.0), (P.Z_DECK, 23.0)}  # on the floor, and on the clamp plate: both off the shelf
     assert set(F.SHEETS) == {"plate_bottom", "plate_mid", "plate_top", "arm", "core"} == set(sizing.WEAVE)
     assert P.PROP_D == pytest.approx(7 * 25.4)
+
+
+def test_the_makers_motors_go_on_and_not_on_the_old_square():
+    """Makers print the diameter of the screws' circle. The holes once stood at the corners of a square of that side."""
+    circle = {m.circle_d for m in motors.fitted()}
+    assert circle == {P.MOTOR_CIRCLE_D} == {19.0}
+    rows = motors.pad_rows()
+    assert all(ok for _name, ok, _text in rows), rows
+    square = motors.pad_rows(motors.redrilled(P.MOTOR_CIRCLE_D / 2**0.5))
+    assert not square[0][1] and not square[1][1] and not square[2][1], square
 
 
 def test_the_carbon_weighs_15_percent_less_than_the_first_raptor():
@@ -77,7 +87,11 @@ def test_the_root_springs_come_from_the_study_of_this_frame():
     for key, root in analysis.ROOT.items():
         hz = case["/".join(key)]["arm_hz"]
         assert analysis.mode(root) == pytest.approx(hz, abs=0.2), key
-    assert analysis.twist() == pytest.approx(min(r["twist_hz"] for r in case.values()), abs=0.2)
+    twist = min(r["twist_hz"] for r in case.values() if "twist_hz" in r)
+    assert analysis.twist() == pytest.approx(twist, abs=0.2)
+    # where the end of the floor moves more than any twisting arm, the study names no twist: none may lie lower there
+    unnamed = [hz for r in case.values() if "twist_hz" not in r for hz in r["modes_hz"] if hz > r["arm_hz"]]
+    assert all(hz > twist for hz in unnamed)
     coarse = STUDY["mesh_check"]["results"]
     assert all(coarse[k]["arm_hz"] == pytest.approx(case[k]["arm_hz"], rel=0.03) for k in coarse)
 

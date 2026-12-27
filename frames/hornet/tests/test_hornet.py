@@ -3,9 +3,10 @@
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
-from stinger import dressed, fastening
+from stinger import dressed, fastening, motors
 from stinger import equipment as E
 from stinger import frame as F
+from stinger import params as P
 from stinger.export import accessory_clashes, file_faults
 
 import hornet  # noqa: F401 - registers the design
@@ -16,6 +17,16 @@ ACCESSORIES = {acc.name: acc for acc in A.build_all()}
 def test_the_design_is_registered():
     assert all(make.__module__ == "hornet.profiles" for make in F.SHEETS.values())
     assert {"head_19", "side_pod_right", "tail_fins", "claw", "stripe_pad"} <= set(ACCESSORIES)
+
+
+def test_the_makers_motors_go_on_and_not_on_the_old_square():
+    """Makers print the diameter of the screws' circle. The holes once stood at the corners of a square of that side."""
+    circle = {m.circle_d for m in motors.fitted()}
+    assert circle == {P.MOTOR_CIRCLE_D} == {16.0}
+    rows = motors.pad_rows()
+    assert all(ok for _name, ok, _text in rows), rows
+    square = motors.pad_rows(motors.redrilled(P.MOTOR_CIRCLE_D / 2**0.5))
+    assert not square[0][1] and not square[1][1] and not square[2][1], square
 
 
 def test_every_frame_check_passes():

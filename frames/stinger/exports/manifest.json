@@ -479,10 +479,10 @@
    "qty": 4,
    "thickness": 5.0,
    "size": [
-    127.92,
-    32.71
+    124.92,
+    29.75
    ],
-   "mass_g_each": 16.0,
+   "mass_g_each": 14.2,
    "files": [
     "cnc/arm_5mm_x4.dxf",
     "cnc/arm_5mm_x4.step",
@@ -507,7 +507,7 @@
      "name": "brace",
      "purpose": "brace bolt",
      "x": 48.0,
-     "y": -12.11,
+     "y": -12.146,
      "d": 3.2
     }
    ]
@@ -518,7 +518,7 @@
    "thickness": 2.0,
    "size": [
     9.2,
-    78.15
+    78.09
    ],
    "mass_g_each": 1.7,
    "files": [
@@ -531,14 +531,14 @@
      "name": "lug",
      "purpose": "bolt into the arm lug",
      "x": 0,
-     "y": -34.473,
+     "y": -34.443,
      "d": 3.2
     },
     {
      "name": "lug",
      "purpose": "bolt into the arm lug",
      "x": 0,
-     "y": 34.473,
+     "y": 34.443,
      "d": 3.2
     },
     {
@@ -1009,13 +1009,13 @@
    "module": "arm_guard",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 2.9,
+   "mass_g_each": 2.2,
    "print_size": [
-    34.44,
-    36.61,
+    29.03,
+    30.8,
     8.3
    ],
-   "triangles": 2856,
+   "triangles": 3008,
    "hardware": "",
    "notes": "Stretch it over the arm tip before the motor goes on: the lip snaps over the pad edge and the floor keys onto the four screw heads. The motor screws stay as in the parts list.",
    "in_assembly": true,
@@ -1028,7 +1028,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 2.40 cm3"
+     "detail": "1 solid(s), 1.80 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1043,27 +1043,37 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "635 mm2 on the bed"
+     "detail": "424 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "34.4 x 36.6 x 8.3 mm"
+     "detail": "29.0 x 30.8 x 8.3 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "56 mm2 of bridge (allowed 56), 0 mm2 of overhang (allowed 0)"
+     "detail": "47 mm2 of bridge (allowed 46), 0 mm2 of overhang (allowed 0)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.1% of the surface, thinnest ray 0.54 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.4% of the surface, thinnest ray 0.25 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "lip clears a 28.4 mm motor base",
+     "name": "lip clears a 22 mm motor foot",
      "passed": true,
-     "detail": "1.10 mm radial gap"
+     "detail": "1.30 mm radial gap"
+    },
+    {
+     "name": "lip stays under the turning bell",
+     "passed": true,
+     "detail": "4.5 mm between the two"
+    },
+    {
+     "name": "stands further out than the bell",
+     "passed": true,
+     "detail": "15.7 mm from the motor's axis, a 29.5 mm bell 14.8"
     },
     {
      "name": "screw heads bear on carbon, not TPU",
@@ -1554,8 +1564,8 @@
    "qty": 4,
    "mass_g_each": 0.6,
    "print_size": [
-    18.74,
-    19.98,
+    19.03,
+    20.37,
     6.0
    ],
    "triangles": 836,
@@ -1571,7 +1581,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 0.49 cm3"
+     "detail": "1 solid(s), 0.50 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1586,12 +1596,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "81 mm2 on the bed"
+     "detail": "83 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "18.7 x 20.0 x 6.0 mm"
+     "detail": "19.0 x 20.4 x 6.0 mm"
     },
     {
      "name": "prints without supports",
@@ -1611,7 +1621,7 @@
     {
      "name": "hooks leave a mouth the arm can pass",
      "passed": true,
-     "detail": "1.4 mm hooks on a 13.4 mm arm"
+     "detail": "1.4 mm hooks on a 13.9 mm arm"
     }
    ]
   },
@@ -1680,7 +1690,7 @@
     {
      "name": "clear of the lug bolts",
      "passed": true,
-     "detail": "skid ends at Y 26, lug bolts at Y 34.5"
+     "detail": "skid ends at Y 26, lug bolts at Y 34.4"
     }
    ]
   }
@@ -1774,7 +1784,7 @@
    {
     "item": "M3 x 8",
     "qty": 16,
-    "where": "motors, 16 x 16 mm: check your motor's thread depth"
+    "where": "motors, four on a 16 mm circle: check your motor's thread depth"
    },
    {
     "item": "M2 x 5 pan head",
@@ -1784,7 +1794,7 @@
   ]
  },
  "mass_g": {
-  "carbon": 125.5,
+  "carbon": 118.4,
   "standoffs": 10.0
  },
  "frame_checks": [
@@ -1816,32 +1826,32 @@
   {
    "name": "arm_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 10333 mm3"
+   "detail": "1 solid(s), 9186 mm3"
   },
   {
    "name": "arm_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 10333 mm3"
+   "detail": "1 solid(s), 9186 mm3"
   },
   {
    "name": "arm_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 10333 mm3"
+   "detail": "1 solid(s), 9186 mm3"
   },
   {
    "name": "arm_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 10333 mm3"
+   "detail": "1 solid(s), 9186 mm3"
   },
   {
    "name": "brace_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 1122 mm3"
+   "detail": "1 solid(s), 1121 mm3"
   },
   {
    "name": "brace_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 1122 mm3"
+   "detail": "1 solid(s), 1121 mm3"
   },
   {
    "name": "standoff_front_right: one valid solid",
@@ -2046,7 +2056,7 @@
   {
    "name": "arm: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 2.59 mm near (98.3, -9.5)"
+   "detail": "narrowest 2.10 mm near (87.1, 0.0)"
   },
   {
    "name": "arm: no corner tighter than R1",
@@ -2064,9 +2074,29 @@
    "detail": "smallest arc R1.60"
   },
   {
+   "name": "a 2207, 2306 motor's four screws pass the pad on the maker's 16 mm circle",
+   "passed": true,
+   "detail": "5 drawings, holes 8 mm from the axis, all open"
+  },
+  {
+   "name": "the whole ring under a motor screw's head is carbon",
+   "passed": true,
+   "detail": "100.0 %"
+  },
+  {
+   "name": "each threaded lobe of a motor's foot lies on the pad",
+   "passed": true,
+   "detail": "100 % of the worst, reach up to 11 mm"
+  },
+  {
+   "name": "the bore clears the shaft's turning end and stays inside the foot's recess",
+   "passed": true,
+   "detail": "8 mm bore; up to 7.5 mm turns, the smallest recess is 9.8 mm"
+  },
+  {
    "name": "frame mass under 130 g",
    "passed": true,
-   "detail": "125.5 g carbon + 10.0 g standoffs"
+   "detail": "118.4 g carbon + 10.0 g standoffs"
   }
  ],
  "accessory_clashes": [],
@@ -2180,6 +2210,26 @@
    "name": "joint brace_skid",
    "passed": true,
    "detail": "4 x M3 x 10 button head + nyloc, grip 4.0 mm, 6.0 mm past it"
+  },
+  {
+   "name": "the motor screws fill the thread and stay out of the windings",
+   "passed": true,
+   "detail": "M3 x 8 reaches 3.0 mm past the mount face, 4 at most; the threaded foot is 2.5 to 3.1 mm, the nearest windings drawn stand at 5"
+  },
+  {
+   "name": "nothing is in the way of a motor's foot",
+   "passed": true,
+   "detail": "22 mm across its lobes, 0.5 mm all round"
+  },
+  {
+   "name": "nothing touches a motor's turning bell",
+   "passed": true,
+   "detail": "29.5 mm, from 5.8 mm over the pad, 0.5 mm all round"
+  },
+  {
+   "name": "a motor's leads have a way out between two screws",
+   "passed": true,
+   "detail": "8 x 3.9 mm along the arm, 15 mm wide beside the foot"
   },
   {
    "name": "no two of the 53 screws touch",

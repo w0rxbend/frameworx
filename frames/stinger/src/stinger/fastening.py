@@ -24,6 +24,7 @@ from math import hypot
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import hardware as H
+from stinger import motors
 from stinger import params as P
 from stinger.joints import DOWN, THREAD, Joint, seats
 
@@ -141,7 +142,7 @@ def frame_joints() -> list[Joint]:
             "motor",
             into="motor_",
             arm=True,
-            where=f"motors, {P.MOTOR_PATTERN:g} x {P.MOTOR_PATTERN:g} mm: check your motor's thread depth",
+            where=f"motors, four on a {P.MOTOR_CIRCLE_D:g} mm circle: check your motor's thread depth",
         )
     )
     return out + list(EXTRA_JOINTS)
@@ -475,6 +476,7 @@ def checks() -> list[Row]:
     js = list(joints())
     wd, plastic = world(acc, js), polymers(acc)
     rows = joint_rows(js, wd, plastic)
+    rows += motors.checks(wd, js)
     rows += [collision_row(js, wd), ground_row(js, wd, plastic), hole_row(js), arm_release_row(js, wd)]
     for v in A.build_all():  # a variant is checked on a frame that wears only what it is screwed to
         if v.in_assembly or not v.joints:

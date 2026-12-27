@@ -18,22 +18,22 @@
     "True-X 341 mm with a 150 mm round deck under a low, screwless shell",
     "Cargo plate with 21 captive M3 nuts, slots for two straps and a servo release",
     "Only 3.7 % of the prop disc area has carbon under it",
-    "256.5 g of carbon where there were 302 g; with up to 600 g of load no mode of the whole frame within 10 % of the hover band in a 3D study whose layers may part",
+    "250.5 g of carbon where there were 302 g; with up to 600 g of load no mode of the whole frame within 10 % of the hover band in a 3D study whose layers may part",
     "An arm comes out with two bolts: cargo plate, shell and stack stay on"
   ],
   "specs": {
     "Wheelbase": "341 mm, true X",
     "Props": "7\"",
-    "Motors": "2806.5 / 2807 (19 x 19 M3)",
+    "Motors": "2806.5 / 2807 (4 x M3, 19 mm circle)",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "Companion computer": "Zero size (Raspberry Pi Zero, Radxa Zero)",
     "Cargo": "21 x M3 nuts on a 15 mm grid",
     "Arms": "12 mm x 4, two bolts each",
-    "Carbon": "256.5 g",
+    "Carbon": "250.5 g",
     "Standoffs": "10 x M3 (25 mm)",
     "Battery bay": "46 x 132 x 46 mm",
-    "Printed kit": "136 g TPU + 39 g PETG",
-    "Lowest mode": "207 Hz on supported roots (hover 139-185 Hz, up to 600 g of load)"
+    "Printed kit": "136 g TPU + 41 g PETG",
+    "Lowest mode": "212 Hz on supported roots (hover 138-184 Hz, up to 600 g of load)"
   },
   "accent": "#ED6B1A",
   "materials": [
@@ -128,8 +128,8 @@
     }
   ],
   "verified": {
-    "checks": "63/63 frame checks, 15/15 printed parts, 40/40 dressed-quad checks",
-    "tests": 54,
+    "checks": "67/67 frame checks, 15/15 printed parts, 44/44 dressed-quad checks",
+    "tests": 55,
     "date": "2026-12-27"
   },
   "tags": [

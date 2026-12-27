@@ -33,9 +33,9 @@ Every image lives in the [gallery](exports/GALLERY.md).
 | Standoffs | 8 identical M3×30 |
 | Gear | 30.5 stack, VTX on 20 / 30.5, 19 or 22 mm camera, battery up to 46 × 110 × 46 (6S LiPo, about 2600 mAh), GPS on a mast, receiver T antenna on an arm |
 | Props | tips 44.9 mm apart, side to side and front to rear alike |
-| Carbon | **245 g** (limit 270 g), plus 9.5 g of standoffs |
-| Printed kit | 20 parts, ≈ 100 g of print in the assembly |
-| Checks | 59/59 frame checks; 25/25 on the dressed quad (joints, screws, crash line, power parts); every one of the 20 printed parts passes its own checks; no clashes |
+| Carbon | **229 g** (limit 270 g), plus 9.5 g of standoffs |
+| Printed kit | 20 parts, ≈ 96 g of print in the assembly |
+| Checks | 63/63 frame checks; 29/29 on the dressed quad (joints, screws, crash line, power parts); every one of the 20 printed parts passes its own checks; no clashes |
 
 ## The idea: a Tiger Beetle that goes the distance
 
@@ -64,7 +64,7 @@ arm and the VTX antenna at the tail.
 | Flight stack | SpeedyBee F405 V3/V4 + BLS 4-in-1 class, 30.5 × 30.5 M3 |
 | VTX | analog, 20 × 20 or 30.5 × 30.5 M3, rear bay |
 | FPV camera | 19 mm micro (a 22 mm mini mount is a variant) |
-| Motor | 2806.5 class: 34.5 mm can, 19 × 19 M3 pattern, 8 mm bore (55 g at the arm tip with a 7" prop and screws) |
+| Motor | 2806.5 class: 34.5 mm can, four M3 on a 19 mm circle, 11 mm bore (55 g at the arm tip with a 7" prop and screws) |
 | Battery | envelope 46 × 110 × 46 mm: a 6S LiPo of about 2600 mAh, at an assumed 250 Wh/l. No 6S pack of 21700 cells: the box takes four of them, not six |
 | GPS | 25 × 25 × 8 mm tray: covers the common 18–25 mm modules (M8N / M10 class) |
 | Receiver | T antenna on the rear right arm |
@@ -82,17 +82,17 @@ Beam model (`stinger.structure`): the free part of the arm, a motor with its pro
 |---|---|---|---|
 | 6 mm, 22→12, bolt at 56 | 7.6 | 1101 / 3501 | 274 |
 | 7 mm, 20→12, bolt at 60 | 7.6 | 1443 / 3890 | 365 |
-| **8 mm, 20→12, bolt at 62 (chosen)** | 8.3 | 1941 / 4531 | 466 |
+| **8 mm, 20→12, bolt at 62 (chosen)** | 9.3 | 1941 / 4779 | 462 |
 
 The chosen arm in 3D FEA (orthotropic 0/90 carbon, clamped under the legs of the skins):
 
 | | |
 |---|---|
-| Vertical load to 600 MPa | **1676 N** |
-| Side load to 600 MPa | **4035 N** |
-| Stiffness, vertical / side | 368 / 1216 N/mm |
-| First natural frequency | **365 Hz** (≈ 21 900 rpm) |
-| Arm mass | 37.3 g |
+| Vertical load to 600 MPa | **1715 N** |
+| Side load to 600 MPa | **4504 N** |
+| Stiffness, vertical / side | 374 / 1238 N/mm |
+| First natural frequency | **384 Hz** (≈ 23 000 rpm) |
+| Arm mass | 33.5 g |
 
 ![Stress in the arm under a vertical tip load](exports/analysis/stress_vertical.png)
 
@@ -100,9 +100,16 @@ The beam model overestimates the frequency by about 15 % (it cannot see the comp
 so the absolute numbers come from the FEA. 600 MPa is a cautious limit for 0/90 cloth **along the
 fibres**: cut the arms along the fibres.
 
+**The motor holes were wrong until December 2026.** Makers print "19 x 19", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 13.4 mm from the motor's axis; they belong
+9.5 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (15 mm in radius, it was 18.5), and one arm lost 3.8 g. The checks
+put the motors of this class on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
 ## What the checks say
 
-`tigerbee-lr check` runs 59 frame checks, every printed part's own list, and then 25 checks on the quad with
+`tigerbee-lr check` runs 63 frame checks, every printed part's own list, and then 29 checks on the quad with
 its kit and its screws on. As measured on the
 current model:
 
@@ -118,14 +125,14 @@ current model:
 - the body stays 2.5 mm outside every prop disc; prop tips are 44.9 mm apart;
 - the ESC, the FC, a 20 × 20 and a 30.5 VTX, the camera across 15–45° of tilt, the 22 mm mini camera
   and the 46 × 110 × 46 battery all fit;
-- the narrowest carbon web is 2.70 mm (on the arm; the limit is 2 mm) and no inside corner is tighter
+- the narrowest carbon web is 2.10 mm (on the arm; the limit is 2 mm) and no inside corner is tighter
   than R1;
-- 244.6 g of carbon against a 270 g limit;
+- 229.4 g of carbon against a 270 g limit;
 - the GPS sees over the battery: seen along the frame, the pack hides none of the sky above the horizon (15° at most is allowed). The module's tray is 60 mm above the
   top plate, higher than the 46 mm pack on its pad.
 
-Sizing details the long-range gear asked for: the arm guards' lips clear a 34.6 mm motor base (the
-engine's default is 28.4 mm), the wire clips sit 112 mm out along the arm, and the receiver's antenna
+Sizing details the long-range gear asked for: the arm guards' lips clear a 26 mm motor foot (22 mm on
+the five-inch frames), the wire clips sit 105 mm out along the arm, and the receiver's antenna
 clip sits 88 mm out, past the sandwich's edge at 70 mm.
 
 ## The printed kit
@@ -159,7 +166,7 @@ but how much the GPS moves in flight has not been measured.
 | `camera_mount_22` — Camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 4.1 | 40 × 18 × 22 |
 | `cap_saddle` — Capacitor saddle (12.5 × 30 mm can) | TPU 95A | 1 | 2.2 | 17 × 34 × 7 |
 | `nose_shoe` — Nose shoe (bumper) | TPU 95A | 1 | 9.9 | 54 × 37 × 17 |
-| `arm_guard` — Arm guard | TPU 95A | 4 | 4.3 | 40 × 40 × 11 |
+| `arm_guard` — Arm guard | TPU 95A | 4 | 3.3 | 34 × 34 × 11 |
 | `tail_mount` — Tail mount: VTX antenna (SMA) | TPU 95A | 1 | 4.4 | 40 × 16 × 22 |
 | `foot` — Foot | TPU 95A | 4 | 0.7 | 14 × 14 × 6 |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 7.6 | 46 × 110 × 2 |
@@ -207,7 +214,7 @@ fitted; the code works the lengths out from the joints it checks:
 | M3 × 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
 | M3 × 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
 | M3 × 8 button head | 4 | top plate into the standoffs |
-| M3 × 12 | 16 | motors, 19 x 19 mm: check your motor's thread depth |
+| M3 × 12 | 16 | motors, four on a 19 mm circle: check your motor's thread depth |
 | M2 × 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 | aluminium spacer, OD 6 / ID 3.2 × 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |

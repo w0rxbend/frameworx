@@ -13,108 +13,108 @@
  },
  "beam": {
   "name": "raptor",
-  "mass": 8.938460608830107,
+  "mass": 9.769260608830105,
   "stress_v": 0.23659566584434746,
-  "stress_h": 0.15499004081116488,
+  "stress_h": 0.1454193174083513,
   "where_v": 0.0,
-  "where_h": 32.4741540441838,
-  "stiff_v": 740.6763526593876,
-  "stiff_h": 1400.8103631900824,
-  "freq_v": 502.9494453319517,
-  "freq_h": 692.1443319143376,
+  "where_h": 23.00731807375333,
+  "stiff_v": 733.295537491212,
+  "stiff_h": 1420.7747246702163,
+  "freq_v": 501.5517093227172,
+  "freq_h": 698.7635670065948,
   "load_v": 2535.9720680375035,
-  "load_h": 3871.216478554397,
-  "energy_v": 4.341406544690841,
-  "energy_h": 5.3491598212132665,
-  "twist": 4112.624984142942,
-  "evenness_v": 0.8449107742858787,
-  "evenness_h": 0.9667334253817116
+  "load_h": 4125.999287392767,
+  "energy_v": 4.385103959495652,
+  "energy_h": 5.991051862045588,
+  "twist": 3762.878061255282,
+  "evenness_v": 0.8025481240453759,
+  "evenness_h": 0.9717775691877902
  },
  "fea": {
   "design": "raptor",
   "thickness": 10.0,
   "free_length": 67.03543865589845,
-  "mass": 31.53618261242181,
-  "nodes": 7659,
-  "elements": 29712,
+  "mass": 30.387024048523426,
+  "nodes": 7751,
+  "elements": 30527,
   "vertical": {
-   "stiffness": 534.594024548824,
-   "stress": 0.2790425842621774,
-   "shear": 0.02291185043178861,
-   "load": 2150.2094441480076,
+   "stiffness": 553.9033314746874,
+   "stress": 0.28211067844484106,
+   "shear": 0.021981410877414877,
+   "load": 2126.8248451549252,
    "governs": "fibre stress",
-   "where": 77.06223543129633
+   "where": 76.97127915149478
   },
   "side": {
-   "stiffness": 871.4357647745001,
-   "stress": 0.16762157969330263,
-   "shear": 0.014113314336166506,
-   "load": 3579.491382301853,
+   "stiffness": 934.8118813456582,
+   "stress": 0.1594520565036126,
+   "shear": 0.014178914261967846,
+   "load": 3762.886557605522,
    "governs": "fibre stress",
-   "where": 79.1718354527757
+   "where": 77.09743180550038
   },
   "frequencies": [
-   396.6815153821744,
-   495.044790954022,
-   669.6612039757505,
-   2087.1510746020517
+   413.38168303185904,
+   531.6117235250699,
+   877.7983706837956,
+   2713.387267846353
   ]
  },
  "note": "beam and fea hold the arm rigidly at the edge of the plates; supported_root is the frame's figure",
  "supported_root": {
   "model": "beam on a root spring fitted to studies/arm_fea.json; first mode by Rayleigh's quotient",
-  "tip_g": 73.8,
+  "tip_g": 73.3,
   "line_g": 6.0,
-  "tip_turn_g_mm2": 35917,
+  "tip_turn_g_mm2": 35309,
   "frame_g": {
-   "carbon": 269.7,
+   "carbon": 265.1,
    "standoffs": 14.8,
-   "prints": 141.0,
+   "prints": 139.1,
    "screws": 40.0
   },
   "all_up_g": {
-   "6S 3000 mAh": 1412,
-   "6S 4000 mAh": 1552
+   "6S 3000 mAh": 1406,
+   "6S 4000 mAh": 1546
   },
   "hover_hz": [
-   137.3,
-   161.0
+   137.0,
+   160.6
   ],
   "modes_hz": {
-   "front/in_phase/slip": 187.5,
-   "front/in_phase/bonded": 204.9,
-   "front/opposed/slip": 181.8,
-   "front/opposed/bonded": 199.3,
-   "rear/in_phase/slip": 186.5,
-   "rear/in_phase/bonded": 204.2,
-   "rear/opposed/slip": 180.7,
-   "rear/opposed/bonded": 198.5
+   "front/in_phase/slip": 191.4,
+   "front/in_phase/bonded": 209.6,
+   "front/opposed/slip": 185.4,
+   "front/opposed/bonded": 203.7,
+   "rear/in_phase/slip": 190.9,
+   "rear/in_phase/bonded": 209.6,
+   "rear/opposed/slip": 184.9,
+   "rear/opposed/bonded": 203.7
   },
   "k_up_n_mm": {
-   "front/in_phase/slip": 127.1,
-   "front/in_phase/bonded": 152.3,
-   "front/opposed/slip": 119.4,
-   "front/opposed/bonded": 143.9,
-   "rear/in_phase/slip": 125.7,
-   "rear/in_phase/bonded": 151.2,
-   "rear/opposed/slip": 117.9,
-   "rear/opposed/bonded": 142.7
+   "front/in_phase/slip": 129.5,
+   "front/in_phase/bonded": 155.8,
+   "front/opposed/slip": 121.4,
+   "front/opposed/bonded": 147.0,
+   "rear/in_phase/slip": 128.8,
+   "rear/in_phase/bonded": 155.8,
+   "rear/opposed/slip": 120.7,
+   "rear/opposed/bonded": 147.0
   },
   "root_nm_rad": {
-   "front/in_phase/slip": 1947.0,
-   "front/in_phase/bonded": 2598.3,
-   "front/opposed/slip": 1773.2,
-   "front/opposed/bonded": 2365.9,
-   "rear/in_phase/slip": 1915.3,
-   "rear/in_phase/bonded": 2567.9,
-   "rear/opposed/slip": 1741.5,
-   "rear/opposed/bonded": 2334.6
+   "front/in_phase/slip": 1992.4,
+   "front/in_phase/bonded": 2681.3,
+   "front/opposed/slip": 1808.7,
+   "front/opposed/bonded": 2432.9,
+   "rear/in_phase/slip": 1976.4,
+   "rear/in_phase/bonded": 2681.3,
+   "rear/opposed/slip": 1794.2,
+   "rear/opposed/bonded": 2432.9
   },
-  "twist_hz": 234.6,
+  "twist_hz": 239.0,
   "whole_frame_hz": {
-   "tail": 80.8,
-   "nose": 179.3,
-   "next": 178.1
+   "tail": 81.1,
+   "nose": 180.6,
+   "next": 180.3
   },
   "side_arm_n": {
    "the arm's rails beside a window": 2383,
@@ -122,8 +122,8 @@
    "the arm at the outer bolt": 3764
   },
   "rigid_root": {
-   "mode_hz": 313.8,
-   "k_up_n_mm": 373.7,
+   "mode_hz": 319.4,
+   "k_up_n_mm": 377.4,
    "note": "not reached in the frame"
   },
   "arm_bolts_class": "10.9",
@@ -150,12 +150,12 @@
   },
   "outer_bolt_gives_up_n": {
    "300 MPa": [
-    363,
-    363
+    366,
+    366
    ],
    "400 MPa": [
-    462,
-    483
+    467,
+    488
    ]
   },
   "former_frame": {
@@ -189,27 +189,27 @@
    {
     "name": "the lowest arm mode on its supported root (rear opposed slip) is 10 % above the hover band",
     "passed": true,
-    "detail": "181 Hz; hover 137-161 Hz with 1412 to 1552 g, +12 % from its top"
+    "detail": "185 Hz; hover 137-161 Hz with 1406 to 1546 g, +15 % from its top"
    },
    {
     "name": "an arm's twist is 10 % above the hover band",
     "passed": true,
-    "detail": "235 Hz; hover 137-161 Hz with 1412 to 1552 g, +46 % from its top"
+    "detail": "239 Hz; hover 137-161 Hz with 1406 to 1546 g, +49 % from its top"
    },
    {
     "name": "the nose of the whole frame with a pack on it, by the 3D study, is 10 % above the hover band",
     "passed": true,
-    "detail": "179 Hz; hover 137-161 Hz with 1412 to 1552 g, +11 % from its top"
+    "detail": "181 Hz; hover 137-161 Hz with 1406 to 1546 g, +12 % from its top"
    },
    {
     "name": "the lowest mode of the whole frame above the tail's, by the 3D study, is 10 % above the hover band",
     "passed": true,
-    "detail": "178 Hz; hover 137-161 Hz with 1412 to 1552 g, +11 % from its top"
+    "detail": "180 Hz; hover 137-161 Hz with 1406 to 1546 g, +12 % from its top"
    },
    {
     "name": "the tail of the whole frame, by the 3D study, is 10 % below the hover band",
     "passed": true,
-    "detail": "81 Hz; hover 137-161 Hz with 1412 to 1552 g, -41 % from its foot"
+    "detail": "81 Hz; hover 137-161 Hz with 1406 to 1546 g, -41 % from its foot"
    },
    {
     "name": "an arm's joint takes 400 N up at the motor, its bolts free to tilt",

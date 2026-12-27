@@ -131,7 +131,7 @@ def mid_plate() -> Sheet:
     return Sheet("plate_mid", P.T_MID, outline, holes, [hexagon((0.0, 0.0), 18.0, 2.0), *_comb()])
 
 
-TIP_REACH = 21.0  # the pointed tip stands this far beyond the motor centre
+TIP_REACH = 18.5  # the pointed tip stands this far beyond the motor centre
 TIP_R = 2.6
 
 
@@ -170,13 +170,16 @@ def arm() -> Sheet:
         *_holes("brace", "brace bolt", [(P.LUG_U, lug_v)]),
     ]
     c = (length, 0)
+    r, long = F.pad_window()
+    near = r - long / 2
     windows = [
         *F.motor_slots(c),
         circle(c, P.MOTOR_BORE_D),
-        rounded_poly([(length + 9.8, -3.4), (length + 17.8, 0.0), (length + 9.8, 3.4)], WINDOW_R),  # aimed at the tip
-        rounded_poly([(length - 9.8, 3.2), (length - 17.0, 0.0), (length - 9.8, -3.2)], WINDOW_R),  # aimed at the root
-        F._rotated_diamond((length, 10.2), 5.4, 6.6, 90),
-        F._rotated_diamond((length, -10.2), 5.4, 6.6, 270),
+        # one window aimed at the tip, one at the root
+        rounded_poly([(length + near, -2.4), (length + 14.6, 0.0), (length + near, 2.4)], WINDOW_R),
+        rounded_poly([(length - near, 2.4), (length - 13.8, 0.0), (length - near, -2.4)], WINDOW_R),
+        F._rotated_diamond((length, r), long, 6.0, 90),
+        F._rotated_diamond((length, -r), long, 6.0, 270),
     ]
     return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
 

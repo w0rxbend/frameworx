@@ -17,8 +17,8 @@ T_TOP = 2.0
 STANDOFF_H = 28.0  # all eight standoffs are the same and stand on the deck; 25 is too low for a 22 mm camera
 ARM_BOLT_U = (16.0, 36.0)
 LEG_R = 6.0  # the sandwich legs are 12 mm wide
-PAD_R = 16.0
-NECK_BACK = 19.0
+PAD_R = 13.0  # carries the whole foot of a 22xx / 23xx motor, which reaches 11 mm
+NECK_BACK = 15.5
 
 ROOT_U = -45.0  # where the root would end if its neighbours did not cut it off at the centre lines
 ROOT_W = 13.5  # width there; the arm widens steadily from here to the sandwich edge

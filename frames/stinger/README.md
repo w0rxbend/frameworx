@@ -27,13 +27,13 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 |---|---|
 | Layout | wide-X, **225 mm** wheelbase, motors at (±88, ±70.1) mm |
 | Props | up to 5.1"; 46.5 mm between blade tips side to side, 10.6 mm front to rear |
-| Carbon | 5 distinct parts, **126 g**: 3 plates, arm x4, brace x2 |
+| Carbon | 5 distinct parts, **118 g**: 3 plates, arm x4, brace x2 |
 | Standoffs | 4 x M3x28 (stack) + 4 x M3x35 (nose and tail), 5 mm round, 10 g |
-| Motors | 22xx / 23xx, 16 x 16 mm M3 pattern |
+| Motors | 22xx / 23xx, four M3 on a 16 mm circle |
 | Stack bay | 28 mm tall; a 45.6 x 44 mm ESC fits between the standoffs |
 | Battery | 6S 1100-1300 mAh class, up to 38 x 78 x 40 mm, strapped on top |
-| Printed kit | 13 kinds of parts, full installed set about 76 g (TPU, and one flat PETG ring) |
-| Checks | 56/56 frame checks, 29/29 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
+| Printed kit | 13 kinds of parts, full installed set about 73 g (TPU, and one flat PETG ring) |
+| Checks | 60/60 frame checks, 33/33 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
 
 ## What it is, and why it looks like a bee
 
@@ -107,10 +107,10 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 | `plate_bottom_2.5mm` | 1 | 2.5 | 106 x 166 | 31.6 |
 | `plate_mid_2mm` | 1 | 2.0 | 106 x 91 | 9.6 |
 | `plate_top_2mm` | 1 | 2.0 | 66 x 162 | 16.7 |
-| `arm_5mm_x4` | 4 | 5.0 | 128 x 33 | 16.0 |
+| `arm_5mm_x4` | 4 | 5.0 | 125 x 30 | 14.2 |
 | `brace_2mm_x2` | 2 | 2.0 | 9 x 78 | 1.7 |
 
-Every inside corner has a radius of at least 1 mm (a 2 mm router bit), and every carbon web is at least 2.4 mm.
+Every inside corner has a radius of at least 1 mm (a 2 mm router bit), and every carbon web is at least 2.1 mm.
 M3 holes are 3.2 mm. No chamfers needed.
 
 ### Hardware
@@ -130,7 +130,7 @@ checks, so the list, the text of each printed part and the geometry cannot disag
 | M3 x 10 button head + nyloc | 6 | action-camera mount, rear, nut under the top plate; landing skids to the braces, nut on top |
 | M3 x 8 button head | 8 | front standoffs, from below; top plate into the standoffs; rear standoffs, from below |
 | M3 x 8 button head + nyloc | 1 | nose bumper, from below, nut on the bottom plate |
-| M3 x 8 | 16 | motors, 16 x 16 mm: check your motor's thread depth |
+| M3 x 8 | 16 | motors, four on a 16 mm circle: check your motor's thread depth |
 | M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 
@@ -146,7 +146,7 @@ supports.
 | `side_panel_left/right`: honeycomb side panels | 1 each | 6.0 | snap onto the four standoffs from outside; come off with the quad assembled |
 | `camera_mount_19` / `_22`: camera mount | 1 | 5.7 / 5.1 | sleeves over the front standoffs; the camera on its own M2 screws |
 | `nose_bumper`: nose bumper | 1 | 4.3 | M3x8 + nyloc through the nose hole |
-| `arm_guard`: arm-tip guard | 4 | 2.9 | stretches over the arm, keys onto the motor screw heads |
+| `arm_guard`: arm-tip guard | 4 | 2.2 | stretches over the arm, keys onto the motor screw heads |
 | `tail_mount`: VTX antenna (SMA, 40 degrees) and T antenna | 1 | 5.7 | sleeves over the rear standoffs |
 | `gopro_mount`: action-camera mount | 1 | 9.1 | 2 x M3x10 into the front standoffs, 2 x M3x10 + nylocs |
 | `gps_mast`: XT60 socket and GPS mast, 38 mm tall, 22 x 20 mm tray | 1 | 12.6 | 2 x M3x10 instead of the rear top-plate screws; a zip tie round the socket |
@@ -195,7 +195,7 @@ supports.
   supports and has no walls thinner than 0.9 mm;
 - the accessories, installed together, do not intersect each other.
 
-Then it dresses the quad with the installed kit and its screws, and runs 29 more checks. The screws are every one that
+Then it dresses the quad with the installed kit and its screws, and runs 33 more checks. The screws are every one that
 holds a carbon or printed part, the motors' and the camera's own two. Not in the model: the VTX's screws, the thumbscrew
 of the action camera and the nut of the SMA socket.
 
@@ -230,26 +230,53 @@ of the action camera and the nut of the SMA socket.
 - **USB.** The window in the side panels sits on the centre of the stack, at the height of the FC board. If the
   connector on your F405 revision is elsewhere, change `GATE_Y` in
   [`accessories/side_panel.py`](src/stinger/accessories/side_panel.py).
-- **Motor screws** are standard M3x8: the arm guard does not sit under the screw heads, so the thread engagement in the
-  motor does not change.
+- **Motor screws** are standard M3x8 and reach 3.0 mm past the mount face. The arm guard does not sit under their heads.
+- **Motors were read, not measured.** The pad is drilled and checked from makers' drawings, some dimensions scaled off
+  them to about 0.3 mm (see [Where the motor screws go](#where-the-motor-screws-go)). No maker prints how deep a screw
+  may go. Hold your motor against the DXF before you order.
+
+### Where the motor screws go
+
+Makers print one number twice, "16 x 16". It is the **diameter** of the circle the four M3 stand on, once for each pair
+of opposite holes, so each hole is 8 mm from the motor's axis. Up to December 2026 this frame drilled the corners of a
+16 mm square instead, 11.3 mm out, and no motor would have bolted on. **Do not cut an arm from an older download.**
+
+The pad was drawn again around the right circle:
+
+| | Before | Now |
+|---|---|---|
+| Motor screws from the axis | 11.3 mm | **8.0 mm** |
+| Pad radius | 16 mm | 13 mm; the feet of the motors read reach 11 |
+| Hole under the shaft | 6 mm | 8 mm; the parts that turn there are up to 7.5 mm across |
+| Slots | 1.0 mm longer than wide | 0.6 mm, so the whole head stays on carbon |
+| One arm | 16.0 g | 14.2 g |
+
+[`motor_data.py`](src/stinger/motor_data.py) lists what fourteen makers' drawings give, and
+[`motors.py`](src/stinger/motors.py) puts every motor of the frame's class on the pad: the screws pass, their heads and
+the motor's foot bear on carbon, the shaft's end turns free, the thread is filled without reaching the windings, the
+bell clears every print, and the wires have a way out. These rows take the circle from the drawings, never from the
+frame's own parameters. `tests/test_motors.py` drills the old square again and expects them to fail.
+
+A few old motors have two different circles, 16 and 19 mm. They do not fit; none of the 2207 or 2306 motors read is one.
 
 ### Strength, measured afterwards
 
 When [Dart](../dart/) was designed, the engine gained a beam model (`stinger.structure`) and a finite-element check
 (`stinger.fea`), and Stinger's arm became the baseline. The baseline came out weak: 597 N and 251 Hz, about 15 000 rpm,
 in the middle of a five-inch motor's range. So the arm was redrawn at the same 5 mm: its outer bolt moved from 30 to
-40 mm along the arm, which shortens the free length, and it is now widest (18 mm) where the plates let go of it.
+40 mm along the arm, which shortens the free length, and it is now widest (18 mm) where the plates let go of it. The
+smaller motor pad took off another 1.8 g later, and that is the arm in the last column.
 `uv run stinger analyse` gives, for one arm against a 600 MPa allowable (raw numbers in
 [`exports/analysis/analysis.json`](exports/analysis/analysis.json)):
 
 | | First arm, FEA | Beam model | **FEA now** (3D, orthotropic carbon) |
 |---|---|---|---|
-| Mass | 14.6 g | | 16.0 g |
-| Vertical load at the allowable | 597 N | 998 N | **916 N** |
-| Side load at the allowable | 1514 N | 2881 N | **2489 N** |
-| Vertical stiffness | 119 N/mm | 342 N/mm | **247 N/mm** |
+| Mass | 14.6 g | | 14.2 g |
+| Vertical load at the allowable | 597 N | 998 N | **908 N** |
+| Side load at the allowable | 1514 N | 3328 N | **2832 N** |
+| Vertical stiffness | 119 N/mm | 331 N/mm | **251 N/mm** |
 | Side stiffness | 580 N/mm | 2942 N/mm | **1420 N/mm** |
-| First natural frequency (40 g at the tip) | 251 Hz | 465 Hz | **357 Hz** (about 21400 rpm) |
+| First natural frequency (40 g at the tip) | 251 Hz | 457 Hz | **374 Hz** (about 22400 rpm) |
 
 ![Stress under a vertical load](exports/analysis/stress_vertical.png)
 
@@ -272,6 +299,7 @@ swaps in its own numbers and parts, and gets every check, every export format an
 | [`frame.py`](src/stinger/frame.py) | the carbon `Sheet`s (one 2D face, used for both the DXF and the solid), the standoffs, the assembled frame |
 | [`equipment.py`](src/stinger/equipment.py) | stand-in models of the electronics, motors, props and battery that the checks test against |
 | [`checks.py`](src/stinger/checks.py) | interference, bolt-bore probes, prop keep-out, web width, corner radius, mass |
+| [`motor_data.py`](src/stinger/motor_data.py), [`motors.py`](src/stinger/motors.py) | the mounting of real motors from their makers' drawings, and the checks that put them on the pad |
 | [`joints.py`](src/stinger/joints.py) | what a screwed joint is, and how long its screw has to be; the one source of the parts list |
 | [`hardware.py`](src/stinger/hardware.py) | one screw against the whole aircraft: hole, thread, length, seat, driver path. Taken over from the Armor Line |
 | [`fastening.py`](src/stinger/fastening.py) | every joint of the frame as dressed, and the rules on top: no plastic in an arm clamp, no shared places, no orphan holes, an arm that comes out |
@@ -297,6 +325,7 @@ A sibling package does all of its configuration on import, before anything is bu
 | `design.GPS_MASK_LIMIT`, `design.FORK_ANGLE`, `design.PRONG_LOAD`, `design.FRAGILE`, `design.DRESSED_CHECKS` | how much sky the pack may hide from the GPS; how near the lens's axis the camera fork may come, and the load a prong must carry; parts that must not be counted on to shield the camera; its own checks on the dressed quad |
 | `fastening.EXTRA_JOINTS`, `Accessory.joints` | screws a design or a printed part adds, or takes over from the frame |
 | `design.MASS_LIMIT`, `design.TIP_MASS` | the frame-mass check limit, and the mass at the arm tip for the analysis |
+| `design.MOTORS` | the motor classes the frame takes; every drawing of those classes is tried on its pad |
 | `design.EXTRA_RENDERS` | more overview images |
 | `frame.SHEETS`, `frame.EXTRA` | its own carbon profiles, and extra parts such as cores or pucks |
 | `checks.EXTRA_BOLTS` | more bolt axes to probe through every layer |
@@ -317,6 +346,8 @@ A design's `__main__.py` is a few lines: import the design, then call `stinger._
 | room for a hand round the plug | only the battery was tested | the whole box against every carbon and printed part and the battery, with the clearance printed | Raptor's mast stood in the box and the row passed |
 | a holder and the gear it holds | never compared | at most 0.5 mm3 shared | the solder cups of the XT60 cut 10.4 mm3 into their holder on seven frames |
 | what a driver may pass through | any part whose name began with "battery" | the battery itself, not the battery pad | a pad closed over a screw went unseen |
+| motor holes | on the corners of a square, and no check asked a motor | on the makers' circle, eight new rows and one renamed parameter, `MOTOR_CIRCLE_D` (a diameter) | "16 x 16" was read as the side of a square; no motor bolted on |
+| `arm_guard`: the lip | clear of a "28.4 mm motor base" | clear of the motor's foot (22 mm), under its bell, and the guard stands further out than the bell | 28 mm is the turning bell, not the foot |
 | an arm slides out | the front right one | all four | a print behind another arm went unseen |
 | the camera's side screws | text | joints, measured like the others | Hornet's jaws and Tiger Beetle's sleeves walled them in; both now have ports for the driver |
 

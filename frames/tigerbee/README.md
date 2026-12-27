@@ -32,9 +32,9 @@ Every image lives in the [gallery](exports/GALLERY.md).
 | Standoffs | 8 identical M3×28 |
 | Gear | 30.5 stack, analog VTX on 20 / 30.5 at the rear, 19 or 22 mm camera, GoPro on top |
 | Props | tips 46.5 mm apart side to side, 10.6 mm front to rear |
-| Carbon | **146 g** (limit 150 g), plus 8.9 g of standoffs |
-| Printed kit | 21 parts, ≈ 79 g of print in the assembly |
-| Checks | 59/59 frame checks; 26/26 on the dressed quad (joints, screws, crash line, power parts); every one of the 21 printed parts passes its own checks; no clashes |
+| Carbon | **138 g** (limit 150 g), plus 8.9 g of standoffs |
+| Printed kit | 21 parts, ≈ 76 g of print in the assembly |
+| Checks | 63/63 frame checks; 30/30 on the dressed quad (joints, screws, crash line, power parts); every one of the 21 printed parts passes its own checks; no clashes |
 
 ## The idea: keep the face, fix the bones
 
@@ -63,7 +63,7 @@ plates that only partly overlap.
 | Flight stack | SpeedyBee F405 V3/V4 + BLS 4-in-1 class, 30.5 × 30.5 M3 |
 | VTX | analog, 20 × 20 or 30.5 × 30.5 M3, rear bay |
 | FPV camera | 19 mm micro (a 22 mm mini mount is a variant) |
-| Motor | 2207 class (40 g at the arm tip with a 5.1" prop and screws) |
+| Motor | 2207 class, four M3 on a 16 mm circle (40 g at the arm tip with a 5.1" prop and screws) |
 | Battery | envelope 38 × 78 × 40 mm |
 | Extras | GoPro-style action camera, XT60 socket with a GPS on a 38 mm mast, a 10 × 20 mm capacitor, receiver T-antenna clip, VTX SMA mount |
 
@@ -79,20 +79,20 @@ Beam model (`stinger.structure`): the free part of the arm, a motor with its pro
 |---|---|---|---|
 | 5 mm, 15→11, bolt at 30 (as on Stinger) | 3.5 | 673 / 2019 | 312 |
 | 6 mm, 16→10.5, bolt at 36 (as on Dart) | 3.7 | 1177 / 3091 | 507 |
-| **6 mm, 18→11, bolt at 40 (chosen)** | 3.5 | 1437 / 3800 | 604 |
+| **6 mm, 18→11, bolt at 40 (chosen)** | 4.0 | 1437 / 4163 | 596 |
 
-The two alternatives come from the design study; the chosen row is what `tigerbee analyse` reports for
+The two alternatives come from the design study, with the wider motor pad of that time; the chosen row is what `tigerbee analyse` reports for
 the model as it stands.
 
 The chosen arm in 3D FEA (orthotropic 0/90 carbon, clamped under the legs of the skins):
 
 | | |
 |---|---|
-| Vertical load to 600 MPa | **1195 N** |
-| Side load to 600 MPa | **3130 N** |
-| Stiffness, vertical / side | 412 / 1711 N/mm |
-| First natural frequency | **457 Hz** (≈ 27 400 rpm) |
-| Arm mass | 18.9 g |
+| Vertical load to 600 MPa | **1273 N** |
+| Side load to 600 MPa | **3562 N** |
+| Stiffness, vertical / side | 419 / 1713 N/mm |
+| First natural frequency | **480 Hz** (≈ 28 800 rpm) |
+| Arm mass | 16.8 g |
 
 ![Stress in the arm under a vertical tip load](exports/analysis/stress_vertical.png)
 
@@ -100,9 +100,16 @@ The beam model overestimates the frequency by about 15 % (it cannot see the comp
 so the absolute numbers come from the FEA. 600 MPa is a cautious limit for 0/90 cloth **along the
 fibres**: cut the arms along the fibres.
 
+**The motor holes were wrong until December 2026.** Makers print "16 x 16", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 11.3 mm from the motor's axis; they belong
+8 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (13 mm in radius, it was 16), and one arm lost 2.1 g. The checks
+put the motors of this class on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
 ## What the checks say
 
-`tigerbee check` runs 59 frame checks, every printed part's own list, and then 26 checks on the quad with
+`tigerbee check` runs 63 frame checks, every printed part's own list, and then 30 checks on the quad with
 its kit and its screws on. The highlights, as
 measured on the current model:
 
@@ -120,9 +127,9 @@ measured on the current model:
   front to rear;
 - the ESC, the FC, a 20 × 20 and a 30.5 VTX, the camera across 15–45° of tilt, the 22 mm mini camera
   and the battery all fit;
-- the narrowest carbon web is 2.59 mm (on the arm; the limit is 2 mm) and no inside corner is tighter
+- the narrowest carbon web is 2.10 mm (on the arm; the limit is 2 mm) and no inside corner is tighter
   than R1, so a 2 mm cutter makes every part;
-- 145.8 g of carbon against a 150 g limit.
+- 137.5 g of carbon against a 150 g limit.
 
 One thing the checks caught: in this 28 mm bay the 22 mm camera needs a thinner cradle floor than the
 engine's 1.6 mm default, so the camera mounts here use 1.2 mm (the same answer as on Dart).
@@ -151,7 +158,7 @@ frame + a 1.5 mm carbon insert with the stripes cut out, `cnc/panel_insert_carbo
 | `camera_mount_22` — Camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 3.8 | 40 × 18 × 20 |
 | `cap_saddle` — Capacitor saddle (10 × 20 mm can) | TPU 95A | 1 | 1.2 | 14 × 24 × 6 |
 | `nose_shoe` — Nose shoe (bumper) | TPU 95A | 1 | 8.7 | 54 × 35 × 15 |
-| `arm_guard` — Arm guard | TPU 95A | 4 | 3.1 | 34 × 37 × 9 |
+| `arm_guard` — Arm guard | TPU 95A | 4 | 2.3 | 29 × 31 × 9 |
 | `tail_mount` — Tail mount: VTX antenna (SMA) | TPU 95A | 1 | 3.9 | 38 × 16 × 20 |
 | `foot` — Foot | TPU 95A | 4 | 0.7 | 14 × 14 × 6 |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 5.1 | 38 × 78 × 2 |
@@ -199,7 +206,7 @@ fitted; the code works the lengths out from the joints it checks:
 | M3 × 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
 | M3 × 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
 | M3 × 8 button head | 4 | top plate into the standoffs |
-| M3 × 10 | 16 | motors, 16 x 16 mm: check your motor's thread depth |
+| M3 × 10 | 16 | motors, four on a 16 mm circle: check your motor's thread depth |
 | M2 × 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 | aluminium spacer, OD 6 / ID 3.2 × 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |

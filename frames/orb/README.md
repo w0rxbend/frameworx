@@ -10,7 +10,7 @@ all the way round, and holes for everything common, from a 30.5 mm stack to a Ra
 runs on the [Stinger engine](../stinger/) with its own dimensions.
 
 > [!IMPORTANT]
-> **Status: a CAD model.** The geometry is checked automatically (63 frame checks, 40 on the dressed quad and 54
+> **Status: a CAD model.** The geometry is checked automatically (67 frame checks, 44 on the dressed quad and 55
 > tests), and the arms are calculated with finite elements on the roots they really have, with and without a load. The
 > frame has not been cut, printed or flown. The strength figures are comparisons, not datasheet values (see [What is
 > verified and what is not](#what-is-verified-and-what-is-not)).
@@ -31,12 +31,12 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Arms | **12 mm** thick, 14.2 mm wide where they leave the plates, 8 mm at the motor; two bolts each |
 | What holds them | a 4 mm belly, cut as a cross, and the 2.5 mm deck, 12 mm apart |
 | Standoffs | **10 identical** M3x25 |
-| Carbon | 5 distinct parts, **256.5 g** (it was 302.2), plus 9.9 g of standoffs |
-| Lowest mode | **207 Hz**, on the roots the arms really have; a hover turns the props at 139 to 185 Hz, from no load to 600 g |
-| Prints | 15 kinds of parts: TPU about 137 g, PETG (cargo plate, two nut keepers) about 41 g |
+| Carbon | 5 distinct parts, **250.5 g** (it was 302.2), plus 9.9 g of standoffs |
+| Lowest mode | **212 Hz**, on the roots the arms really have; a hover turns the props at 138 to 184 Hz, from no load to 600 g |
+| Prints | 15 kinds of parts: TPU about 136 g, PETG (cargo plate, two nut keepers) about 41 g |
 | Companion computer | a Zero-size 65 x 30 mm board (Raspberry Pi Zero / Zero 2 W, Radxa Zero / Zero 3W / 3E) |
 | Props over carbon | **3.7 %** of the working disc area |
-| Checks | 63/63 frame checks, 40/40 on the dressed quad (joints, screws, modes, jobs, crash line, power parts), every accessory passes its own, no clashes |
+| Checks | 67/67 frame checks, 44/44 on the dressed quad (joints, screws, modes, jobs, crash line, power parts), every accessory passes its own, no clashes |
 
 ## 1. What was asked for, and what came out
 
@@ -82,8 +82,8 @@ Hover power (momentum theory, propeller figure of merit 0.6, motor and ESC effic
 | 2.0 kg | 176 W | 367 W | about 10 min |
 | 2.5 kg | 246 W | 513 W | about 7 min |
 
-With its electronics and a 520 g pack the quad weighs **1440 g** (the frame, the prints and the screws as modelled,
-506 g together; motors, props, electronics and pack assumed, `orb/analysis.py` lists them). So the rows are close to:
+With its electronics and a 520 g pack the quad weighs **1432 g** (the frame, the prints and the screws as modelled,
+498 g together; motors, props, electronics and pack assumed, `orb/analysis.py` lists them). So the rows are close to:
 no load, +500 g and +1 kg. This is a comparative estimate, not a promise: the real number depends on the prop, the motor
 and the wind. `uv run python -m orb.aero` prints these figures.
 
@@ -115,7 +115,7 @@ x 45 mm box under the plate stays 9 mm above the ground.
 
 - **What the arms allow: 600 g.** The more a quad weighs, the faster its props turn in a hover, and the closer they come to
   the lowest frequency of the frame. Up to 600 g of load a hover stays at least 10 % below it; the study puts the limit at
-  about 678 g (section 5). A heavier load can still be flown, but it may hum.
+  about 789 g (section 5). A heavier load can still be flown, but it may hum.
 - **What the plate, the motors and the battery allow is not calculated**: neither the strength of the PETG plate nor the
   motors' thrust is checked in this model. If you assume a typical 1.5 kg or so of maximum thrust per 2807 motor with a
   7" prop on 6S (check your motor's data sheet) and a 2:1 thrust margin, the all-up mass comes out at up to about 3 kg.
@@ -175,14 +175,14 @@ what they did:
 
 | Part | Then, g | Now, g | What it carries |
 |---|---|---|---|
-| Arms, 4 | 149.7 (8 mm) | 119.9 (12 mm) | the motors. Then each ran on to the middle, past the stack bolts, where the plates do the work; now it ends 30 mm short of them |
+| Arms, 4 | 149.7 (8 mm) | 114.0 (12 mm) | the motors. Then each ran on to the middle, past the stack bolts, where the plates do the work; now it ends 30 mm short of them |
 | Lower plate | 46.1 (2 mm) | 46.4 (4 mm) | half of every arm's root, and the cargo. It was a whole disc with four openings; now it is a cross and nothing else |
 | Deck | 48.2 (1.5 mm) | 62.2 (2.5 mm) | the other half of the roots, and every board. The plate that works twice |
 | Top plate | 50.3 (2 mm) | 22.8 (1.5 mm) | the battery and the fork. It was as wide as the body; now the shell leans in to meet it |
 | Pucks | 8.0 (10) | 5.2 (4) | the stack bolts' clamp load. The other six filled the gap under standoffs that stood on both plates |
-| **Carbon** | **302.2** | **256.5** | **15.1 % less** |
+| **Carbon** | **302.2** | **250.5** | **17.1 % less** |
 | Standoffs | 19.5 (14 x 35 mm) | 9.9 (10 x 25 mm) | the top plate. Eight stood round the rim and carried only the hull and the bumper |
-| Printed parts, as fitted | 254 | 178 | hull and bumper were eight prints of 85 g; the shell is four of 9.7 g |
+| Printed parts, as fitted | 254 | 176 | hull and bumper were eight prints of 85 g; the shell is four of 9.7 g |
 
 | Height, mm | Then | Now | What sets it |
 |---|---|---|---|
@@ -190,6 +190,17 @@ what they did:
 | Bay | 35 | 25 | the stack (18.3) and its nuts, and 15 mm over the computer for the battery lead |
 | Top plate | 2 | 1.5 | the pack between ten standoffs |
 | **Belly to top plate** | **48.5** | **45** | |
+
+**The motor holes were wrong until December 2026.** Makers print "19 x 19", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 13.4 mm from the motor's axis; they belong
+9.5 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (14.5 mm in radius, it was 18.4), and one arm lost 1.5 g. The checks
+put the motors of this class on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
+The pad's four lobes now carry the whole foot of a 28xx motor, which reaches 13 mm. The bells of
+these motors turn 16.5 to 17.6 mm from the axis and the guard round the lobes ends at 16.3: it takes a knock for the
+carbon, not for the bell. On the wider pad it stood outside the bell.
 
 ### The method
 
@@ -207,35 +218,35 @@ lowest.
 where it sits: the electronics, the prints, a 520 g pack spread over the top plate, and no load, 300 g or 600 g under the
 belly. It is solved with layers that part and with layers that slide; the check takes the first.
 
-`orb check` compares both with the hover band: **139 to 185 Hz**, from 1440 g without a load to 2040 g with 600 g.
+`orb check` compares both with the hover band: **138 to 184 Hz**, from 1432 g without a load to 2032 g with 600 g.
 A test holds the study, the springs and today's plates together, another looks at every mode of the loaded half frame.
 
 | Same method, loads and mesh (5 mm), layers free to part | Before | Now |
 |---|---|---|
-| Lowest arm mode, one diagonal against the other | 92.5 Hz | **213.5 Hz** |
-| Lowest arm mode, all four together | 121.2 Hz | **222.2 Hz** |
-| Stiffness at the motor, up, one diagonal against the other | 32.2 N/mm | **173.5 N/mm** |
-| An arm's twist | 215.5 Hz | 224.0 Hz |
-| Stiffness at the motor, sideways | 363 N/mm | 232 N/mm |
+| Lowest arm mode, one diagonal against the other | 92.5 Hz | **219.5 Hz** |
+| Lowest arm mode, all four together | 121.2 Hz | **228.7 Hz** |
+| Stiffness at the motor, up, one diagonal against the other | 32.2 N/mm | **179.8 N/mm** |
+| An arm's twist | 215.5 Hz | 227.2 Hz |
+| Stiffness at the motor, sideways | 363 N/mm | 245 N/mm |
 
-On the finer 4 mm mesh the lowest arm mode is 214.3 Hz; with layers that only slide it is 220.0 Hz, with layers that
-hold everywhere 230.9 Hz. **Sideways the arms are a third softer than before**: they are slimmer, and they no longer
+On the finer 4 mm mesh the lowest arm mode is 217.4 Hz; with layers that only slide it is 223.2 Hz, with layers that
+hold everywhere 234.6 Hz. **Sideways the arms are a third softer than before**: they are slimmer, and they no longer
 reach into the middle. That is the price of the grams.
 
 | The whole frame with everything on board (5 mm mesh) | No load | 300 g | 600 g |
 |---|---|---|---|
-| Layers free to part, the two sides alike | 212.5 Hz (pack) | 212.1 Hz (pack) | 211.8 Hz (pack) |
-| Layers free to part, the two sides against each other | 207.7 Hz (arms) | 207.3 Hz (arms) | 206.8 Hz (arms) |
-| Layers that slide, the lower of the two | 214.4 Hz (arms) | 213.9 Hz (arms) | 213.5 Hz (arms) |
+| Layers free to part, the two sides alike | 214.8 Hz (pack) | 214.3 Hz (pack) | 213.8 Hz (pack) |
+| Layers free to part, the two sides against each other | 212.8 Hz (arms) | 212.3 Hz (arms) | 211.8 Hz (arms) |
+| Layers that slide, the lower of the two | 220.0 Hz (arms) | 219.5 Hz (arms) | 219.1 Hz (arms) |
 
-**The lowest of all is 207 Hz**, 12 % above the top of the hover band; 10 % is the least the check allows. The line
-is reached at 678 g of load. Layers that never part would seem to allow 817 g; nothing here counts on that.
+**The lowest of all is 212 Hz**, 15 % above the top of the hover band; 10 % is the least the check allows. The line
+is reached at 789 g of load. Layers that never part would seem to allow 945 g; nothing here counts on that.
 
 **How far round a bolt the layers hold is an assumption**, and it matters. A bolt's clamp spreads by about 30 degrees into
 the plate under its head, which makes 3.9 to 5.8 mm for the four seats of an arm's bolts; the study uses 4.5. The lowest
-arm mode of the quarter comes out at 204.3 Hz with 3.5 mm, 213.5 Hz with 4.5 and 223.2 Hz with 6. If a bolt holds no
-further than 3.5 mm, the whole frame loses about the same 9 Hz, and the load that keeps the tenth falls to about
-490 g.
+arm mode of the quarter came out at 204.3 Hz with 3.5 mm, 213.5 Hz with 4.5 and 223.2 Hz with 6, before the motor pad
+was made smaller (it is 219.5 Hz with 4.5 now). If a bolt holds no further than 3.5 mm and the whole frame loses the same
+9 Hz, the load that keeps the tenth falls to about 600 g.
 
 The model leaves out what stiffens (the pack itself, the shell) and what softens (the height of the pack over the plates,
 play in the holes).
@@ -261,7 +272,7 @@ By hand, with the outer bolt an M4 and both arm bolts of class 10.9, bearing str
 | Up, until the plates at the stack bolts are used up | 290 N | **547 N** |
 | Sideways, until the first thing gives | 1164 N, the arm beside its slot | **2101 N**, the inner bolt's joint |
 
-By the study's forces the outer bolt's holes start to give at 549 N upwards, about where the plates do.
+By the study's forces the outer bolt's holes start to give at 548 N upwards, about where the plates do.
 
 Sideways the arm works hardest where nobody sees it: between its two bolts it carries 1.6 times what the motor feels, and it
 does so past its own lightening holes. The old arm had a long slot there, which left two thin rails. Now there are two
@@ -269,11 +280,11 @@ round holes with a wall between them:
 
 | The arm itself, sideways at the motor | By hand | By finite elements in the plane |
 |---|---|---|
-| its rails beside a hole, at 600 MPa | 2626 N | 2889 N |
-| the wall between the two holes, at 90 MPa of shear | 2346 N | 2138 N |
+| its rails beside a hole, at 600 MPa | 2626 N | 2883 N |
+| the wall between the two holes, at 90 MPa of shear | 2346 N | 2148 N |
 | at the outer bolt, at 600 MPa | 3382 N | |
 
-Outside the plates the bare arm is far from its limit: 2636 N up and 3234 N sideways at 600 MPa in the engine's own finite
+Outside the plates the bare arm is far from its limit: 2684 N up and 3408 N sideways at 600 MPa in the engine's own finite
 elements, which hold it rigidly at the edge of the plates. The bare arm of the frame before took 1686 N up and 4108 N
 sideways: it was wider. Sideways neither figure is reached, because the joint goes first.
 
@@ -285,7 +296,7 @@ How to read all this:
   one. **A tap test on a built frame decides**: hang the quad, tap a motor, record it.
 - Only the hover is kept clear. In a fast cruise the props pass through the arms' modes, as on any 7-inch frame: turn on
   the flight controller's RPM filter.
-- 256.5 g is 15.1 % less than before. More is possible, but not at this frequency: in the drafts each gram out of the
+- 250.5 g is 17.1 % less than before. More is possible, but not at this frequency: in the drafts each gram out of the
   belly, the deck or the arms' width cost between 0.4 and 0.9 Hz.
 
 ## 6. What to order
@@ -318,7 +329,7 @@ For the quad with every part of the assembly fitted. The code works the lengths 
 | M3 x 10 button head + nyloc | 2 | companion-computer tray, nut under the deck |
 | M3 x 8 button head | 6 | camera standoffs, from under the deck; rear standoffs, from under the deck; middle standoffs, from under the deck |
 | M3 x 6 button head | 8 | top plate into the standoffs |
-| M3 x 16 | 16 | motors, 19 x 19 mm: check your motor's thread depth |
+| M3 x 16 | 16 | motors, four on a 19 mm circle: check your motor's thread depth |
 | M4 x 30 button head, class 10.9 + nyloc | 4 | outer arm bolts, from the deck down into the legs |
 | M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
 | aluminium spacer, OD 7 / ID 4.3 x 2.4 mm | 4 | outer arm bolts, from the deck down into the legs |
@@ -326,7 +337,7 @@ For the quad with every part of the assembly fitted. The code works the lengths 
 | M3 nut | 21 | cargo plate |
 | M2.5x6 self-tapping | 4 | computer board |
 
-Sized for 2806.5 / 2807 motors (19 x 19 mm), 7" props, a 30.5 mm stack, a 6S battery up to 46 x 132 x 46 mm.
+Sized for 2806.5 / 2807 motors (four M3 on a 19 mm circle), 7" props, a 30.5 mm stack, a 6S battery up to 46 x 132 x 46 mm.
 
 ## 7. Printing
 
@@ -344,7 +355,7 @@ Sized for 2806.5 / 2807 motors (19 x 19 mm), 7" props, a 30.5 mm stack, a 6S bat
 | `camera_mount_22`: camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 4.4 | 44 x 18 x 25 |
 | `cap_saddle`: capacitor saddle (12.5 x 30 mm can) | TPU 95A | 1 | 2.2 | 17 x 34 x 7 |
 | `perch`: perch (XT60 socket, GPS tray and antenna holder) | TPU 95A | 1 | 14.7 | 50 x 34 x 44 |
-| `arm_guard`: arm guard | TPU 95A | 4 | 2.7 | 40 x 40 x 14 |
+| `arm_guard`: arm guard | TPU 95A | 4 | 2.2 | 33 x 33 x 14 |
 | `battery_pad`: battery pad | TPU 95A | 1 | 14.0 | 46 x 126 x 4 |
 | `wire_clip`: motor-wire clip | TPU 95A | 4 | 0.6 | 22 x 22 x 6 |
 
@@ -404,7 +415,7 @@ the cargo release, the VTX's, and the SMA nut.
 | Check | Before | Now | Why |
 |---|---|---|---|
 | the arm's first mode | 330 Hz in a beam with a rigid root (test) | the same test, and the lowest of twelve modes on the root the study finds, its layers free to part, and every mode of the loaded half frame, 10 % above the hover band | the old figure described an arm in a vice, not in this frame |
-| the arm's joint | the bare arm's strength only, 1500 N up and 3500 N sideways (test) | the same two (the slimmer arm takes 3384 and 3546 N in the same beam), and 400 N up and 2000 N sideways by the bolts, the plates and the arm between its bolts | the joint gives way long before the arm outside it |
+| the arm's joint | the bare arm's strength only, 1500 N up and 3500 N sideways (test) | the same two (the slimmer arm takes 3384 and 3819 N in the same beam), and 400 N up and 2000 N sideways by the bolts, the plates and the arm between its bolts | the joint gives way long before the arm outside it |
 | a leg "stands under its arm" | not wider than the arm at its inner bolt | not wider than the finger of the plates above it, 15 mm | the arms are 14.2 mm now, and the finger is what shadows the leg |
 | carbon | under 330 g | under 256.8 g | 15 % less than the frame before is 256.9 g |
 | the cargo nuts | that there are at least 20 | the same, and that each of the 21, lifted by 1 to 2.6 mm, is stopped by the plate alone; that the keeper and the nylocs in it cannot move with the frame on its back | the belly leaves four of them uncovered |
@@ -415,7 +426,7 @@ the cargo release, the VTX's, and the SMA nut.
 | every piece of gear | against the bare carbon | against every plate, print, screw and each other | the bays are lower |
 | the battery pad's "covers the battery footprint" | a line that could not fail | the straps go down beside the pack, not under it | the old row measured nothing. The pad now ends 5 mm short of the pack's front, behind the camera |
 | bridges in the perch | 426 mm2 allowed (421 measured) | the same | the roof of the XT60's pocket; print one before you rely on it |
-| number of frame checks | 80 | 63, and 40 rows on the dressed quad instead of 29 | no rule was dropped: there are fewer pucks and standoffs to apply them to |
+| number of frame checks | 80 | 67, and 44 rows on the dressed quad instead of 29 | no rule was dropped: there are fewer pucks and standoffs to apply them to |
 
 The tests drop the top plate, take the latches' bite away, push the capacitor into the dome, put a slot into the arm and a
 puck in its way, close the pad over a screw, cut the tabs off the cargo plate's pockets, lower the keeper's ring and turn a
@@ -423,12 +434,12 @@ blade towards the body, and expect each of these to fail.
 
 **Still open:**
 
-- 256.5 g is lighter, not light: a 7-inch frame without a cargo plate, legs and a round deck weighs a good deal less. The
+- 250.5 g is lighter, not light: a 7-inch frame without a cargo plate, legs and a round deck weighs a good deal less. The
   grams now sit in the arms and their roots, and there they buy frequency.
 - The frame is only 3.5 mm lower. The bay went from 35 to 25 mm, and the arms' roots took 7 of those 10 back.
 - The camera fork is weaker up and down than before: one prong carries 147 N at its tip (206 before; the check wants 50)
   and 1438 N sideways (1045), a static bending estimate for the carbon alone. That is the thinner top plate.
-- The margin over the hover band is 12 % with 600 g, in a model whose constants are assumed, the radius round each
+- The margin over the hover band is 15 % with 600 g, in a model whose constants are assumed, the radius round each
   bolt within which the layers hold above all (section 5). One tap test is worth more.
 
 **Not verified:**

@@ -508,7 +508,8 @@ def main():
     other = study(args.check, inputs["load"], sizing.WEAVE, holds=(0,))
     fitted = [round(A.fit_mode(case["results"]["/".join(c)]["arm_hz"]), 1) for c in A.CASES]
     print("ROOT", fitted)
-    print("TWIST_ROOT", round(A.fit_twist(min(r["twist_hz"] for r in case["results"].values())), 1))
+    twists = [r["twist_hz"] for r in case["results"].values() if "twist_hz" in r]  # in some the floor moves along more
+    print("TWIST_ROOT", round(A.fit_twist(min(twists)), 1))
     lo, hi = A.hover_band()
     found = [(hz, place) for modes in flown["results"].values() for hz, place in modes]
     print("WHOLE tail", max(hz for hz, _p in found if hz < (lo + hi) / 2), end="  ")

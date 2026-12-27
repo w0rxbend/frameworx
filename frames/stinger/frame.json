@@ -15,7 +15,7 @@
   "hero": "exports/renders/hero.png",
   "tagline": "The first frame, and the engine under eight others.",
   "highlights": [
-    "Wide-X 225 mm with 126 g of carbon, props up to 5.1\"",
+    "Wide-X 225 mm with 118 g of carbon, props up to 5.1\"",
     "Every joint is checked with its screw in: thread, length, driver, no plastic in an arm clamp",
     "Thirteen kinds of printed parts, every one printable without supports",
     "Its code is the Stinger engine that eight more frames run on"
@@ -24,15 +24,15 @@
     "Layout": "Wide-X",
     "Wheelbase": "225 mm",
     "Props": "5.1\"",
-    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Motors": "22xx / 23xx (4 x M3, 16 mm circle)",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "5 mm x 4",
-    "Carbon": "125.5 g",
+    "Carbon": "118.4 g",
     "Standoffs": "8 x M3 (28 / 35 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "73 g TPU + 3 g PETG"
+    "Printed kit": "70 g TPU + 3 g PETG"
   },
   "accent": "#F7C21A",
   "materials": [
@@ -114,9 +114,9 @@
   },
   "lineage": [],
   "verified": {
-    "checks": "56/56 frame checks, 15/15 printed parts, 29/29 dressed-quad checks",
-    "tests": 63,
-    "date": "2026-12-25"
+    "checks": "60/60 frame checks, 15/15 printed parts, 33/33 dressed-quad checks",
+    "tests": 75,
+    "date": "2026-12-27"
   },
   "tags": [
     "5-inch",

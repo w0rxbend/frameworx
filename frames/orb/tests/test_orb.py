@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
-from stinger import design, dressed, fastening, structure
+from stinger import design, dressed, fastening, motors, structure
 from stinger import equipment as E
 from stinger import frame as F
 from stinger import params as P
@@ -29,6 +29,16 @@ def test_the_engine_is_configured_for_this_design():
     assert len(P.STANDOFFS) == 10
     assert {(z0, h) for (_x, _y, z0, h) in P.STANDOFFS.values()} == {(P.Z_DECK, sizing.STANDOFF_H)}
     assert set(F.SHEETS) == {"plate_bottom", "plate_mid", "plate_top", "arm", "puck"} == set(sizing.WEAVE)
+
+
+def test_the_makers_motors_go_on_and_not_on_the_old_square():
+    """Makers print the diameter of the screws' circle. The holes once stood at the corners of a square of that side."""
+    circle = {m.circle_d for m in motors.fitted()}
+    assert circle == {P.MOTOR_CIRCLE_D} == {19.0}
+    rows = motors.pad_rows()
+    assert all(ok for _name, ok, _text in rows), rows
+    square = motors.pad_rows(motors.redrilled(P.MOTOR_CIRCLE_D / 2**0.5))
+    assert not square[0][1] and not square[1][1] and not square[2][1], square
 
 
 def test_the_carbon_weighs_15_percent_less_and_the_frame_is_lower():

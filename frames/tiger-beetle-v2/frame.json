@@ -19,7 +19,7 @@
     "Wide X at 265 mm: the props stand 48.7° off the HD camera's axis, the camera fork 54.6°",
     "20 mm HD camera mount, with 19 and 22 mm mounts as variants",
     "Twin antenna mount: two tubes 70° apart seen from behind, each leaning 35° back",
-    "6 mm arms: 1091 N vertical to 600 MPa, 317 Hz first mode (FEA)"
+    "6 mm arms: 1146 N vertical to 600 MPa, 332 Hz first mode (FEA)"
   ],
   "specs": {
     "Wheelbase": "265 mm",
@@ -28,12 +28,12 @@
     "Arms": "6 mm, 20 → 12 mm wide",
     "Floor": "2 + 1.5 mm sandwich",
     "Standoffs": "8 × M3×30",
-    "Motors": "2507 class",
+    "Motors": "2507 class (4 x M3, 16 mm circle)",
     "VTX bay": "36 × 36 × 15 mm, 30.5 / 20",
     "HD camera": "20 mm (19 / 22 mm variants)",
-    "Carbon": "173.9 g",
-    "Arm FEA": "1091 N vertical, 317 Hz",
-    "Printed kit": "20 parts, ≈ 75 g installed"
+    "Carbon": "163.3 g",
+    "Arm FEA": "1146 N vertical, 332 Hz",
+    "Printed kit": "20 parts, ≈ 72 g installed"
   },
   "accent": "#1ACCD9",
   "materials": [
@@ -136,9 +136,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 20/20 printed parts, 27/27 dressed-quad checks",
-    "tests": 29,
-    "date": "2026-12-25"
+    "checks": "63/63 frame checks, 20/20 printed parts, 31/31 dressed-quad checks",
+    "tests": 30,
+    "date": "2026-12-27"
   },
   "tags": [
     "hd",

@@ -108,6 +108,8 @@ def mass() -> dict[str, float]:
 
 
 def frame_checks() -> list[Row]:
+    from stinger import motors  # not at the top: it measures with this engine's own modules
+
     rows: list[Row] = []
     parts = F.parts()
 
@@ -195,6 +197,8 @@ def frame_checks() -> list[Row]:
                 f"smallest arc R{radius:.2f}",
             )
         )
+
+    rows += motors.pad_rows()
 
     m = mass()
     carbon = sum(v for n, v in m.items() if not n.startswith("standoff"))

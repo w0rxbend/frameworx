@@ -8,7 +8,7 @@ extruded for the 3D model, so the two cannot drift apart.
 
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
-from math import cos, hypot, radians, sin, sqrt
+from math import cos, hypot, radians, sin
 
 from build123d import Align, Axis, Compound, Cylinder, Face, Part, Plane, Pos, Vector, Wire, extrude, fillet
 
@@ -199,8 +199,8 @@ def frame_to_arm(x: float, y: float) -> XY:
 
 
 def motor_bolts(center: XY, axis_deg: float = 0.0) -> list[XY]:
-    """The four motor screws, 45 deg off the arm axis so the wires leave along the arm."""
-    r = P.MOTOR_PATTERN / sqrt(2)
+    """The four motor screws on their circle, 45 deg off the arm axis so the wires leave along the arm."""
+    r = P.MOTOR_CIRCLE_D / 2
     return [
         (center[0] + r * cos(radians(axis_deg + 45 + 90 * k)), center[1] + r * sin(radians(axis_deg + 45 + 90 * k)))
         for k in range(4)
@@ -217,6 +217,16 @@ def motor_slots(center: XY, axis_deg: float = 0.0) -> list[Wire]:
         h = P.MOTOR_SLOT / 2
         out.append(slot((x - ux * h, y - uy * h), (x + ux * h, y + uy * h), P.D_M3))
     return out
+
+
+PAD_WEB = 2.2  # carbon left either side of the windows between the motor screws
+
+
+def pad_window() -> tuple[float, float]:
+    """(how far from the motor's axis, how long along the radius) of a window that lies between the pad's bore and its
+    edge, midway between two screws, with PAD_WEB of carbon at both ends."""
+    lo, hi = P.MOTOR_BORE_D / 2 + PAD_WEB, P.MOTOR_PAD_R - PAD_WEB
+    return (lo + hi) / 2, hi - lo
 
 
 @lru_cache(maxsize=1)
@@ -255,9 +265,10 @@ def arm() -> Sheet:
     ]
     pad = (length, 0)
     windows = [*motor_slots(pad), circle(pad, P.MOTOR_BORE_D)]
+    r, long = pad_window()
     for k in range(4):
         a = radians(90 * k)
-        windows.append(_rotated_diamond((length + 10.2 * cos(a), 10.2 * sin(a)), 5.4, 6.6, 90 * k))
+        windows.append(_rotated_diamond((length + r * cos(a), r * sin(a)), long, 6.0, 90 * k))
     return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
 
 

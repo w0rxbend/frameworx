@@ -16,7 +16,7 @@
   "tagline": "Twenty minutes out, GPS on a mast, arms that stay quiet.",
   "highlights": [
     "True X at 315 mm: flies the same in every direction",
-    "8 mm arms in a sandwich floor: 1676 N vertical to 600 MPa, 365 Hz first mode (FEA)",
+    "8 mm arms in a sandwich floor: 1715 N vertical to 600 MPa, 384 Hz first mode (FEA)",
     "GPS on a printed mast 60 mm above the top plate, looking over the battery",
     "Battery bay up to 46 × 110 × 46 mm: a 6S LiPo of about 2600 mAh",
     "Receiver T antenna on a rear arm, VTX antenna at the tail"
@@ -28,12 +28,12 @@
     "Arms": "8 mm, 20 → 12 mm wide",
     "Floor": "2 + 1.5 mm sandwich",
     "Standoffs": "8 × M3×30",
-    "Motors": "2806.5 class",
+    "Motors": "2806.5 class (4 x M3, 19 mm circle)",
     "Battery bay": "46 × 110 × 46 mm",
     "GPS": "mast, 60 mm above the top plate",
-    "Carbon": "244.6 g",
-    "Arm FEA": "1676 N vertical, 365 Hz",
-    "Printed kit": "20 parts, ≈ 100 g installed"
+    "Carbon": "229.4 g",
+    "Arm FEA": "1715 N vertical, 384 Hz",
+    "Printed kit": "20 parts, ≈ 96 g installed"
   },
   "accent": "#FAC71A",
   "materials": [
@@ -136,8 +136,8 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 20/20 printed parts, 25/25 dressed-quad checks",
-    "tests": 32,
+    "checks": "63/63 frame checks, 20/20 printed parts, 29/29 dressed-quad checks",
+    "tests": 33,
     "date": "2026-12-27"
   },
   "tags": [

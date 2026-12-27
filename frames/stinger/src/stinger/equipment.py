@@ -11,6 +11,7 @@ from math import cos, hypot, radians, sin
 
 from build123d import Align, Axis, Box, Cylinder, Part, Plane, Pos, Sphere, Vector
 
+from stinger import design, motor_data
 from stinger import params as P
 
 MIN_Z = (Align.CENTER, Align.CENTER, Align.MIN)
@@ -50,7 +51,7 @@ CAM_MICRO = Camera("micro 19 mm", 19.0, 5.0, 7.0, 14.0, 11.0, 2.0)  # Ratel 2 / 
 CAM_MINI = Camera("mini 22 mm", 22.0, 6.0, 8.0, 17.0, 12.0, 2.0)  # Razer Mini / Phoenix 2 Mini (21-22)
 
 # --- drive -----------------------------------------------------------------------------------
-MOTOR_D, MOTOR_H = 28.0, 19.5  # 2207 / 2306 can
+MOTOR_D, MOTOR_H = 28.0, 19.5  # 2207 / 2306: the bell, and its top above the mount face
 SHAFT_D, SHAFT_H = 5.0, 13.0
 PROP_T = 7.0  # swept thickness of a 5.1 x 3.6 blade
 
@@ -115,8 +116,14 @@ def camera_sweep(cam: Camera = CAM_MICRO, grow: float = 0.3, step: float = 5.0) 
 
 
 def motor(xy) -> Part:
-    return cylinder(*xy, P.Z_MID, P.Z_MID + MOTOR_H, MOTOR_D) + cylinder(
-        *xy, P.Z_MID + MOTOR_H, P.Z_MID + MOTOR_H + SHAFT_H, SHAFT_D
+    """Its foot, as wide as the widest of the frame's motors, the bell above it, the shaft."""
+    drawn = motor_data.named(design.MOTORS)
+    foot, low = 2 * max(m.foot_r for m in drawn), P.Z_MID + min(m.bell_z for m in drawn)
+    top = P.Z_MID + MOTOR_H
+    return (
+        cylinder(*xy, P.Z_MID, low, foot)
+        + cylinder(*xy, low, top, MOTOR_D)
+        + cylinder(*xy, top, top + SHAFT_H, SHAFT_D)
     )
 
 

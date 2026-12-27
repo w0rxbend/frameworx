@@ -36,7 +36,7 @@ params.configure(
     ARM_BOLT_U=sizing.ARM_BOLT_U,
     LEG_R=sizing.LEG_R,
     MOTOR_PAD_R=sizing.PAD_R,
-    MOTOR_PATTERN=sizing.MOTOR_PATTERN,
+    MOTOR_CIRCLE_D=sizing.MOTOR_CIRCLE_D,
     MOTOR_BORE_D=sizing.MOTOR_BORE,
     ARM_NECK_BACK=sizing.NECK_BACK,
     ARM_WIDTH=_width,
@@ -74,6 +74,7 @@ design.SLUG = "raptor"
 design.DOCUMENT = "Raptor-7inch"
 design.MASS_LIMIT = 270.0  # the frame before this one weighed 318.3 g: 15 % less is 270.6
 design.TIP_MASS = analysis.tip()
+design.MOTORS = ("2806.5", "2807")
 design.GPS_MASK_LIMIT = 15.0
 design.FORK_ANGLE = 45.0
 design.FRAGILE = (*design.FRAGILE, "turret")  # the lens must not count on the parts that carry it

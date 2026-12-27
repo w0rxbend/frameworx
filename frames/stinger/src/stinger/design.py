@@ -11,6 +11,7 @@ DOCUMENT = "Stinger-5inch"  # FreeCAD document name
 EXTRA_COLORS: dict[str, tuple[float, float, float]] = {}  # render colour overrides, by material or colour key
 MASS_LIMIT = 130.0  # grams of carbon the frame check accepts
 TIP_MASS = 40.0  # grams on the end of an arm: motor, prop, screws
+MOTORS: tuple[str, ...] = ("2207", "2306")  # the motor classes this frame takes: keys of motor_data.MOTORS
 EQUIPMENT: dict[str, str] = {}  # manifest lines about what the frame carries, added to or replacing the defaults
 EXTRA_RENDERS: list[tuple] = []  # more overview images: (name, view, zoom, accessory-name prefixes to frame)
 GPS_MASK_LIMIT = 15.0  # degrees of sky the battery may hide from the GPS, seen along the frame

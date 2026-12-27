@@ -180,7 +180,6 @@ def top_plate() -> Sheet:
 
 PILL_ROWS = (-55.0, -33.0, -11.0, 11.0, 33.0)
 ARM_GUIDE_R = 2.0
-PAD_RELIEF_D = 5.5
 PAD_FILLET = 8.0
 
 
@@ -238,8 +237,9 @@ def arm() -> Sheet:
         *_holes("arm_outer", "arm bolt + nyloc", [(P.ARM_BOLT_U[1], 0)]),
     ]
     c = (length, 0)
-    # four round holes under the motor base: a gram off each arm where the carbon carries next to nothing
-    relief = [circle((length + dx, dy), PAD_RELIEF_D) for dx, dy in ((10.2, 0), (-10.2, 0), (0, 10.2), (0, -10.2))]
+    # four round holes between the motor screws, where the carbon carries next to nothing
+    r, d = F.pad_window()
+    relief = [circle((length + dx * r, dy * r), d) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
     windows = [*F.motor_slots(c), circle(c, P.MOTOR_BORE_D), *relief]
     return Sheet("arm", P.T_ARM, outline, holes, windows, count=4)
 

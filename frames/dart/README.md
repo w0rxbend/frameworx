@@ -27,11 +27,11 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Arms | **6 mm**, widest (16 mm) where they leave the sandwich, 10.5 mm at the motor |
 | Floor | **two thin skins** (2 + 1.5 mm) with the arms between them, instead of one thick plate |
 | Standoffs | **8 identical** M3x28, all standing on one level |
-| Carbon | 6 distinct parts, 136 g |
-| Printed kit | 15 kinds of parts, full installed set about 79 g (TPU, and one flat PETG ring) |
-| Against Stinger's first arm | vertical load **+77 %**, side load **+85 %**, first natural frequency **251 -> 396 Hz**, +3 g per arm |
-| Against Stinger's arm of today | vertical load +15 %, side load +13 %, 357 -> 396 Hz (section 2) |
-| Checks | 59/59 frame checks, 26/26 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
+| Carbon | 6 distinct parts, 128 g |
+| Printed kit | 15 kinds of parts, full installed set about 76 g (TPU, and one flat PETG ring) |
+| Against Stinger's first arm | vertical load **+83 %**, side load **+108 %**, first natural frequency **251 -> 414 Hz**, +1 g per arm |
+| Against Stinger's arm of today | vertical load +20 %, side load +11 %, 374 -> 414 Hz (section 2) |
+| Checks | 63/63 frame checks, 30/30 on the dressed quad (joints, screws, crash line), every accessory passes its own, no clashes |
 
 ## 1. Research
 
@@ -103,25 +103,32 @@ the neck: all of the material is working.*
 ### Result
 
 Dart against the Stinger arm it was measured by, computed by the same code on the same mesh. Stinger has since had its
-arm redrawn after these results; the last column is that arm.
+arm redrawn after these results; the last column is that arm. Both frames have had a smaller motor pad since (below).
 
 | | Stinger, first arm | **Dart** | Change | Stinger today |
 |---|---|---|---|---|
-| Arm mass | 14.6 g | 17.6 g | +21 % | 16.0 g |
-| Vertical load to failure | 597 N | **1056 N** | +77 % | 916 N |
-| Side load to failure | 1514 N | **2806 N** | +85 % | 2489 N |
-| Vertical stiffness | 119 N/mm | **305 N/mm** | +156 % | 247 N/mm |
-| Side stiffness | 580 N/mm | **1182 N/mm** | +104 % | 1420 N/mm |
-| First natural frequency | 251 Hz | **396 Hz** | +58 % | 357 Hz |
-| Energy to failure, vertical | 1.50 J | 1.83 J | +22 % | 1.70 J |
-| Energy to failure, side | 1.98 J | 3.33 J | +69 % | 2.18 J |
+| Arm mass | 14.6 g | 15.6 g | +7 % | 14.2 g |
+| Vertical load to failure | 597 N | **1092 N** | +83 % | 908 N |
+| Side load to failure | 1514 N | **3146 N** | +108 % | 2832 N |
+| Vertical stiffness | 119 N/mm | **309 N/mm** | +160 % | 251 N/mm |
+| Side stiffness | 580 N/mm | **1188 N/mm** | +105 % | 1432 N/mm |
+| First natural frequency | 251 Hz | **414 Hz** | +65 % | 374 Hz |
+| Energy to failure, vertical | 1.50 J | 1.93 J | +28 % | 1.65 J |
+| Energy to failure, side | 1.98 J | 4.16 J | +110 % | 2.80 J |
 
 The raw numbers are in [`exports/analysis/analysis.json`](exports/analysis/analysis.json).
 
+**The motor holes were wrong until December 2026.** Makers print "16 x 16", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 11.3 mm from the motor's axis; they belong
+8 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (13 mm in radius, it was 16), and one arm lost 2.0 g. The checks
+put the motors of this class on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
 ### What this means, and what it does not
 
-- **The relative numbers are solid.** "77 % stronger than Stinger's first arm" compares two shapes by one method on one mesh.
-- **The absolute ones are not.** 1056 N is for an allowable stress of 600 MPa. A real plate can manage 450 MPa or
+- **The relative numbers are solid.** "83 % stronger than Stinger's first arm" compares two shapes by one method on one mesh.
+- **The absolute ones are not.** 1092 N is for an allowable stress of 600 MPa. A real plate can manage 450 MPa or
   850 MPa: it depends on the fibre, the resin and the lay-up. Nothing has been tested.
 - **Peaks at the edge of the clamp** are an artefact of the perfectly rigid clamp in the model. That is why the stress
   is taken as the level exceeded by only 0.5 % of the volume.
@@ -165,7 +172,7 @@ The bottom skin is open under both bays: less weight, and the VTX screws are rea
   under the ESC, out of reach; the flat `nut_keeper` ring stops them turning.
 - The roots butt against each other.
 - Nothing but metal and carbon is in the clamp of an arm bolt: the feet hang on theirs round an aluminium sleeve.
-- Four 5.5 mm holes under the motor base take about a gram out of each arm, where the carbon carries almost nothing.
+- Four 4.6 mm holes between the motor screws take a little out of each arm, where the carbon carries almost nothing.
 
 ### Heights
 
@@ -188,13 +195,13 @@ Files are in [`exports/cnc/`](exports/cnc): DXF (millimetres, only arcs and line
 | `plate_bottom_2mm` | 1 | 2.0 | 100 x 163 | 20.7 |
 | `plate_mid_1.5mm` (the deck) | 1 | 1.5 | 100 x 163 | 19.6 |
 | `plate_top_2mm` | 1 | 2.0 | 66 x 162 | 17.7 |
-| `arm_6mm_x4` | 4 | 6.0 | 128 x 32 | 17.6 |
+| `arm_6mm_x4` | 4 | 6.0 | 125 x 26 | 15.6 |
 | `core_nose_6mm` | 1 | 6.0 | 48 x 30 | 4.0 |
 | `core_tail_6mm` | 1 | 6.0 | 48 x 22 | 3.4 |
 
 > [!IMPORTANT]
 > **Tell the shop: lay the arms out along the fibres of the weave.** Inside radii are at least 1 mm, carbon webs at
-> least 2.5 mm.
+> least 2.1 mm.
 
 ### Hardware
 
@@ -210,7 +217,7 @@ For the quad with every part of the kit fitted. The code works the lengths out f
 | M3 x 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
 | M3 x 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
 | M3 x 8 button head | 4 | top plate into the standoffs |
-| M3 x 10 | 16 | motors, 16 x 16 mm. The arm is 6 mm: M3x8 leaves only 2 mm of thread in the motor. **Check your motor's thread depth** |
+| M3 x 10 | 16 | motors, four on a 16 mm circle. The arm is 6 mm: M3x8 leaves only 2 mm of thread in the motor. **Check your motor's thread depth** |
 | M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 | aluminium spacer, OD 6 / ID 3.2 x 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |
@@ -227,7 +234,7 @@ Files are in [`exports/print/`](exports/print), already in print orientation, no
 | `skirt_left/right` | 1 each | 5.9 | side panels with upright "gills" (8 slots, 3 mm); snap onto the four standoffs from outside |
 | `camera_mount_19` / `_22` | 1 | 4.2 / 3.8 | camera mount on the front standoffs, 15-45 degree tilt |
 | `nose_shoe` | 1 | 9.4 | nose bumper: a floor and a wall round the edge of the floor, on the two front bolts |
-| `arm_guard` | 4 | 3.1 | arm-tip guard; the motor screws bear on carbon, not on TPU |
+| `arm_guard` | 4 | 2.3 | arm-tip guard; the motor screws bear on carbon, not on TPU |
 | `tail_mount` | 1 | 3.9 | the VTX antenna's SMA at 40 degrees |
 | `antenna_clip` | 1 | 1.5 | the receiver's T antenna on the rear right arm, away from the VTX antenna |
 | `foot` | 4 | 0.7 | feet under the tips of the sandwich legs: the lowest points, so the quad stands level. Each goes on its bolt with a 2 mm aluminium sleeve and a 9 mm washer |
@@ -253,7 +260,7 @@ mount is built here with a thinner, 1.2 mm cradle floor: a 22 mm camera needs it
 ## 6. Code
 
 Dart runs on the Stinger engine but with its own dimensions: the `dart` package calls `params.configure()` and supplies
-its own profiles and parts list. So all 59 geometric checks of the engine apply here too, and its 26 checks on the dressed quad.
+its own profiles and parts list. So all 63 geometric checks of the engine apply here too, and its 30 checks on the dressed quad.
 
 ```sh
 cd frames/dart

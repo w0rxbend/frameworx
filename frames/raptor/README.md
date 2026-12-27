@@ -10,7 +10,7 @@ Radxa, and a turret under the nose where a servo tilts a second camera from the 
 It runs on the [Stinger engine](../stinger/) with its own dimensions.
 
 > [!IMPORTANT]
-> **Status: a CAD model.** The geometry is checked automatically (64 frame checks, 48 on the dressed quad and 50
+> **Status: a CAD model.** The geometry is checked automatically (68 frame checks, 52 on the dressed quad and 51
 > tests), and the arms, the nose and the tail are calculated with finite elements on the roots they really have. The
 > frame has not been cut, printed or flown. The strength figures are comparisons, not datasheet values (see [What is
 > verified and what is not](#what-is-verified-and-what-is-not)).
@@ -30,13 +30,13 @@ There is an STL for everything: carbon (`exports/cnc/`), printed parts (`exports
 | Arms | **10 mm**, 17 mm wide where they leave the plates, 9.8 mm at the motor; two bolts each |
 | What holds them | a 2.5 mm floor and a 2 mm clamp plate, 10 mm apart, over a core that stays on the stack bolts |
 | Standoffs | **12**: 8 of M3x35 on the floor, 4 of M3x23 on the clamp plate |
-| Carbon | 5 distinct parts, **270 g** (269.7; it was 318), plus 15 g of standoffs |
-| Lowest arm mode | **181 Hz** on its supported root; a hover turns the props at 137 to 161 Hz |
-| Whole frame, loaded | one mode at **81 Hz** (the tail), the next at **178 Hz**; nothing between |
-| Prints | 20 kinds of parts: TPU about 125 g, PETG (the turret) about 16 g |
+| Carbon | 5 distinct parts, **265 g** (265.1; it was 318), plus 15 g of standoffs |
+| Lowest arm mode | **185 Hz** on its supported root; a hover turns the props at 137 to 161 Hz |
+| Whole frame, loaded | one mode at **81 Hz** (the tail), the next at **180 Hz**; nothing between |
+| Prints | 20 kinds of parts: TPU about 123 g, PETG (the turret) about 16 g |
 | Turret | one axis, **+15 to -90 degrees**, direct drive from a 9 g servo, behind a TPU chin bar |
 | Companion computer | 85 x 56 mm boards (Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or a Zero-size board (65 x 30 mm) |
-| Checks | 64/64 frame checks, 48/48 on the dressed quad (joints, screws, modes, crash line, power parts, room for the gear), every accessory passes its own, no clashes |
+| Checks | 68/68 frame checks, 52/52 on the dressed quad (joints, screws, modes, crash line, power parts, room for the gear), every accessory passes its own, no clashes |
 
 ## 1. What was asked for, and what came out
 
@@ -138,8 +138,8 @@ Limits to know about up front:
   simply a known constant.
 - Assembly order: bracket, servo, horn, cradle, pivot screw, spacer. The servo covers the bracket's left bolt, so the
   bracket goes on first. The chin bar hooks round the nose before the front talons, whose bolts hold it.
-- The loaded nose rings at 179 Hz by the study in section 4, 11 % above the props' hover band. **A 100 g action camera on
-  the top mount pulls it down to 165 Hz**, 3 % above the band and inside the 10 % the checks keep free: for measurement
+- The loaded nose rings at 181 Hz by the study in section 4, 12 % above the props' hover band. **A 100 g action camera on
+  the top mount pulls it down to 167 Hz**, 4 % above the band and inside the 10 % the checks keep free: for measurement
   work, fly without one.
 
 ## 4. Calculation: the arms and what holds them
@@ -153,18 +153,29 @@ in a hover. This is where its grams were and what they did:
 
 | Part | Then, g | Now, g | What it carries |
 |---|---|---|---|
-| Arms, 4 | 145.9 (8 mm) | 126.1 (10 mm) | the motors. Bent between the two plates, which sat too close together |
+| Arms, 4 | 145.9 (8 mm) | 121.6 (10 mm) | the motors. Bent between the two plates, which sat too close together |
 | Floor | 44.6 (2 mm) | 69.2 (2.5 mm) | the bottom half of every arm's root, the turret, the computer. Now 2.5 mm, the only long plate below |
 | Deck, now the clamp plate | 45.5 (1.5 mm) | 26.4 (2 mm) | the top half of the roots. It carried nothing in the nose and the tail, so it ends there |
 | Top plate | 45.2 (2 mm) | 36.7 (2 mm) | the battery, the fork, the upper half of a stiff nose |
 | Side braces, 2 | 13.9 | none | fore-and-aft load only; a thicker outer bolt set further out takes it |
 | Nose and tail inserts, 4 pucks | 23.2 | none | filled the gap between two skins; with one floor there is no gap |
 | Core round the stack bolts | none | 11.2 (10 mm) | the stack bolts' clamp load, so that an arm swap leaves the stack alone |
-| **Carbon** | **318.3** | **269.7** | |
+| **Carbon** | **318.3** | **265.1** | |
 | Standoffs | 19.5 (14) | 14.8 (12) | two pairs held only panels, one pair the front talons; the ones in the nose now tie the floor to the top plate |
 
 The height went the same way. The bays used to stand on a sandwich 11.5 mm thick; now they stand on the floor. They are
 as high as before, and the frame is 9 mm lower.
+
+**The motor holes were wrong until December 2026.** Makers print "19 x 19", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 13.4 mm from the motor's axis; they belong
+9.5 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (14.5 mm in radius, it was 18.4), and one arm lost 1.1 g. The checks
+put the motors of this class on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
+The pad's four lobes now carry the whole foot of a 28xx motor, which reaches 13 mm. The bells of
+these motors turn 16.5 to 17.6 mm from the axis and the guard round the lobes ends at 16.3: it takes a knock for the
+carbon, not for the bell. On the wider pad it stood outside the bell.
 
 ### The method
 
@@ -180,35 +191,35 @@ on board where it sits: the turret, the talons, the electronics, the prints, and
 plate. The quarter will not do here. Its mirrors hold the middle still and keep the top plate from sliding over the
 floor, and that flattered the nose: an earlier version of this page gave it 191 Hz where the loaded half frame has 154.
 
-`raptor check` compares both with the hover band, 137 to 161 Hz for 1412 to 1552 g all up. A test holds the study, the
+`raptor check` compares both with the hover band, 137 to 161 Hz for 1406 to 1546 g all up. A test holds the study, the
 springs and today's plates together, another looks at every mode of the loaded half frame.
 
 | Same method, loads and mesh (5 mm), layers slipping | Before | Now |
 |---|---|---|
-| Lowest arm mode, one diagonal against the other | 96.1 Hz | **181.6 Hz** |
-| Lowest arm mode, all four together | 120.8 Hz | **187.1 Hz** |
-| Stiffness at the motor, up, one diagonal against the other | 36.0 N/mm | **122.2 N/mm** |
-| An arm's twist | 232.8 Hz | 235.2 Hz |
-| Stiffness at the motor, sideways | 883 N/mm | 281 N/mm |
+| Lowest arm mode, one diagonal against the other | 96.1 Hz | **186.2 Hz** |
+| Lowest arm mode, all four together | 120.8 Hz | **192.0 Hz** |
+| Stiffness at the motor, up, one diagonal against the other | 36.0 N/mm | **126.3 N/mm** |
+| An arm's twist | 232.8 Hz | 241.4 Hz |
+| Stiffness at the motor, sideways | 883 N/mm | 296 N/mm |
 
-On the finer 4 mm mesh the lowest arm mode is 180.7 Hz, 12 % above the top of the hover band; 10 % is the least the
+On the finer 4 mm mesh the lowest arm mode is 184.9 Hz, 15 % above the top of the hover band; 10 % is the least the
 check allows.
 
 | The whole frame with everything on board and a 620 g pack | Before (5 mm mesh) | Now (4 mm) |
 |---|---|---|
-| The tail with the computer, the crown and the plug | 135 Hz | **80 Hz** |
+| The tail with the computer, the crown and the plug | 135 Hz | **81 Hz** |
 | The arms, both sides alike | 141 Hz | none of their own below the nose |
-| The arms and the tail, the two sides against each other | 96 Hz | **178.1 Hz** |
-| The nose with the turret | 177 Hz | **179.3 Hz** |
+| The arms and the tail, the two sides against each other | 96 Hz | **180.3 Hz** |
+| The nose with the turret | 177 Hz | **180.6 Hz** |
 | Modes less than 10 % from the hover band, or in it | 2 | **none** |
 
-With the lighter pack the tail is at 80.8 Hz and the next mode at 179.4 Hz. Two things got worse, and that is the price
+With the lighter pack the tail is at 81.1 Hz and the next mode at 182.4 Hz. Two things got worse, and that is the price
 of the grams. Sideways the arms are less than a third as stiff without the braces (with all arms together the
-fourth mode, which goes by its stiffness is the first sideways one, is 291 Hz). And the computer's bay is far softer: its
+fourth mode, which goes by its stiffness is the first sideways one, is 302 Hz). And the computer's bay is far softer: its
 mode went from the foot of the hover band to 41 % below it. The props pass through it on the way up to a hover, and it is
 no place for a camera that has to hold still.
 
-**The margin is thin:** the lowest of these modes is 1 Hz above the line the check draws. The model leaves out what
+**The margin is thin:** the lowest of these modes is 4 Hz above the line the check draws. The model leaves out what
 stiffens (the pack itself, the panels) and what softens (the height of the pack and the GPS over the plates, play in the
 holes).
 
@@ -234,7 +245,7 @@ By hand, with the outer bolt an M4 and both arm bolts of class 10.9, bearing str
 | Sideways, until the first thing gives | 986 N, the arm beside its slot; braces not counted | **2030 N**, the outer bolt's joint |
 
 The upward figure counts on the holes giving a little: by the study's forces the outer bolt's holes start to give at
-**363 N**, and the joint carries more after that. A brace shared a side load between two arms, so with them the old
+**366 N**, and the joint carries more after that. A brace shared a side load between two arms, so with them the old
 frame could take at most twice its figure, 1972 N: about what one arm now takes alone.
 
 Sideways the arm works hardest where nobody sees it. Between its two bolts it carries one and a half times what the motor
@@ -244,14 +255,14 @@ there are three round holes with walls between them, and the sum counts them:
 
 | The arm itself, sideways at the motor | By hand | By finite elements in the plane |
 |---|---|---|
-| its rails beside a hole, at 600 MPa | 2383 N | 2507 N |
-| the walls between two holes, at 90 MPa of shear | 2100 N | 2093 N |
+| its rails beside a hole, at 600 MPa | 2383 N | 2514 N |
+| the walls between two holes, at 90 MPa of shear | 2100 N | 2098 N |
 | at the outer bolt, at 600 MPa | 3764 N | |
 
 The walls' two figures are not independent: how far the shear peaks above its mean, 1.3 times, is read from the finite
 elements.
 
-Outside the plates the bare arm is far from its limit: 2150 N up and 3579 N sideways at 600 MPa in the engine's own
+Outside the plates the bare arm is far from its limit: 2127 N up and 3763 N sideways at 600 MPa in the engine's own
 finite elements, which hold it rigidly at the edge of the plates.
 
 ![Stress under a vertical load](exports/analysis/stress_vertical.png)
@@ -260,11 +271,11 @@ How to read all this:
 
 - 60 GPa, 600 MPa in bending, 300 MPa in bearing and 90 MPa in shear are assumed for a woven 0/90 plate, not measured on
   one. **A tap test on a built frame decides**: hang the frame without its pack, tap a motor and the nose, record it. The
-  study expects 83 Hz from the tail, 182 Hz from the arms and 193 Hz from the nose.
+  study expects 84 Hz from the tail, 186 Hz from the arms and 195 Hz from the nose.
 - Only the hover is kept clear. In a fast cruise the props pass through the arms' modes, as on any
   7-inch frame: turn on the flight controller's RPM filter.
-- 270 g is 15 % less than before. Taking more off is possible, but not at this frequency: on an earlier version each
-  gram out of the arms and their roots cost between 0.4 and 1.3 Hz, and the margin is 1 Hz.
+- 265 g is 17 % less than before. Taking more off is possible, but not at this frequency: on an earlier version each
+  gram out of the arms and their roots cost between 0.4 and 1.3 Hz, and the margin is 4 Hz.
 
 ## 5. What to order
 
@@ -297,7 +308,7 @@ For the quad with every part of the assembly fitted. The code works the lengths 
 | M3 x 10 button head | 10 | front standoffs, from below through the turret bracket, before the servo goes in; tail standoffs, from below through the rear talons; tail part and top plate into the rear standoffs; action-camera mount, front, into the standoffs; action-camera mount, rear, into the standoffs |
 | M3 x 10 button head + nyloc | 3 | turret bracket, nut on the floor; companion-computer tray, nut under the floor |
 | M3 x 8 button head | 10 | top plate into the standoffs; neck and shoulder standoffs, from below |
-| M3 x 14 | 16 | motors, 19 x 19 mm: check your motor's thread depth |
+| M3 x 14 | 16 | motors, four on a 19 mm circle: check your motor's thread depth |
 | M4 x 22 button head, class 10.9 + nyloc | 4 | outer arm bolts, from below, nut on the clamp plate |
 | M2 x 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
@@ -311,8 +322,8 @@ this row as the engine does, "and the stack bolts slackened"; here no arm reache
 
 ### What it is sized for
 
-2806.5 / 2807 motors (19 x 19 mm holes, M3), 7" props, a 30.5 x 30.5 stack, a battery up to 46 x 140 x 46 mm. The all-up
-weight is taken as **1412 g** with a 6S 3000 mAh pack and **1552 g** with 4000 mAh: the frame and the prints as
+2806.5 / 2807 motors (four M3 on a 19 mm circle), 7" props, a 30.5 x 30.5 stack, a battery up to 46 x 140 x 46 mm. The all-up
+weight is taken as **1406 g** with a 6S 3000 mAh pack and **1546 g** with 4000 mAh: the frame and the prints as
 modelled, solid, the rest assumed ([`analysis.py`](src/raptor/analysis.py) lists it). Nothing has been weighed.
 
 ## 6. Printing
@@ -335,7 +346,7 @@ modelled, solid, the rest assumed ([`analysis.py`](src/raptor/analysis.py) lists
 | `camera_mount_22`: camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 5.1 | 40 x 18 x 27 |
 | `cap_saddle`: capacitor saddle (12.5 x 30 mm can) | TPU 95A | 1 | 2.2 | 34 x 17 x 7 |
 | `crown`: crown (GPS mast, XT60 socket and antenna holder) | TPU 95A | 1 | 19.0 | 66 x 45 x 40 |
-| `arm_guard`: arm guard | TPU 95A | 4 | 3.0 | 41 x 41 x 13 |
+| `arm_guard`: arm guard | TPU 95A | 4 | 2.6 | 33 x 33 x 13 |
 | `battery_pad`: battery pad | TPU 95A | 1 | 10.0 | 46 x 140 x 3 |
 | `wire_clip`: motor-wire clip | TPU 95A | 4 | 0.7 | 22 x 22 x 6 |
 | `gopro_mount`: action-camera mount (GoPro prongs) | TPU 95A | 1 | 11.0 | 53 x 37 x 23 |
@@ -411,10 +422,10 @@ and the SMA nut.
 | nose and tail | not looked at | every mode of the loaded half frame at least 10 % from the hover band | one floor instead of a sandwich |
 | room for the gear | the stack, the VTX, the FPV camera and the battery against the bare carbon | every piece of gear against every plate, print and screw; the capacitor 1 mm off the carbon, and out through the top | in a draft the clamp plate cut into the capacitor, and no check saw it |
 | the side panels | not moved | each one is taken off the way its note says | in the same draft the rear talons' lips held them |
-| number of frame checks | 85 | 64, plus fourteen new rows on the dressed quad | no rule was dropped: there are fewer plates, standoffs and bolts to apply them to |
+| number of frame checks | 85 | 68, plus eighteen new rows on the dressed quad | no rule was dropped: there are fewer plates, standoffs and bolts to apply them to |
 | carbon | under 320 g | under 270 g | 15 % less than the frame before is 270.6 g |
 | the capacitor's zip-tie holes | looked for in the middle plate | looked for in the floor | the capacitor lies on the floor now |
-| the arm guard's lip | all round a round pad | over the tips of the pad's four lobes, 0.5 mm clear of the motor as before | the pad has lobes |
+| the arm guard's lip | all round a round pad | over the tips of the pad's four lobes, 0.5 mm clear of the motor's foot and under its bell | the pad has lobes |
 | room for a hand round the plug | only the battery was tested, and it passed with 638 mm3 of the crown in the box | every carbon and printed part and the battery | the tray moved 10 mm forward to clear it |
 
 The tests move the crown and the capacitor back, shorten the mast, offer a module that does not fit, lift a talon's lip,
@@ -422,10 +433,10 @@ put the slot back into the arm, and expect each of these to fail. The rules that
 
 **Still open:**
 
-- 270 g is lighter, not light: a 7-inch frame without a computer, a turret and landing legs weighs a good deal less. The
+- 265 g is lighter, not light: a 7-inch frame without a computer, a turret and landing legs weighs a good deal less. The
   weight now sits in the arms and their roots, and there it buys frequency.
-- The nose has room above the hover band for the vision camera, not for an action camera on top (165 Hz with 100 g).
-- The whole frame clears the 10 % line by 1 Hz, in a model whose constants are assumed. One tap test is worth more.
+- The nose has room above the hover band for the vision camera, not for an action camera on top (167 Hz with 100 g).
+- The whole frame clears the 10 % line by 4 Hz, in a model whose constants are assumed. One tap test is worth more.
 - The bays are still 35 mm high, for the computer's plugs and the battery lead over them.
 
 **Not verified:**

@@ -32,8 +32,8 @@ params.configure(
     BRACES=False,
     ARM_BOLT_U=(16.0, 46.0),
     LEG_R=7.0,
-    MOTOR_PAD_R=17.0,
-    ARM_NECK_BACK=21.0,
+    MOTOR_PAD_R=13.5,
+    ARM_NECK_BACK=17.0,
     F=(15.5, 62.0),
     R=(15.5, -78.0),
     A1=(15.5, 44.0),
@@ -44,7 +44,7 @@ from stinger import accessories, checks, design, frame, tiger  # noqa: E402 - mu
 from stinger import equipment as E  # noqa: E402
 from stinger.accessories import camera_mount, wire_clip, xt60_mount  # noqa: E402
 
-tiger.ARM = tiger.Arm(root_u=-45.0, root_w=13.0, edge_w=20.0, neck_w=12.0, diamond=(11.2, 5.4, 6.8))
+tiger.ARM = tiger.Arm(root_u=-45.0, root_w=13.0, edge_w=20.0, neck_w=12.0, diamond_w=6.8)
 params.ARM_WIDTH = tiger.arm_width
 tiger.STYLE = tiger.Style(
     body_half=24.0,
@@ -79,7 +79,7 @@ tiger.STYLE = tiger.Style(
 )
 
 # what it carries
-E.MOTOR_D, E.MOTOR_H = 31.0, 20.0  # 2507 class
+E.MOTOR_D, E.MOTOR_H = 31.7, 20.0  # 25xx class
 E.PROP_T = 7.5
 E.VTX_LARGE_SIZE = (36.0, 36.0, 15.0)  # a digital air unit with its fan, on 30.5 mm holes
 E.BATTERY_SIZE = (40.0, 95.0, 40.0)  # 6S 1500-2200 mAh
@@ -94,6 +94,8 @@ design.SLUG = "tigerbeetle_v2"
 design.DOCUMENT = "TigerBeetle-V2-6inch-HD"
 design.MASS_LIMIT = 175.0
 design.TIP_MASS = TIP_MASS
+# no maker's drawing of a 2507 was found; shops list two of them (DarwinFPV, BrotherHobby Avenger V2) with M3 on 16 mm
+design.MOTORS = ("2506", "2207", "2306")
 design.FORK_ANGLE = 54.0
 design.EQUIPMENT.update(
     vtx="digital HD air unit up to 36 x 36 x 15 mm, 30.5 or 20 mm holes, rear bay",

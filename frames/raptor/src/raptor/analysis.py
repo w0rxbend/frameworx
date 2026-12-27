@@ -54,10 +54,10 @@ PROP_G = 9.5  # a 7 inch tri-blade
 PROP_NUT_G = 2.0
 BARE_TIP = MOTOR_G + PROP_G + PROP_NUT_G
 MOTOR_SCREWS_G = 4.2  # its four M3 x 14
-PAD_EXTRA = 3.1 + MOTOR_SCREWS_G  # and the arm guard
+PAD_EXTRA = 2.6 + MOTOR_SCREWS_G  # and the arm guard
 LINE_G = 6.0  # along the free arm: the wire clip and the wires' slack
 PROP_RADIUS = 35.0  # mm, a tri-blade's radius of gyration about its shaft
-PAD_RADIUS = 14.0  # mm, the guard's and the screws' about an axis across the pad
+PAD_RADIUS = 11.0  # mm, the guard's and the screws' about an axis across the pad
 
 # --- the rest of the aircraft, grams: assumed -----------------------------------------------------
 PACKS = {"6S 3000 mAh": 480.0, "6S 4000 mAh": 620.0}
@@ -109,15 +109,15 @@ U_ROOT = 42.0  # where the spring sits. The springs below belong to this station
 ENDS, MOTIONS, HOLDS = ("front", "rear"), ("in_phase", "opposed"), ("slip", "bonded")
 CASES = [(e, m, h) for e in ENDS for m in MOTIONS for h in HOLDS]
 ROOT = dict(  # N m/rad, by fit_mode
-    zip(CASES, (1947.0, 2598.3, 1773.2, 2365.9, 1915.3, 2567.9, 1741.5, 2334.6), strict=True)
+    zip(CASES, (1992.4, 2681.3, 1808.7, 2432.9, 1976.4, 2681.3, 1794.2, 2432.9), strict=True)
 )
-TWIST_ROOT = 300.8  # N m/rad about the arm's axis, from the lowest twist in the study
+TWIST_ROOT = 292.6  # N m/rad about the arm's axis, from the lowest twist in the study
 WHOLE = {  # Hz: the whole frame in the study's half model, with either pack: the one mode under the hover band, the
-    "tail": 80.8,  # lowest in which the nose moves most, and the lowest of all above the band
-    "nose": 179.3,
-    "next": 178.1,
+    "tail": 81.1,  # lowest in which the nose moves most, and the lowest of all above the band
+    "nose": 180.6,
+    "next": 180.3,
 }
-PULL = 6.62  # N along a plate over the arm for 1 N up at the motor, the most in the study
+PULL = 6.56  # N along a plate over the arm for 1 N up at the motor, the most in the study
 
 
 def tip() -> float:

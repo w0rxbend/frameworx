@@ -169,7 +169,8 @@ def puck() -> Sheet:
 
 
 PAD_FILLET = 9.0
-PAD_BITE = (17.1, 6.6)  # the scoops between the pad's lobes: how far out their centres are, and their radius
+SCREW_XY = P.MOTOR_CIRCLE_D / 2 * 0.5**0.5  # 6.7: a motor screw is this far along the arm and across it
+PAD_BITE = (11.2, 3.0)  # the scoops between the pad's lobes: how far out their centres are, and their radius
 ROOT_R = 3.0  # corners of the root's end
 ROOT_HOLES = ((50.0, 66.0), 7.0)  # stations and diameter: between the two bolts, inside the sandwich
 
@@ -179,12 +180,12 @@ def _pad_fillet() -> XY:
     u0, w0, u1, w1 = sizing.EDGE_U, sizing.EDGE_W / 2, P.ARM_NECK_U, sizing.NECK_W / 2
     k = (w1 - w0) / (u1 - u0)  # slope of the flank
     norm = (1 + k * k) ** 0.5
-    bolt = P.ARM_LEN - P.MOTOR_PATTERN / 2, P.MOTOR_PATTERN / 2
+    bolt = P.ARM_LEN - SCREW_XY, SCREW_XY
 
     def centre(u: float) -> XY:  # fillet centre when it touches the flank at station u
         return u + PAD_FILLET * (-k) / norm, w0 + k * (u - u0) + PAD_FILLET / norm
 
-    lo, hi = u0, P.ARM_LEN - P.MOTOR_PATTERN / 2  # slide along the flank until the fillet just touches the lobe
+    lo, hi = u0, P.ARM_LEN - SCREW_XY  # slide along the flank until the fillet just touches the lobe
     for _ in range(60):
         mid = (lo + hi) / 2
         cx, cy = centre(mid)
@@ -197,7 +198,7 @@ def _pad_fillet() -> XY:
 def pad_nodes(grow: float = 0.0) -> list:
     """The motor pad's edge, a lobe round each screw with a scoop between them, from the lobe at -135 degrees round
     to the one at 135. `grow` moves it outwards: what a part that hugs the pad is cut against."""
-    h, (out, r) = P.MOTOR_PATTERN / 2, PAD_BITE
+    h, (out, r) = SCREW_XY, PAD_BITE
     lobes = [lobe((P.ARM_LEN + a * h, b * h), sizing.PAD_LOBE + grow) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     scoops = [bite((P.ARM_LEN + a * out, b * out), r - grow) for a, b in ((0, -1), (1, 0), (0, 1))]
     return [lobes[0], scoops[0], lobes[1], scoops[1], lobes[2], scoops[2], lobes[3]]

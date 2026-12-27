@@ -603,10 +603,10 @@
    "qty": 4,
    "thickness": 12.0,
    "size": [
-    130.93,
-    29.0
+    128.15,
+    23.44
    ],
-   "mass_g_each": 30.0,
+   "mass_g_each": 28.5,
    "files": [
     "cnc/arm_12mm_x4.dxf",
     "cnc/arm_12mm_x4.step",
@@ -1676,13 +1676,13 @@
    "module": "arm_guard",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 2.7,
+   "mass_g_each": 2.2,
    "print_size": [
-    40.47,
-    40.47,
+    32.6,
+    32.6,
     14.5
    ],
-   "triangles": 4556,
+   "triangles": 5108,
    "hardware": "",
    "notes": "Stretch it over the arm tip before the motor goes on: the lips snap over the lobes of the pad and the floor keys onto the screw heads. The motor screws stay as in the parts list.",
    "in_assembly": true,
@@ -1695,7 +1695,7 @@
     {
      "name": "one valid solid",
      "passed": true,
-     "detail": "1 solid(s), 2.23 cm3"
+     "detail": "1 solid(s), 1.81 cm3"
     },
     {
      "name": "does not cut into the frame",
@@ -1710,32 +1710,37 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "505 mm2 on the bed"
+     "detail": "395 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "40.5 x 40.5 x 14.5 mm"
+     "detail": "32.6 x 32.6 x 14.5 mm"
     },
     {
      "name": "prints without supports",
      "passed": true,
-     "detail": "8 mm2 of bridge (allowed 27), 0 mm2 of overhang (allowed 0)"
+     "detail": "13 mm2 of bridge (allowed 38), 0 mm2 of overhang (allowed 0)"
     },
     {
      "name": "no walls under 0.9 mm",
      "passed": true,
-     "detail": "0.5% of the surface, thinnest ray 0.21 mm (walls are designed at 1.6 mm or more)"
+     "detail": "0.5% of the surface, thinnest ray 0.24 mm (walls are designed at 1.6 mm or more)"
     },
     {
-     "name": "lips clear a 34.6 mm motor base",
+     "name": "lips clear a 26 mm motor foot",
      "passed": true,
      "detail": "0.50 mm radial gap"
     },
     {
+     "name": "lips stay under the turning bell",
+     "passed": true,
+     "detail": "4.2 mm between the two"
+    },
+    {
      "name": "a lip holds every lobe it reaches",
      "passed": true,
-     "detail": "0.84 mm over the pad's edge"
+     "detail": "1.20 mm over the pad's edge"
     },
     {
      "name": "screw heads bear on carbon, not TPU",
@@ -1829,10 +1834,10 @@
    "module": "wire_clip",
    "material": "TPU 95A",
    "qty": 4,
-   "mass_g_each": 0.6,
+   "mass_g_each": 0.7,
    "print_size": [
-    22.3,
-    22.3,
+    22.49,
+    22.49,
     6.0
    ],
    "triangles": 836,
@@ -1863,12 +1868,12 @@
     {
      "name": "rests on a flat face",
      "passed": true,
-     "detail": "89 mm2 on the bed"
+     "detail": "91 mm2 on the bed"
     },
     {
      "name": "fits a 180 mm bed",
      "passed": true,
-     "detail": "22.3 x 22.3 x 6.0 mm"
+     "detail": "22.5 x 22.5 x 6.0 mm"
     },
     {
      "name": "prints without supports",
@@ -1888,7 +1893,7 @@
     {
      "name": "hooks leave a mouth the arm can pass",
      "passed": true,
-     "detail": "1.4 mm hooks on a 10.8 mm arm"
+     "detail": "1.4 mm hooks on a 11.1 mm arm"
     }
    ]
   }
@@ -1972,7 +1977,7 @@
    {
     "item": "M3 x 16",
     "qty": 16,
-    "where": "motors, 19 x 19 mm: check your motor's thread depth"
+    "where": "motors, four on a 19 mm circle: check your motor's thread depth"
    },
    {
     "item": "M4 x 30 button head, class 10.9 + nyloc",
@@ -1997,7 +2002,7 @@
   ]
  },
  "mass_g": {
-  "carbon": 256.5,
+  "carbon": 250.5,
   "standoffs": 9.9
  },
  "frame_checks": [
@@ -2029,22 +2034,22 @@
   {
    "name": "arm_front_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 19343 mm3"
+   "detail": "1 solid(s), 18364 mm3"
   },
   {
    "name": "arm_front_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 19343 mm3"
+   "detail": "1 solid(s), 18364 mm3"
   },
   {
    "name": "arm_rear_right: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 19343 mm3"
+   "detail": "1 solid(s), 18364 mm3"
   },
   {
    "name": "arm_rear_left: one valid solid",
    "passed": true,
-   "detail": "1 solid(s), 19343 mm3"
+   "detail": "1 solid(s), 18364 mm3"
   },
   {
    "name": "puck_front_right: one valid solid",
@@ -2294,7 +2299,7 @@
   {
    "name": "arm: carbon webs >= 2.0 mm",
    "passed": true,
-   "detail": "narrowest 2.10 mm near (140.5, 0.0)"
+   "detail": "narrowest 2.10 mm near (143.4, 0.0)"
   },
   {
    "name": "arm: no corner tighter than R1",
@@ -2312,9 +2317,29 @@
    "detail": "smallest arc R1.60"
   },
   {
+   "name": "a 2806.5, 2807 motor's four screws pass the pad on the maker's 19 mm circle",
+   "passed": true,
+   "detail": "8 drawings, holes 9.5 mm from the axis, all open"
+  },
+  {
+   "name": "the whole ring under a motor screw's head is carbon",
+   "passed": true,
+   "detail": "100.0 %"
+  },
+  {
+   "name": "each threaded lobe of a motor's foot lies on the pad",
+   "passed": true,
+   "detail": "100 % of the worst, reach up to 13 mm"
+  },
+  {
+   "name": "the bore clears the shaft's turning end and stays inside the foot's recess",
+   "passed": true,
+   "detail": "11 mm bore; up to 7.5 mm turns, the smallest recess is 12 mm"
+  },
+  {
    "name": "frame mass under 256.8 g",
    "passed": true,
-   "detail": "256.5 g carbon + 9.9 g standoffs"
+   "detail": "250.5 g carbon + 9.9 g standoffs"
   }
  ],
  "accessory_clashes": [],
@@ -2430,6 +2455,26 @@
    "detail": "2 x M3 x 10 button head, grip 4.5 mm, 5.5 mm past it"
   },
   {
+   "name": "the motor screws fill the thread and stay out of the windings",
+   "passed": true,
+   "detail": "M3 x 16 reaches 4.0 mm past the mount face, 4 at most; the threaded foot is 2.5 to 3.6 mm, the nearest windings drawn stand at 5.4"
+  },
+  {
+   "name": "nothing is in the way of a motor's foot",
+   "passed": true,
+   "detail": "26 mm across its lobes, 0.5 mm all round"
+  },
+  {
+   "name": "nothing touches a motor's turning bell",
+   "passed": true,
+   "detail": "35.1 mm, from 5.5 mm over the pad, 0.5 mm all round"
+  },
+  {
+   "name": "a motor's leads have a way out between two screws",
+   "passed": true,
+   "detail": "8 x 3.9 mm along the arm, 15 mm wide beside the foot"
+  },
+  {
    "name": "no two of the 52 screws touch",
    "passed": true,
    "detail": "none"
@@ -2495,19 +2540,19 @@
    "detail": "straight down, clear; the next bolt is 12.0 mm away"
   },
   {
-   "name": "the lowest arm mode on its supported root (rear opposed parted) is 10 % above the hover band",
+   "name": "the lowest arm mode on its supported root (front opposed parted) is 10 % above the hover band",
    "passed": true,
-   "detail": "214 Hz; hover 139-185 Hz with 1440 to 2040 g, +16 % from its top"
+   "detail": "217 Hz; hover 138-184 Hz with 1432 to 2032 g, +18 % from its top"
   },
   {
    "name": "an arm's twist is 10 % above the hover band",
    "passed": true,
-   "detail": "224 Hz; hover 139-185 Hz with 1440 to 2040 g, +22 % from its top"
+   "detail": "226 Hz; hover 138-184 Hz with 1432 to 2032 g, +23 % from its top"
   },
   {
    "name": "the lowest mode of the whole frame, loaded or not, by the 3D study, is 10 % above the hover band",
    "passed": true,
-   "detail": "207 Hz; hover 139-185 Hz with 1440 to 2040 g, +12 % from its top"
+   "detail": "212 Hz; hover 138-184 Hz with 1432 to 2032 g, +15 % from its top"
   },
   {
    "name": "an arm's joint takes 400 N up at the motor, its bolts free to tilt",

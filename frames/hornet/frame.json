@@ -18,21 +18,21 @@
     "Every hole exactly where Stinger has it: same electronics, same checks",
     "Swept wings, fishbone windows, a forked nose and a barbed stinger",
     "Two-colour TPU kit: orange parts carry the look, black parts do the chores",
-    "130 g of carbon, 56/56 frame checks and 28/28 checks on the dressed quad passed"
+    "123 g of carbon, 60/60 frame checks and 32/32 checks on the dressed quad passed"
   ],
   "specs": {
     "Layout": "Wide-X",
     "Wheelbase": "225 mm",
     "Props": "5.1\"",
-    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Motors": "22xx / 23xx (4 x M3, 16 mm circle)",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "5 mm x 4",
-    "Carbon": "129.8 g",
+    "Carbon": "122.8 g",
     "Standoffs": "8 x M3 (28 / 35 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "80 g TPU + 3 g PETG"
+    "Printed kit": "77 g TPU + 3 g PETG"
   },
   "accent": "#FF6B0A",
   "materials": [
@@ -118,9 +118,9 @@
     }
   ],
   "verified": {
-    "checks": "56/56 frame checks, 14/14 printed parts, 28/28 dressed-quad checks",
-    "tests": 34,
-    "date": "2026-12-25"
+    "checks": "60/60 frame checks, 14/14 printed parts, 32/32 dressed-quad checks",
+    "tests": 35,
+    "date": "2026-12-27"
   },
   "tags": [
     "5-inch",

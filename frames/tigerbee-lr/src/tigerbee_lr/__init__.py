@@ -34,10 +34,10 @@ params.configure(
     BRACES=False,
     ARM_BOLT_U=(16.0, 62.0),
     LEG_R=8.0,
-    MOTOR_PAD_R=18.5,
-    MOTOR_PATTERN=19.0,
-    MOTOR_BORE_D=8.0,
-    ARM_NECK_BACK=24.0,
+    MOTOR_PAD_R=15.0,
+    MOTOR_CIRCLE_D=19.0,
+    MOTOR_BORE_D=11.0,
+    ARM_NECK_BACK=19.0,
     F=(15.5, 70.0),
     R=(15.5, -88.0),
     A1=(15.5, 52.0),
@@ -46,9 +46,9 @@ params.configure(
 
 from stinger import accessories, checks, design, frame, tiger  # noqa: E402 - must follow configure()
 from stinger import equipment as E  # noqa: E402
-from stinger.accessories import arm_guard, camera_mount, gps_mast, tiger_antenna, wire_clip  # noqa: E402
+from stinger.accessories import camera_mount, gps_mast, tiger_antenna, wire_clip  # noqa: E402
 
-tiger.ARM = tiger.Arm(root_u=-45.0, root_w=12.0, edge_w=20.0, neck_w=12.0, diamond=(12.6, 6.0, 8.0), relief_d=6.4)
+tiger.ARM = tiger.Arm(root_u=-45.0, root_w=12.0, edge_w=20.0, neck_w=12.0, diamond_w=8.0)
 params.ARM_WIDTH = tiger.arm_width
 tiger.STYLE = tiger.Style(
     body_half=24.0,
@@ -89,8 +89,7 @@ E.BATTERY_Y = -12.0
 E.CAP_D, E.CAP_L = 12.5, 30.0
 E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, params.A1[1] - 4.5), "y", tuple(params.pair(params.A1))
 camera_mount.FLOOR_T = 1.2
-arm_guard.MOTOR_BASE_D = 34.6
-wire_clip.U = 112.0
+wire_clip.U = 105.0  # clear of the leads where they leave the motor
 gps_mast.GPS = (25.0, 25.0, 8.0)  # covers the common 18-25 mm modules (M8N/M10 class)
 gps_mast.HEIGHT = 60.0  # above the top of a 46 mm pack
 gps_mast.FORWARD = 0.0
@@ -101,6 +100,7 @@ design.SLUG = "tigerbee_lr"
 design.DOCUMENT = "Tigerbee-7inch-LR"
 design.MASS_LIMIT = 270.0
 design.TIP_MASS = TIP_MASS
+design.MOTORS = ("2806.5", "2807")
 design.GPS_MASK_LIMIT = 15.0
 design.EQUIPMENT.update(
     gps="on a mast at the tail, above the top of the battery",

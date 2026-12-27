@@ -35,7 +35,7 @@ params.configure(
     ARM_BOLT_U=sizing.ARM_BOLT_U,
     LEG_R=sizing.LEG_R,
     MOTOR_PAD_R=sizing.PAD_R,
-    MOTOR_PATTERN=sizing.MOTOR_PATTERN,
+    MOTOR_CIRCLE_D=sizing.MOTOR_CIRCLE_D,
     MOTOR_BORE_D=sizing.MOTOR_BORE,
     ARM_NECK_BACK=sizing.NECK_BACK,
     ARM_WIDTH=_width,
@@ -77,6 +77,7 @@ design.SLUG = "orb"
 design.DOCUMENT = "Orb-7inch"
 design.MASS_LIMIT = 256.8  # the frame before this one weighed 302.2 g: 15 % less is 256.9
 design.TIP_MASS = analysis.tip()
+design.MOTORS = ("2806.5", "2807")
 design.GPS_MASK_LIMIT = 15.0
 design.FORK_ANGLE = 44.0
 design.EXTRA_COLORS.update(

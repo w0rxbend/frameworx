@@ -16,8 +16,8 @@
   "tagline": "A five-inch that did the maths before the carbon.",
   "highlights": [
     "6 mm arms sized by a beam model and checked by FEA",
-    "Against Stinger's first arm: +77 % vertical load, +85 % side load",
-    "First natural frequency 396 Hz, against 251 Hz for Stinger's first arm",
+    "Against Stinger's first arm: +83 % vertical load, +108 % side load",
+    "First natural frequency 414 Hz, against 251 Hz for Stinger's first arm",
     "Sandwich floor: two thin skins with the arms and cores between them",
     "Eight identical M3x28 standoffs on one flat deck"
   ],
@@ -25,15 +25,15 @@
     "Layout": "Wide-X",
     "Wheelbase": "225 mm",
     "Props": "5.1\"",
-    "Motors": "22xx / 23xx (16 x 16 M3)",
+    "Motors": "22xx / 23xx (4 x M3, 16 mm circle)",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "VTX": "Analog, 20 x 20 or 30.5 x 30.5",
     "Camera": "19 mm micro / 22 mm mini",
     "Arms": "6 mm x 4",
-    "Carbon": "135.9 g",
+    "Carbon": "127.6 g",
     "Standoffs": "8 x M3 (28 mm)",
     "Battery bay": "38 x 78 x 40 mm",
-    "Printed kit": "76 g TPU + 3 g PETG"
+    "Printed kit": "73 g TPU + 3 g PETG"
   },
   "accent": "#1A9EDB",
   "materials": [
@@ -122,9 +122,9 @@
     }
   ],
   "verified": {
-    "checks": "59/59 frame checks, 16/16 printed parts, 26/26 dressed-quad checks",
-    "tests": 23,
-    "date": "2026-12-25"
+    "checks": "63/63 frame checks, 16/16 printed parts, 30/30 dressed-quad checks",
+    "tests": 24,
+    "date": "2026-12-27"
   },
   "tags": [
     "5-inch",

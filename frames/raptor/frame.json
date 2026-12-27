@@ -17,7 +17,7 @@
   "highlights": [
     "Servo turret tilts a vision camera from +15 to -90 degrees",
     "Rear bay for a Raspberry Pi 3/4/5 or Radxa ROCK, 12 mm free above it",
-    "270 g of carbon where there were 318 g; loaded and in the air, no mode of the whole frame within 10 % of the hover band in a 3D study",
+    "265 g of carbon where there were 318 g; loaded and in the air, no mode of the whole frame within 10 % of the hover band in a 3D study",
     "An arm comes out with two bolts, and the stack stays bolted down",
     "A chin bar meets the wall before the vision camera; four 45 mm talons keep it off the ground"
   ],
@@ -25,15 +25,15 @@
     "Layout": "Wide-X",
     "Wheelbase": "328 mm",
     "Props": "7\"",
-    "Motors": "2806.5 / 2807 (19 x 19 M3)",
+    "Motors": "2806.5 / 2807 (4 x M3, 19 mm circle)",
     "Stack": "30.5 x 30.5 (SpeedyBee F405 V3/V4)",
     "Companion computer": "Raspberry Pi 3/4/5, Radxa ROCK 3C/4C+/5C",
     "Turret": "+15 to -90 deg, 9 g servo",
     "Arms": "10 mm x 4, two bolts each",
-    "Carbon": "269.7 g",
+    "Carbon": "265.1 g",
     "Standoffs": "8 x M3 (35 mm) + 4 x M3 (23 mm)",
     "Battery bay": "46 x 140 x 46 mm",
-    "Printed kit": "125 g TPU + 16 g PETG"
+    "Printed kit": "123 g TPU + 16 g PETG"
   },
   "accent": "#8CF21A",
   "materials": [
@@ -137,8 +137,8 @@
     }
   ],
   "verified": {
-    "checks": "64/64 frame checks, 20/20 printed parts, 48/48 dressed-quad checks",
-    "tests": 50,
+    "checks": "68/68 frame checks, 20/20 printed parts, 52/52 dressed-quad checks",
+    "tests": 51,
     "date": "2026-12-27"
   },
   "tags": [

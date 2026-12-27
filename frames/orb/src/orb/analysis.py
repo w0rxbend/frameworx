@@ -60,10 +60,10 @@ PROP_G = 9.5  # a 7 inch tri-blade
 PROP_NUT_G = 2.0
 BARE_TIP = MOTOR_G + PROP_G + PROP_NUT_G
 MOTOR_SCREWS_G = 4.0  # its four M3 x 16
-PAD_EXTRA = 2.7 + MOTOR_SCREWS_G  # and the arm guard
+PAD_EXTRA = 2.2 + MOTOR_SCREWS_G  # and the arm guard
 LINE_G = 6.0  # along the free arm: the wire clip and the wires' slack
 PROP_RADIUS = 35.0  # mm, a tri-blade's radius of gyration about its shaft
-PAD_RADIUS = 14.0  # mm, the guard's and the screws' about an axis across the pad
+PAD_RADIUS = 11.0  # mm, the guard's and the screws' about an axis across the pad
 
 # --- the rest of the aircraft, grams: assumed -----------------------------------------------------
 PACK_G = 520.0  # a 6S 3300 mAh
@@ -110,15 +110,15 @@ CASES = [(e, m, h) for e in ENDS for m in MOTIONS for h in HOLDS]
 ROOT = dict(  # N m/rad, by fit_mode
     zip(
         CASES,
-        (3058.2, 3305.2, 3883.0, 2705.3, 2912.8, 3362.3, 3034.2, 3279.2, 3867.5, 2701.7, 2912.8, 3371.2),
+        (3078.5, 3331.0, 3932.2, 2704.5, 2915.7, 3378.7, 3070.5, 3309.5, 3927.0, 2704.5, 2923.3, 3396.2),
         strict=True,
     )
 )
-TWIST_ROOT = 231.7  # N m/rad about the arm's axis, from the lowest twist in the study
+TWIST_ROOT = 217.2  # N m/rad about the arm's axis, from the lowest twist in the study
 WHOLE = {
-    "next": 206.8
+    "next": 211.8
 }  # Hz: the lowest mode of the whole frame in the study's half model, layers free to part, loaded or not
-PULL = 4.84  # N along a plate over the arm for 1 N up at the motor, the most in the study
+PULL = 4.85  # N along a plate over the arm for 1 N up at the motor, the most in the study
 
 
 def tip() -> float:

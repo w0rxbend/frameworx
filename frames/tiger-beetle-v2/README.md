@@ -33,9 +33,9 @@ Every image lives in the [gallery](exports/GALLERY.md).
 | Standoffs | 8 identical M3×30 (a VTX with a fan is taller than an analog one) |
 | Gear | 30.5 stack; digital VTX up to 36 × 36 × 15 mm on 30.5 / 20; 20 mm HD camera (19 and 22 mm mounts too); two antennas |
 | Props | tips 57.6 mm apart side to side, 9.2 mm front to rear |
-| Carbon | **174 g** (limit 175 g), plus 9.5 g of standoffs |
-| Printed kit | 20 parts, ≈ 75 g of print in the assembly |
-| Checks | 59/59 frame checks; 27/27 on the dressed quad (joints, screws, crash line, power parts); every one of the 20 printed parts passes its own checks; no clashes |
+| Carbon | **163 g** (limit 175 g), plus 9.5 g of standoffs |
+| Printed kit | 20 parts, ≈ 72 g of print in the assembly |
+| Checks | 63/63 frame checks; 31/31 on the dressed quad (joints, screws, crash line, power parts); every one of the 20 printed parts passes its own checks; no clashes |
 
 ## The idea: the Tiger Beetle, re-cut for HD
 
@@ -64,7 +64,7 @@ plate used to come in before them, at 41.9°; they now stand 32 mm apart and com
 | Flight stack | SpeedyBee F405 V3/V4 + BLS 4-in-1 class, 30.5 × 30.5 M3 |
 | VTX | digital HD air unit up to 36 × 36 × 15 mm with its fan, on 30.5 or 20 mm holes, rear bay |
 | Camera | HD camera 20 mm wide on the front mount (19 and 22 mm mounts too) |
-| Motor | 2507 class, 31 mm can (48 g at the arm tip with a 6" prop and screws) |
+| Motor | 2507 class, 31 mm can, four M3 on a 16 mm circle (48 g at the arm tip with a 6" prop and screws) |
 | Battery | envelope 40 × 95 × 40 mm: 6S 1500–2200 mAh, behind the action-camera mount |
 | Antennas | two, on the twin antenna mount at the tail |
 | Power | an XT60 socket on the tail of the top plate, a 10 × 20 mm capacitor on the deck |
@@ -80,36 +80,46 @@ Beam model (`stinger.structure`): the free part of the arm, a motor with its pro
 | Option | Mass, g | Load at the allowable, vertical / side, N | First frequency, Hz |
 |---|---|---|---|
 | 6 mm, 18→11, bolt at 40 | 5.9 | 998 / 2927 | 314 |
-| **6 mm, 20→12, bolt at 46 (chosen)** | 5.5 | 1238 / 3865 | 392 |
+| **6 mm, 20→12, bolt at 46 (chosen)** | 6.1 | 1238 / 4057 | 389 |
 | 7 mm, 18→11, bolt at 46 | 5.8 | 1522 / 3725 | 472 |
 
-The two alternatives come from the design study; the chosen row is what `tigerbeetle-v2 analyse`
+The two alternatives come from the design study, with the wider motor pad of that time; the chosen row is what `tigerbeetle-v2 analyse`
 reports for the model as it stands.
 
 The chosen arm in 3D FEA (orthotropic 0/90 carbon, clamped under the legs of the skins):
 
 | | |
 |---|---|
-| Vertical load to 600 MPa | **1091 N** |
-| Side load to 600 MPa | **3409 N** |
-| Stiffness, vertical / side | 232 / 1252 N/mm |
-| First natural frequency | **317 Hz** (≈ 19 000 rpm) |
-| Arm mass | 23.7 g |
+| Vertical load to 600 MPa | **1146 N** |
+| Side load to 600 MPa | **3916 N** |
+| Stiffness, vertical / side | 235 / 1271 N/mm |
+| First natural frequency | **332 Hz** (≈ 19 900 rpm) |
+| Arm mass | 21.1 g |
 
 ![Stress in the arm under a vertical tip load](exports/analysis/stress_vertical.png)
 
-The first natural frequency by FEA is **317 Hz**, about 19 000 rpm. That is above a six-inch motor's
+The first natural frequency by FEA is **332 Hz**, about 19 900 rpm. That is above a six-inch motor's
 revs in a hover, but the margin is thinner than on the other frames. If you fly hard with a heavy HD
-camera, the 7 mm arm (row 3) buys about a fifth more in the beam model (472 vs 392 Hz, 1522 vs 1238 N
+camera, the 7 mm arm (row 3) buys about a fifth more in the beam model (472 vs 389 Hz, 1522 vs 1238 N
 vertical).
 
 The beam model overestimates the frequency by about 15 % (it cannot see the compliance of the clamp),
 so the absolute numbers come from the FEA. 600 MPa is a cautious limit for 0/90 cloth **along the
 fibres**: cut the arms along the fibres.
 
+**The motor holes were wrong until December 2026.** Makers print "16 x 16", and that is the diameter of the screws'
+circle written twice, not the side of a square. The older arm had its holes 11.3 mm from the motor's axis; they belong
+8 mm from it, so no motor would have bolted on. **Do not cut an arm from an older download.** The motor pad was
+drawn again round the right circle (13.5 mm in radius, it was 17), and one arm lost 2.6 g. The checks
+put a 2506 and five 2207 and 2306 motors on it from their makers' drawings; nobody has held a real one against it yet. The story and
+the list of motors are in [Stinger's README](../stinger/README.md#where-the-motor-screws-go).
+
+**No maker's drawing of a 2507 was found.** Two shops list theirs (DarwinFPV, BrotherHobby Avenger V2) with M3 on 16 mm; the
+checks use a 2506 with its 31.7 mm bell, and the 2207 and 2306. Hold your 2507 against the DXF before you order.
+
 ## What the checks say
 
-`tigerbeetle-v2 check` runs 59 frame checks, every printed part's own list, and then 27 checks on the quad with
+`tigerbeetle-v2 check` runs 63 frame checks, every printed part's own list, and then 31 checks on the quad with
 its kit and its screws on. As measured on the
 current model:
 
@@ -126,9 +136,9 @@ current model:
   front to rear;
 - the ESC, the FC, a 20 × 20 and a 30.5 VTX, the camera across 15–45° of tilt, the 22 mm mini camera
   and the battery all fit;
-- the narrowest carbon web is 2.75 mm (on the top plate; the limit is 2 mm) and no inside corner is
+- the narrowest carbon web is 2.10 mm (on the arm; the limit is 2 mm) and no inside corner is
   tighter than R1;
-- 173.9 g of carbon against a 175 g limit: the tightest budget of the three new Tiger Line designs.
+- 163.3 g of carbon against a 175 g limit: the tightest budget of the three new Tiger Line designs.
 
 **Found and fixed for this release: the twin antenna mount.** In the first export its two tubes stood
 straight up: a line-wrapping slip had swallowed the two rotations into a comment, so the code said
@@ -170,7 +180,7 @@ the digital systems' HD cameras). It replaces the 19 mm mount, which stays as a 
 | `camera_mount_22` — Camera mount, mini 22 mm *(variant)* | TPU 95A | 1 | 4.1 | 40 × 18 × 22 |
 | `cap_saddle` — Capacitor saddle (10 × 20 mm can) | TPU 95A | 1 | 1.2 | 14 × 24 × 6 |
 | `nose_shoe` — Nose shoe (bumper) | TPU 95A | 1 | 8.8 | 54 × 36 × 15 |
-| `arm_guard` — Arm guard | TPU 95A | 4 | 3.4 | 36 × 39 × 9 |
+| `arm_guard` — Arm guard | TPU 95A | 4 | 2.5 | 30 × 32 × 9 |
 | `twin_antenna` — Twin antenna mount | TPU 95A | 1 | 6.0 | 40 × 23 × 25 |
 | `foot` — Foot | TPU 95A | 4 | 0.7 | 14 × 14 × 6 |
 | `battery_pad` — Battery pad | TPU 95A | 1 | 6.4 | 40 × 95 × 2 |
@@ -216,7 +226,7 @@ fitted; the code works the lengths out from the joints it checks:
 | M3 × 10 button head | 4 | action-camera mount, front, into the standoffs; tail part and top plate into the rear standoffs |
 | M3 × 10 button head + nyloc | 2 | action-camera mount, rear, nut under the top plate |
 | M3 × 8 button head | 4 | top plate into the standoffs |
-| M3 × 10 | 16 | motors, 16 x 16 mm: check your motor's thread depth |
+| M3 × 10 | 16 | motors, four on a 16 mm circle: check your motor's thread depth |
 | M2 × 5 pan head | 2 | camera, through the cheeks of its mount |
 | 2.5 mm zip tie | 2 | the capacitor; round the XT60 socket |
 | aluminium spacer, OD 6 / ID 3.2 × 2 mm | 4 | outer arm bolts, from below through the feet, nut on the deck |
