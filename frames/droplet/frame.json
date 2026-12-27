@@ -106,7 +106,7 @@
     {"slug": "stingray", "relation": "its first skeleton, a 5 mm plate, lives on in"}
   ],
   "verified": {
-    "checks": "skeleton 53/53, box 11/11, joints 17/17, 12/12 printed parts (7/7 each, 8/8 for the ones printed more than once), skin 3/3, service 11/11, arms 6/6, no clashes; calculated with assumed material values, nothing built",
+    "checks": "53/53 skeleton checks, 11/11 box checks, 17/17 joint checks, 12/12 printed parts (7/7 each, 8/8 for the ones printed more than once), 3/3 skin checks, 11/11 service checks, 6/6 arm checks, no clashes; calculated with assumed material values, nothing built",
     "tests": 104,
     "date": "2026-12-27"
   },

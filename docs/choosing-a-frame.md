@@ -34,7 +34,7 @@ Carbon is the cut carbon only (standoffs and printed parts excluded), from `expo
 |---|---|---|---|---:|---|---|
 | [Pebble 5"](../frames/pebble/README.md) | Shell | 5.1" | 225 mm, true X | 88.7 g | **digital** "lite" class, 25 x 25 | 35 x 75 x 35 (6S 1100-1300) |
 | [Pearl 5"](../frames/pearl/README.md) | Shell | 5.1" | 235 mm, true X | 99.7 g | analog, Rush Tank Max Solo | 35 x 75 x 35 (6S 1100-1300) |
-| [Droplet 7"](../frames/droplet/README.md) | Shell | 7" | 290 mm, true X | 127.8 g | analog, Rush Tank Max Solo class | 45 x 80 x 45 (6S LiPo), or 66 x 72 x 45 (6S1P 21700) |
+| [Droplet 7"](../frames/droplet/README.md) | Shell | 7" | 290 mm, true X | 131.0 g | analog, Rush Tank Max Solo class | 45 x 80 x 45 (6S LiPo), or 66 x 72 x 45 (6S1P 21700) |
 | [Stingray 7"](../frames/stingray/README.md) | Shell | 7" | 290 mm, true X | 128.0 g | analog, Rush Tank Max Solo class | as Droplet |
 | [Swift 7"](../frames/swift/README.md) | Shell | 7" | 290 mm, true X | 128.5 g | analog, Rush Tank Max Solo class | as Droplet |
 | [Griffin 7"](../frames/griffin/README.md) | Armor | 7" | 306 mm, true X | 262.8 g | analog, Rush Tank Max Solo class | 45 x 85 x 45, 45 x 75 x 66 or 45 x 103 x 45 (6S LiPo) |
@@ -47,19 +47,19 @@ Carbon is the cut carbon only (standoffs and printed parts excluded), from `expo
 | [Comet 7"](../frames/comet/README.md) | Armor | 7" | 306 mm, stretched X | 260.8 g | analog, Rush Tank Max Solo class | as Griffin |
 | [Eagle 7"](../frames/eagle/README.md) | Armor | 7" | 305.4 mm, deadcat | 263.6 g | analog, Rush Tank Max Solo class | as Griffin |
 | [Valkyrie 7"](../frames/valkyrie/README.md) | Armor | 7" | 305.5 mm, deadcat | 263.0 g | analog, Rush Tank Max Solo class | as Griffin |
-| [Stinger 5"](../frames/stinger/README.md) | Stinger | 5.1" | 225 mm, wide X | 125.5 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 (6S 1100-1300) |
-| [Hornet 5"](../frames/hornet/README.md) | Stinger | 5.1" | 225 mm, wide X | 129.8 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
-| [Dart 5"](../frames/dart/README.md) | Stinger | 5.1" | 225 mm, wide X | 135.9 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
-| [Raptor 7"](../frames/raptor/README.md) | Stinger | 7" | 328 mm, wide X | 269.7 g | analog, 20 x 20 or 30.5 | 46 x 140 x 46 (6S LiPo, about 3300) |
-| [Orb 7"](../frames/orb/README.md) | Stinger | 7" | 341 mm, true X | 256.5 g | analog, 20 x 20 front; 30.5 or 20 in the side bays | 46 x 132 x 46 (6S 3000-3300) |
+| [Stinger 5"](../frames/stinger/README.md) | Stinger | 5.1" | 225 mm, wide X | 118.4 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 (6S 1100-1300) |
+| [Hornet 5"](../frames/hornet/README.md) | Stinger | 5.1" | 225 mm, wide X | 122.8 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
+| [Dart 5"](../frames/dart/README.md) | Stinger | 5.1" | 225 mm, wide X | 127.6 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
+| [Raptor 7"](../frames/raptor/README.md) | Stinger | 7" | 328 mm, wide X | 265.1 g | analog, 20 x 20 or 30.5 | 46 x 140 x 46 (6S LiPo, about 3300) |
+| [Orb 7"](../frames/orb/README.md) | Stinger | 7" | 341 mm, true X | 250.5 g | analog, 20 x 20 front; 30.5 or 20 in the side bays | 46 x 132 x 46 (6S 3000-3300) |
 | [Tiger Beetle 7"](../frames/tiger-beetle/README.md) | Tiger | 7" | 304.2 mm, as traced (front arms 33.4 deg, rear 40.2 deg) | 141.1 g | analog, 30.5 and 20 x 20 | 40 x 110 x 42 (6S LiPo, about 2000) |
-| [Tigerbee 5"](../frames/tigerbee/README.md) | Tiger | 5.1" | 225 mm, wide X | 145.8 g | analog, 20 or 30.5 | 38 x 78 x 40 |
-| [Tiger Beetle V2 6" HD](../frames/tiger-beetle-v2/README.md) | Tiger | 6" | 265 mm, wide X | 173.9 g | **digital**, up to 36 x 36 x 15 | 40 x 95 x 40 (6S LiPo, about 1700) |
-| [Tigerbee 7" LR](../frames/tigerbee-lr/README.md) | Tiger | 7" | 315 mm, true X | 244.6 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo, about 2600) |
+| [Tigerbee 5"](../frames/tigerbee/README.md) | Tiger | 5.1" | 225 mm, wide X | 137.5 g | analog, 20 or 30.5 | 38 x 78 x 40 |
+| [Tiger Beetle V2 6" HD](../frames/tiger-beetle-v2/README.md) | Tiger | 6" | 265 mm, wide X | 163.3 g | **digital**, up to 36 x 36 x 15 | 40 x 95 x 40 (6S LiPo, about 1700) |
+| [Tigerbee 7" LR](../frames/tigerbee-lr/README.md) | Tiger | 7" | 315 mm, true X | 229.4 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo, about 2600) |
 | [Swan 3.5"](../frames/swan/README.md) | Specials | 3.5" | 161.8 mm, wide X | none (printed, at most 71.5 g) | analog 20 x 20 in the stack | 30 x 68 x 28 (4S 650-850), under the floor |
-| [Coral 5"](../frames/coral/README.md) | Specials | 5.1" | 222.0 mm, true X | none (printed, at most 113.2 g) | 20 x 20, analog or digital "lite" | 35 x 75 x 35 (6S 1100-1300) |
-| [Apex 5"](../frames/apex/README.md) | Specials | 5.1" | 214 mm, true X | 135.2 g | **digital**, 30 x 30 in the tail | 35 x 70 x 35 (6S 1100-1300) |
-| [Longbow 7.5"](../frames/longbow/README.md) | Specials | 7.5" | 320 mm, true X | 190.2 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo, about 2600), or 66 x 72 x 45 (6S1P 21700) |
+| [Coral 5"](../frames/coral/README.md) | Specials | 5.1" | 222.0 mm, true X | none (printed, at most 109.4 g) | 20 x 20, analog or digital "lite" | 35 x 75 x 35 (6S 1100-1300) |
+| [Apex 5"](../frames/apex/README.md) | Specials | 5.1" | 214 mm, true X | 127.6 g | **digital**, 30 x 30 in the tail | 35 x 70 x 35 (6S 1100-1300) |
+| [Longbow 7.5"](../frames/longbow/README.md) | Specials | 7.5" | 320 mm, true X | 192.1 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo, about 2600), or 66 x 72 x 45 (6S1P 21700) |
 
 On the clad frames the carbon number hides the other half of the weight: the printed skin. Upper bounds if printed solid, from the manifests: Pebble 98.3 g, Pearl 110.1 g, Droplet 137.8 g, Stingray 151.7 g, Swift 155.9 g; on the Armor Line, from 146.2 g (Griffin) to 158.7 g (Hawk), two spare parts included. An Armor frame's whole mass, carbon, prints and hardware, is 455 to 469 g. Real prints at 20 to 40 % infill come out lighter.
 
@@ -71,7 +71,7 @@ Every frame passes its own checks; the counts tell you how much each one is aske
 |---|---|---:|---|
 | Pebble 5" | 36 frame, 16 joint, 14 printed parts, 2 skin | 40 | wheelbase and arm studies; **arms' first mode misses its target** |
 | Pearl 5" | 37 frame, 16 joint, 16 printed parts, 2 skin | 40 | wheelbase and arm studies; **arms' first mode misses its target** |
-| Droplet 7" | 42 frame, 17 joint, 17 printed parts, 2 skin | 42 | wheelbase and arm studies; **arms' first mode misses its target** |
+| Droplet 7" | 53 frame, 11 box, 17 joint, 12 printed parts, 3 skin, 11 service, 6 arm | 104 | 3D study of the whole skeleton, gate at 250 Hz |
 | Stingray 7" | 42 frame, 17 joint, 18 printed parts, 5 skin | 43 | wheelbase and arm studies; **arms' first mode misses its target** |
 | Swift 7" | 44 frame, 17 joint, 19 printed parts, 3 skin | 44 | wheelbase and arm studies; **arms' first mode misses its target** |
 | Griffin 7" | 144 on the whole aircraft, prints included | 232 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
@@ -84,19 +84,19 @@ Every frame passes its own checks; the counts tell you how much each one is aske
 | Comet 7" | 143 on the whole aircraft, prints included | 218 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
 | Eagle 7" | 143 on the whole aircraft, prints included | 207 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
 | Valkyrie 7" | 143 on the whole aircraft, prints included | 212 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
-| Stinger 5" | 56 frame, 15 printed parts, 29 dressed quad | 63 | beam model + FEA (`stinger analyse`) |
-| Hornet 5" | 56 frame, 14 printed parts, 28 dressed quad | 34 | engine beam model + FEA |
-| Dart 5" | 59 frame, 16 printed parts, 26 dressed quad | 23 | beam model + FEA |
-| Raptor 7" | 64 frame, 20 printed parts, 48 dressed quad | 50 | beam model + FEA, 3D study of the whole frame |
-| Orb 7" | 63 frame, 15 printed parts, 40 dressed quad | 54 | beam model + FEA, 3D study of the whole frame, momentum-theory aero |
+| Stinger 5" | 60 frame, 15 printed parts, 33 dressed quad | 75 | beam model + FEA (`stinger analyse`) |
+| Hornet 5" | 60 frame, 14 printed parts, 32 dressed quad | 35 | engine beam model + FEA |
+| Dart 5" | 63 frame, 16 printed parts, 30 dressed quad | 24 | beam model + FEA |
+| Raptor 7" | 68 frame, 20 printed parts, 52 dressed quad | 51 | beam model + FEA, 3D study of the whole frame |
+| Orb 7" | 67 frame, 15 printed parts, 44 dressed quad | 55 | beam model + FEA, 3D study of the whole frame, momentum-theory aero |
 | Tiger Beetle 7" | 48 frame, 16 printed parts, 7 kit screws | 50 | none (a reconstruction; fidelity to the scans is checked instead) |
-| Tigerbee 5" | 59 frame, 21 printed parts, 26 dressed quad | 29 | beam model + FEA |
-| Tiger Beetle V2 6" HD | 59 frame, 20 printed parts, 27 dressed quad | 29 | beam model + FEA |
-| Tigerbee 7" LR | 59 frame, 20 printed parts, 25 dressed quad | 32 | beam model + FEA |
-| Swan 3.5" | 35 frame, 5 printed parts | 36 | equal-strength truss study |
-| Coral 5" | 39 frame, 5 printed parts | 59 | layout, arm-section, leg and print-layer studies |
-| Apex 5" | 42 frame, 10 printed parts | 68 | wheelbase and arm studies |
-| Longbow 7.5" | 59 frame, 11 printed parts | 88 | plane-frame FE + shear-flexible beam, glued-joint sums |
+| Tigerbee 5" | 63 frame, 21 printed parts, 30 dressed quad | 30 | beam model + FEA |
+| Tiger Beetle V2 6" HD | 63 frame, 20 printed parts, 31 dressed quad | 30 | beam model + FEA |
+| Tigerbee 7" LR | 63 frame, 20 printed parts, 29 dressed quad | 33 | beam model + FEA |
+| Swan 3.5" | 46 frame, 5 printed parts | 50 | equal-strength truss study |
+| Coral 5" | 49 frame, 5 printed parts | 73 | layout, arm-section, leg and print-layer studies |
+| Apex 5" | 54 frame, 10 printed parts | 86 | wheelbase and arm studies |
+| Longbow 7.5" | 69 frame, 11 printed parts | 106 | plane-frame FE + shear-flexible beam, glued-joint sums |
 
 What those columns mean is in [Checks and analysis](concepts/checks-and-analysis.md).
 
@@ -164,7 +164,7 @@ Every line buys something with something. Better to know before the carbon order
 ### Stinger Line: the practical one
 
 - **You get:** open, serviceable frames; arms that slide out while the stack stays in place, after two bolts of their own (three on Stinger and Hornet, whose braces hold on too) and half a turn on the four stack bolts, which clamp the arm roots as well (not on Raptor, where they clamp a core instead); TPU accessories that clip onto standoffs and come off on an assembled quad; one engine, so a fix lands in every frame built on it at once.
-- **You pay:** more printed bits to manage (Stinger's kit is 13 kinds of part, about 76 g). The 7" members are heavy on purpose: Raptor's 269.7 g of carbon buys 10 mm arms and roots whose lowest mode, 178 Hz by its 3D study, sits above the hover band of 137 to 161 Hz.
+- **You pay:** more printed bits to manage (Stinger's kit is 13 kinds of part, about 76 g). The 7" members are heavy on purpose: Raptor's 265.1 g of carbon buys 10 mm arms and roots whose lowest mode sits, by its 3D study, more than 10 % above the hover band of 137 to 161 Hz.
 
 ### Tiger Line: the familiar face
 
@@ -173,7 +173,7 @@ Every line buys something with something. Better to know before the carbon order
 
 ### Specials: the experiments
 
-- **You get:** ideas you will not find in a kit. A box-beam arm 3.2 times stiffer than a solid 8 mm plate (Longbow), the smallest safe 5" wheelbase (Apex), and two frames with no carbon at all: Swan, and Coral, whose T-beam arm is about 16 times stiffer upward than a flat 5 mm printed plank of the same outline (191.8 against 11.8 N/mm).
+- **You get:** ideas you will not find in a kit. A box-beam arm 3.4 times stiffer than a solid 8 mm plate (Longbow), the smallest safe 5" wheelbase (Apex), and two frames with no carbon at all: Swan, and Coral, whose T-beam arm is about 16 times stiffer upward than a flat 5 mm printed plank of the same outline (188.5 against 11.9 N/mm).
 - **You pay:** each is its own package with its own conventions, and each is a one-off: there is no engine to share fixes with. The printed frames carry printed plastic's weak spot, its layers: Coral's foot is a fuse on purpose: its neck breaks at 71 N sideways, so that the leg (154 N) and the unibody do not.
 
 ## Still undecided?

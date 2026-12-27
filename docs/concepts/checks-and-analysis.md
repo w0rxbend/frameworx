@@ -186,7 +186,7 @@ Test counts collected by `pytest --collect-only`:
 |---|---|---:|
 | Shell Line | Pebble | 40 |
 |  | Pearl | 40 |
-|  | Droplet | 42 |
+|  | Droplet | 104 |
 |  | Stingray | 43 |
 |  | Swift | 44 |
 | Armor Line | Griffin | 232 |
@@ -199,19 +199,19 @@ Test counts collected by `pytest --collect-only`:
 |  | Comet | 218 |
 |  | Eagle | 207 |
 |  | Valkyrie | 212 |
-| Stinger Line | Stinger | 63 |
-|  | Hornet | 34 |
-|  | Dart | 23 |
-|  | Raptor | 50 |
-|  | Orb | 54 |
+| Stinger Line | Stinger | 75 |
+|  | Hornet | 35 |
+|  | Dart | 24 |
+|  | Raptor | 51 |
+|  | Orb | 55 |
 | Tiger Line | Tiger Beetle | 50 |
-|  | Tigerbee | 29 |
-|  | Tiger Beetle V2 | 29 |
-|  | Tigerbee 7" LR | 32 |
-| Specials | Swan | 36 |
-|  | Coral | 59 |
-|  | Apex | 68 |
-|  | Longbow | 88 |
+|  | Tigerbee | 30 |
+|  | Tiger Beetle V2 | 30 |
+|  | Tigerbee 7" LR | 33 |
+| Specials | Swan | 50 |
+|  | Coral | 73 |
+|  | Apex | 86 |
+|  | Longbow | 106 |
 
 ## What the checks do not prove
 

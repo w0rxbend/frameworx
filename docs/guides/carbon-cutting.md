@@ -3,7 +3,7 @@
 How to turn `exports/cnc/` into carbon parts: what is in the files, what to tell the shop, a cut list for every frame, and the cheap test fit that saves you an expensive mistake.
 
 > [!WARNING]
-> **Do not cut arms, or plates that carry motors, yet.** On every frame but the Tiger Beetle reconstruction the motor holes are drawn at the corners of a 16 or 19 mm square (12 mm on Swan, whose motor's drawing has not been looked up). Real motors have them on a 16 or 19 mm circle, closer to the axis, so they do not bolt on. A corrected pattern is being worked on.
+> **Do not cut arms, or plates that carry motors, for the ten Armor frames, Pebble, Pearl, Stingray and Swift yet.** Their motor holes are drawn at the corners of a 16 or 19 mm square; real motors have them on a 16 or 19 mm circle, closer to the axis. The other fourteen frames have the circle. Files from release v1.1.0 or older have the square on every frame but Tiger Beetle 7". The masses in the cut lists below are older than that correction, and Droplet's list still shows its former 5 mm plate: go by each frame's `exports/manifest.json`.
 
 ## What is in `exports/cnc/`
 
@@ -178,7 +178,7 @@ Longbow's eight webs have five 10 mm tabs on each long edge that go into 2.15 mm
 Check against the parts in your hands:
 
 1. Your stack's holes match the plate (30.5 x 30.5 M3 on every frame; Swan uses 20 x 20 M2; Coral's printed frame takes 30.5 x 30.5 on M3 heat-set inserts).
-2. Your motors' bolt pattern matches the arm: 16 x 16 M3 on the 5" frames and Tiger Beetle V2; 19 x 19 M3 on Raptor, Orb and Tigerbee 7" LR; slots for both on Droplet, Stingray, Swift, Longbow and the whole Armor Line; 12 x 12 M2 on Swan; and 4 x M3 on a 19 mm circle on the Tiger Beetle reconstruction, so measure yours.
+2. Your motors' screw circle matches the arm. Makers write "16 x 16" for a circle of 16 mm diameter, so opposite holes stand 16 mm apart. It is 16 mm (M3) on the 5" frames and Tiger Beetle V2; 19 mm (M3) on Raptor, Orb, Tigerbee 7" LR, Droplet and Tiger Beetle 7"; slots from 16 to 19 mm on Longbow; 12 mm (M2) on Swan. The frames named in the warning above are not corrected yet.
 3. Your camera fits between the plates at the tilt you want.
 4. On the Tiger Beetle reconstruction only: **measure your own plates** for thickness and the large holes. The scans cannot tell either.
 

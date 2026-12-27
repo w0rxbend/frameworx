@@ -166,7 +166,7 @@ PA-CF is about 14 times softer than carbon (E = 4.2 GPa, strength 60 MPa along t
 | solid, narrowed to Swan's mass | 6.2 g | 95 N/mm | 146 N/mm | 275 N | 396 N | 264 Hz |
 | **fully stressed truss (Swan)** | **6.2 g** | **65 N/mm** | **384 N/mm** | **220 N** | **767 N** | **219 Hz** |
 
-A landing leg and its clamp add 4.0 g under each motor, which takes Swan's first mode from 219 to 208 Hz.
+A landing leg and its clamp add 3.7 g under each motor, which takes Swan's first mode from 219 to 208 Hz.
 
 At equal mass the solid arm is stronger vertically (+45 % stiffness, +25 % load); the truss gives 2.6 times the side stiffness and 1.9 times the side load. Swan picks the truss because hits on gate posts and branches come from the side. The README calls this a compromise, and it is. Note the trap row: thin 2.4 mm chords everywhere (Swan's own first version) were no better than a solid arm.
 
@@ -177,12 +177,12 @@ Coral takes Swan's lesson to 5": a printed arm must be tall, not wide. Its arm i
 | Arm | Mass | k up | k side | F up | F side | First frequency |
 |---|---:|---:|---:|---:|---:|---:|
 | flat plank 5 mm, same outline (a typical printed X) | 11.9 g | 11.8 N/mm | 579.8 N/mm | 160 N | 1141 N | 84 Hz |
-| flat plank 7.9 mm, Coral's vertical strength | 18.8 g | 47.3 N/mm | 920.8 N/mm | 404 N | 1813 N | 164 Hz |
-| Swan-style plan truss 15 to 8 mm, same strength | 13.6 g | 63.0 N/mm | 1025.0 N/mm | 404 N | 1812 N | 192 Hz |
-| Coral, web without windows | 9.8 g | 204.7 N/mm | 304.0 N/mm | 429 N | 601 N | 350 Hz |
-| **Coral as built: flange, web with windows, chord** | **8.4 g** | **191.8 N/mm** | **291.2 N/mm** | **404 N** | **601 N** | **340 Hz** |
+| flat plank 7.9 mm, Coral's vertical strength | 19.8 g | 47.4 N/mm | 954.8 N/mm | 403 N | 1933 N | 164 Hz |
+| Swan-style plan truss 15 to 8 mm, same strength | 13.7 g | 62.4 N/mm | 1048.9 N/mm | 403 N | 1952 N | 191 Hz |
+| Coral, web without windows | 10.3 g | 204.3 N/mm | 315.5 N/mm | 430 N | 640 N | 349 Hz |
+| **Coral as built: flange, web with windows, chord** | **8.6 g** | **188.5 N/mm** | **297.2 N/mm** | **403 N** | **604 N** | **337 Hz** |
 
-Against the 5 mm plank, the T-beam is lighter, 16 times stiffer upward and 2.5 times stronger upward. It pays sideways (601 against 1141 N): the opposite trade to Swan's, whose truss favours side hits.
+Against the 5 mm plank, the T-beam is lighter, 16 times stiffer upward and 2.5 times stronger upward. It pays sideways (604 against 1219 N): the opposite trade to Swan's, whose truss favours side hits.
 
 A printed part has a second weakness, its layers. Coral prints upside down on its flat top, so every horizontal plane is a layer bond (assumed 25 MPa across the layers and 18 MPa in layer shear). The same study finds the web's layer shear reaching 18 MPa at 545 N on the motor, and the weakest point is meant to be the **replaceable foot: its neck breaks at 71 N sideways**, 50 N at 45 degrees. The shin behind it holds 154 N across its layers. Landing straight up on one foot, the neck breaks at 213 N, before the arm reaches its 60 MPa at 288 N. A broken foot is a small print; a broken arm would be the whole frame.
 
@@ -198,10 +198,10 @@ From `exports/analysis/arm_study.txt` (plane-frame FE for the spacer-only varian
 | solid 8 mm | 33.2 g | 111 N/mm | 1493 N | 201 Hz |
 | two skins, 12 mm apart, spacers only (pinned) | 13.6 g | 2 N/mm | 98 N | 30 Hz |
 | two skins, 12 mm apart, spacers only (rigid) | 13.6 g | 75 N/mm | 329 N | 173 Hz |
-| box 12 mm + 2 mm webs | 21.5 g | 291 N/mm | 1100 N | 331 Hz |
-| **box 14 mm + 2 mm webs (Longbow)** | **22.8 g** | **361 N/mm** | **1100 N** | **368 Hz** |
+| box 12 mm + 2 mm webs | 21.3 g | 303 N/mm | 1149 N | 338 Hz |
+| **box 14 mm + 2 mm webs (Longbow)** | **22.7 g** | **379 N/mm** | **1149 N** | **377 Hz** |
 
-Against a solid 8 mm arm: 31 % lighter, 3.2 times stiffer, 1.8 times the frequency, and 26 % less ultimate load (1100 against 1493 N, limited by the motor pad beyond the webs, a plain two-skin cantilever). 1100 N is still 60 to 80 times a 7" motor's thrust of 14 to 18 N. Assumptions: E = 60 GPa, G = 4.5 GPa, 600 MPa woven 0/90, and glue in the tenons that does not fail before the carbon. Untested.
+Against a solid 8 mm arm: 32 % lighter, 3.4 times stiffer, 1.9 times the frequency, and 23 % less ultimate load (1149 against 1493 N, limited by the motor pad beyond the webs, a plain two-skin cantilever). 1149 N is still 60 to 80 times a 7" motor's thrust of 14 to 18 N. Assumptions: E = 60 GPa, G = 4.5 GPa, 600 MPa woven 0/90, and glue in the tenons that does not fail before the carbon. Untested.
 
 ## What every number assumes
 

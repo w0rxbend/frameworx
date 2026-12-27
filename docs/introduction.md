@@ -53,7 +53,7 @@ The spread, straight from the manifests:
 |---|---|---|
 | Prop size | 3.5" (Swan) | 7.5" (Longbow) |
 | Motor-to-motor diagonal | 161.8 mm (Swan) | 341 mm (Orb) |
-| Carbon per frame | 88.7 g (Pebble) | 269.7 g (Raptor) |
+| Carbon per frame | 88.7 g (Pebble) | 265.1 g (Raptor) |
 | Carbon parts to cut | none (Swan and Coral are fully printed) | 6 distinct parts (Dart, Tigerbee, Tiger Beetle V2, Tigerbee LR) |
 | Checks in one run, printed parts not counted | 35 (Swan) | 144 (six of the Armor Line, which counts its whole aircraft) |
 
