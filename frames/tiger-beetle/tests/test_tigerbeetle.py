@@ -113,13 +113,13 @@ def _cut_area(path) -> float:
 def test_the_stated_carbon_mass_is_the_mass_of_the_cut_files(tmp_path):
     """The kernel's default volume called this frame 165.1 g; the outlines it is cut from hold 141.1 g."""
     total = 0.0
-    for name, (_key, qty) in X.SHEETS.items():
+    for name, make in F.SHEETS.items():
         X.write_dxf(name, tmp_path / f"{name}.dxf")
-        sheet = X.sheet(name)
+        sheet = make()
         cut = _cut_area(tmp_path / f"{name}.dxf") * sheet.thickness
-        assert measure.volume(F.solid(sheet)) == pytest.approx(cut, rel=1e-4), name
-        assert measure.area(F.face(sheet)) * sheet.thickness == pytest.approx(cut, rel=1e-4), name
-        total += cut * qty * C.CARBON_DENSITY
+        assert measure.volume(sheet.solid()) == pytest.approx(cut, rel=1e-4), name
+        assert measure.area(sheet.face()) * sheet.thickness == pytest.approx(cut, rel=1e-4), name
+        total += cut * sheet.count * C.CARBON_DENSITY
     assert C.masses()["carbon"] == pytest.approx(total, abs=0.05)
     assert total == pytest.approx(141.1, abs=0.05)
 
@@ -195,3 +195,13 @@ def test_an_offset_spline_does_not_survive_the_step_file(tmp_path):
     straight = pad - [F.grown(w, 0.5) for w in windows]
     assert file_faults(extrude(smooth, amount=1.6), tmp_path)
     assert not file_faults(extrude(straight, amount=1.6), tmp_path)
+
+
+def test_the_battery_named_is_one_that_fits():
+    """A comment once put a 6S1P of 21700 cells and up to 2200 mAh of LiPo into this box."""
+    size = w, length, h = E.BATTERY
+    d, cell = 21.5, 70.5  # a 21700 in its sleeve; in a box this narrow two of them lie corner to corner
+    two_lie_askew = hypot(w - d, h - d) >= d
+    assert max(size[k] // cell * (size[k - 1] // d) * (size[k - 2] // d) for k in range(3)) == 1 and two_lie_askew
+    mah = w * length * h * 1e-6 * 250.0 / (6 * 3.7) * 1000  # 250 Wh/l is assumed: a usual 6S pack, wrap included
+    assert 2000 <= mah < 2100

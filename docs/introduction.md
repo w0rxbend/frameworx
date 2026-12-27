@@ -53,8 +53,8 @@ The spread, straight from the manifests:
 |---|---|---|
 | Prop size | 3.5" (Swan) | 7.5" (Longbow) |
 | Motor-to-motor diagonal | 161.8 mm (Swan) | 354 mm (Orb) |
-| Carbon per frame | 88.7 g (Pebble) | 318.3 g (Raptor) |
-| Carbon parts to cut | none (Swan and Coral are fully printed) | 8 distinct parts (Raptor) |
+| Carbon per frame | 88.7 g (Pebble) | 302.2 g (Orb) |
+| Carbon parts to cut | none (Swan and Coral are fully printed) | 6 distinct parts (Dart, Tigerbee, Tiger Beetle V2, Tigerbee LR) |
 | Checks in one run, printed parts not counted | 35 (Swan) | 144 (six of the Armor Line, which counts its whole aircraft) |
 
 ## The family tree
@@ -65,7 +65,7 @@ The order matters, because every frame inherited something:
 
 - **Pebble** took Swan's idea of a shell that prints without supports and wrapped a whole carbon skeleton in it. **Pearl** sized that skin around specific hardware, **Droplet** scaled it to 7", and **Stingray** and **Swift** dressed Droplet's carbon in new skins.
 - The **Armor Line** started from Swift's code and turned the priorities round: heavy carbon, armor on top. Its v2.0 redrew all of it. **Griffin** holds the master: four identical 8 mm arms on an 8 mm core, a floor, a clamp plate and a deck, one canopy, one tail pod. **Badger**, **Mirage**, **Vulcan**, **Blizzard**, **Hawk**, **Fastback**, **Comet**, **Eagle** and **Valkyrie** use its modules byte for byte and draw their own canopy, pod and motor layout.
-- **Stinger** came first and its code became the engine. **Hornet** kept every hard point and changed everything you can see. **Dart** turned the engine's constants into a `configure()` call and sized its arms by calculation. **Raptor** took Dart's sandwich floor to 7" with 8 mm arms, and **Orb** reused Raptor's arm section for a round cargo frame.
+- **Stinger** came first and its code became the engine. **Hornet** kept every hard point and changed everything you can see. **Dart** turned the engine's constants into a `configure()` call and sized its arms by calculation. **Raptor** took Dart's sandwich floor to 7" with 8 mm arms, and **Orb** reused that arm section for a round cargo frame. Raptor has since been redrawn: one floor, 10 mm arms and a core round the stack bolts.
 - The **Tiger Beetle** reconstruction rebuilt a commercial frame from traced scans. **Tigerbee**, **Tiger Beetle V2** and **Tigerbee LR** keep its face and replace its bones with Dart's construction.
 - **Longbow** started a separate, standalone toolkit (render rig, print checks, exporter). **Apex** reused it, **Swan** reused it again to go fully printed, and **Coral** took Swan's toolkit to 5" with arched T-beam arms in printed PA-CF.
 

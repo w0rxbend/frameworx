@@ -130,8 +130,8 @@
   ],
   "verified": {
     "checks": "35/35 frame checks, 5/5 printed parts, no clashes",
-    "tests": 18,
-    "date": "2026-12-25"
+    "tests": 36,
+    "date": "2026-12-27"
   },
   "tags": [
     "3.5-inch",

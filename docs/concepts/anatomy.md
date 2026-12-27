@@ -22,14 +22,14 @@ Carbon parts are flat sheets cut on a CNC router. In the code each one is a 2D f
 
 | Part | What it does | Where you will meet it |
 |---|---|---|
-| **Bottom plate** | The floor. Takes ground strikes, carries the bay standoffs | Stinger, Hornet (2.5 mm); Dart, Raptor, Orb, Tiger Line (2 mm, as the lower skin of a sandwich); the Armor Line (2 mm, there called the **floor plate**) |
+| **Bottom plate** | The floor. Takes ground strikes, carries the bay standoffs | Stinger, Hornet, Raptor (2.5 mm); Dart, Orb, Tiger Line (2 mm, as the lower skin of a sandwich); the Armor Line (2 mm, there called the **floor plate**) |
 | **Arm** | Carries a motor. One shape cut four times, the left arms being the right ones turned over | Most frames; Apex has separate front and rear shapes. The Armor Line's arm is symmetric and is not turned over at all: one 8 mm shape fits every corner of ten frames |
 | **Mid plate / deck** | The upper half of the sandwich that clamps the arm roots; also the floor the stack stands on | 2 mm on Stinger, 1.5 mm on Dart and the Tiger Line |
-| **Clamp plate** | The upper half of an Armor Line sandwich: holds each arm down with its two bolts and carries the stack | Armor Line, 4 mm |
+| **Clamp plate** | The upper half of a sandwich that ends with the arm roots: holds each arm down with its two bolts and carries the stack | Armor Line, 4 mm; Raptor, 2 mm |
 | **Top plate** | The battery deck at the top of the standoffs | Nearly every open frame, 2 mm; on the clad frames it is the deck set into the skin, 2 mm as well |
-| **Brace** | Ties the front and rear arm of one side together so an arm cannot twist in its root | Stinger, Hornet (2 mm), Raptor (3 mm) |
-| **Core** | A piece cut from arm stock that fills the sandwich where there is no arm | At the nose and tail on Dart, Raptor and the Tiger Line; in the middle, between the four arms, on the Armor Line |
-| **Puck** | A short carbon insert under a standoff, cut from arm stock, that keeps the sandwich spaced | Raptor (4), Orb (10) |
+| **Brace** | Ties the front and rear arm of one side together so an arm cannot twist in its root | Stinger, Hornet (2 mm) |
+| **Core** | A piece cut from arm stock that fills the sandwich where there is no arm | At the nose and tail on Dart and the Tiger Line; in the middle, between the four arms, on the Armor Line and Raptor |
+| **Puck** | A short carbon insert under a standoff, cut from arm stock, that keeps the sandwich spaced | Orb (10) |
 | **Skins and webs** | Two 2 mm skins 14 mm apart with 2 mm webs between them: a box beam | Longbow |
 | **Plate (one piece)** | Body, all four arms and the motor pads in a single sheet | Shell Line (5 mm) |
 
@@ -37,7 +37,7 @@ Carbon parts are flat sheets cut on a CNC router. In the code each one is a 2D f
 
 On the Stinger engine the arm roots are clamped between two plates. That is the sandwich. It buys three things:
 
-- **Arms come out without taking the stack off.** The stack bolt passes through an open slot in the arm root. Undo the arm's own two bolts (three where a brace ties two arms: Stinger, Hornet, Raptor), slacken the four stack bolts by half a turn, because they clamp the roots too, and slide the arm out along its axis. On Orb the cargo plate comes off first.
+- **Arms come out without taking the stack off.** The stack bolt passes through an open slot in the arm root. Undo the arm's own two bolts (three where a brace ties two arms: Stinger, Hornet), slacken the four stack bolts by half a turn, because they clamp the roots too, and slide the arm out along its axis. On Orb the cargo plate comes off first. On Raptor the stack bolts clamp a core between the arms, so they stay tight.
 - **Roots bear on each other.** The four roots meet along the X and Y axes with a 0.2 mm gap (Stinger), so a hit on one arm is shared with its neighbours.
 - **A stiffer floor.** Dart replaced Stinger's single 2.5 mm bottom plate with two thin skins (2 mm and 1.5 mm) 6 mm apart, the arms and nose and tail cores between them. The second moment of area of the two separated skins is roughly twenty times that of one 3 mm plate; that is an upper bound, since bolted skins slip a little and nobody has measured how much (Dart README).
 

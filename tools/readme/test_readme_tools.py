@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -120,6 +121,21 @@ class Lines(unittest.TestCase):
             if f.verified.get("checks"):
                 self.assertIsNotNone(f.frame_checks, f"{f.slug}: {f.verified['checks']}")
                 self.assertIsNotNone(f.printed_parts, f"{f.slug}: {f.verified['checks']}")
+
+    def test_the_pages_state_the_test_counts_of_the_frame_files(self):
+        """frame.json is held against the suite in CI (tools/ci/suite_count.py), and the hand-written pages against it."""
+        table = (readme_data.ROOT / "docs" / "choosing-a-frame.md").read_text(encoding="utf-8")
+        checks = (readme_data.ROOT / "docs" / "concepts" / "checks-and-analysis.md").read_text(encoding="utf-8")
+        found = re.findall(r"^\|[^|\n]*\| ([^|\n]+) \| (\d+) \|$", checks, re.MULTILINE)
+        for f in self.frames:
+            short = f.display_name.split('"')[0].rsplit(" ", 1)[0]
+            rows = [n for name, n in found if name == f.display_name] or [n for name, n in found if name == short]
+            self.assertEqual(rows, [str(f.tests)], f"{f.slug} in docs/concepts/checks-and-analysis.md")
+            rows = re.findall(rf"^\| {re.escape(f.display_name)} \|[^|]*\| (\d+) \|", table, re.MULTILINE)
+            self.assertEqual(rows, [str(f.tests)], f"{f.slug} in docs/choosing-a-frame.md")
+            page = (f.dir / "README.md").read_text(encoding="utf-8")
+            said = {int(n) for n in re.findall(r"\b(\d+) tests\b", page)}
+            self.assertLessEqual(said, {f.tests}, f"{f.slug}: its README states another count")
 
     def test_readme_prose_counts_match_the_frames(self):
         text = (readme_data.ROOT / "README.md").read_text(encoding="utf-8")

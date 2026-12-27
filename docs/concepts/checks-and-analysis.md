@@ -50,7 +50,7 @@ When a line fails, **the detail is your to-do list.** Overlaps are reported as p
 
 ### On the Stinger engine
 
-Every engine frame runs these (Stinger's count is 56; designs add their own and reach 85 on Raptor; the dressed-quad checks below come on top):
+Every engine frame runs these (Stinger's count is 56; designs add their own and reach 80 on Orb; the dressed-quad checks below come on top):
 
 | Check | What is measured | Limit |
 |---|---|---|
@@ -189,7 +189,7 @@ Test counts collected by `pytest --collect-only`:
 |  | Droplet | 42 |
 |  | Stingray | 43 |
 |  | Swift | 44 |
-| Armor Line | Griffin | 216 |
+| Armor Line | Griffin | 232 |
 |  | Badger | 214 |
 |  | Mirage | 215 |
 |  | Vulcan | 216 |
@@ -202,16 +202,16 @@ Test counts collected by `pytest --collect-only`:
 | Stinger Line | Stinger | 63 |
 |  | Hornet | 34 |
 |  | Dart | 23 |
-|  | Raptor | 39 |
+|  | Raptor | 45 |
 |  | Orb | 33 |
-| Tiger Line | Tiger Beetle | 49 |
+| Tiger Line | Tiger Beetle | 50 |
 |  | Tigerbee | 29 |
 |  | Tiger Beetle V2 | 29 |
-|  | Tigerbee 7" LR | 31 |
-| Specials | Swan | 18 |
-|  | Coral | 41 |
-|  | Apex | 63 |
-|  | Longbow | 83 |
+|  | Tigerbee 7" LR | 32 |
+| Specials | Swan | 36 |
+|  | Coral | 59 |
+|  | Apex | 68 |
+|  | Longbow | 88 |
 
 ## What the checks do not prove
 
@@ -223,6 +223,6 @@ Test counts collected by `pytest --collect-only`:
 > - **Printability is measured, not printed.** Bridges and overhangs are computed from the mesh. Your printer, your filament and your cooling decide the rest.
 > - **Strength is statics.** Beam and FEA results compare designs reliably; absolute numbers depend on the real carbon (450 to 850 MPa) and on fibre direction.
 > - **Heat is not modelled.** No frame has a thermal model, and the Shell Line and the Armor Line enclose their VTX.
-> - **Vibration is calculated, not measured.** Only the Armor Line checks its arms against the hover band, on a root spring from a 3D study: 190 to 191 Hz against 125 to 148 Hz. The engine frames have an FEA frequency on a rigid root and the Specials a beam estimate. The Shell Line's 87 to 159 Hz miss their target: see [the open defect](arm-engineering.md#the-shell-lines-open-defect). No arm has been tap-tested.
+> - **Vibration is calculated, not measured.** Only the Armor Line and Raptor check their arms against the hover band, on a root spring from a 3D study: 190 to 191 Hz against 125 to 148 Hz, and 180 Hz against 137 to 161 Hz. The other engine frames have an FEA frequency on a rigid root and the Specials a beam estimate. The Shell Line's 87 to 159 Hz miss their target: see [the open defect](arm-engineering.md#the-shell-lines-open-defect). No arm has been tap-tested.
 
 The fastest way to make the checks better is a build report: see [Contributing](../../CONTRIBUTING.md).

@@ -50,7 +50,7 @@ Every term the READMEs, check reports and these docs use, in one place: FPV hard
 
 **Clip bore**: The bore of a TPU part that snaps onto a 5 mm standoff of a finished frame: 5.1 mm with a 3.9 mm mouth.
 
-**Core**: A piece of arm-thickness carbon that fills a sandwich: at the nose or tail (Dart, Raptor, the Tiger Line), or in the middle, where the arms butt against it and the stack bolts go through (Armor Line).
+**Core**: A piece of arm-thickness carbon that fills a sandwich: at the nose or tail (Dart, the Tiger Line), or in the middle, where the arms butt against it and the stack bolts go through (Armor Line, Raptor).
 
 ## D to H
 
@@ -74,7 +74,7 @@ Every term the READMEs, check reports and these docs use, in one place: FPV hard
 
 **FEA**: Finite-element analysis: the arm meshed in 3D (gmsh) and solved as orthotropic carbon (scikit-fem).
 
-**First natural frequency**: The lowest frequency at which the arm, with its motor, vibrates on its own. It should sit clear of the motor's cruise rpm; Raptor's first arm (203 Hz, 12,200 rpm) did not, and the Shell Line's [do not](../concepts/arm-engineering.md#the-shell-lines-open-defect).
+**First natural frequency**: The lowest frequency at which the arm, with its motor, vibrates on its own. It should sit clear of the motor's cruise rpm; Raptor's first arm (203 Hz, 12,200 rpm, on a rigid root) did not, and the Shell Line's [do not](../concepts/arm-engineering.md#the-shell-lines-open-defect).
 
 **Fit allowance (`FIT`)**: The gap per side left round a rigid part that has to slide into a printed one: 0.2 mm.
 
@@ -114,7 +114,7 @@ Every term the READMEs, check reports and these docs use, in one place: FPV hard
 
 **Prop tip gap**: The distance between the tips of neighbouring props.
 
-**Puck**: A small arm-thickness carbon spacer under a standoff, keeping the sandwich apart (Raptor, Orb).
+**Puck**: A small arm-thickness carbon spacer under a standoff, keeping the sandwich apart (Orb).
 
 ## Q to Z
 

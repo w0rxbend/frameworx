@@ -84,7 +84,7 @@ tiger.STYLE = tiger.Style(
 # a seven-inch long-range drive and pack
 E.MOTOR_D, E.MOTOR_H = 34.5, 21.0
 E.PROP_T = 8.0
-E.BATTERY_SIZE = (46.0, 110.0, 46.0)  # 6S 3000-4000 mAh LiPo, or 6S1P 21700 Li-ion
+E.BATTERY_SIZE = (46.0, 110.0, 46.0)  # a 6S LiPo of about 2600 mAh; it takes four 21700 cells, not six
 E.BATTERY_Y = -12.0
 E.CAP_D, E.CAP_L = 12.5, 30.0
 E.CAP_AT, E.CAP_ALONG, E.CAP_TIES = (0.0, params.A1[1] - 4.5), "y", tuple(params.pair(params.A1))

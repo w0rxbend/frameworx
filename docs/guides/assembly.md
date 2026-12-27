@@ -23,9 +23,9 @@ You need four things, and every frame lists them:
 
 Screw lengths are chosen for each joint, and the bill of materials says why. Three examples from the manifests:
 
-- **Motor screws follow the arm.** Stinger's 5 mm arm takes M3 x 8. Dart's 6 mm arm takes M3 x 10, because "M3 x 8 leaves only 2 mm in the motor". The 8 mm arms of Raptor, Orb, Tigerbee LR and the Armor Line take M3 x 12, which puts 4 mm of thread in the motor. In every case: **check your motor's thread depth** before you tighten. A screw that bottoms out on a winding ruins a motor.
+- **Motor screws follow the arm.** Stinger's 5 mm arm takes M3 x 8. Dart's 6 mm arm takes M3 x 10, because "M3 x 8 leaves only 2 mm in the motor". The 8 mm arms of Orb, Tigerbee LR and the Armor Line take M3 x 12 and Raptor's 10 mm arms M3 x 14, which puts 4 mm of thread in the motor. In every case: **check your motor's thread depth** before you tighten. A screw that bottoms out on a winding ruins a motor.
 - **Accessories change lengths.** Dart's outer arm bolts are M3 x 18 through the feet, each foot with a metal sleeve and a washer so that no TPU sits in the clamp. Orb's inner arm bolts are M3 x 22 through the cargo plate, M3 x 18 without it. The code works the lengths out from the joints, and the bill of materials reads the same numbers.
-- **Stack bolts come with the stack.** M3 x 30 through the 9.5 mm floor on the 5" engine frames; M3 x 35 through the 11.5 mm floor on Raptor and Orb.
+- **Stack bolts come with the stack.** M3 x 30 through the 9.5 mm floor on the 5" engine frames; M3 x 35 through the 11.5 mm floor on Orb and through Raptor's 14.5 mm of floor, core and clamp plate.
 
 ## Clad skeleton: the Shell Line
 
@@ -93,17 +93,17 @@ From Stinger's README:
 
 The same idea with a two-skin floor and every standoff on one deck:
 
-1. Lower skin, the four arms and the nose and tail cores (Orb uses pucks instead of cores, Raptor has both), then the upper skin. Stack bolts up through the floor with a nut on the deck.
+1. Lower skin, the four arms and the nose and tail cores (Orb uses pucks instead of cores; Raptor has one core in the middle, round the stack bolts, and its upper skin is a clamp plate that ends with the arm roots), then the upper skin. Stack bolts up through the floor with a nut on the deck.
 2. Inner arm bolts and the nose and tail bolts from below through the floor into the standoffs. Outer arm bolts with nylocs.
 3. Printed parts that sleeve over standoffs go on **before** the top plate: the camera mount over the front standoffs, the tail or XT60 mount over the rear ones.
 4. Stack, VTX, receiver, camera, wiring.
 5. Top plate (M3 x 8 into the standoffs). Side panels or skirts push on from outside, last, and come off a finished quad.
 
-**Swapping an arm later:** the arm's two bolts (and its brace bolt on Raptor), then the four stack bolts half a turn slack, then slide it out. On Orb the cargo plate comes off first, because its bolts are the inner arm bolts.
+**Swapping an arm later:** the arm's two bolts, then the four stack bolts half a turn slack, then slide it out. On Raptor the stack bolts stay tight: they clamp the core, not the arms. On Orb the cargo plate comes off first, because its bolts are the inner arm bolts.
 
 Frame-specific steps worth knowing:
 
-- **Raptor's turret:** bracket, servo, horn, cradle, pivot screw, spacer, in that order. The servo covers the bracket's left bolt.
+- **Raptor's turret:** bracket, servo, horn, cradle, pivot screw, spacer, in that order. The servo covers the bracket's left bolt. The chin bar hooks round the nose before the front talons, whose bolts hold it.
 - **Orb's cargo plate:** drop the 21 M3 nuts into their pockets first; the plate then holds them captive against the floor.
 - **Tiger Beetle reconstruction** (two plates rather than a full sandwich, but the same order): the nose bumper goes under the camera plate's nose on the two front-standoff bolts (2 mm longer), the feet under each arm's inner root bolt and the two tail-standoff bolts. Push the 2 mm aluminium sleeve through each foot and lay the washer on it: the bolt must clamp metal on carbon, never TPU. The crown sits on the two rear top-plate screws (swap them for M3 x 10). The arm guards stretch over the arm tips with the motors off.
 

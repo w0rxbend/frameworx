@@ -31,7 +31,7 @@ Every image lives in the [gallery](exports/GALLERY.md).
 | Arms | **8 mm** in the sandwich, 20 mm wide where they leave it, 12 mm at the motor; bolt at 62 mm, and the floor holds the first 70 mm |
 | Floor | a sandwich: 2 + 1.5 mm skins with the arms and the nose and tail rims between them |
 | Standoffs | 8 identical M3×30 |
-| Gear | 30.5 stack, VTX on 20 / 30.5, 19 or 22 mm camera, battery up to 46 × 110 × 46 (6S LiPo or 6S1P 21700), GPS on a mast, receiver T antenna on an arm |
+| Gear | 30.5 stack, VTX on 20 / 30.5, 19 or 22 mm camera, battery up to 46 × 110 × 46 (6S LiPo, about 2600 mAh), GPS on a mast, receiver T antenna on an arm |
 | Props | tips 44.9 mm apart, side to side and front to rear alike |
 | Carbon | **245 g** (limit 270 g), plus 9.5 g of standoffs |
 | Printed kit | 20 parts, ≈ 100 g of print in the assembly |
@@ -65,7 +65,7 @@ arm and the VTX antenna at the tail.
 | VTX | analog, 20 × 20 or 30.5 × 30.5 M3, rear bay |
 | FPV camera | 19 mm micro (a 22 mm mini mount is a variant) |
 | Motor | 2806.5 class: 34.5 mm can, 19 × 19 M3 pattern, 8 mm bore (55 g at the arm tip with a 7" prop and screws) |
-| Battery | envelope 46 × 110 × 46 mm: 6S 3000–4000 mAh LiPo, or 6S1P 21700 Li-ion |
+| Battery | envelope 46 × 110 × 46 mm: a 6S LiPo of about 2600 mAh, at an assumed 250 Wh/l. No 6S pack of 21700 cells: the box takes four of them, not six |
 | GPS | 25 × 25 × 8 mm tray: covers the common 18–25 mm modules (M8N / M10 class) |
 | Receiver | T antenna on the rear right arm |
 | Power | an XT60 socket at the foot of the mast, a 12.5 × 30 mm capacitor on the deck |
@@ -296,6 +296,8 @@ connector, the driver and the battery pad, all four arms, the camera's side scre
 - How hard the battery plug can be pulled: the XT60 is held by its pocket, a zip tie and CA glue. Print one and pull on it.
 - The FEA models a single arm, rigidly clamped; the real frequency will be a little lower.
 - The equipment sizes (stack, VTX, camera, battery) are typical envelopes, not specific products.
+- **Twenty minutes is the aim, not a result.** A 6S pack of 2600 mAh holds 58 Wh. Four fifths of that over twenty minutes
+  is 139 W on average, and nobody has calculated or measured what this frame draws.
 
 ## Licence
 

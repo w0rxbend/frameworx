@@ -13,11 +13,13 @@ import math
 import re
 import sys
 from collections import defaultdict
+from dataclasses import dataclass
 from itertools import combinations, pairwise
 from pathlib import Path
 from typing import Any
 
 import assembly_match
+import cut_match
 import mesh_checks
 
 CARBON_DEFAULT = 1.55e-3
@@ -27,6 +29,8 @@ POLYCARBONATE = 1.2e-3
 OVERLAP_EPS = 1e-3
 DXF_SNAP_MM = 0.01
 DXF_DEGEN_EPS = 1e-6
+DXF_FLAT_MM = 0.005  # how far a curve of a cut file may leave the polygon it is measured as
+SHEET_MATERIALS = ("Carbon", "Polycarbonate")  # accessories cut from sheet: they have a cut file as well
 
 
 def _try_import(name: str) -> Any | None:
@@ -55,6 +59,87 @@ def _engine_of(package: str, meta: dict[str, Any]) -> str:
     """frame.json names the engine's package, or says "standalone" (or "engine", for the engine itself)."""
     engine = meta.get("engine") or "standalone"
     return package if engine in ("standalone", "engine") else engine
+
+
+@dataclass(frozen=True)
+class LivePlate:
+    """A cut part of a frame that has no geometry.PLATES, in the shape the checks expect of a plate."""
+
+    face: Any
+    thickness: float
+    count: int
+    stem: str
+    body: Any
+
+    def solid(self) -> Any:
+        return self.body
+
+
+def _sheet_plates(module: Any) -> dict[str, LivePlate]:
+    """The plates of a frame.py with SHEETS, a name -> maker table: the Stinger engine's, and Tiger Beetle's own.
+    A sheet draws its face when asked, and its file says how many of it there are only when it is more than one."""
+    out = {}
+    for name, make in getattr(module, "SHEETS", {}).items():
+        sheet = make()
+        copies = f"_x{sheet.count}" if sheet.count > 1 else ""
+        stem = f"{name}_{sheet.thickness:g}mm{copies}"
+        out[name] = LivePlate(sheet.face(), sheet.thickness, sheet.count, stem, sheet.solid())
+    return out
+
+
+def _insert_plates(acc_items: list[Any], bedded: dict[str, Any]) -> dict[str, LivePlate]:
+    """File stem -> plate, for the accessories that are cut from sheet: their cut file shows the face they lie on."""
+    out = {}
+    for item in acc_items:
+        if not item.material.startswith(SHEET_MATERIALS):
+            continue
+        body = bedded[item.name]
+        down = [f for f in body.faces() if abs(f.center().Z) < 1e-4 and f.normal_at().Z < -0.999]
+        if down:
+            face, thickness = max(down, key=_area), round(float(body.bounding_box().size.Z), 3)
+            stem = f"{item.name}_{thickness:g}mm"
+            out[stem] = LivePlate(face, thickness, item.qty, stem, body)
+    return out
+
+
+def _area(face: Any) -> float:
+    """mm2, integrated until it settles: the usual area is far off on a face with one long spline for an outline."""
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+
+    props = GProp_GProps()
+    BRepGProp.SurfaceProperties_s(face.wrapped, props, 1e-6)
+    return abs(float(props.Mass()))
+
+
+def _face_loops(face: Any) -> list[cut_match.Loop]:
+    """The outline and the openings of a live plate, as the file ought to have them."""
+    from build123d import Face
+
+    out = []
+    for wire in face.wires():
+        bb = wire.bounding_box()
+        out.append(cut_match.Loop((bb.min.X, bb.min.Y), (bb.max.X, bb.max.Y), _area(Face(wire))))
+    return out
+
+
+def _file_loops(modelspace: Any) -> list[cut_match.Loop]:
+    """The closed loops of a cut file, from its curves drawn as fine polygons."""
+    from ezdxf import path
+
+    loops, chains = [], []
+    for ent in modelspace:
+        if ent.dxftype() not in ("LINE", "ARC", "CIRCLE", "ELLIPSE", "SPLINE", "LWPOLYLINE", "POLYLINE"):
+            continue
+        points = [(p.x, p.y) for p in path.make_path(ent).flattening(DXF_FLAT_MM)]
+        if len(points) < 2:
+            continue
+        shut = ent.dxftype() != "LINE" and math.dist(points[0], points[-1]) <= DXF_SNAP_MM
+        if shut and sum(math.dist(a, b) for a, b in pairwise(points)) > 2 * DXF_SNAP_MM:
+            loops.append(cut_match.loop_of(points))
+        else:
+            chains.append(points)
+    return loops + cut_match.join(chains, DXF_SNAP_MM)
 
 
 def _cut_face(plate: Any) -> Any:
@@ -102,14 +187,15 @@ def _parse_last_number(text: str, unit_re: str) -> float | None:
     return float(matches[-1]) if matches else None
 
 
-def _build_plate_lookup(geo: Any, manifest: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Return (by_key, by_stem) maps of live Plate objects from GEO.PLATES."""
+def _build_plate_lookup(geo: Any, sheets: Any, manifest: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return (by_key, by_stem) maps of live Plate objects from geometry.PLATES, or from frame.SHEETS without it."""
     by_key: dict[str, Any] = {}
     by_stem: dict[str, Any] = {}
-    if geo is None or not hasattr(geo, "PLATES"):
-        return by_key, by_stem
-    for key, make in geo.PLATES.items():
-        plate = make()
+    if geo is not None and hasattr(geo, "PLATES"):
+        live = {key: make() for key, make in geo.PLATES.items()}
+    else:
+        live = _sheet_plates(sheets)
+    for key, plate in live.items():
         by_key[key] = plate
         by_stem[_plate_stem(key, plate)] = plate
     for row in manifest.get("carbon", ()):
@@ -312,6 +398,7 @@ def _check_dxf(exports: Path, plates_by_stem: dict[str, Any]) -> tuple[dict[str,
                 )
                 if bbox_diff_mm > 0.5:
                     issues.append(f"bbox diff {bbox_diff_mm:.3f} mm > 0.5 mm vs the live plate")
+                issues.extend(cut_match.compare(_face_loops(_cut_face(plate)), _file_loops(msp)))
 
         ok = not issues
         all_ok = all_ok and ok
@@ -323,6 +410,7 @@ def _check_dxf(exports: Path, plates_by_stem: dict[str, Any]) -> tuple[dict[str,
                 "degenerate": degenerate,
                 "open_vertices": open_vertices,
                 "bbox_diff_mm": bbox_diff_mm,
+                "compared": path.stem in plates_by_stem,
                 "ok": ok,
                 "issues": issues,
             }
@@ -494,6 +582,7 @@ def _check_step(
                 "volume_mm3": round(imp_vol, 2),
                 "vol_diff_pct": vol_diff_pct,
                 "bbox_diff_mm": bbox_diff_mm,
+                "compared": live_solid is not None,
                 "ok": ok,
                 "issues": issues,
             }
@@ -562,6 +651,7 @@ def _check_step(
                     "vol_diff_pct": vol_diff_pct,
                     "solids_in_place": position.matched if position is not None else None,
                     "position_diff_mm": round(position.worst_mm, 4) if position is not None else None,
+                    "compared": bool(allowed),
                     "ok": ok,
                     "issues": issues,
                 }
@@ -626,6 +716,7 @@ def _check_meshes(
                 "file": str(path.relative_to(exports)),
                 "category": category,
                 "vol_diff_pct": vol_diff_pct,
+                "compared": live_solid is not None,
                 "ok": ok,
                 "issues": issues,
             }
@@ -791,6 +882,7 @@ def _check_carbon_and_freshness(
         else []
     )
     bolt_ds = _bolt_holes(params, carbon)
+    files_by_part = {row.get("part"): row.get("file") for row in manifest.get("carbon") or ()}
 
     for key, plate in plates_by_key.items():
         p_issues: list[str] = []
@@ -800,13 +892,17 @@ def _check_carbon_and_freshness(
         faces = face.faces()
         if len(faces) != 1:
             p_issues.append(f"expected 1 planar face, got {len(faces)}")
-        if float(face.area) <= 0.0:
-            p_issues.append(f"non-positive area ({face.area})")
+        area = sum(_area(f) for f in faces)
+        if area <= 0.0:
+            p_issues.append(f"non-positive area ({area})")
 
         cut_faces = _cut_face(plate).faces()
         inner_count = len(cut_faces[0].inner_wires()) if cut_faces else 0
-        dxf_loops = dxf_loops_by_stem.get(_plate_stem(key, plate))
-        if dxf_loops is not None and inner_count != dxf_loops - 1:
+        stem = _plate_stem(key, plate)
+        dxf_loops = dxf_loops_by_stem.get(stem, dxf_loops_by_stem.get(files_by_part.get(key)))
+        if dxf_loops is None:
+            p_issues.append(f"no cut file {stem}.dxf")
+        elif inner_count != dxf_loops - 1:
             p_issues.append(f"inner_wires={inner_count} != dxf_loops - 1 ({dxf_loops - 1})")
 
         orphan_holes: list[list[float]] = []
@@ -827,7 +923,7 @@ def _check_carbon_and_freshness(
         plate_rows.append(
             {
                 "part": key,
-                "area_mm2": round(float(face.area), 1),
+                "area_mm2": round(area, 1),
                 "inner_wires": inner_count,
                 "dxf_loops": dxf_loops,
                 "orphan_bolt_holes": orphan_holes,
@@ -844,16 +940,21 @@ def _check_carbon_and_freshness(
         cm = checks.carbon_mass()
         live_carbon_g = float(cm[0] if isinstance(cm, tuple) else cm)
     elif plates_by_key:
-        live_carbon_g = sum(float(p.face.area) * p.thickness * carbon_density * p.count for p in plates_by_key.values())
+        live_carbon_g = sum(
+            sum(_area(f) for f in p.face.faces()) * p.thickness * carbon_density * p.count
+            for p in plates_by_key.values()
+        )
 
     if live_carbon_g is not None:
         freshness["live_carbon_mass_g"] = round(live_carbon_g, 2)
-        if "carbon_mass_g" in manifest:
-            m_carbon = float(manifest["carbon_mass_g"])
+        m_carbon = manifest.get("carbon_mass_g", (manifest.get("mass_g") or {}).get("carbon"))
+        if m_carbon is not None:
+            m_carbon = float(m_carbon)
             freshness["manifest_carbon_mass_g"] = m_carbon
             if abs(m_carbon - live_carbon_g) > 0.5:
                 issues.append(f"manifest carbon_mass_g={m_carbon} differs from live {live_carbon_g:.2f} g (> 0.5 g)")
-        spec_carbon = meta.get("specs", {}).get("Carbon mass")
+        specs = meta.get("specs", {})
+        spec_carbon = specs.get("Carbon mass", specs.get("Carbon"))
         if isinstance(spec_carbon, str):
             f_carbon = _parse_first_number(spec_carbon, "g")
             if f_carbon is not None and abs(f_carbon - live_carbon_g) > 0.5:
@@ -1004,9 +1105,12 @@ def audit_frame(frame_dir: Path, package: str) -> dict[str, Any]:
     aircraft = _try_import(f"{package}.aircraft")
     study = aircraft.study() if hasattr(aircraft, "study") else None
 
-    # plate factories live in geometry.py; a frame.py that stands in for it may mean something else by PLATES
-    plates_by_key, plates_by_stem = _build_plate_lookup(_try_import(f"{package}.geometry"), manifest)
+    # plate factories live in geometry.py; a frame.py that stands in for it may mean something else by PLATES, and has
+    # its cut parts in SHEETS
+    sheets = _resolve(package, engine, ("frame",), "SHEETS")
+    plates_by_key, plates_by_stem = _build_plate_lookup(_try_import(f"{package}.geometry"), sheets, manifest)
     acc_items, bedded_by_name = _build_print_lookup(acc)
+    plates_by_stem = {**_insert_plates(acc_items, bedded_by_name), **plates_by_stem}
     bedded_by_name |= _bed_frame_parts(geo, exports, bedded_by_name)
 
     if _cuts_carbon(plates_by_key, geo, manifest, exports):

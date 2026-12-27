@@ -34,7 +34,7 @@ The Armor Line's parts are checked against 220 mm, but the largest canopy is 159
 | Material | Where | Why |
 |---|---|---|
 | **TPU 95A** | engine-frame kits (side panels, mounts, guards, feet), Shell Line pads, legs, tubes, grommets and shims, the Armor Line's boots, VTX tray, saddle and front stops, Swan's bumpers and landing legs, Coral's leg tips, Apex's body | it bends instead of breaking, and a snap-on part can be pushed over a standoff |
-| **PETG or ASA** | Shell Line shells, sleeves, cups, cradles; the Armor Line's canopies, tail pods, shrouds and stack trays; Raptor's turret; Orb's cargo plate and release; the `nut_keeper` ring on the engine frames |
+| **PETG or ASA** | Shell Line shells, sleeves, cups, cradles; the Armor Line's canopies, tail pods, shrouds and stack trays; Raptor's turret; Orb's cargo plate and release; the `nut_keeper` ring on the engine frames whose stack bolts clamp the arms (all but Raptor) |
 | **PETG-CF or PA-CF** | the Shell Line's motor feet (`pod_foot`), Swan's leg clamps, Apex's motor skid plates | these sit in a motor screw's clamp, where plain PETG creeps and TPU lets go | rigid, holds a shape and a screw. ASA if the quad lives in the sun |
 | **Clear PETG** | Swift's light pipe; Apex's tail light (clear TPU works too) | it has to let light through |
 | **PA-CF** | Swan's unibody and canopy; Coral's unibody, belly and feet; Longbow's `li_ion_tray` | the only fully structural prints: stiff and strong along the print lines (E = 4.2 GPa, 60 MPa in their calculations). PETG-CF works and is about 30 % softer |

@@ -79,13 +79,13 @@ Where they differ:
 | Frame | VTX | Camera | Battery envelope | Extras |
 |---|---|---|---|---|
 | Stinger 5", Hornet 5", Dart 5", Tigerbee 5" | analog, 20 x 20 (28 x 28 x 7, TX800 class) or 30.5 x 30.5 (36 x 36 x 8), rear bay | 19 mm micro, 22 mm mini variant, 15 to 45 degrees | 38 x 78 x 40 (6S 1100 to 1300) | GPS 22 x 20 on a mast over the tail with the XT60 socket at its foot, or the socket alone; a saddle for the ESC's capacitor |
-| Raptor 7" | analog, 20 x 20 or 30.5 x 30.5, **front** bay | 19 / 22 mm; plus a Raspberry Pi Camera Module 2 / 3 on a servo turret | 46 x 140 x 46 (6S 3000 to 4000 LiPo) | companion computer: 85 x 56 board (Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or Zero-size; 9 g SG90 / MG90S class tilt servo |
+| Raptor 7" | analog, 20 x 20 or 30.5 x 30.5, **front** bay | 19 / 22 mm; plus a Raspberry Pi Camera Module 2 / 3 on a servo turret | 46 x 140 x 46 (6S LiPo, about 3300 mAh) | companion computer: 85 x 56 board (Pi 3/4/5, Radxa ROCK 3C/4C+/5C) or Zero-size; 9 g SG90 / MG90S class tilt servo |
 | Orb 7" | 20 x 20 behind the camera; 30.5 or 20 x 20 in either side bay | 19 / 22 mm | 46 x 132 x 46 (6S 3000 to 3300) | Zero-size companion computer (Pi Zero / Zero 2 W, Radxa Zero / Zero 3W / 3E); cargo up to 90 x 90 x 45 between the legs |
-| Tiger Beetle V2 6" HD | **digital HD air unit up to 36 x 36 x 15**, 30.5 or 20 mm holes, rear bay | HD camera 20 mm wide (19 and 22 mm mounts too) | 40 x 95 x 40 (6S 1500 to 2200) | two antennas 70 degrees apart |
-| Tigerbee 7" LR | analog, 20 x 20 or 30.5 x 30.5, rear bay | 19 / 22 mm | 46 x 110 x 46 (6S 3000 to 4000 LiPo) | GPS on a mast 60 mm above the top plate, over the battery; receiver T antenna on the rear right arm |
-| Tiger Beetle 7" (reconstruction) | 30.5 class analog with fan or heat sink (36 x 36 x 9), front bay on the camera plate | 19 mm only in the assumed 25 mm gap | 40 x 110 x 42 (6S 1800 to 2200) | GPS tray, XT60 holder |
+| Tiger Beetle V2 6" HD | **digital HD air unit up to 36 x 36 x 15**, 30.5 or 20 mm holes, rear bay | HD camera 20 mm wide (19 and 22 mm mounts too) | 40 x 95 x 40 (6S LiPo, about 1700 mAh) | two antennas 70 degrees apart |
+| Tigerbee 7" LR | analog, 20 x 20 or 30.5 x 30.5, rear bay | 19 / 22 mm | 46 x 110 x 46 (6S LiPo, about 2600 mAh) | GPS on a mast 60 mm above the top plate, over the battery; receiver T antenna on the rear right arm |
+| Tiger Beetle 7" (reconstruction) | 30.5 class analog with fan or heat sink (36 x 36 x 9), front bay on the camera plate | 19 mm only in the assumed 25 mm gap | 40 x 110 x 42 (6S LiPo, about 2000 mAh) | GPS tray, XT60 holder |
 
-Raptor's README has a fit note worth reading before you buy a computer: 100 x 72 mm boards do **not** fit, because there are only 61 mm between the middle standoffs.
+Raptor's README has a fit note worth reading before you buy a computer: 100 x 72 mm boards do **not** fit, because the floor is 66 mm wide and the side panels stand about 61 mm apart.
 
 ### Specials
 

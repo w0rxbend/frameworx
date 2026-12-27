@@ -112,7 +112,7 @@ From each frame's `exports/analysis/analysis.json`:
 | Dart 5" | 6 mm | 49.1 mm | 17.6 g | 1056 N | 2806 N | 305 / 1182 N/mm | 396 Hz |
 | Tigerbee 5" | 6 mm | 45.1 mm | 18.9 g | 1195 N | 3130 N | 412 / 1711 N/mm | 457 Hz |
 | Tiger Beetle V2 6" HD | 6 mm | 58.1 mm | 23.7 g | 1091 N | 3409 N | 232 / 1252 N/mm | 317 Hz |
-| Raptor 7" | 8 mm | 72.5 mm | 36.5 g | 1552 N | 3859 N | 292 / 1021 N/mm | 310 Hz |
+| Raptor 7" | 10 mm | 67.0 mm | 30.9 g | 2166 N | 3410 N | 532 / 845 N/mm | 391 Hz |
 | Orb 7" | 8 mm | 68.4 mm | 37.4 g | 1686 N | 4108 N | 333 / 1120 N/mm | 331 Hz |
 | Tigerbee 7" LR | 8 mm | 65.9 mm | 37.3 g | 1676 N | 4035 N | 368 / 1216 N/mm | 365 Hz |
 
@@ -124,7 +124,7 @@ The FEA found something the beam model missed on Dart: under a side hit the weak
 
 ## Frequency: the Raptor story
 
-Static strength is rarely what sizes a 7" arm. Thrust on a 2807 at 6S is around 20 N (Raptor README); the arms above take well over 1000 N. What matters is **stiffness against the motor's own vibration.**
+Static strength is rarely what sizes a 7" arm. A 2807 with a 7" prop on 6S gives perhaps 15 N at full throttle (Orb's README assumes 1.5 kg); the arms above take well over 1000 N. What matters is **stiffness against the motor's own vibration.**
 
 Raptor's first arm was "like Dart, only longer": 6 mm, 24 to 14 mm. FEA gave its first natural frequency with a 62 g motor and prop on the end as **203 Hz**, which is 12,200 rpm: mid-throttle on a 7" motor, exactly where a camera carrier cruises. The arm would have resonated precisely where it most needed to be calm.
 
@@ -136,10 +136,22 @@ Raptor's first arm was "like Dart, only longer": 6 mm, 24 to 14 mm. FEA gave its
 | **8 mm, bolt at 62, 20 to 12 (chosen)** | **9.6 g** | **1765 / 4243 N** | **354 N/mm** | **379 Hz** |
 | 8 mm, bolt at 62, 24 to 14 | 11.4 g | 2118 / 5970 N | 422 N/mm | 413 Hz |
 
-The chosen arm weighs the same in its free length as the first try, takes the same side load, 60 % more vertical load, and is 2.5 times stiffer; FEA puts its first frequency at **310 Hz, about 18,600 rpm**. The price is a thicker sheet and 4 g per arm (36.5 against 32.4 g), since the root and the motor pad got thicker too. Orb reused the same section, and Tigerbee LR went the same way.
+The chosen arm weighed the same in its free length as the first try, took the same side load, 60 % more vertical load, and was 2.5 times stiffer; FEA put its first frequency at **310 Hz, about 18,600 rpm**. The price was a thicker sheet and 4 g per arm (36.5 against 32.4 g), since the root and the motor pad got thicker too. Orb reused the same section, and Tigerbee LR went the same way.
+
+**Then the root was counted too.** All of these figures hold the arm in a rigid vice. A 3D study of a quarter of Raptor, with the plates between its arms free to bend and twist, put the lowest mode of those 8 mm arms at **96 Hz**, not 310: under the 137 to 161 Hz at which its props turn in a hover. So Raptor was drawn again, with the grams moved from the nose, the tail and the braces to the roots:
+
+| Same study, 5 mm mesh, layers slipping | 8 mm arms, two skins | 10 mm arms, core and clamp plate |
+|---|---:|---:|
+| Carbon | 318.3 g | **269.1 g** |
+| Lowest arm mode | 96.1 Hz | **179.7 Hz** |
+| Stiffness at the motor, up | 36.0 N/mm | **123.5 N/mm** |
+| Stiffness at the motor, sideways | **883 N/mm** | 257 N/mm |
+| Load at the motor, up, until the joint gives (by hand) | 230 N | **408 N** |
+
+Sideways it got softer, because the braces are gone, and the bay under the computer now rings at 110 Hz instead of 197. [Raptor's README](../../frames/raptor/README.md#4-calculation-the-arms-and-what-holds-them) has the method, the variants and what is still open.
 
 > [!IMPORTANT]
-> **These frequencies are of one arm with its root clamped rigidly.** The Armor Line's 3D study shows how much a bolted root can take away, there more than a third. The engine's sandwich reaches further along its arms and is not the same joint, so the loss need not be the same, but nobody has computed it. Tap-test the first arm in the finished frame, and set the RPM filter up before anything else.
+> **These frequencies are of one arm with its root clamped rigidly.** The Armor Line's 3D study shows how much a bolted root can take away, there more than a third. On Raptor's former frame it took more than two thirds. The other engine frames have the same kind of sandwich, Orb and Tigerbee LR even the same arm section, and nobody has computed theirs: expect their real modes well below this table. Tap-test the first arm in the finished frame, and set the RPM filter up before anything else.
 
 ## Printed arms: Swan's truss
 
@@ -197,6 +209,6 @@ Against a solid 8 mm arm: 31 % lighter, 3.2 times stiffer, 1.8 times the frequen
 > - **Cut the arms along the fibres.** 600 MPa is a conservative allowable for woven 0/90 carbon along a fibre direction. An arm cut at 45 degrees to the weave is several times weaker than any number on this page. Tell your CNC shop.
 > - **Relative numbers are reliable; absolute numbers are not.** A real plate can be anywhere from 450 to 850 MPa depending on fibre, resin and layup (Dart README). Nothing here has been broken on a bench.
 > - **Statics, not crashes.** A crash is an energy event with dynamics, delamination and fatigue that none of these models include. The engine's beam model reports energy to the allowable precisely because energy is what a crash spends.
-> - **One arm, rigidly clamped,** everywhere but on the Armor Line. Plates, bolted joints and braces are not in the model; braces make the real side numbers conservative, and a softer real clamp makes real frequencies lower. On the Armor Line, where a 3D study put a number on it, that was no small correction.
+> - **One arm, rigidly clamped,** everywhere but on the Armor Line and Raptor. Plates, bolted joints and braces are not in the model; braces make the real side numbers conservative, and a softer real clamp makes real frequencies lower. Where a 3D study put a number on it, on the Armor Line and on Raptor, that was no small correction.
 
 Next: [Checks and analysis](checks-and-analysis.md) covers every other check a frame has to pass.

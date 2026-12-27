@@ -11,7 +11,6 @@ from stinger.render import Item, render
 
 from tigerbeetle import accessories as A
 from tigerbeetle import equipment as E
-from tigerbeetle import export as X
 from tigerbeetle import frame as F
 from tigerbeetle import overlay
 
@@ -73,8 +72,8 @@ def _exploded():
 
 def _cut_sheet():
     out, x = [], 0.0
-    for name in X.SHEETS:
-        solid = F.solid(X.sheet(name))
+    for name, make in F.SHEETS.items():
+        solid = make().solid()
         if name == "arm":
             solid = solid.rotate(Axis.Z, 90)
         bb = solid.bounding_box()
@@ -140,8 +139,8 @@ def render_all(out: Path) -> dict:
     (out / "parts").mkdir(exist_ok=True)
     (out / "installed").mkdir(exist_ok=True)
     parts = {"carbon": [], "printed": [], "installed": []}
-    for name in X.SHEETS:
-        png = render([Item(F.solid(X.sheet(name)), "carbon")], out / "parts" / f"{name}.png", "iso", size=PART_SIZE)
+    for name, make in F.SHEETS.items():
+        png = render([Item(make().solid(), "carbon")], out / "parts" / f"{name}.png", "iso", size=PART_SIZE)
         parts["carbon"].append((name.replace("_", " ") + (", x4" if name == "arm" else ""), png))
     scene = _frame() + _gear(("prop_", "battery"))
     for acc in A.build_all():

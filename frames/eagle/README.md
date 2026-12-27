@@ -229,7 +229,7 @@ lowest of the four is the gate. From `exports/analysis/studies.txt`:
 - **Twist** is 268 Hz, on a root fitted to the same study.
 - **Up**, the plates give way where the stack bolts' holes narrow them, at 612 to 666 N, and the outer bolt starts to give
   at 270 to 325 N (bearing strength 300 MPa, assumed). In a flat landing on all four feet, with nothing but the arms to
-  bend, that is a drop of 77 to 111 mm until the outer bolt starts to give, and 394 to 468 mm until the joint is used up.
+  bend, that is a drop of 77 to 111 mm until the outer bolt starts to give, and 394 to 467 mm until the joint is used up.
 - **Sideways**, the joint takes 2082 to 2438 N. In both, the lower figure is with bolts free to tilt, the higher one with
   heads that stay square; the lower one is the gate.
 - **Stainless arm bolts are too soft.** Order class 10.9 or better.

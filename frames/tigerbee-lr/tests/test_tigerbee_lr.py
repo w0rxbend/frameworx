@@ -1,5 +1,7 @@
 """Tigerbee 7" LR: the engine's checks on this design, its Tiger Beetle style and its sizing."""
 
+from pathlib import Path
+
 import pytest
 from stinger import accessories as A
 from stinger import checks as C
@@ -19,6 +21,18 @@ def test_the_engine_is_configured_for_this_design():
     assert P.T_ARM == tigerbee.T_ARM and P.BAY_ON_DECK and not P.BRACES
     assert len(P.STANDOFFS) == 8 and {h for (*_xy, _z, h) in P.STANDOFFS.values()} == {tigerbee.STANDOFF_H}
     assert set(F.SHEETS) == {"plate_bottom", "plate_mid", "plate_top", "arm", "core_nose", "core_tail"}
+
+
+def test_the_battery_named_is_one_that_fits():
+    """The pages once promised a 6S1P of 21700 cells and up to 4000 mAh of LiPo in this box."""
+    size = w, length, h = E.BATTERY_SIZE
+    d, cell = 21.5, 70.5  # a 21700 in its sleeve
+    assert max(size[k] // cell * (size[k - 1] // d) * (size[k - 2] // d) for k in range(3)) == 4
+    mah = w * length * h * 1e-6 * 250.0 / (6 * 3.7) * 1000  # 250 Wh/l is assumed: a usual 6S pack, wrap included
+    assert 2600 <= mah < 2700
+    root = Path(__file__).resolve().parents[1]
+    said = [(root / p).read_text(encoding="utf-8") for p in ("README.md", "frame.json")]
+    assert all("about 2600 mAh" in text and "6S1P" not in text for text in said)
 
 
 def test_true_x():

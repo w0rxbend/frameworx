@@ -15,13 +15,16 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stdout
 from dataclasses import replace
+from math import cos, pi, sin
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
 import assembly_match
 import audit
+import cut_match
 import frame_worker
 import mesh_checks
 from assembly_match import SolidRow
@@ -341,6 +344,50 @@ class TestAssemblyMatch(unittest.TestCase):
         self.assertIn("is no part of the code", rep.issues[0])
 
 
+def disc(x: float, y: float, d: float) -> cut_match.Loop:
+    turn = [2 * pi * i / 90 for i in range(90)]
+    return cut_match.loop_of([(x + d / 2 * cos(t), y + d / 2 * sin(t)) for t in turn])
+
+
+class TestCutMatch(unittest.TestCase):
+    outline = ((0.0, 0.0), (80.0, 0.0), (80.0, 40.0), (50.0, 30.0), (30.0, 30.0), (0.0, 40.0))
+    plate = (cut_match.loop_of(outline), disc(10, 10, 3.2), disc(70, 10, 3.2), disc(40, 15, 3.2))
+
+    def test_the_same_loops_in_any_order_match(self) -> None:
+        self.assertEqual(cut_match.compare(self.plate, self.plate[::-1]), [])
+
+    def test_a_moved_hole_fails_though_box_count_and_area_are_right(self) -> None:
+        wrong = (*self.plate[:3], disc(41, 15, 3.2))
+        self.assertAlmostEqual(sum(x.area for x in wrong), sum(x.area for x in self.plate))
+        issues = cut_match.compare(self.plate, wrong)
+        self.assertEqual(len(issues), 2)
+        self.assertIn("not in the file: 3.20 x 3.20 mm at (40.00, 15.00)", issues[0])
+        self.assertIn("not on the live plate: 3.20 x 3.20 mm at (41.00, 15.00)", issues[1])
+
+    def test_another_waist_in_the_same_box_fails(self) -> None:
+        waist = [(x, 28.0 if y == 30.0 else y) for x, y in self.outline]
+        self.assertEqual(len(cut_match.compare(self.plate, (cut_match.loop_of(waist), *self.plate[1:]))), 2)
+
+    def test_a_hole_of_another_size_a_missing_one_and_an_extra_one_fail(self) -> None:
+        self.assertEqual(len(cut_match.compare(self.plate, (*self.plate[:3], disc(40, 15, 3.0)))), 2)
+        self.assertEqual(len(cut_match.compare(self.plate, self.plate[:3])), 1)
+        self.assertEqual(len(cut_match.compare(self.plate, (*self.plate, disc(60, 10, 3.2)))), 1)
+        self.assertEqual(len(cut_match.compare(self.plate, (*self.plate, self.plate[1]))), 1)  # cut twice
+
+    def test_pieces_are_joined_whichever_way_they_run(self) -> None:
+        a, b, c, d, e, f = self.outline
+        pieces = [[a, b], [d, c, b], [d, e], [a, f, e]]
+        self.assertEqual(cut_match.join(pieces, 0.01), [self.plate[0]])
+        self.assertEqual(cut_match.join(pieces[:3], 0.01), [])  # an open outline is no loop
+
+    def test_an_edge_shorter_than_the_joints_is_no_loop_and_breaks_none(self) -> None:
+        a, b, *rest = self.outline
+        speck = (b[0], b[1] + 0.008)
+        found = cut_match.join([[a, b], [b, (80.0, 0.004), speck], [speck, *rest, a]], 0.01)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(cut_match.compare(self.plate[:1], found), [])
+
+
 STEP_FILES = """
 import json, sys
 from pathlib import Path
@@ -405,6 +452,82 @@ out |= {"same": same["assembly"], "one": same["print"], "moved": moved["assembly
 out |= {"thinner": thin["assembly"], "one_thinner": thin["print"]}
 print("REPORT" + json.dumps(out))
 """
+
+
+CUT_FILES = """
+import json, sys
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0, sys.argv[1])
+from build123d import Circle, ExportDXF, Pos, Rectangle, Unit, extrude
+import frame_worker
+
+
+def face(hole=(20, 0), waist=0.0):
+    return (Rectangle(80, 40) - Pos(0, 20) * Rectangle(20, 10 + waist) - Pos(*hole) * Circle(1.6)).face()
+
+
+sheet = SimpleNamespace(thickness=2.0, count=1, face=face, solid=lambda: extrude(face(), 2.0))
+plate = SimpleNamespace(thickness=2.0, count=1, face=face(), solid=sheet.solid)
+insert = SimpleNamespace(name="insert", material="Carbon 1.5 mm", qty=2, part=extrude(face(), 1.5), bed=None)
+sources = {
+    "PLATES": (SimpleNamespace(PLATES={"deck": lambda: plate}), None),
+    "SHEETS": (None, SimpleNamespace(SHEETS={"deck": lambda: sheet})),
+    "nothing": (None, None),
+}
+files = {"good": face(), "moved": face(hole=(21, 0)), "waist": face(waist=1.0)}
+out = {}
+for name, shape in files.items():
+    folder = Path(sys.argv[2]) / name
+    (folder / "cnc").mkdir(parents=True)
+    for stem in ("deck_2mm_x1" if name != "good" else "deck_2mm", "insert_1.5mm"):
+        dxf = ExportDXF(unit=Unit.MM)
+        dxf.add_shape(shape)
+        dxf.write(folder / "cnc" / f"{stem}.dxf")
+    for source, (geo, sheets) in sources.items():
+        manifest = {"carbon": [{"part": "deck", "file": p.stem} for p in folder.glob("cnc/deck*.dxf")]}
+        by_key, by_stem = frame_worker._build_plate_lookup(geo, sheets, manifest)
+        if source != "nothing":
+            by_stem |= frame_worker._insert_plates([insert], {"insert": insert.part})
+        rep, loops = frame_worker._check_dxf(folder, by_stem)
+        carbon = frame_worker._check_carbon_and_freshness(
+            folder, folder, manifest, {}, by_key, loops, [], None, None, None, None, None)
+        out[f"{name} {source}"] = {"dxf": rep, "carbon_and_freshness": carbon}
+print("REPORT" + json.dumps(out))
+"""
+
+
+class TestCutFiles(unittest.TestCase):
+    @unittest.skipUnless(python_with_build123d(), "no Python with build123d (run `just sync`)")
+    def test_a_wrong_cut_file_fails_and_one_without_a_live_plate_is_no_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cmd = [python_with_build123d(), "-B", "-c", CUT_FILES, str(HERE), tmp]
+            run = subprocess.run(cmd, capture_output=True, text=True, timeout=300, check=False)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        got = json.loads(run.stdout.split("REPORT")[-1])
+        for source in ("PLATES", "SHEETS"):
+            good = got[f"good {source}"]
+            self.assertTrue(good["dxf"]["ok"], good)
+            self.assertTrue(good["carbon_and_freshness"]["ok"], good)
+            self.assertEqual(audit.not_compared(good), {})
+            for wrong in ("moved", "waist"):
+                rows = got[f"{wrong} {source}"]["dxf"]["files"]
+                self.assertEqual(len(rows), 2)
+                for row in rows:  # the plate, and the insert that is listed with the prints
+                    self.assertEqual((row["bbox_diff_mm"], row["closed_loops"]), (0.0, 2))  # these say nothing
+                    self.assertEqual((row["ok"], len(row["issues"])), (False, 2), row)
+        alone = got["moved nothing"]
+        self.assertTrue(alone["dxf"]["ok"])
+        self.assertEqual(set(audit.not_compared(alone)), {"dxf", "carbon_and_freshness"})
+        self.assertEqual(audit.not_compared(alone)["dxf"], ["deck_2mm_x1.dxf", "insert_1.5mm.dxf"])
+
+    def test_a_plate_without_a_cut_file_fails(self) -> None:
+        plate = SimpleNamespace(thickness=2.0, count=1, face=mock.MagicMock())
+        plate.face.faces.return_value = [plate.face]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(frame_worker, "_area", return_value=9.0):
+            args = (Path(tmp), Path(tmp), {}, {}, {"deck": plate}, {}, [], None, None, None, None, None)
+            report = frame_worker._check_carbon_and_freshness(*args)
+        self.assertEqual(report["issues"], ["plate deck: no cut file deck_2mm_x1.dxf"])
 
 
 class TestAssemblyFiles(unittest.TestCase):
@@ -542,6 +665,34 @@ class TestAudit(unittest.TestCase):
                 report = audit.audit_one(frame, skip_freecad=True)
         self.assertFalse(report["ok"])
         self.assertIn("no report within", report["error"])
+
+    def test_a_cut_file_that_was_compared_with_nothing_is_a_skip_not_a_pass(self) -> None:
+        def printed(ok: bool, compared: bool, plates: list) -> tuple[str, dict]:
+            files = [{"file": "deck_2mm.dxf", "ok": ok, "compared": compared, "issues": []}]
+            checks = {
+                "dxf": {"ok": ok, "count": 1, "failed": int(not ok), "files": files},
+                "carbon_and_freshness": {"ok": True, "plates": plates, "freshness": {}, "issues": []},
+            }
+            left = audit.not_compared(checks)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                audit.print_human_report(
+                    [{"slug": "x", "ok": ok, "elapsed_s": 1.0, "checks": checks, "not_compared": left}]
+                )
+            return out.getvalue(), left
+
+        text, left = printed(True, True, [{"part": "deck"}])
+        self.assertEqual(left, {})
+        self.assertIn("[PASS] x", text)
+        self.assertIn("1/1 frame(s) passed\n", text)
+        text, left = printed(True, False, [])
+        self.assertEqual(set(left), {"dxf", "carbon_and_freshness"})
+        self.assertIn("[SKIP] x", text)
+        self.assertEqual(text.count("  SKIP  "), 2)
+        self.assertNotIn("PASS", text)
+        self.assertIn("0/1 frame(s) passed, 1 skipped", text)
+        self.assertIn("no live part to compare with: deck_2mm.dxf", text)
+        self.assertIn("[FAIL] x", printed(False, False, [])[0])  # a fault is never hidden behind a skip
 
 
 if __name__ == "__main__":

@@ -157,7 +157,7 @@ def main() -> None:
 | [Stinger 5"](../../frames/stinger/README.md) | the engine as it ships | the defaults: wide X 225 mm, scalloped bee outlines, 15 printed parts |
 | [Hornet 5"](../../frames/hornet/README.md) | `frame.SHEETS`, `accessories.MODULES` | five new outlines (`profiles.py`), a two-colour TPU set; every Stinger hole unchanged |
 | [Dart 5"](../../frames/dart/README.md) | `configure()`, sheets, extra bolts, kit | `sizing.py` with arm sections from the calculation, sandwich floor with nose and tail cores |
-| [Raptor 7"](../../frames/raptor/README.md) | all of the above + equipment | `sizing.py`, `payload.py` (companion computer, servo, vision camera), the chin turret, 8 mm arms |
+| [Raptor 7"](../../frames/raptor/README.md) | all of the above + equipment | `sizing.py`, `payload.py` (companion computer, servo, vision camera), the chin turret, 10 mm arms on M4 outer bolts, a core round the stack bolts, a 3D study of the arm roots |
 | [Orb 7"](../../frames/orb/README.md) | all of the above + pucks | `sizing.py`, `payload.py` (cargo plate, release), `aero.py` (disc shadowing, hover power) |
 | [Tigerbee 5"](../../frames/tigerbee/README.md) | `configure()` + `tiger.py` | its `Style` and `Arm` numbers in `__init__.py`; the `tiger_*` accessories |
 | [Tiger Beetle V2 6" HD](../../frames/tiger-beetle-v2/README.md) | `configure()` + `tiger.py` | tall rear bay, digital VTX envelope, HD camera mount, twin antenna mount |

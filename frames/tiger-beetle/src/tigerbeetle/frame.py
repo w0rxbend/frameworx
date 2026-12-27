@@ -6,6 +6,7 @@ plate_camera   2 mm   on the arms; carries the front bay and the camera standoff
 plate_top      2 mm   on eight standoffs; the battery deck
 """
 
+from dataclasses import dataclass
 from functools import lru_cache
 
 import numpy as np
@@ -75,6 +76,32 @@ def solid(part: M.Part2D) -> Part:
     out = extrude(face(part), amount=part.thickness)
     out.label = part.name
     return out
+
+
+@dataclass(frozen=True)
+class Sheet:
+    """One cut part as the shop gets it, with the same four members as the engine's own sheets."""
+
+    part: M.Part2D
+    count: int = 1
+
+    @property
+    def thickness(self) -> float:
+        return self.part.thickness
+
+    def face(self) -> Face:
+        return face(self.part)
+
+    def solid(self) -> Part:
+        return solid(self.part)
+
+
+SHEETS = {  # cut file -> what is in it; the exporter and tools/cad_audit both read it
+    "plate_bottom": lambda: Sheet(M.plates()["bottom_plate"]),
+    "plate_camera": lambda: Sheet(M.plates()["camera_plate"]),
+    "plate_top": lambda: Sheet(M.plates()["top_plate"]),
+    "arm": lambda: Sheet(M.arms()["front_right"][1], 4),
+}
 
 
 PLATES = {

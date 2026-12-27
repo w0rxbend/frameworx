@@ -130,8 +130,8 @@
   ],
   "verified": {
     "checks": "39/39 frame checks, 5/5 small printed parts (7/7 each), no clashes",
-    "tests": 41,
-    "date": "2026-12-25"
+    "tests": 59,
+    "date": "2026-12-27"
   },
   "tags": [
     "5-inch",

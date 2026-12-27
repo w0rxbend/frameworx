@@ -18,7 +18,7 @@ Nothing has been cut, printed or flown. One defect is known and not fixed: **the
 - **Mass.** Griffin with prints and hardware: 456.5 g, from 567.8 g. The ten weigh 455.0 to 468.6 g. Fitted screws: 38 everywhere, from 68 to 72.
 - **New faces.** Every canopy and tail pod was drawn again, and some signatures changed: Badger has a square bumper and a five-slot grille, Mirage two pointed ends, Vulcan flat facets and two pylons, Blizzard a windshield and its GPS in the fin's foot, Hawk a roof that is the action camera's base, Fastback a wing on two fins, Comet a rocket nozzle, Eagle a hooked brow and a beak, Valkyrie a forked nose and twin fins. All ten stand on a 306 mm motor circle; Mirage had 311.3 mm, Blizzard 300 and Fastback 302.9.
 - **One master.** Eighteen modules are the same file in all ten packages, and `tests/test_shared.py` fails when one differs. A frame owns four: `params`, `layout`, `body` and `tail`.
-- **143 or 144 checks and 207 to 223 tests per frame.** Many tests break the frame on purpose and expect the right check to fail.
+- **143 or 144 checks and 207 to 232 tests per frame.** Many tests break the frame on purpose and expect the right check to fail.
 
 #### What got worse
 
@@ -59,8 +59,9 @@ This version was never released and v2.0 replaces it. It is recorded because the
 
 ### Changed: the other lines
 
-- **Stinger engine** (Stinger, Hornet, Dart, Raptor, Orb and three of the Tiger Line): 25 to 37 new "dressed-quad" checks per design cover each joint's screws, nuts and grip, and what a crash reaches first. No plastic is clamped under an arm bolt any more, and the screw lists are computed from the joints. New parts: a GPS mast that keeps the pack out of the sky, an XT60 socket, a capacitor saddle and a nut keeper; the camera's fork reaches ahead of its lens.
+- **Stinger engine** (Stinger, Hornet, Dart, Raptor, Orb and three of the Tiger Line): 25 to 38 new "dressed-quad" checks per design cover each joint's screws, nuts and grip, and what a crash reaches first. No plastic is clamped under an arm bolt any more, and the screw lists are computed from the joints. New parts: a GPS mast that keeps the pack out of the sky, an XT60 socket, a capacitor saddle and a nut keeper; the camera's fork reaches ahead of its lens.
 - **Stinger 5"**: its arm was redrawn with the outer bolt 10 mm further out. It takes 916 N instead of 597 and rings at 357 Hz instead of 251, on a rigid root. The carbon weighs 125.5 g, from 116.
+- **Raptor 7"**: its carbon was drawn again. A 3D study with the roots counted put its old arms at 96 Hz, not the 310 Hz its page gave for a rigid root, which is under the props' speed in a hover. Now 10 mm arms sit between one 2.5 mm floor and a 2 mm clamp plate, round a core that keeps the stack bolted down when an arm comes out. The lowest arm mode is 180 Hz by the same study, and the carbon weighs 269.1 g, from 318.3. The arms are softer sideways than before (257 N/mm against 883), and the computer's bay rings at 110 Hz, from 197. Floor, clamp plate and core are cut with the weave at 45 degrees.
 - **Shell Line**: something holds the lower skin, the battery lead has a way out, the stack is clamped on lock nuts and hex standoffs, and the arm sleeves are marked A and B because they differ. 16 or 17 joint checks per frame, a wall check with 40,000 rays, closed print meshes and smaller STEP files. Two battery straps.
 - **Apex 5"**: the motor skid is clamped instead of glued and wears a tread. Its arm rings at 361 Hz, from 381.
 - **Longbow 7.5"**: the ESC sits in the bay, where it can be reached, not inside a glued box. Five tabs per web edge instead of three, a tray for a Li-ion pack, grommets for the wires.
@@ -71,13 +72,15 @@ This version was never released and v2.0 replaces it. It is recorded because the
 
 ### Added
 
-- **More checks and tests.** The last recorded runs add up to 2,373 frame checks, 373 printed parts and 2,904 tests over the twenty-eight frames, from 1,192, 357 and 649 in 1.1. The Armor Line counts everything it asks as one number, so its share is not comparable with the others'.
+- **More checks and tests.** The last recorded runs add up to 2,348 frame checks, 372 printed parts and 2,974 tests over the twenty-eight frames, from 1,192, 357 and 649 in 1.1. The Armor Line counts everything it asks as one number, so its share is not comparable with the others'.
 - **`tools/cad_audit`** and `just cad-audit`: an independent look at the exports. It opens the cut files, solids, meshes and FreeCAD documents again, looks for clashes and for holes that nothing uses, and compares positions and masses with the manifest.
 - **Workspace notes for CAD work** in `.agents/skills/`.
 
 ### Fixed
 
-- **Battery claims that were not true.** A box of 45 or 46 mm width does not hold a 6S2P pack of 21700 cells. The Shell Line, Longbow and the Armor Line now name packs that fit.
+- **Battery claims that were not true.** A box of 45 or 46 mm width does not hold a 6S2P pack of 21700 cells. The Shell Line, Longbow, the Armor Line and Tigerbee 7" LR now name packs that fit, and Raptor 7" no longer names a 6S2P. Tigerbee LR's 46 x 110 x 46 mm takes four such cells and about 2600 mAh of 6S LiPo, not the six cells of a 6S1P or the 3000 to 4000 mAh its page promised; Tiger Beetle's 40 x 110 x 42 mm takes two cells and about 2000 mAh.
+- **Test counts that lagged behind.** Griffin, Swan, Coral, Apex and Longbow stated 216, 18, 41, 63 and 83 tests while their suites had 232, 36, 59, 68 and 88. `tools/ci/suite_count.py` now compares the two in every frame job.
+- **`cad-audit` called files a pass that it had compared with nothing.** The cut files of the eight engine frames and of Tiger Beetle were opened, but no live plate was held against them. Every cut file now has one, its outline and every opening are compared by place, size and area, and a file without a live part makes a `SKIP`.
 - **Tiger Beetle 7"**: the frame's STEP file held 1 of its 15 solids, and its carbon weighs 141.1 g, not 165.1. The volume had been integrated wrongly. Known faults of the original frame are left as measured, and named.
 - **Specials**: every part of the assembly files is where it belongs, and the print meshes are clean.
 - **Shell Line**: deck and standoffs were moved twice in the assembly files.
@@ -85,9 +88,8 @@ This version was never released and v2.0 replaces it. It is recorded because the
 ### Known issues
 
 - **Shell Line, all five:** the arms' first bending mode with everything they carry is 159 Hz (Pebble), 153 (Pearl), 90 (Droplet), 88 (Stingray) and 87 (Swift), against a target of 250 Hz, and that is still a rigid root. `check` prints it as `OPEN`. A fix needs a thicker or shorter arm, or a stiffer root, and a new skin.
-- **Shell Line print limits moved** so that the new parts pass: bridges in the belly pad, camera cradle, pod foot, lower shell and VTX tray, and overhang in the upper shell. The frame READMEs give the figures.
+- **Shell Line print limits moved** so that the new parts pass. Bridges: belly pad 0 to 90 mm², camera cradle 3 to 38, lower shell 0 to 95, pod foot 0 to 190 (on Stingray it went down, 1000 to 75), VTX tray 120 to 135 and receiver tube `rx_tube` 30 to 40 (both on Pearl, Droplet, Stingray and Swift). Overhang: upper shell 230 to 240 mm² (the same four) and Stingray's `leg_boot` 0 to 8. Swift's leg lost its 12 mm² of bridges.
 - **Armor Line:** if the body could not turn at all, one arm motion would lie at 165 to 167 Hz, under the 175 Hz limit. The gate uses the free aircraft, where it lies at 224 to 230 Hz.
-- **Raptor 7" and Tigerbee 7" LR** still name 21700 packs in their own pages that their battery boxes do not hold: 46 x 140 x 46 mm takes eight cells, not the twelve of a 6S2P, and 46 x 110 x 46 mm takes four, not the six of a 6S1P. Fit a LiPo.
 - **Not proven on any frame:** strength in a crash, clip forces after wear, heat, and everything else that needs a real part.
 
 ## [1.1.0] - 2026-12-19

@@ -18,7 +18,7 @@
     "True X at 315 mm: flies the same in every direction",
     "8 mm arms in a sandwich floor: 1676 N vertical to 600 MPa, 365 Hz first mode (FEA)",
     "GPS on a printed mast 60 mm above the top plate, looking over the battery",
-    "Battery bay up to 46 × 110 × 46 mm: 6S LiPo or 6S1P 21700 Li-ion",
+    "Battery bay up to 46 × 110 × 46 mm: a 6S LiPo of about 2600 mAh",
     "Receiver T antenna on a rear arm, VTX antenna at the tail"
   ],
   "specs": {
@@ -137,8 +137,8 @@
   ],
   "verified": {
     "checks": "59/59 frame checks, 20/20 printed parts, 25/25 dressed-quad checks",
-    "tests": 31,
-    "date": "2026-12-25"
+    "tests": 32,
+    "date": "2026-12-27"
   },
   "tags": [
     "long-range",

@@ -167,7 +167,8 @@ The repository root has a [`justfile`](../../justfile) that wraps all of the abo
 | `python3 tools/catalog/catalog.py count` | how many frames there are |
 | `python3 tools/catalog/catalog.py collections` | every line in order, with its label and frame count |
 | `python3 tools/ci/matrix.py --all \| --only <slugs> \| --changed <base> <head>` | the CI frame matrix |
-| `python3 tools/cad_audit/audit.py [slugs]` | audits a frame's exported files against its geometry |
+| `python3 tools/cad_audit/audit.py [slugs]` | audits a frame's exported files against its geometry; a file that no live part was compared with makes a `SKIP`, not a `PASS` |
+| `python3 tools/ci/suite_count.py [slugs]` | whether `verified.tests` is the number of tests pytest collects; `--all` takes about 4 minutes |
 | `tools/release/package.sh <slug> \| --all [-o dir]` | reproducible release zips plus `SHA256SUMS` |
 
 All of them are standard-library Python or Bash: no install needed.

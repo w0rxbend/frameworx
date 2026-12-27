@@ -40,7 +40,7 @@ The name fits the look. It reads grown, not drawn.
 | Frame mass | unibody 104.5 g + belly 8.7 g = **113.2 g** (printed solid) |
 | TPU parts | ≈ 9.7 g in all (7.99 cm³ × 1.21 g/cm³) |
 | Replaceable feet | ≈ 3.1 g the four (2.60 cm³ × 1.2 g/cm³), not in the frame mass |
-| Checks | frame 39/39, small parts 5/5 (7/7 each), no clashes, 41 tests |
+| Checks | frame 39/39, small parts 5/5 (7/7 each), no clashes, 59 tests |
 
 ## The idea behind the style
 

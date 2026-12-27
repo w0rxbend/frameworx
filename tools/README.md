@@ -10,6 +10,7 @@ Every one of them has a `just` recipe; see `just --list` at the repo root.
 | [`catalog/validate.py`](catalog/validate.py) | `just catalog` | Validates every `frames/*/frame.json` against the catalog contract |
 | [`catalog/catalog.py`](catalog/catalog.py) | (library) | Loads the frames, knows the lines and their order, answers "which frames build on the Stinger engine?" |
 | [`ci/matrix.py`](ci/matrix.py) | `just ci-matrix` | Decides which frames CI rebuilds for a change |
+| [`ci/suite_count.py`](ci/suite_count.py) | (in CI) | Fails when `verified.tests` in a `frame.json` is not the number of tests the suite has |
 | [`release/package.sh`](release/package.sh) | `just release-zip <slug>` | Builds `<slug>-exports.zip` + `SHA256SUMS`, exactly as a release does |
 | [`release/notes.py`](release/notes.py) | `just release-notes <tag>` | Release body: the CHANGELOG section + a download table |
 
@@ -82,8 +83,11 @@ python3 tools/catalog/catalog.py collections   # id, label and frame count of ev
 - pushes to `main`, the weekly schedule and manual runs rebuild all frames (manual runs can name some).
 
 The Shell Line frames (`HEAVY_COLLECTIONS` in `catalog/catalog.py`) go first and get 180 minutes
-instead of 45, so the slowest jobs start earliest. The Armor Line wears printed shells too, but much
-simpler ones: Hawk's whole `check` takes seconds, so those frames run with the light ones.
+instead of 90, so the slowest jobs start earliest. The Armor Line runs with the rest: a hosted runner needed 9 to
+16 minutes for one of its frames.
+
+When a frame's tests have passed, `ci/suite_count.py` compares their number with `verified.tests` in its `frame.json`.
+It reads the pytest report, so it costs nothing, and only that frame's folder, so the sparse checkout is enough.
 
 ## Release packaging
 
@@ -96,7 +100,7 @@ written. The release workflow runs exactly this script, then attests every zip.
 ## Self-tests
 
 ```sh
-just tools-test   # python3 -m unittest in tools/guard, tools/catalog, tools/ci, tools/release, tools/readme
+just tools-test   # python3 -m unittest in tools/guard, tools/catalog, tools/ci, tools/release, tools/readme, tools/cad_audit
 ```
 
 Test fixtures that need Cyrillic build it from code points at run time, so the test files pass the

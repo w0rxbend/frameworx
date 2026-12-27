@@ -105,14 +105,11 @@ Five files per frame, three stocks: 2, 4 and 8 mm. From 260.8 g of carbon (Comet
 | | `arm` | 6.0 | 4 | 128 x 32 | 17.6 |
 | | `core_nose` | 6.0 | 1 | 48 x 31 | 4.0 |
 | | `core_tail` | 6.0 | 1 | 48 x 22 | 3.4 |
-| Raptor 7" | `plate_bottom` | 2.0 | 1 | 143 x 283 | 44.6 |
-| | `plate_mid` | 1.5 | 1 | 143 x 283 | 45.5 |
-| | `plate_top` | 2.0 | 1 | 76 x 277 | 45.2 |
-| | `arm` | 8.0 | 4 | 182 x 37 | 36.5 |
-| | `brace` | 3.0 | 2 | 12 x 144 | 6.9 |
-| | `core_nose` | 8.0 | 1 | 74 x 25 | 11.6 |
-| | `core_tail` | 8.0 | 1 | 74 x 36 | 6.3 |
-| | `puck` | 8.0 | 4 | 8 x 16 | 1.3 |
+| Raptor 7" | `plate_bottom` | 2.5 | 1 | 151 x 274 | 69.5 |
+| | `plate_mid` | 2.0 | 1 | 151 x 131 | 27.4 |
+| | `plate_top` | 2.0 | 1 | 68 x 285 | 35.9 |
+| | `arm` | 10.0 | 4 | 150 x 29 | 30.9 |
+| | `core` | 10.0 | 1 | 44 x 44 | 12.7 |
 | Orb 7" | `plate_bottom` | 2.0 | 1 | 160 x 160 | 46.1 |
 | | `plate_mid` | 1.5 | 1 | 160 x 160 | 48.1 |
 | | `plate_top` | 2.0 | 1 | 160 x 178 | 50.3 |
@@ -120,7 +117,7 @@ Five files per frame, three stocks: 2, 4 and 8 mm. From 260.8 g of carbon (Comet
 | | `puck` | 8.0 | 10 | 9.6 x 9.6 | 0.8 |
 
 > [!TIP]
-> Cores and pucks are cut from the same stock as the arms (6 or 8 mm). Put them on the arm sheet and you pay for no extra thickness.
+> Cores and pucks are cut from the same stock as the arms (6, 8 or, on Raptor, 10 mm). Put them on the arm sheet and you pay for no extra thickness.
 
 ### Tiger Line
 

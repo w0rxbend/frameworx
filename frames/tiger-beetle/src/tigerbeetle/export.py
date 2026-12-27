@@ -28,23 +28,10 @@ from tigerbeetle import frame as F
 from tigerbeetle import model as M
 from tigerbeetle.measure import area, volume
 
-SHEETS = {
-    "plate_bottom": ("bottom_plate", 1),
-    "plate_camera": ("camera_plate", 1),
-    "plate_top": ("top_plate", 1),
-    "arm": ("arm", 4),
-}
-
-
-def sheet(name: str) -> M.Part2D:
-    key, _n = SHEETS[name]
-    return M.arms()["front_right"][1] if key == "arm" else M.plates()[key]
-
 
 def file_stem(name: str) -> str:
-    part = sheet(name)
-    n = SHEETS[name][1]
-    return f"{name}_{part.thickness:g}mm" + (f"_x{n}" if n > 1 else "")
+    sheet = F.SHEETS[name]()
+    return f"{name}_{sheet.thickness:g}mm" + (f"_x{sheet.count}" if sheet.count > 1 else "")
 
 
 def write_dxf(name: str, path: Path) -> None:
@@ -53,7 +40,7 @@ def write_dxf(name: str, path: Path) -> None:
     try:
         dxf = ExportDXF(unit=Unit.MM)
         dxf.add_layer("CUT")
-        dxf.add_shape(F.face(sheet(name)), layer="CUT")
+        dxf.add_shape(F.SHEETS[name]().face(), layer="CUT")
         dxf.write(path)
     finally:
         ezdxf.options.write_fixed_meta_data_for_testing = previous
@@ -215,17 +202,17 @@ def export_all(out: Path, freecad_cmd: list[str] | None = None) -> dict:
         "checks": {"frame": [list(r) for r in rows], "joints": [list(r) for r in joint_rows], "clashes": clashes},
         "all_checks_passed": passed,
     }
-    for name in SHEETS:
-        stem = file_stem(name)
+    for name, make in F.SHEETS.items():
+        sheet, stem = make(), file_stem(name)
         write_dxf(name, out / "cnc" / f"{stem}.dxf")
-        solid = F.solid(sheet(name))
+        solid = sheet.solid()
         write_step(solid, out / "cnc" / f"{stem}.step")
         write_stl(solid, out / "cnc" / f"{stem}.stl")
         manifest["carbon"].append(
             {
                 "part": name,
-                "qty": SHEETS[name][1],
-                "thickness_mm": sheet(name).thickness,
+                "qty": sheet.count,
+                "thickness_mm": sheet.thickness,
                 "mass_g_each": round(volume(solid) * C.CARBON_DENSITY, 1),
                 "size": _bbox(solid),
                 "file": f"cnc/{stem}.dxf",

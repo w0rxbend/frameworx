@@ -146,8 +146,8 @@
   ],
   "verified": {
     "checks": "144/144 checks: carbon skeleton, arms, whole aircraft with every job carried out on it, print layers, lists",
-    "tests": 216,
-    "date": "2026-12-26"
+    "tests": 232,
+    "date": "2026-12-27"
   },
   "tags": [
     "armor-line",

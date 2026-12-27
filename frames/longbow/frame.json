@@ -153,8 +153,8 @@
   "lineage": [],
   "verified": {
     "checks": "59/59 frame checks, 11/11 printed parts, no clashes",
-    "tests": 83,
-    "date": "2026-12-25"
+    "tests": 88,
+    "date": "2026-12-27"
   },
   "tags": [
     "7.5-inch",

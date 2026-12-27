@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -32,6 +33,7 @@ FCSTD_REOPEN = HERE / "fcstd_reopen.py"
 DEFAULT_FREECAD_APPRUN = Path.home() / ".cache" / "frameworx-freecad" / "squashfs-root" / "AppRun"
 
 WORKER_TIMEOUT_S = 600
+SHOWN = 6  # issues printed per file: a plate that was drawn anew differs in every hole
 
 COLLECTION_ORDER = ("shell", "armor", "stinger", "tiger", "specials")
 
@@ -172,6 +174,25 @@ def check_freecad(frame: FrameInfo, manifest_freecad: dict[str, Any] | None, ski
     }
 
 
+def not_compared(checks: dict[str, Any]) -> dict[str, list[str]]:
+    """Section -> its files that open, but that no live part of the code was held against. Nothing is wrong with such a
+    file and nothing is known about it either, so neither its section nor its frame may be called a pass."""
+    out: dict[str, list[str]] = {}
+    for name, data in checks.items():
+        files = [f["file"] for f in data.get("files", ()) if f.get("ok") and f.get("compared") is False]
+        if files:
+            out[name] = files
+    plates = checks.get("carbon_and_freshness", {}).get("plates")
+    cut = [f["file"] for f in checks.get("dxf", {}).get("files", ())]
+    if cut and plates == []:
+        out["carbon_and_freshness"] = cut
+    return out
+
+
+def _verdict(ok: bool, left: Any) -> str:
+    return "FAIL" if not ok else "SKIP" if left else "PASS"
+
+
 def audit_one(frame: FrameInfo, *, skip_freecad: bool) -> dict[str, Any]:
     t0 = time.monotonic()
     venv_python = frame.path / ".venv" / "bin" / "python"
@@ -225,13 +246,14 @@ def audit_one(frame: FrameInfo, *, skip_freecad: bool) -> dict[str, Any]:
         "package": frame.package,
         "collection": frame.collection,
         "ok": ok,
+        "not_compared": not_compared(ordered_checks),
         "elapsed_s": round(time.monotonic() - t0, 2),
         "checks": ordered_checks,
     }
 
 
-def _format_check_line(name: str, data: dict[str, Any]) -> list[str]:
-    status = "PASS" if data.get("ok") else "FAIL"
+def _format_check_line(name: str, data: dict[str, Any], left: Sequence[str] = ()) -> list[str]:
+    status = _verdict(data.get("ok"), left)
     if "skipped" in data:
         return [f"  SKIP  {name:20s}  {data['skipped']}"]
 
@@ -277,13 +299,18 @@ def _format_check_line(name: str, data: dict[str, Any]) -> list[str]:
         detail = ", ".join(parts)
 
     lines = [f"  {status}  {name:20s}  {detail}"]
+    if left:
+        lines.append(f"        - no live part to compare with: {', '.join(left)}")
     if not data.get("ok"):
         for issue in data.get("issues", ()):
             lines.append(f"        - {issue}")
         for frow in data.get("files", ()):
             if not frow.get("ok"):
-                for issue in frow.get("issues", ()):
+                issues = frow.get("issues", ())
+                for issue in issues[:SHOWN]:
                     lines.append(f"        - {frow.get('file')}: {issue}")
+                if len(issues) > SHOWN:
+                    lines.append(f"        - {frow.get('file')}: and {len(issues) - SHOWN} more (--json has them all)")
         for hit in data.get("screw_to_screw_hits", ()):
             lines.append(f"        - screw clash: {hit['a']} vs {hit['b']} ({hit['overlap_mm3']} mm^3)")
         for hit in data.get("screw_to_gear_hits", ()):
@@ -293,16 +320,19 @@ def _format_check_line(name: str, data: dict[str, Any]) -> list[str]:
 
 def print_human_report(reports: list[dict[str, Any]]) -> None:
     for rep in reports:
-        banner = "PASS" if rep["ok"] else "FAIL"
+        left = rep.get("not_compared", {})
+        banner = _verdict(rep["ok"], left)
         print(f"[{banner}] {rep['slug']} ({rep['elapsed_s']:.2f}s)")
         if "error" in rep:
             print(f"  ERROR {rep['error']}")
             continue
         for name, data in rep.get("checks", {}).items():
-            for line in _format_check_line(name, data):
+            for line in _format_check_line(name, data, left.get(name, ())):
                 print(line)
-    passed = sum(1 for r in reports if r["ok"])
-    print(f"\nCAD audit summary: {passed}/{len(reports)} frame(s) passed")
+    passed = sum(1 for r in reports if r["ok"] and not r.get("not_compared"))
+    skipped = sum(1 for r in reports if r["ok"]) - passed
+    note = f", {skipped} skipped: files without a live part to compare with" if skipped else ""
+    print(f"\nCAD audit summary: {passed}/{len(reports)} frame(s) passed{note}")
 
 
 def main(argv: list[str] | None = None) -> int:

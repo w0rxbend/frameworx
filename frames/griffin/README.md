@@ -10,7 +10,7 @@ Griffin is the tactical one of the [Armor Line](#the-armor-line), and the first 
 new frame and not an update: no plate, arm or print of v1.2 fits it. It is named after the griffin: half eagle, half
 lion, all armor. It is built to be dropped, kicked over, repaired on a tailgate and flown again, not to win a race.
 
-`griffin check` passes **144 of 144** checks and the test suite has **216 tests**. All of that is geometry and
+`griffin check` passes **144 of 144** checks and the test suite has **232 tests**. All of that is geometry and
 arithmetic. **No Griffin v2.0 has been cut, printed or flown yet:** read
 [what is not proven](#what-is-not-proven) before you order carbon.
 

@@ -54,6 +54,7 @@ One job per frame, in parallel, `fail-fast: false`:
 5. `uv run --frozen ruff check .` with the frame's own rules.
 6. `uv run --frozen <cli> check`: every geometry check.
 7. `pytest` under `xvfb-run`, with a JUnit report uploaded as an artifact.
+8. `tools/ci/suite_count.py`: the number of tests in that report is the `verified.tests` of the frame's `frame.json`. A pull request that changes only a `frame.json` starts no frame job, so a wrong number there shows up in the next run on `main`.
 
 ### `ci-ok`
 

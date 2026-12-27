@@ -158,8 +158,8 @@
   ],
   "verified": {
     "checks": "42/42 frame checks, 10/10 printed parts, no clashes",
-    "tests": 63,
-    "date": "2026-12-25"
+    "tests": 68,
+    "date": "2026-12-27"
   },
   "tags": [
     "5-inch",

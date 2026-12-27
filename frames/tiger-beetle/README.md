@@ -36,6 +36,7 @@ for the printer in `exports/print/`, assemblies and the FreeCAD document in `exp
 | Standoffs | 6 × 25 mm (on the camera plate) + 2 × 32 mm (at the rear, on the bottom plate) |
 | Stack | 30.5 × 30.5, and its centre is the origin of the whole model |
 | Front bay | 30.5 × 30.5 and 20 × 20 patterns on the camera plate (VTX), 19 mm camera |
+| Battery | a box of 40 × 110 × 42 mm on the top plate: a 6S LiPo of about 2000 mAh, at an assumed 250 Wh/l |
 | Props | 7"; the closest pair of discs keeps 4.8 mm between them |
 | Carbon | **141 g** (plus 8.5 g of aluminium standoffs) |
 | Printed kit | 16 parts: 5 side-panel variants, bumpers, feet, camera mounts, GoPro, GPS, XT60; ≈ 55 g of print in the assembly |

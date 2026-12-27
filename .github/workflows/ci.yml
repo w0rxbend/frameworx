@@ -223,6 +223,10 @@ jobs:
           xvfb-run -a -s "-screen 0 1600x1200x24" \
             uv run --frozen pytest -ra --durations=15 --junitxml="$RUNNER_TEMP/junit-$SLUG.xml"
 
+      - name: The suite has as many tests as frame.json states
+        working-directory: .
+        run: python3 tools/ci/suite_count.py "$SLUG" --junit "$RUNNER_TEMP/junit-$SLUG.xml"
+
       - name: Upload test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

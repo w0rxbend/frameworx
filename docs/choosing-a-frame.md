@@ -50,12 +50,12 @@ Carbon is the cut carbon only (standoffs and printed parts excluded), from `expo
 | [Stinger 5"](../frames/stinger/README.md) | Stinger | 5.1" | 225 mm, wide X | 125.5 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 (6S 1100-1300) |
 | [Hornet 5"](../frames/hornet/README.md) | Stinger | 5.1" | 225 mm, wide X | 129.8 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
 | [Dart 5"](../frames/dart/README.md) | Stinger | 5.1" | 225 mm, wide X | 135.9 g | analog, 20 x 20 or 30.5 | 38 x 78 x 40 |
-| [Raptor 7"](../frames/raptor/README.md) | Stinger | 7" | 328 mm, wide X | 318.3 g | analog, 20 x 20 or 30.5 | 46 x 140 x 46 (6S LiPo 3000-4000) |
+| [Raptor 7"](../frames/raptor/README.md) | Stinger | 7" | 328 mm, wide X | 269.1 g | analog, 20 x 20 or 30.5 | 46 x 140 x 46 (6S LiPo, about 3300) |
 | [Orb 7"](../frames/orb/README.md) | Stinger | 7" | 354 mm, true X | 302.2 g | analog, 20 x 20 front; 30.5 or 20 in the side bays | 46 x 132 x 46 (6S 3000-3300) |
-| [Tiger Beetle 7"](../frames/tiger-beetle/README.md) | Tiger | 7" | 304.2 mm, as traced (front arms 33.4 deg, rear 40.2 deg) | 141.1 g | analog, 30.5 and 20 x 20 | 40 x 110 x 42 (6S LiPo 1800-2200) |
+| [Tiger Beetle 7"](../frames/tiger-beetle/README.md) | Tiger | 7" | 304.2 mm, as traced (front arms 33.4 deg, rear 40.2 deg) | 141.1 g | analog, 30.5 and 20 x 20 | 40 x 110 x 42 (6S LiPo, about 2000) |
 | [Tigerbee 5"](../frames/tigerbee/README.md) | Tiger | 5.1" | 225 mm, wide X | 145.8 g | analog, 20 or 30.5 | 38 x 78 x 40 |
-| [Tiger Beetle V2 6" HD](../frames/tiger-beetle-v2/README.md) | Tiger | 6" | 265 mm, wide X | 173.9 g | **digital**, up to 36 x 36 x 15 | 40 x 95 x 40 (6S 1500-2200) |
-| [Tigerbee 7" LR](../frames/tigerbee-lr/README.md) | Tiger | 7" | 315 mm, true X | 244.6 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo 3000-4000) |
+| [Tiger Beetle V2 6" HD](../frames/tiger-beetle-v2/README.md) | Tiger | 6" | 265 mm, wide X | 173.9 g | **digital**, up to 36 x 36 x 15 | 40 x 95 x 40 (6S LiPo, about 1700) |
+| [Tigerbee 7" LR](../frames/tigerbee-lr/README.md) | Tiger | 7" | 315 mm, true X | 244.6 g | analog, 20 or 30.5 | 46 x 110 x 46 (6S LiPo, about 2600) |
 | [Swan 3.5"](../frames/swan/README.md) | Specials | 3.5" | 161.8 mm, wide X | none (printed, at most 71.5 g) | analog 20 x 20 in the stack | 30 x 68 x 28 (4S 650-850), under the floor |
 | [Coral 5"](../frames/coral/README.md) | Specials | 5.1" | 222.0 mm, true X | none (printed, at most 113.2 g) | 20 x 20, analog or digital "lite" | 35 x 75 x 35 (6S 1100-1300) |
 | [Apex 5"](../frames/apex/README.md) | Specials | 5.1" | 214 mm, true X | 135.2 g | **digital**, 30 x 30 in the tail | 35 x 70 x 35 (6S 1100-1300) |
@@ -74,7 +74,7 @@ Every frame passes its own checks; the counts tell you how much each one is aske
 | Droplet 7" | 42 frame, 17 joint, 17 printed parts, 2 skin | 42 | wheelbase and arm studies; **arms' first mode misses its target** |
 | Stingray 7" | 42 frame, 17 joint, 18 printed parts, 5 skin | 43 | wheelbase and arm studies; **arms' first mode misses its target** |
 | Swift 7" | 44 frame, 17 joint, 19 printed parts, 3 skin | 44 | wheelbase and arm studies; **arms' first mode misses its target** |
-| Griffin 7" | 144 on the whole aircraft, prints included | 216 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
+| Griffin 7" | 144 on the whole aircraft, prints included | 232 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
 | Badger 7" | 144 on the whole aircraft, prints included | 214 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
 | Mirage 7" | 144 on the whole aircraft, prints included | 215 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
 | Vulcan 7" | 144 on the whole aircraft, prints included | 216 | 3D study of the arm in its root (`studies/arm_fea.py`), a hand calculation of the joint |
@@ -87,16 +87,16 @@ Every frame passes its own checks; the counts tell you how much each one is aske
 | Stinger 5" | 56 frame, 15 printed parts, 29 dressed quad | 63 | beam model + FEA (`stinger analyse`) |
 | Hornet 5" | 56 frame, 14 printed parts, 28 dressed quad | 34 | engine beam model + FEA |
 | Dart 5" | 59 frame, 16 printed parts, 26 dressed quad | 23 | beam model + FEA |
-| Raptor 7" | 85 frame, 21 printed parts, 37 dressed quad | 39 | beam model + FEA |
+| Raptor 7" | 60 frame, 20 printed parts, 38 dressed quad | 45 | beam model + FEA, 3D study of the arm roots |
 | Orb 7" | 80 frame, 15 printed parts, 29 dressed quad | 33 | beam model + FEA + momentum-theory aero |
-| Tiger Beetle 7" | 48 frame, 16 printed parts, 7 kit screws | 49 | none (a reconstruction; fidelity to the scans is checked instead) |
+| Tiger Beetle 7" | 48 frame, 16 printed parts, 7 kit screws | 50 | none (a reconstruction; fidelity to the scans is checked instead) |
 | Tigerbee 5" | 59 frame, 21 printed parts, 26 dressed quad | 29 | beam model + FEA |
 | Tiger Beetle V2 6" HD | 59 frame, 20 printed parts, 27 dressed quad | 29 | beam model + FEA |
-| Tigerbee 7" LR | 59 frame, 20 printed parts, 25 dressed quad | 31 | beam model + FEA |
-| Swan 3.5" | 35 frame, 5 printed parts | 18 | equal-strength truss study |
-| Coral 5" | 39 frame, 5 printed parts | 41 | layout, arm-section, leg and print-layer studies |
-| Apex 5" | 42 frame, 10 printed parts | 63 | wheelbase and arm studies |
-| Longbow 7.5" | 59 frame, 11 printed parts | 83 | plane-frame FE + shear-flexible beam, glued-joint sums |
+| Tigerbee 7" LR | 59 frame, 20 printed parts, 25 dressed quad | 32 | beam model + FEA |
+| Swan 3.5" | 35 frame, 5 printed parts | 36 | equal-strength truss study |
+| Coral 5" | 39 frame, 5 printed parts | 59 | layout, arm-section, leg and print-layer studies |
+| Apex 5" | 42 frame, 10 printed parts | 68 | wheelbase and arm studies |
+| Longbow 7.5" | 59 frame, 11 printed parts | 88 | plane-frame FE + shear-flexible beam, glued-joint sums |
 
 What those columns mean is in [Checks and analysis](concepts/checks-and-analysis.md).
 
@@ -163,8 +163,8 @@ Every line buys something with something. Better to know before the carbon order
 
 ### Stinger Line: the practical one
 
-- **You get:** open, serviceable frames; arms that slide out while the stack stays in place, after two bolts of their own (three on Stinger, Hornet and Raptor, whose braces hold on too) and half a turn on the four stack bolts, which clamp the arm roots as well; TPU accessories that clip onto standoffs and come off on an assembled quad; one engine, so a fix lands in every frame built on it at once.
-- **You pay:** more printed bits to manage (Stinger's kit is 13 kinds of part, about 76 g). The 7" members are heavy on purpose: Raptor's 318.3 g of carbon buys 8 mm arms whose first natural frequency (310 Hz by FEA) sits above cruise RPM.
+- **You get:** open, serviceable frames; arms that slide out while the stack stays in place, after two bolts of their own (three on Stinger and Hornet, whose braces hold on too) and half a turn on the four stack bolts, which clamp the arm roots as well (not on Raptor, where they clamp a core instead); TPU accessories that clip onto standoffs and come off on an assembled quad; one engine, so a fix lands in every frame built on it at once.
+- **You pay:** more printed bits to manage (Stinger's kit is 13 kinds of part, about 76 g). The 7" members are heavy on purpose: Raptor's 269.1 g of carbon buys 10 mm arms and roots whose lowest mode, 180 Hz by its 3D study, sits above the hover band of 137 to 161 Hz.
 
 ### Tiger Line: the familiar face
 

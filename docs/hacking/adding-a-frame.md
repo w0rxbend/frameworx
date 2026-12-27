@@ -139,7 +139,7 @@ Both pick the new frame up without configuration:
 
 - [ ] `uv sync --frozen` works from a fresh clone (the lock is committed).
 - [ ] `just check <slug>`: all checks pass.
-- [ ] `just test <slug>`: all tests pass.
+- [ ] `just test <slug>`: all tests pass, and `python3 tools/ci/suite_count.py <slug>` finds as many as `verified.tests` states.
 - [ ] `just lint <slug>` and `just guard frames/<slug>` are clean.
 - [ ] `python3 tools/catalog/validate.py <slug>` passes the full contract.
 - [ ] `exports/` and `exports/renders/` regenerated and committed.
