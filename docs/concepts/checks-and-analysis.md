@@ -202,8 +202,8 @@ Test counts collected by `pytest --collect-only`:
 | Stinger Line | Stinger | 63 |
 |  | Hornet | 34 |
 |  | Dart | 23 |
-|  | Raptor | 45 |
-|  | Orb | 33 |
+|  | Raptor | 50 |
+|  | Orb | 54 |
 | Tiger Line | Tiger Beetle | 50 |
 |  | Tigerbee | 29 |
 |  | Tiger Beetle V2 | 29 |

@@ -2,6 +2,9 @@
 
 How to turn `exports/cnc/` into carbon parts: what is in the files, what to tell the shop, a cut list for every frame, and the cheap test fit that saves you an expensive mistake.
 
+> [!WARNING]
+> **Do not cut arms, or plates that carry motors, yet.** On every frame but the Tiger Beetle reconstruction the motor holes are drawn at the corners of a 16 or 19 mm square (12 mm on Swan, whose motor's drawing has not been looked up). Real motors have them on a 16 or 19 mm circle, closer to the axis, so they do not bolt on. A corrected pattern is being worked on.
+
 ## What is in `exports/cnc/`
 
 Every carbon part comes three ways, made from the same 2D face:
