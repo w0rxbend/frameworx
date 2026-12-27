@@ -18,7 +18,7 @@ WHEELBASE = 320.0  # true X
 ARM_R = WHEELBASE / 2  # centre to motor
 PROP_D = 7.5 * 25.4  # 190.5
 PROP_MARGIN = 2.5
-MOTOR_D, MOTOR_H = 34.0, 21.0  # 2807 class
+MOTOR_D, MOTOR_H = 35.1, 21.0  # 2807 class, the widest bell in motors.py
 
 # --- stack-up ---------------------------------------------------------------------------------------
 T_SKIN = 2.0  # both skins
@@ -37,22 +37,28 @@ ARM_W_ROOT = 28.0  # width where the arm leaves the body
 ARM_W_NECK = 18.0
 ROOT_R = 44.0
 NECK_R = 140.0
-PAD_R = 19.0  # motor pad, upper skin
-RING_R = 16.0  # the lower skin under the motor: a ring
-RING_HOLE = 24.0  # through which all four motor screws go in
+PAD_R = 17.0  # motor pad, upper skin: the motor's foot reaches 13 mm from its axis
+SHOULDER_R = (136.0, 147.0)  # the arm widens from its neck to the pad between these, ahead of the webs' end
+RING_R = 17.0  # the lower skin under the motor: a ring
+RING_HOLE = 26.0  # through which all four motor screws go in, washers and all
 STATIONS = (52.0, 84.0, 112.0, 138.0)  # the truss bays lie between these
 STATION_RIB = 6.0  # solid carbon either side of a spacer
 CHORD = 4.8  # the truss windows stay this far inside the arm's edge (plus DIAG): 2 mm clear of the web slots
 DIAG = 1.6  # half the width of a diagonal (plus the window rounding)
 WINDOW_R = 1.2  # window corners
-MOTOR_PATTERNS = (16.0, 19.0)  # 16x16 and 19x19 M3: slots cover both
-MOTOR_BORE = 8.0
+# DIAMETERS of the circles the four motor screws stand on, never the sides of a square: makers write them twice
+# ("19 x 19") because opposite holes are that far apart. One radial slot a screw covers both (motors.py)
+MOTOR_CIRCLES_D = (16.0, 19.0)
+MOTOR_BORE = 8.0  # clears what turns in the middle of the motor's foot
+M3_HEAD = (5.7, 1.65)  # a button head: diameter, height
+M3_WASHER = (6.0, 0.5)  # ISO 7092, under every motor screw's head: it bridges the slot
+MOTOR_SCREW = 6.0  # M3x6: washer, the upper skin, 3.5 mm in the motor
 WIRE_SLOT = (132.0, 11.0, 5.0)  # where the motor wires come up out of the cavity: r, length, width
 
 # --- the webs: what makes each arm a box ------------------------------------------------------------
 T_WEB = 2.0  # carbon, two per arm, standing between the skins along the arm's edges (a 2 mm cutter cuts its slot)
 WEB_INSET = 3.2  # the web's middle plane sits this far inside the arm's edge: 2.1 mm of carbon outside its slot
-WEB_R = (40.0, 146.0)  # from where the body holds the arm to under the motor ring
+WEB_R = (40.0, 148.0)  # from where the body holds the arm to the motor ring's hole, short of the screws' heads
 TABS = 5  # tabs on each long edge of a web, into slots through the skin: arm_fe.joint() says why not 3
 TAB_L = 10.0
 SLOT_W = T_WEB + 0.15  # the slots through the skins: a glue fit

@@ -20,4 +20,4 @@ uniform 20 mm                       11.0  315.5  3505.7   1220    4068    433  b
 taper 20 -> 12 mm (Apex)             7.5  239.0  1384.3   1220    2445    381  breaks first at u 72
 taper 20 -> 12 mm, 5 mm thick        6.2  138.3  1153.6    847    2037    291  breaks first at u 72
 
-a motor skid adds 4.6 g on the tip (40 g of motor and prop in the table): first mode 381 -> 361 Hz
+a motor skid adds 3.6 g on the tip (40 g of motor and prop in the table): first mode 381 -> 365 Hz

@@ -96,9 +96,9 @@ def motor_holes(quad: str, lower: bool) -> list[Sketch]:
         return [disc(c, P.RING_HOLE)]
     out = [disc(c, P.MOTOR_BORE)]
     ux, uy = P.arm_dir(quad)
+    r0, r1 = min(P.MOTOR_CIRCLES_D) / 2, max(P.MOTOR_CIRCLES_D) / 2
     for k in range(4):
-        a = radians(45 + 90 * k) + radians(45)  # the screws sit square to the arm
-        r0, r1 = P.MOTOR_PATTERNS[0] / 2 * 2**0.5, P.MOTOR_PATTERNS[1] / 2 * 2**0.5
+        a = radians(45 + 90 * k)  # 45 deg off the arm: the leads leave along it, between two screws
         d = (cos(a) * ux - sin(a) * uy, cos(a) * uy + sin(a) * ux)
         p0 = (c[0] + r0 * d[0], c[1] + r0 * d[1])
         p1 = (c[0] + r1 * d[0], c[1] + r1 * d[1])
@@ -137,11 +137,20 @@ def square(c, pitch: float):
     return [(c[0] + sx * h, c[1] + sy * h) for sx in (1, -1) for sy in (1, -1)]
 
 
+def shoulders(quad: str, r_pad: float) -> Sketch:
+    """From the arm's neck to the pad's full width where the webs end: past them the upper skin is alone."""
+    r0, r1 = P.SHOULDER_R
+    left = [P.on_arm(quad, r0, P.half_width(r0)), P.on_arm(quad, r1, r_pad), P.on_arm(quad, P.ARM_R, r_pad)]
+    right = [P.on_arm(quad, r0, -P.half_width(r0)), P.on_arm(quad, r1, -r_pad), P.on_arm(quad, P.ARM_R, -r_pad)]
+    return poly(left + right[::-1])
+
+
 def _skin_outline(lower: bool) -> Sketch:
     shape = poly(whole(P.BODY))
     for q in P.QUADS:
         shape += arm_strip(q, P.ARM_R)
         shape += disc(P.MOTORS[q], 2 * (P.RING_R if lower else P.PAD_R))
+        shape += shoulders(q, P.RING_R if lower else P.PAD_R)
     return soften(shape, P.BODY_ROUND)
 
 

@@ -29,6 +29,14 @@ def test_no_accessory_clashes():
     assert ACC.clashes() == []
 
 
+def test_the_study_takes_the_pad_as_it_is_cut():
+    """Past the webs the upper skin is alone, with the bore and the screws' slots taken off it."""
+    rs, widths = FE.pad_widths()
+    assert rs[0] == P.WEB_R[1] and max(widths) <= 2 * P.PAD_R + 0.05
+    assert widths[0] >= 2 * P.PAD_R - 0.5  # the shoulders reach the pad's full width where the webs end
+    assert min(widths) < 2 * P.PAD_R - 6.0  # and the holes are taken off
+
+
 def test_box_arm_beats_a_solid_arm():
     box, solid = FE.chosen(), FE.solid_arm(8.0)
     assert box.mass < 0.75 * solid.mass

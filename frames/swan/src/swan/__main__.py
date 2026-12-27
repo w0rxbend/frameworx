@@ -7,8 +7,9 @@ def check() -> bool:
     from swan import accessories as ACC
     from swan.checks import frame_checks, report
     from swan.landing import landing_checks
+    from swan.motors import motor_checks
 
-    ok = report(frame_checks() + landing_checks())
+    ok = report(frame_checks() + landing_checks() + motor_checks())
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)

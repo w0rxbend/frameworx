@@ -57,9 +57,12 @@ def camera_sweep(grow: float = 0.3) -> Part:
 
 
 def motor(xy) -> Part:
-    return cyl(*xy, P.Z_DECK, P.Z_DECK + P.MOTOR_H, P.MOTOR_D) + cyl(
-        *xy, P.Z_DECK + P.MOTOR_H, P.Z_DECK + P.MOTOR_H + 14, 5.0
-    )
+    """The widest of the drawings: its foot, the bell from its lower edge up, the shaft."""
+    from longbow.motors import MOTORS
+
+    z, foot, low = P.Z_DECK, 2 * max(m.foot_r for m in MOTORS), min(m.bell_z for m in MOTORS)
+    out = cyl(*xy, z, z + low, foot) + cyl(*xy, z + low, z + P.MOTOR_H, P.MOTOR_D)
+    return out + cyl(*xy, z + P.MOTOR_H, z + P.MOTOR_H + 14, 5.0)
 
 
 def prop(xy) -> Part:

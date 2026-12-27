@@ -1,6 +1,6 @@
 # Longbow 7.5"
 
-> Most long-range arms are planks. Longbow's are box beams: 31 % lighter than solid 8 mm carbon, and 3.2 times stiffer.
+> Most long-range arms are planks. Longbow's are box beams: 32 % lighter than solid 8 mm carbon, and 3.4 times stiffer.
 
 ![Longbow 7.5": carbon box-beam frame with pale TPU fairings and cyan accents, assembled with motors, props and battery](exports/renders/hero.png)
 
@@ -19,8 +19,8 @@ nothing borrowed from earlier frames. That toolkit is what [Apex 5"](../apex/) a
 |---|---|
 | Props | 7.5" (190.5 mm), 35.8 mm between tips |
 | Wheelbase | 320 mm, true X (every motor on a diagonal) |
-| Motors | 2806.5 to 2808, 16×16 and 19×19 mounts |
-| Carbon | 190 g: 2 skins, the battery plate, 8 webs (all 2 mm) |
+| Motors | 2806.5 and 2807, four M3 on a 19 mm circle; the slots also take a 16 mm circle |
+| Carbon | 192.0 g: 2 skins, the battery plate, 8 webs (all 2 mm) |
 | Aluminium | 11.5 g: 6 spacers in the cavity + 6 bay standoffs |
 | Stack | 30.5: the 4-in-1 ESC and the FC over it, both in the bay above the deck, both removable |
 | Video | analog: VTX 20 or 30.5, 19 mm camera, tilt 10 to 40° |
@@ -43,7 +43,7 @@ product (`src/longbow/gear.py`). Anything that fits inside them has been through
 | Item | Envelope the checks use | Notes |
 |---|---|---|
 | Props | 190.5 mm disc (7.5"), 2.5 mm keep-out margin | the blades sweep Z 38 to 50, flex included |
-| Motors | 34 mm bell, 21 mm tall | 2807 class; motor slots cover 16×16 and 19×19 M3 |
+| Motors | 35.1 mm bell, 21 mm tall | 2806.5 and 2807; M3 on circles of 16 to 19 mm, from [nine drawings](#where-the-motor-screws-go) |
 | 4-in-1 ESC | 46×46×7 mm | on the deck, under the FC, on grommets |
 | Flight controller | 38×38×8 mm | 30.5 mounting, over the ESC |
 | Analog VTX | 36×36×9 mm with its heat sink | 30.5 or 20 holes, on the deck |
@@ -56,10 +56,37 @@ product (`src/longbow/gear.py`). Anything that fits inside them has been through
 Confidence: these are envelopes, not your parts, and the motor, battery and electronics masses in the
 study are typical values. Yours may differ.
 
+### Where the motor screws go
+
+Makers print one number twice, "19 x 19". It is the **diameter** of the circle the four screws stand on, once for each
+pair of opposite holes, so each hole is 9.5 mm from the motor's axis. Up to December 2026 this frame drilled the corners
+of 16 and 19 mm squares instead, 11.3 to 13.4 mm out, and no motor would have bolted on. **Do not cut a skin from an older download.**
+
+| | Before | Now |
+|---|---|---|
+| Motor screws from the axis | slots from 11.3 to 13.4 mm | **slots from 8.0 to 9.5 mm**, at 45° to the arm |
+| Motor pad, upper skin | 38 mm across | 34 mm, with shoulders that reach that width before the webs end |
+| Ring, lower skin | 32 mm across, 24 mm hole | 34 mm across, 26 mm hole: heads and washers go up through it |
+| Webs end at | 146 mm from the centre | 148 mm: 12 mm of bare pad to the motor's axis, not 14 |
+| Motor guard's upper lip | from 18 mm, outside the bell | from 15.8 mm, under the bell |
+
+**One slot, two circles.** Each slot runs along the radius from 8 to 9.5 mm. It costs some of the seat: an M3 washer
+(6 mm) at either end has 78.0 % of the carbon it would have round a plain hole, on both sides and at the slot's closed
+end, and a lobe of the motor's foot has at least 77 %. The checks ask for 75 % and refuse any slot longer than the two
+circles need. What that seat does to the screws' preload over time has not been worked out. Every 2806.5 and 2807 drawing I read has the 19 mm circle; the 16 mm one is for
+motors like iFlight's 2506. I found no 28xx motor with a 16 mm circle and read no 2507 or 2808 drawing at all.
+
+[`motors.py`](src/longbow/motors.py) lists what nine drawings give, and [`motorfit.py`](src/longbow/motorfit.py)
+puts those motors on all four pads: the screws pass, their washers and the motor's foot are carried beside the slots, 2 mm of carbon
+stands round every slot, the shaft's end turns free, the thread is filled without reaching the windings, nothing
+touches the bell, the leads have a way to their slot between two screws and the key reaches every head. The circles
+come from the drawings, never from the frame's own parameters. `tests/test_motors.py` drills the old slots again, and
+slots that are too long, and sees them refused.
+
 ## Why a box
 
-**Bottom line:** the box arm is 31 % lighter than a solid 8 mm arm, 3.2 times stiffer, and its first
-natural frequency is 1.8 times higher. The price: a 26 % lower ultimate load (1100 N against 1493 N).
+**Bottom line:** the box arm is 32 % lighter than a solid 8 mm arm, 3.4 times stiffer, and its first
+natural frequency is 1.9 times higher. The price: a 23 % lower ultimate load (1149 N against 1493 N).
 
 The mental model: a beam's stiffness grows with the square of the distance between its flanges. Two
 thin skins held far apart work like one thick plate but weigh much less. The webs are what stops the
@@ -75,8 +102,8 @@ webs" variants. The load sits on the motor axis, with 62 g of motor and prop on 
 | solid 8 mm | 33.2 | 111 | 1493 | 201 |
 | 2 skins, 12 mm apart, spacers only (pinned) | 13.6 | 2 | 98 | 30 |
 | 2 skins, 12 mm apart, spacers only (rigid) | 13.6 | 75 | 329 | 173 |
-| box 12 mm + 2 mm webs | 21.5 | 291 | 1100 | 331 |
-| **box 14 mm + 2 mm webs (Longbow)** | **22.8** | **361** | **1100** | **368** |
+| box 12 mm + 2 mm webs | 21.3 | 303 | 1149 | 338 |
+| **box 14 mm + 2 mm webs (Longbow)** | **22.7** | **379** | **1149** | **377** |
 
 Full table (cavity 8 to 14 mm × webs 1 to 2 mm):
 [`exports/analysis/arm_study.txt`](exports/analysis/arm_study.txt).
@@ -85,11 +112,13 @@ What follows from it:
 
 - **Spacers alone do not make a box.** Even with perfectly rigid joints they reach 75 N/mm, worse
   than a solid 8 mm arm. Hence the webs.
-- **A high first mode means less vibration in the gyro.** 368 Hz sits well above the band a flight
+- **A high first mode means less vibration in the gyro.** 377 Hz sits well above the band a flight
   controller filters on a 7".
-- **The tip limits the ultimate load:** the motor pad beyond the end of the webs is a plain two-skin
-  cantilever. 1100 N on the motor axis is a 60 to 80 times margin over a 7" motor's thrust (14 to
-  18 N).
+- **The tip limits the ultimate load:** beyond the end of the webs the upper skin's motor pad carries the motor
+  alone. 1149 N on the motor axis is 60 to 80 times a 7" motor's thrust (14 to 18 N).
+- **The study now measures that pad on the plate as it is cut**, holes and all. It used to assume the pad's full 38 mm
+  all the way to the webs, where the old plate was much narrower, so the 1100 N printed here before was too high. The
+  shoulders between arm and pad now give it that width.
 
 ### The glued joint
 
@@ -98,12 +127,12 @@ The webs only work while they stay tied to the skins, so the joint has its own f
 
 | Tabs per web edge | Glue alone, N | Tab bearing, no glue, N | Tab shear, no glue, N | Joint, N |
 |---:|---:|---:|---:|---:|
-| 3 | 651 | 1085 | 1085 | 1085 |
-| 4 | 868 | 1447 | 1447 | 1447 |
-| **5 (Longbow)** | **1085** | **1809** | **1809** | **1809** |
+| 3 | 639 | 1065 | 1065 | 1065 |
+| 4 | 852 | 1420 | 1420 | 1420 |
+| **5 (Longbow)** | **1065** | **1775** | **1775** | **1775** |
 
-With three tabs the joint would have let go just before the carbon (1100 N). With five, the glue may crack
-at about the same load as the carbon, and the bare tabs in their slots still hold 1809 N.
+With three tabs the joint would have let go just before the carbon (1149 N). With five, the glue may crack
+a little before the carbon, and the bare tabs in their slots still hold 1775 N.
 
 Model assumptions: E = 60 GPa, G = 4.5 GPa, strength 600 MPa (woven 0/90 carbon); glue 15 MPa in shear, a
 tab's edge 300 MPa in bearing, the web 60 MPa in in-plane shear. The joint shares the load evenly between
@@ -114,7 +143,7 @@ verified by a physical test.**
 
 ![Exploded frame: lower skin, webs, upper skin, standoffs, battery plate](exports/renders/frame_exploded.png)
 
-- **Lower skin:** a ring under each motor (Ø24, so the motor screws are reachable from below) and
+- **Lower skin:** a ring under each motor (a Ø26 hole, so the motor screws and their washers go in from below) and
   hexagonal windows.
 - **Webs:** 8 identical 2 mm parts, each with 5 tabs of 10 mm on the top edge and 5 on the bottom.
   The tabs go into 2.15 mm slots through both skins and are glued with epoxy.
@@ -152,7 +181,7 @@ verified by a physical test.**
 | `tail_trident` | 1 | SMA VTX + 2 RX antennas 90° apart + XT60 |
 | `camera_pod` | 1 | cheeks for a 19 mm camera, a guard bar under the lens |
 | `side_fairing_left/right` | 2 | side fairings with slits for an LED strip, snap-on |
-| `motor_guard` | 4 | a bumper round each arm tip that holds both skins |
+| `motor_guard` | 4 | a bumper round each arm tip that holds both skins; it reaches further out than the motor's bell |
 | `foot` | 6 | feet under the 6 body bolts |
 | `battery_pad` | 1 | grip mat with slots for the straps |
 | `li_ion_tray` | 1 | PA-CF or PETG-CF, instead of `battery_pad`: the seat for the 6S1P 21700 block, screwed to the roof |
@@ -187,8 +216,8 @@ the packs are **assumed typical masses** spread evenly through their envelopes, 
 
 | Pack | Pack, g | Ready to fly, g | Balance point, along the frame | Height | To centre it, slide the pack |
 |---|---:|---:|---:|---:|---:|
-| 6S LiPo, 2600 mAh | 385 | 1018 | 4.8 mm behind the motors' centre | Z 42.1 | 12.6 mm forward |
-| 6S1P 21700 block | 440 | 1084 | 3.8 mm behind | Z 44.3 | 9.2 mm forward |
+| 6S LiPo, 2600 mAh | 385 | 1017 | 4.8 mm behind the motors' centre | Z 42.2 | 12.6 mm forward |
+| 6S1P 21700 block | 440 | 1083 | 3.8 mm behind | Z 44.3 | 9.2 mm forward |
 
 The tail trident and the XT60 lead pull it back. Both packs balance within 5 mm of the motors' centre and within
 2 mm of the height the props turn at (Z 44). The LiPo can be strapped a little further forward; the Li-ion block
@@ -203,6 +232,8 @@ together; what the straps, their slots and the tray's lips take has not been wor
   (`test_spacers_alone_do_not_make_a_box`) keeps it on record.
 - **The cavity height was a sweep, not a guess.** The study runs every combination of an 8 to 14 mm
   cavity and 1 to 2 mm webs; 14 mm with 2 mm webs is the stiffest.
+- **The motor holes were on a square**, and a check that asked only for "a hole where the parameters say" could not
+  see it. Now makers' drawings go on the pads (see [Where the motor screws go](#where-the-motor-screws-go)).
 - **The ESC used to be entombed.** The first version kept it between the skins. Once the webs were glued
   it could go neither in nor out, so one burnt ESC would have scrapped the frame. It now sits in the bay.
   Four new checks take every board out of the finished frame along a straight path, and a test puts the
@@ -227,11 +258,11 @@ Three frame checks were replaced, each by a stricter one:
 
 Current status:
 
-- Frame: **59/59** (`uv run longbow check`): the parts, the bolts, the tabs through both skins, the
+- Frame: **69/69** (`uv run longbow check`), 10 of them with makers' motors on the pads: the parts, the bolts, the tabs through both skins, the
   props (≥ 2.5 mm from the frame), all the electronics and their way out, both batteries, the camera
   tilt, a minimum carbon web of 2.12 mm, a mass under 200 g.
 - Accessories: **11/11 parts**, every check passed, 0 clashes.
-- Tests: **83 passed** (`uv run pytest`). Lint: `ruff` is clean.
+- Tests: **106 passed** (`uv run pytest`). Lint: `ruff` is clean.
 
 ## Printing and cutting
 
@@ -252,9 +283,12 @@ Current status:
    grommets, about 4 mm off the deck, the FC over it, nuts on top. Check the screw length against your
    grommets: the tips must stay under the battery plate (Z 44; in the model they end at Z 41). Solder the
    motor wires to the ESC's edges.
-4. The standoffs; slide the `camera_pod` and the `tail_trident` onto the standoffs; then the VTX
+4. The motors: four **M3×6** button heads each, up through the ring in the lower skin, a small M3 washer (ISO 7092,
+   6 mm across, 0.5 mm) under every head. That puts 3.5 mm of thread in the motor; go no deeper than 4. The leads
+   leave towards the body, between two screws, straight into their slot.
+5. The standoffs; slide the `camera_pod` and the `tail_trident` onto the standoffs; then the VTX
    and RX, the side fairings and the roof.
-5. The battery's seat: `battery_pad` for a LiPo. For the Li-ion block, the `li_ion_tray` instead, under two
+6. The battery's seat: `battery_pad` for a LiPo. For the Li-ion block, the `li_ion_tray` instead, under two
    M3×8 button heads in place of the roof's two middle screws. Then the straps, up through the slots.
 
 To change the ESC: roof off, four screws out from below, unsolder, lift. The box stays shut.
@@ -296,6 +330,9 @@ exports/
 
 - The calculation is a model, not a test rig. The model's weakest point is the glued joint of the
   tabs: its strength figures are typical values, and a dry or dirty bond will not reach them.
+- **No motor was measured by hand.** The circles and bells are printed on the makers' drawings; feet, recesses and
+  heights were scaled off them, to about 0.3 mm. No maker prints how deep a screw may go: 4 mm at most is my own limit,
+  1.4 mm short of the nearest windings drawn. Hold your motor on the DXF before you order.
 - **The Li-ion tray is checked for fit and for stops, not for strength.** The block's cells alone weigh about
   420 g, and how the tray and the straps take a crash is untested. Use both straps.
 - **The balance is an estimate.** It rests on assumed masses for everything bought. Balance the finished quad on

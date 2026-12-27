@@ -192,9 +192,6 @@ def frame_checks() -> list[Row]:
     return rows
 
 
-M3_HEAD = (5.5, 3.0)  # socket head: diameter, height
-
-
 def leg_checks(foot=None, neck: tuple[float, float] = P.NECK) -> list[Row]:
     """The replaceable foot: it breaks first, it is held, and it comes out."""
     from coral import accessories as ACC
@@ -246,7 +243,7 @@ def leg_checks(foot=None, neck: tuple[float, float] = P.NECK) -> list[Row]:
     hits = 0.0
     for q in P.QUADS:
         for xy in GEO.motor_holes(q):
-            head = GEO.cyl(*xy, -P.T_PAD - M3_HEAD[1], -P.T_PAD - 0.01, M3_HEAD[0])
+            head = GEO.cyl(*xy, -P.T_PAD - P.M3_HEAD[1], -P.T_PAD - 0.01, P.M3_HEAD[0])
             hits += overlap(head + GEO.cyl(*xy, -P.T_PAD - 45.0, -P.T_PAD - 1.0, 3.0), uni)
     rows.append(("motor screws: head and driver clear the legs", hits < EPS, f"{hits:.3f} mm3 in the way"))
     return rows

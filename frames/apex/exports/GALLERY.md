@@ -28,9 +28,9 @@
 
 ![Low angle](renders/low.png)
 
-### Underneath: arm covers and motor skids, the screw heads up inside the treads
+### Underneath: the motor skids, the screw heads up inside the treads
 
-![Underneath: arm covers and motor skids, the screw heads up inside the treads](renders/belly.png)
+![Underneath: the motor skids, the screw heads up inside the treads](renders/belly.png)
 
 ### Bare carbon
 

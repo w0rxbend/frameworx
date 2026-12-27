@@ -18,10 +18,14 @@ PROP_D = 129.5  # 5.1 inch
 PROP_MARGIN = 2.5
 PROP_KEEPOUT = PROP_D / 2 + PROP_MARGIN
 TIP_GAP = 27.5  # prop tip to prop tip, both ways (true X)
-MOTOR_D = 29.0  # 2207 / 2306 bell, with a little room
+MOTOR_D = 29.5  # 2207 / 2306 bell, the widest in motors.py
 MOTOR_H = 19.0  # mount face to the top of the bell
-MOTOR_HOLES = 16.0  # 16x16 M3
-MOTOR_BORE = 9.0  # the shaft's circlip sits in it
+# DIAMETER of the circle the four motor screws stand on, never the side of a square: makers write it twice
+# ("16 x 16") because opposite holes are that far apart. motors.py holds what their drawings say
+MOTOR_CIRCLE_D = 16.0
+MOTOR_BORE = 8.0  # clears what turns in the middle of the motor's foot, and leaves 2.4 mm to the screw holes
+M3_HEAD = (5.5, 3.0)  # socket head: diameter, height
+MOTOR_SCREW = 8.0  # M3x8: the 5 mm pad and 3 mm in the motor
 D_M3 = 3.2
 D_M2 = 2.3
 D_PILOT_M2 = 1.8  # M2 self-taps into PA-CF
@@ -90,7 +94,7 @@ STRAP_Y = 0.0
 # into the shin under the motor.
 W_ROOT = 24.0  # flange half width where the arm leaves the keel
 W_TIP = 10.5  # flange half width where it meets the pad
-PAD_R = 16.0
+PAD_R = 13.0  # the motor's foot reaches 11 mm from its axis
 T_WEB = 2.4  # 6 lines
 R_BEAD = 2.7  # the chord: a teardrop, its point up into the web (printed inverted: 55 deg flanks)
 BEAD_DROP = 35.0
@@ -109,7 +113,7 @@ CHORD = [  # (r along the arm, z of the bead's centre); r_start is set by the ke
     (70.0, -20.4),
     (80.0, -25.6),
 ]  # r offsets from the keel wall; the last point lands in the shin
-R_SHIN = R_M + 12.0  # the shin hangs from the pad's outer rim, clear of the motor screws
+R_SHIN = R_M + 13.0  # the shin hangs from the pad's outer end, clear of the two screws' heads beside it
 SPLAY = 10.0  # deg: the shins lean out, so the feet stand wider than the pads
 SHIN_TOP = (13.5, 12.2)  # along, across the arm, at Z = 0
 SHIN_FOOT = (12.5, 12.0)  # the taper at Z_FOOT, though the shin stops at Z_SPLIT; wide, for the socket's wall

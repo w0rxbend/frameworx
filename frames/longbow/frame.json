@@ -13,10 +13,10 @@
   "role": "7.5-inch long range",
   "summary": "Arms built as box beams from two carbon skins and side walls; a tail mast for the VTX and two receiver antennas.",
   "hero": "exports/renders/hero.png",
-  "tagline": "Box-beam arms: 3.2x stiffer, 31 % lighter than solid",
+  "tagline": "Box-beam arms: 3.4x stiffer, 32 % lighter than solid",
   "highlights": [
     "Every arm is a true box beam: two 2 mm skins 14 mm apart, joined by glued carbon webs",
-    "361 N/mm arm stiffness and a 368 Hz first mode, far above a 7-inch filter band",
+    "379 N/mm arm stiffness and a 377 Hz first mode, far above a 7-inch filter band",
     "Motor wires run inside the box; the ESC sits above it and lifts out with the roof off",
     "Tail trident: SMA video antenna and two RX antennas 90 deg apart, all above the props",
     "Takes a 6S LiPo up to 46 x 110 x 46 mm or, in its own screwed-down tray, a 6S1P 21700 block, 66 x 72 x 45 mm"
@@ -25,10 +25,10 @@
     "Wheelbase": "320 mm, true X",
     "Props": "7.5\"",
     "Prop tip gap": "35.8 mm",
-    "Motors": "2806.5-2808, 16 x 16 and 19 x 19 M3",
+    "Motors": "2806.5 / 2807, four M3 on a 19 mm circle (slots from 16 mm)",
     "Arms": "box beam: 2 x 2 mm skins, 14 mm cavity, 2 mm webs",
-    "Arm stiffness": "361 N/mm, first mode 368 Hz",
-    "Carbon mass": "190 g + 11.5 g aluminium",
+    "Arm stiffness": "379 N/mm, first mode 377 Hz",
+    "Carbon mass": "192.0 g + 11.5 g aluminium",
     "Stack": "30.5 x 30.5: 4-in-1 ESC under the FC, above the deck",
     "Camera": "19 mm, 10-40 deg",
     "Video": "Analog VTX, SMA antenna on the tail",
@@ -152,8 +152,8 @@
   },
   "lineage": [],
   "verified": {
-    "checks": "59/59 frame checks, 11/11 printed parts, no clashes",
-    "tests": 88,
+    "checks": "69/69 frame checks, 11/11 printed parts, no clashes",
+    "tests": 106,
     "date": "2026-12-27"
   },
   "tags": [

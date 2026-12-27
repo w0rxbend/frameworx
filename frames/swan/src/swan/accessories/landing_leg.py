@@ -1,22 +1,24 @@
 """Landing legs: four TPU legs under the motors, so the quad stands on them and not on its battery.
 
-landing_leg  a TPU flange under the motor pad and a hollow raked leg on its outboard side.
+landing_leg  a TPU flange under the motor pad and a hollow raked leg beyond it, in line with the arm.
 leg_clamp    a rigid plate under the flange, round the leg's root. Four posts on it pass through the
              flange to the pad, so the motor screws clamp plate, posts and pad solid, and the TPU between
-             is only pinched. The screws key the leg against turning.
+             is only pinched. The screws key the leg against turning. In line with the arm the leg stands
+             between two of the screws, as the leads do on the other side.
 """
 
-from math import cos, pi, radians, sin, tan
+from math import atan2, cos, degrees, pi, radians, sin, tan
 
 from build123d import Axis, Circle, Plane, loft, make_hull
 
 from swan import gear as G
+from swan import geometry as GEO
 from swan import params as P
 from swan.accessories.base import Accessory, cyl, disc, prism
 
 Z_GROUND = -(G.PAD_T + G.BATTERY[2]) - P.PACK_CLEAR
-R_PLATE = 12.4  # round the motor screws
-BORE = 8.0  # over the motor's shaft
+R_PLATE = 10.6  # round the motor screws
+BORE = 4.0  # to see the shaft's end and let the rain out: nothing of a motor reaches below the pad
 POST_D = 4.8  # the clamp's posts, round the screws
 SQUEEZE = 0.1  # the posts are this much shorter than the flange is thick
 FIT = 0.2
@@ -24,12 +26,12 @@ RIM = 1.8  # clamp plate round the leg's root
 
 
 def leg_x(z: float) -> float:
-    """The leg's middle at height z, outboard of the motor's centre."""
+    """The leg's middle at height z, beyond the motor's centre along the arm."""
     return P.LEG_OUT - (z + P.T_FLANGE) * tan(radians(P.LEG_RAKE))
 
 
 def _holes() -> list[tuple[float, float]]:
-    h = P.MOTOR_HOLES / 2
+    h = P.MOTOR_CIRCLE_D / 2 / 2**0.5
     return [(sx * h, sy * h) for sx in (1, -1) for sy in (1, -1)]
 
 
@@ -49,7 +51,7 @@ def _cone(z0: float, z1: float, shrink: float):
 
 
 def leg_local():
-    """The leg under a motor at the origin, its outboard side along +X."""
+    """The leg under a motor at the origin, the arm coming in from -X."""
     part = prism(_hull(P.LEG_D[0]), -P.T_FLANGE, 0.0) + _cone(-P.T_FLANGE + 0.5, Z_GROUND, 0.0)
     part -= _cone(1.0, Z_GROUND + P.LEG_SOLE, P.LEG_WALL)
     part -= cyl(0, 0, -P.T_FLANGE - 1, 1, BORE)
@@ -72,14 +74,14 @@ def clamp_local():
 def placed(local) -> list:
     out = []
     for q in P.QUADS:
-        p = local if P.sign(q)[0] > 0 else local.rotate(Axis.Z, 180)
-        out.append(p.translate((*P.MOTORS[q], 0)))
+        dx, dy = GEO.arm_axes(q)[1]
+        out.append(local.rotate(Axis.Z, degrees(atan2(dy, dx))).translate((*P.MOTORS[q], 0)))
     return out
 
 
 def foot_xy(q: str) -> tuple[float, float]:
-    mx, my = P.MOTORS[q]
-    return (mx + P.sign(q)[0] * leg_x(Z_GROUND), my)
+    (mx, my), (dx, dy), u = P.MOTORS[q], GEO.arm_axes(q)[1], leg_x(Z_GROUND)
+    return (mx + u * dx, my + u * dy)
 
 
 E_TPU = 40.0  # MPa, TPU 95A at small strain (data-sheet class value, not measured)

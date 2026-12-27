@@ -3,7 +3,8 @@
 Every row is (name, passed, measured detail), like checks.frame_checks(). The functions take the screw,
 the skid's parts and so on as arguments, so a test can hand them a bad one and see the check fail."""
 
-from math import pi
+from itertools import combinations
+from math import hypot, pi
 
 from apex import accessories as ACC
 from apex import gear as G
@@ -18,7 +19,7 @@ SHIFT = 0.6  # mm: how far a part is pushed to see whether something stops it
 
 def thread_depth(screw: float, skid: bool = True) -> float:
     """How far a motor screw of this length goes into the motor's base."""
-    return screw - P.T_ARM - (P.SKID_PLATE + P.M3_WASHER[1] if skid else 0.0)
+    return screw - P.T_ARM - P.M3_WASHER[1] - (P.SKID_PLATE if skid else 0.0)
 
 
 def seat_share(plate, xy) -> float:
@@ -53,6 +54,43 @@ def tread_is_shut_in(tread, plate) -> dict[str, float]:
     return {w: sum(overlap(tread.translate(tuple(SHIFT * c for c in d)), p) for p in walls) for w, d in ways.items()}
 
 
+def fingers(tread) -> list:
+    """The pieces of the tread's flare, cut off at its widest, just under the arm. A flare without slits is one ring."""
+    mx, my = P.MOTORS[P.QUADS[0]]
+    rim = tread & G.box(mx - 15, my - 15, P.Z_ARM - SK.LAND + 0.1, mx + 15, my + 15, P.Z_ARM - 0.1)
+    return list(rim.solids())
+
+
+def hole_area(plate) -> float:
+    """mm2 of the plate's own hole at its narrowest, on its underside."""
+    d, h = 10.0, 0.2
+    disc = G.cyl(*P.MOTORS[P.QUADS[0]], SK.Z_PLATE, SK.Z_PLATE + h, d)
+    return (disc.volume - overlap(plate, disc)) / h
+
+
+def gives(tread, plate, most: float = 2.0, step: float = 0.05) -> float | None:
+    """How far each finger of the flare has to move in, as a stiff piece, before all of them stand inside the plate's
+    hole without touching each other. None if they never do. Measured on the two parts."""
+    mx, my = P.MOTORS[P.QUADS[0]]
+    lift = P.Z_ARM - SK.Z_PLATE - 0.5  # the hole at its narrowest, held against the flare
+    plug = plate & G.box(mx - 15, my - 15, SK.Z_PLATE, mx + 15, my + 15, SK.Z_PLATE + 0.5)
+    plug, pieces = plug.translate((0, 0, lift)), fingers(tread)
+    ways = []
+    for f in pieces:
+        dx, dy = mx - f.center().X, my - f.center().Y
+        far = hypot(dx, dy)
+        if far < 0.1:  # a closed ring has nowhere to go
+            return None
+        ways.append((dx / far, dy / far))
+    for k in range(round(most / step) + 1):
+        now = [f.translate((k * step * x, k * step * y, 0)) for f, (x, y) in zip(pieces, ways, strict=True)]
+        if any(overlap(f, g) > EPS for f, g in combinations(now, 2)):
+            return None
+        if all(overlap(f, plug) < EPS for f in now):
+            return k * step
+    return None
+
+
 def landing_checks(screw: float = P.MOTOR_SCREW, plate=None, tread=None, ground: float | None = None) -> list[Row]:
     acc = {a.name: a.part for a in ACC.assembly()}
     plate, tread = plate or acc["motor_skid"], tread or acc["skid_tread"]
@@ -82,6 +120,17 @@ def landing_checks(screw: float = P.MOTOR_SCREW, plate=None, tread=None, ground:
             f"the tread cannot leave its plate ({SHIFT:g} mm, down and sideways)",
             min(stops.values()) > 0.5,
             ", ".join(f"{w} {v:.1f} mm3" for w, v in stops.items()),
+        )
+    )
+    give = gives(tread, plate)
+    pieces, hole = fingers(tread), hole_area(plate)
+    flare = sum(p.volume / p.bounding_box().size.Z for p in pieces)
+    how = f"{give:.2f} mm in each and they pass" if give is not None else "they cannot pass as stiff pieces"
+    rows.append(
+        (
+            "the tread's flare folds small enough for the plate's hole",
+            give is not None and flare < hole,
+            f"{len(pieces)} piece(s) of flare, {flare:.1f} mm2 for a hole of {hole:.1f} mm2; {how}",
         )
     )
     rows.append(

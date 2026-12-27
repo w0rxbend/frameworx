@@ -101,7 +101,7 @@ def test_arms_are_one_arm_mirrored_into_every_quadrant():
         assert GEO.to_global(50.0, 5.0, q) == pytest.approx((sx * fx, sy * fy))
         holes = GEO.motor_holes(q)
         assert len(holes) == 4
-        assert all(hypot(hx - P.MOTORS[q][0], hy - P.MOTORS[q][1]) == pytest.approx(P.MOTOR_HOLES / 2**0.5)
+        assert all(hypot(hx - P.MOTORS[q][0], hy - P.MOTORS[q][1]) == pytest.approx(P.MOTOR_CIRCLE_D / 2)
                    for hx, hy in holes)  # fmt: skip
 
 
@@ -303,3 +303,11 @@ def test_a_foot_without_its_screw_hole_is_caught():
     plug = GEO.Pos(GEO.shin_r(P.Z_PIN), 0, P.Z_PIN) * GEO.Cylinder(1.0, P.SPIGOT[1], rotation=(90, 0, 0))
     bad = [r[0] for r in leg_checks(foot=GEO.place(one + plug, "front_right")) if not r[1]]
     assert "one M2x10 across the shin holds the foot" in bad
+
+
+def test_the_unibody_keeps_tight_tolerances():
+    """OCCT's clean step once joined a motor pad's rim to its flange 4 mm off; every later cut there came back wrong."""
+    from OCP.BRep import BRep_Tool
+
+    part = GEO.parts()["unibody"]
+    assert max(BRep_Tool.Tolerance_s(v.wrapped) for v in part.vertices()) < 0.01

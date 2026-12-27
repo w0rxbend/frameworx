@@ -19,7 +19,7 @@ print checker and the exporter came from two earlier frames of mine, [Longbow 7.
 |---|---|
 | Props | 3.5" (88.9 mm) |
 | Layout | **wide X**: motors at ±62 × ±52 mm, 161.8 mm diagonal |
-| Motors | 1804 to 2004, 12×12 M2 |
+| Motors | 1804 to 2004, four M2 on a 12 mm circle (makers write "12x12") |
 | Structural parts | `unibody` (floor + tub + 4 arms + motor collars) and `canopy`, both PA-CF |
 | Frame mass | ≤ 71.5 g (54.2 + 17.3 g printed 100 % solid; real infill only makes it lighter) |
 | Stack | 20×20 M2: ESC, FC, analog VTX |
@@ -54,7 +54,7 @@ clearance checks have already covered it.
 | Item | Envelope the checks use | Notes |
 |---|---|---|
 | Props | 88.9 mm disc, 2.5 mm keep-out margin | blade sweep band from 0.5 to 8.5 mm above the bell |
-| Motors | 24.6 mm bell, 16 mm tall, 12×12 M2 | sized for a 2004 bell; an 1804 is smaller |
+| Motors | 25.2 mm bell, 16 mm tall, four M2 on a 12 mm circle | the widest bell of 1804 to 2004 in the [drawings read](#where-the-motor-screws-go), an 1806 |
 | ESC, FC, VTX | 27×27×5 mm each, 20×20 mounting | stacked on the unibody bosses; analog VTX on top |
 | Receiver | 11×16×3 mm | a small ELRS receiver, on the floor in the tail |
 | Camera | 19 mm wide, 14 mm lens | swept through 20 to 40° of tilt in 5° steps |
@@ -62,6 +62,29 @@ clearance checks have already covered it.
 
 Confidence: the envelopes are generous on purpose. They are not measurements of a specific build, so
 check your own parts against the numbers above before you print.
+
+### Where the motor screws go
+
+Makers print one number twice, "12 x 12". It is the **diameter** of the circle the four screws stand on, once for each
+pair of opposite holes, so each hole is 6 mm from the motor's axis. Up to December 2026 this frame put them on the
+corners of a 12 mm square instead, 8.5 mm out, and no motor would have bolted on. **Do not print a unibody, a leg or a
+clamp from an older download.**
+
+| | Before | Now |
+|---|---|---|
+| Motor screws from the axis | 8.5 mm | **6.0 mm** |
+| Where they stand | square to the frame, one of them in the leads' way | at 45° to the arm, the leads between two |
+| Hole under the shaft | 7 mm | 6 mm: 1.85 mm of wall to the screws |
+| Slot in the collar for the leads | 7 mm | 8.5 mm |
+| Landing legs | straight out to the sides | out along the arms, between two screws |
+| Clamp plate round the screws | 24.8 mm across | 21.2 mm |
+
+[`motors.py`](src/swan/motors.py) lists what four motors' drawings give (1804, 1806, 2004 and 2005), and
+[`motorfit.py`](src/swan/motorfit.py) puts those motors on all four pads: the screws pass, their heads and the motor's
+foot are carried, at least 1.2 mm of plastic stands round every hole, the shaft's end turns free, the thread is filled,
+nothing touches the bell, the leads have a way out through the collar and the key reaches every head past the leg. The
+circle comes from the drawings, never from the frame's own parameters. `tests/test_motors.py` drills the old square
+again, in the pad and in the clamp, and sees it refused.
 
 ## Design decisions, and why
 
@@ -164,12 +187,12 @@ in the floor, between the stack bosses.
 strap uses some of that).
 
 The mental model: the motors are already the widest points of the quad, and their screws are already
-there. So each `landing_leg` is a TPU flange under the motor pad with one hollow leg on its outboard side,
-raked out by 12°. A rigid `leg_clamp` goes under the flange. Four posts on it pass through the flange and
+there. So each `landing_leg` is a TPU flange under the motor pad with one hollow leg beyond it, in line
+with the arm and raked out by 12°. A rigid `leg_clamp` goes under the flange. Four posts on it pass through the flange and
 bear straight on the pad, so the motor screws clamp plastic to plastic, and the soft TPU is only pinched.
 
-- The feet stand at ±81 × ±52 mm, far outside the battery's footprint, so it no longer rocks on the pack.
-- **The cost:** 4.0 g under each motor (leg and clamp), which takes the arm's first mode from 219 to 208 Hz.
+- The feet stand at ±77 × ±64 mm, far outside the battery's footprint, so it no longer rocks on the pack.
+- **The cost:** 3.7 g under each motor (leg and clamp), which takes the arm's first mode from 219 to 208 Hz.
 - The legs bend in a hard landing: that is their job. They are not a crash structure, and a rock between
   the feet can still reach the battery.
 
@@ -211,17 +234,19 @@ The checks are code, and they run before anything gets exported. Some of them ch
   the motors, the clamp's posts on the pad, the clamp's hold on the leg, and room for the screws and the
   driver. Tests feed them short legs, a missing leg, wrong screws, a clamp without posts and one with a slack
   leg hole, and see them fail.
+- **The motor holes were on a square**, and one of the screws stood in the way of the leads. See
+  [Where the motor screws go](#where-the-motor-screws-go).
 - **The inside of the canopy is derived, not drawn.** The cavity comes out of the 45° rule and the
   bridge limit, and the check then measures the result: the widest bridge is 23.3 mm against a
   25 mm limit.
 
 Current status:
 
-- Frame: **35/35** (`uv run swan check`): 29 frame rows and 6 landing rows. The checks cover:
+- Frame: **46/46** (`uv run swan check`): 29 frame rows, 6 landing rows and 11 motor rows. The checks cover:
   - the unibody and the canopy do not intersect;
   - every screw has its hole with wall all round it;
   - prop tips 15.1 mm apart, a clear nose of ±15 mm;
-  - the frame stays ≥ 2.5 mm outside every prop disc, and each motor bell spins free in its collar;
+  - the frame stays ≥ 2.5 mm outside every prop disc, and each motor bell spins free of its collar;
   - all the electronics fit, the camera at 20 to 40°, the battery;
   - a 180 mm bed, and support-free printing within the declared limits;
   - walls: unibody ≥ 1.2 mm, canopy ≥ 1.0 mm, and the canopy's sides in exact slices 1.60 mm;
@@ -230,7 +255,7 @@ Current status:
 - Accessories: **5/5**, with at least 7 checks each: one solid, does not cut into the frame, clears the
   electronics and the prop discs, lies on a flat face, fits the bed, prints without support, walls
   ≥ 0.9 mm. They do not intersect each other either.
-- Tests: **18 passed** (`uv run pytest`). Lint: `ruff` is clean.
+- Tests: **50 passed** (`uv run pytest`). Lint: `ruff` is clean.
 
 ## Printing
 
@@ -249,10 +274,11 @@ Current status:
 
 ## Assembly
 
-1. Motors and legs together: hold a `landing_leg` under the pad, its leg outboard, slide a `leg_clamp` up
+1. Motors and legs together: hold a `landing_leg` under the pad, its leg pointing away from the
+   body in line with the arm, slide a `leg_clamp` up
    over the leg until its posts sit in the flange, and drive four **M2×10** from below. They cross 2 mm of
-   clamp, 1.9 mm of post and 3.5 mm of pad, which leaves 2.6 mm in the motor; check that against your motor.
-   Without the legs the same motor takes M2×6. Run the wires through the collar's slot towards the body,
+   clamp, 1.9 mm of post and 3.5 mm of pad, which leaves 2.6 mm in the motor; go no deeper
+   than 3. Without the legs the same motor takes M2×6 (2.5 mm). Run the wires through the collar's slot towards the body,
    over the arm; stretch a
    `motor_bumper` over each collar.
 2. The 20×20 stack onto the unibody bosses: ESC, FC, VTX, on rubber grommets.
@@ -310,6 +336,12 @@ There are no CNC files: nothing on Swan is cut from sheet.
 - The thin-wall test fires rays from random points on the surface. On the canopy, 4.2 % of the hits
   under 1 mm land on the edges of the window, the gills and the slot. That is why the canopy's sides
   get a separate exact test by slices, which reads 1.60 mm.
+- No motor was measured by hand. The circles and bells are printed on the makers' drawings; feet, recesses and heights
+  were scaled off them, to about 0.3 mm. No maker prints how deep a screw may go, and none of these four drawings shows
+  the windings: 3 mm at most is my own limit. None gives the leads' size either: 8 × 3.4 mm is assumed. Hold your motor
+  on the printed pad before you solder.
+- A 2005 bolts on, but its 26.8 mm bell is wider than the collar (26.6 mm inside) and does not fit in it. It turns free
+  because its lower edge stands 0.95 mm above the collar's rim. The props and the arm study were not redone for it.
 - Printability is checked geometrically (bridges, overhangs, walls), not on a real printer.
 
 ## Licence

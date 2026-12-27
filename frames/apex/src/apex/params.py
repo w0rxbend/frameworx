@@ -13,10 +13,12 @@ PROP_D = 129.5  # 5.1 inch
 PROP_MARGIN = 2.5
 TIP_GAP_MIN = 20.0  # prop tip to prop tip: less and the props start eating each other's wash
 WHEELBASE = 214.0  # motor to motor across the diagonal; analysis.wheelbase_study() picks it
-MOTOR_D = 28.0  # 2207 / 2306 bell
+MOTOR_D = 29.5  # 2207 / 2306 bell, the widest in motors.py
 MOTOR_H = 17.0  # base to top of the bell
-MOTOR_HOLES = 16.0  # 16x16 M3
-MOTOR_BORE = 7.0
+# DIAMETER of the circle the four motor screws stand on, never the side of a square: makers write it twice
+# ("16 x 16") because opposite holes are that far apart. motors.py holds what their drawings say
+MOTOR_CIRCLE_D = 16.0
+MOTOR_BORE = 8.0  # clears what turns in the middle of the motor's foot
 
 # --- stack-up ------------------------------------------------------------------------------------
 T_BOT, T_ARM, T_PRESS, BAY, T_TOP = 2.0, 6.0, 2.0, 22.0, 2.0
@@ -33,8 +35,9 @@ U_MOTOR = WHEELBASE / 2
 U_CLAMP = 48.0  # where the plates let go of the arm: the highest bending moment
 W_CLAMP = 20.0  # arm width there
 W_MIN = 12.0  # the narrowest the arm gets: torsion, a crash from the side, the motor wires' cover
-PAD_D = 31.0  # the motor pad: the motor's own footprint and 2 mm of carbon round its bolts
+PAD_D = 26.0  # the motor pad: the motor's foot reaches 11 mm from its axis
 U_BOLT = 40.0  # the arm's own bolt, besides the stack and standoff bolts
+BOLT_END = (6.4, 4.0)  # its nyloc on the press plate: across the corners, height. The leads pass over it
 ROOT_GAP = 0.5  # half the gap between neighbouring roots
 
 
@@ -109,8 +112,8 @@ SPLITTER_HOLES = [(6.0, 46.0), (-6.0, 46.0)]
 # --- motor screws and the skid they clamp ----------------------------------------------------------
 M3_HEAD = (5.5, 3.0)  # socket head: diameter, height
 M3_WASHER = (6.0, 0.5)  # ISO 7092, the small series: outer diameter, thickness
-MOTOR_THREAD = (3.0, 4.5)  # how deep an M3 may go into a 2207's base: enough thread, short of the windings
+MOTOR_THREAD = (3.0, 4.0)  # how deep an M3 may go: the foot's 2.5 to 3.1 mm of thread, 1 mm short of the windings
 MOTOR_SCREW = 12.0  # M3x12 with the skid fitted ...
-MOTOR_SCREW_BARE = 10.0  # ... and M3x10 without it (no skid, no washer)
+MOTOR_SCREW_BARE = 10.0  # ... and M3x10 without it; the washers stay
 SKID_PLATE = 2.0  # the rigid plate between the arm and the screw heads: what the screws clamp
 SKID_H = 7.5  # the arm's underside to the ground, the soft tread included

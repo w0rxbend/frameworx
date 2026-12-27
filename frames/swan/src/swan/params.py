@@ -15,10 +15,12 @@ PROP_D = 88.9  # 3.5 inch
 PROP_MARGIN = 2.5
 TIP_GAP_MIN = 13.5  # prop tip to prop tip; Apex's 20 mm on 5.1" scaled to 3.5"
 NOSE_HALF = 15.0  # everything within |x| < NOSE_HALF stays clear of every prop disc, at any y
-MOTOR_D = 24.6  # 2004 bell; a 1804 is smaller
+MOTOR_D = 25.2  # 1806 bell, the widest of 1804 to 2004 in motors.py
 MOTOR_H = 16.0  # mount face to the top of the bell
-MOTOR_HOLES = 12.0  # 12x12 M2
-MOTOR_BORE = 7.0
+# DIAMETER of the circle the four motor screws stand on, never the side of a square: makers write it twice
+# ("12 x 12") because opposite holes are that far apart. motors.py holds what their drawings say
+MOTOR_CIRCLE_D = 12.0
+MOTOR_BORE = 6.0  # over the shaft's end, which some motors let out 1.1 mm below the mount face; 1.85 mm to the screws
 
 # wide X: the smallest motor spacing that keeps the nose channel and the tip gap (analysis.layout_study)
 PROP_KEEPOUT = PROP_D / 2 + PROP_MARGIN
@@ -80,8 +82,8 @@ STRENGTH = 60.0  # MPa, printed PA-CF along its lines (data-sheet class value, n
 RIB = 2.0  # the diagonal ribs between them
 BLEND = 6.0  # radius of the fillets where arm meets tub and pad
 PAD_R = 15.0  # motor pad and collar outside
-COLLAR_R = 13.3  # collar inside: 1.0 mm round the bell
-WIRE_SLOT = 7.0
+COLLAR_R = 13.3  # collar inside: 0.7 mm round MOTOR_D, though every bell in motors.py turns above its rim
+WIRE_SLOT = 8.5  # through the collar, for the sleeve round the three leads
 
 # --- stack, canopy fixing, camera ----------------------------------------------------------------
 STACK = 20.0  # 20x20 M2
@@ -102,12 +104,13 @@ ANTENNA = (
 
 # --- landing legs --------------------------------------------------------------------------------
 PACK_CLEAR = 5.0  # the battery's underside to the ground
-LEG_OUT = 12.5  # the leg's root, straight outboard of the motor's centre (along X), between two motor screws
+LEG_OUT = 12.5  # the leg's root, beyond the motor's centre along the arm, between two motor screws
 LEG_RAKE = 12.0  # deg: the leg leans outboard going down
 LEG_D = (12.0, 10.0)  # outside, at the flange and at the foot
 LEG_WALL = 1.6
 LEG_SOLE = 2.4  # the foot's closed end
 T_FLANGE = 2.0  # TPU under the motor pad
 T_CLAMP = 2.0  # the rigid plate under the flange
+M2_HEAD = (3.8, 2.0)  # socket head: diameter, height
 MOTOR_SCREW = 10.0  # M2x10: pad + clamp posts + clamp plate + thread
-MOTOR_THREAD = (2.0, 3.0)  # how deep an M2 may go into the motor's base
+MOTOR_THREAD = (2.0, 3.0)  # how deep an M2 may go: the foot's thread is 2.0 to 2.5 mm

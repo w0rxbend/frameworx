@@ -36,22 +36,22 @@
  },
  "arm": {
   "name": "Coral as built: flange + web + chord, windows",
-  "mass": 8.4,
-  "k_vertical": 191.8,
-  "k_side": 291.2,
-  "f_vertical": 404.1,
-  "f_side": 600.9,
-  "freq": 340.1
+  "mass": 8.6,
+  "k_vertical": 188.5,
+  "k_side": 297.2,
+  "f_vertical": 403.1,
+  "f_side": 603.7,
+  "freq": 336.9
  },
  "frame": [
   {
    "part": "unibody",
    "material": "PA-CF (PETG-CF works, ~30 % softer; see README)",
-   "volume_cm3": 87.07,
-   "mass_g_solid": 104.5,
+   "volume_cm3": 83.92,
+   "mass_g_solid": 100.7,
    "size_mm": [
-    193.8,
-    193.8,
+    195.2,
+    195.2,
     31.0
    ],
    "orientation": "as exported: upside down, on the flat top (deck, arms, motor pads)"
@@ -69,7 +69,7 @@
    "orientation": "as exported: flat"
   }
  ],
- "frame_mass_g": 113.2,
+ "frame_mass_g": 109.4,
  "printed": [
   {
    "part": "leg_foot",

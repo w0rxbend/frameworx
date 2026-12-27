@@ -508,9 +508,10 @@ def vtx_holes() -> list:
 
 
 def motor_holes(quad: str) -> list:
-    """16x16 turned 45 deg to the arm: the web and the shin pass between the screws."""
+    """On the makers' circle, 45 deg off the arm (which itself runs at 45 deg): the web and the shin pass between
+    the screws below the pad, the leads above it."""
     mx, my = P.MOTORS[quad]
-    h = P.MOTOR_HOLES / sqrt(2)
+    h = P.MOTOR_CIRCLE_D / 2
     return [(mx + h, my), (mx, my + h), (mx - h, my), (mx, my - h)]
 
 
@@ -646,7 +647,8 @@ def plate() -> Part:
         pad = cyl(*P.MOTORS[q], -P.T_PAD, -0.5, 2 * P.PAD_R) - cyl(*P.MOTORS[q], -P.T_PAD - 1, 0, P.MOTOR_BORE)
         for xy in motor_holes(q):
             pad = pad - cyl(*xy, -P.T_PAD - 1.0, 0.0, P.D_M3)
-        out = out + pad
+        with SkipClean():  # the clean step would join the pad's rim to the flange's, 4 mm off
+            out = out + pad
     return out
 
 

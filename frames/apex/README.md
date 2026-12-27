@@ -5,7 +5,7 @@
 ![Apex 5": white body shell, red rear wing and splitter, carbon arms, assembled with motors, props and battery](exports/renders/hero.png)
 
 Apex is a 5" freestyle frame in supercar clothes: a clean white body, **not one visible screw**,
-every wire tucked away. Under the bodywork sits a frame designed by the numbers: **compact** for
+the motor wires covered along the arms. Under the bodywork sits a frame designed by the numbers: **compact** for
 agility, with **fully stressed arms** for strength.
 
 It is a project in its own right: its own geometry, its own calculations, its own checks. The render,
@@ -18,10 +18,10 @@ frame design is new. [Swan 3.5"](../swan/) later borrowed Apex's prop tip-gap ru
 |---|---|
 | Props | 5.1" (129.5 mm), 21.8 mm between tips |
 | Wheelbase | 214 mm, true X |
-| Motors | 2207 / 2306, 16×16 M3 |
+| Motors | 2207 / 2306, four M3 on a 16 mm circle (makers write "16x16") |
 | Arms | 4 separate arms, 6 mm carbon, width tapering 20 → 12 mm |
 | Plates | bottom 2 mm, press 2 mm, top 2 mm |
-| Carbon | 135 g (+ 3.5 g of aluminium standoffs) |
+| Carbon | 127.7 g (+ 3.5 g of aluminium standoffs) |
 | Stack | 30.5 and 20×20, 22 mm bay |
 | Video | 30×30 digital VTX in the tail, 19 mm camera, tilt 20 to 50° |
 | Battery | 6S 1100 to 1300 mAh (35×70×35 mm), on the roof |
@@ -51,7 +51,7 @@ product (`src/apex/gear.py`). Anything that fits inside them has been through th
 | Item | Envelope the checks use | Notes |
 |---|---|---|
 | Props | 129.5 mm disc (5.1"), 2.5 mm keep-out margin | tip gap ≥ 20 mm is a hard check |
-| Motors | 28 mm bell, 17 mm tall, 16×16 M3 | 2207 / 2306 class |
+| Motors | 29.5 mm bell, 17 mm tall, four M3 on a 16 mm circle | 2207 / 2306 class; [five drawings](#where-the-motor-screws-go) |
 | 4-in-1 ESC | 38×38×6 mm, 30.5 holes | on soft mounts, at the bottom of the bay |
 | Flight controller | 36×36×6 mm | 30.5 or 20×20, M3 |
 | Receiver | 11×16×3 mm | a small ELRS receiver |
@@ -61,6 +61,34 @@ product (`src/apex/gear.py`). Anything that fits inside them has been through th
 
 Confidence: these are envelopes, not your parts. Electronics and battery masses in the studies are
 typical values too.
+
+### Where the motor screws go
+
+Makers print one number twice, "16 x 16". It is the **diameter** of the circle the four screws stand on, once for each
+pair of opposite holes, so each hole is 8 mm from the motor's axis. Up to December 2026 this frame drilled the corners
+of a 16 mm square instead, 11.3 mm out, and no motor would have bolted on. **Do not cut an arm from an older download.**
+
+| | Before | Now |
+|---|---|---|
+| Motor screws from the axis | 11.3 mm | **8.0 mm**, at 45° to the arm |
+| Pad | 31 mm across | 26 mm; the feet of the motors read reach 11 mm from the axis |
+| Hole under the shaft | 7 mm | 8 mm; the parts that turn there are up to 7.5 mm across |
+| Hub that holds the skid's tread | 14 mm, outside the right screws' washers | 7.2 mm, between the screws, slit into four fingers |
+| Arm covers | under the arm, no way in for the leads | on the arm, where the leads leave the motor |
+| Ports for the leads in the body | half round, 4.2 mm high | 9 mm wide across the arm, 8.2 mm high |
+| Carbon | 135 g | 127.7 g |
+
+[`motors.py`](src/apex/motors.py) lists what five motors' drawings give, and [`motorfit.py`](src/apex/motorfit.py)
+puts those motors on all four pads: the screws pass, their washers and the motor's foot are carried, 2 mm of carbon
+stands round every hole, the shaft's end turns free, the thread is filled without reaching the windings, nothing
+touches the bell, the leads have a way out between two screws and the key reaches every head. The circle comes from
+the drawings, never from the frame's own parameters. `tests/test_motors.py` drills the old square again, in the arm
+and in the skid, and sees it refused.
+
+The leads are followed all the way in, as a sleeve 8 × 3.9 mm: along the arm, up the 2 mm step onto the press plate
+under the cover's roof, over the nut of the arm's own bolt (a nyloc, 4 mm) and through the port, to 28 mm from the
+middle of the frame. From the cover to the body they lie open on the press plate, and the arm bolts' nuts stand open there too: only the
+bodywork itself shows no screw.
 
 ## Design decisions, and why
 
@@ -110,7 +138,7 @@ Trade-offs and limits:
   not at the plates but where the taper ends (u = 72 mm).
 - 5 mm thick saves 1.3 g per arm but is 31 % weaker. I kept 6 mm.
 - The table's 40 g on the tip is the motor and the prop. A `motor_skid` with its tread and washers adds
-  4.6 g, which takes the first mode from 381 to 361 Hz.
+  3.6 g, which takes the first mode from 381 to 365 Hz.
 - The model is an Euler-Bernoulli beam, E = 60 GPa, strength 600 MPa. **Not verified by a physical
   test.**
 
@@ -136,7 +164,7 @@ The arms come in two shapes (front and rear), each cut twice, with the second co
 | `tail_light` | 1 | a clear tail-light strip (a red LED strip sits behind it) |
 | `rear_wing` | 1 | the rear wing doubles as the antenna mast: 2 VTX antennas 90° apart, the RX antenna in the middle |
 | `front_splitter` | 1 | splitter under the nose; the lip ahead of the lens takes frontal hits |
-| `arm_cover` | 4 | a channel under each arm with the motor wires inside |
+| `arm_cover` | 4 | a channel over each arm with the motor wires inside, 6.1 mm deep: the leads and the press plate's 2 mm step. From the motor to that plate's edge |
 | `motor_skid` | 4 | a rigid 2 mm plate (PA-CF or PETG-CF) under each motor, clamped by the motor screws |
 | `skid_tread` | 4 | the TPU under that plate: the quad stands on these four, 1.1 mm clear of the next lowest thing |
 | `battery_pad` | 1 | grip mat |
@@ -151,8 +179,8 @@ engine cover and the wing are screwed in from below, through the bottom plate.
 
 - **The mass target lost, honestly.** I first set a target of under 130 g; the frame came out at
   142 g. Windows in the arm roots saved 7 g (down to 135 g), and after that I raised the limit to
-  140 g. That puts Apex in the heavy-duty 5" class (typically 110 to 150 g). It could be lighter with
-  5 mm arms, but those are 31 % weaker, so no.
+  140 g. The smaller motor pads later took it to 127.7 g, under the first target after all. That puts Apex in the
+  heavy-duty 5" class (typically 110 to 150 g). It could be lighter with 5 mm arms, but those are 31 % weaker, so no.
 - **The wheelbase is a result, not a guess.** The wheelbase study finds the smallest one that keeps a
   20 mm tip gap (211.4 mm), and a test keeps the chosen 214 mm within 5 mm of it.
 
@@ -161,19 +189,30 @@ engine cover and the wing are screwed in from below, through the bottom plate.
   screws the notes asked for would have gone 3 mm deeper into the motor, towards the windings. It was not
   even the lowest part: it ended at Z -1.0, above the arm covers (Z -2.0) and the splitter (Z -2.4). Now a
   rigid plate is clamped under the screws, a TPU tread is shut in under it, and the ground is at Z -5.5.
+- **The motor holes were on a square.** See [Where the motor screws go](#where-the-motor-screws-go). Laying a real
+  motor's leads on the arm also showed that the arm covers ran underneath, where no wire could get in or out.
+  They now sit on top.
+- **The leads' way in was too low.** The first covers on top of the arm were 4.1 mm deep. At the body end the leads
+  climb the press plate, which left 2.1 mm for a sleeve of up to 3.9 mm, and the lead check stopped right at that step.
+  The channel is now 6.1 mm deep, and a second row follows the leads into the body. That row also found the body's
+  half-round ports too tight, because the wall crosses the arm at an angle: they are now square to the arm,
+  and the gills between them stand closer together, 2.1 mm from the nearest port.
+- **The skid's tread could not be fitted as written.** Its flare was a closed ring of 59 mm² that had to pass a hole of
+  44 mm². Now four slits make fingers of it, 32.7 mm² in all, and a landing row moves them in, as stiff pieces, until
+  they pass the plate's hole: 1.05 mm each.
 - **A check that could not fail is gone.** The old puck carried the row "screw heads sit inside it", always
-  true. It is replaced by seven landing rows that measure the thread in the motor (3 to 4.5 mm), the plate
-  under each washer, the clear shank, the tread's retention, the heads' recess and the lowest point of the
-  whole quad. Tests feed them the old puck, a longer screw and a tread with no flare, and see them fail.
+  true. It is replaced by eight landing rows that measure the thread in the motor (3 to 4 mm), the plate
+  under each washer, the clear shank, the tread's retention, whether its flare folds, the heads' recess and the lowest
+  point of the whole quad. Tests feed them the old puck, a longer screw and a tread with no flare, and see them fail.
 
 Current status:
 
-- Frame: **42/42** (`uv run apex check`): 35 frame rows and 7 landing rows. The checks cover bolts through every plate they clamp; the
+- Frame: **54/54** (`uv run apex check`): 35 frame rows, 8 landing rows and 11 motor rows. The checks cover bolts through every plate they clamp; the
   roots bearing on each other; the props (≥ 2.5 mm from the frame); a tip gap ≥ 20 mm; all the
   electronics; a camera tilt of 20 to 50°; a minimum carbon web of 2.1 mm; the mass.
 - Accessories: **10/10**, every check passed (no cutting into the frame, clear of the electronics and
   prop discs, support-free printing, walls ≥ 0.9 mm), 0 clashes between them.
-- Tests: **63 passed** (`uv run pytest`). Lint: `ruff` is clean.
+- Tests: **86 passed** (`uv run pytest`). Lint: `ruff` is clean.
 
 ## Printing and cutting
 
@@ -189,12 +228,15 @@ Current status:
 ## Assembly
 
 1. Bottom plate → 4 arms (front and rear; the second of each pair flipped) → press plate. Clamp with
-   the stack, standoff and arm screws.
-2. Motor wires into the `arm_cover`; slide the cover onto the arm up to the motor. A `motor_skid`
-   goes under each motor: push the `skid_tread`'s hub up through the plate until its flare opens, hold the
-   plate against the arm with the countersink up, and drive **M3x12** motor screws up the wells, each with a
+   the stack, standoff and arm screws: heads below, the arm bolts' nyloc nuts on the press plate. Break the press
+   plate's edge with a file where each motor's leads will cross it.
+2. Lay each motor's leads along the top of its arm and spread the `arm_cover` over them; it stops 16 mm short of the
+   motor's axis. The leads then climb onto the press plate and
+   run over the arm bolt's nut to the port in the body.
+   A `motor_skid` goes under each motor: pinch the four fingers of the `skid_tread`'s hub together, push them up through
+   the plate until the flare opens, hold the plate against the arm with the countersink up, and drive **M3x12** motor screws up the wells, each with a
    small M3 washer (ISO 7092, 6 mm across). That puts 3.5 mm of thread in the motor. **Flying without the
-   skids? Use M3x10** and no washers (4.0 mm of thread). Check both against your motor's own thread depth.
+   skids? Use M3x10** and keep the washers: 3.5 mm again. Check both against your motor's own thread depth.
 3. The VTX onto the tail (2 mm nylon spacers), the `tail_light` into the engine cover, then the cover
    with one M2 screw from below.
 4. The rear wing through the roof of the engine cover, 2× M3 from below. VTX antennas into the tubes
@@ -239,8 +281,14 @@ exports/
 - The calculations are a model, not a test rig. The model's weakest point is real crashes: those are
   dynamic, and the forces here are static.
 - Electronics and battery masses are typical values.
-- The motor thread limits (3 to 4.5 mm) are typical for a 2207, not your motor's drawing. Turn a screw in
+- No motor was measured by hand. The circles and bells are printed on the makers' drawings; feet, recesses and heights
+  were scaled off them, to about 0.3 mm. No maker prints how deep a screw may go: 4 mm at most is my own limit, 1 mm
+  short of the nearest windings drawn (Hobbywing, 5 mm). Hold your motor on the DXF before you order, turn a screw in
   by hand and check that it stops short of the windings.
+- The tread's fingers have room to fold; how hard they have to be pinched, and what pull would draw them out again, has
+  not been worked out or tried.
+- The leads were followed as a straight sleeve with sharp steps. How stiff real leads are, and whether they chafe on
+  the press plate's edge or the nut, needs a real motor.
 - Printing is checked geometrically, not on a real printer. TPU 95A for the body is chosen for crash
   resistance; PETG would give gloss but cracks on impact.
 

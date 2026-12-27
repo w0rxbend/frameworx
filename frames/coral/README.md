@@ -10,11 +10,11 @@ under it and a round chord along the web's lower edge. The chord arches from the
 and there dives down into a raked leg with a replaceable foot. The whole thing prints upside down on its flat top, **without
 supports**. There is no carbon on it anywhere: PA-CF for the structure, TPU for the soft parts.
 
-- Every check passes: frame **39/39**, small printed parts **5 × 7/7**, no clashes between them.
-- An arm weighs **8.4 g**, and upward it is **16 times stiffer** than a flat 5 mm plank of the same
-  outline (191.8 against 11.8 N/mm) and **2.5 times stronger** (404 against 160 N).
-- The frame (unibody + belly plate) is **113.2 g** if printed solid (PA-CF, 1.2 g/cm³).
-- The unibody is 194 × 194 × 31 mm: it fits a 220 × 220 bed too.
+- Every check passes: frame **49/49**, small printed parts **5 × 7/7**, no clashes between them.
+- An arm weighs **8.6 g**, and upward it is **16 times stiffer** than a flat 5 mm plank of the same
+  outline (188.5 against 11.9 N/mm) and **2.5 times stronger** (403 against 160 N).
+- The frame (unibody + belly plate) is **109.4 g** if printed solid (PA-CF, 1.2 g/cm³).
+- The unibody is 195 × 195 × 31 mm: it fits a 220 × 220 bed too.
 
 Coral is [Swan 3.5"](../swan/)'s all-printed sibling in the Specials: a size up, and a lot more organic.
 The name fits the look. It reads grown, not drawn.
@@ -26,7 +26,7 @@ The name fits the look. It reads grown, not drawn.
 | Class | 5" fully printed unibody, part of the Specials |
 | Props | 5.1" (129.5 mm), 27.5 mm between tips |
 | Layout | true X, motors at ±78.5 / ±78.5 mm, **222.0 mm** diagonal |
-| Motors | 2207 / 2306, 16 × 16 M3; 5 mm motor pads |
+| Motors | 2207 / 2306, four M3 on a 16 mm circle (makers write "16 x 16"); 5 mm motor pads |
 | Stack | 30.5 M3 (FC 42 × 40, ESC 46 × 44.5), hung from brass heat-set inserts, on grommets |
 | VTX | 20 × 20, on two pairs of bosses in the tail |
 | Receiver | ELRS, on the belly plate; its antenna in a TPU tube out of the tail |
@@ -37,10 +37,10 @@ The name fits the look. It reads grown, not drawn.
 | Heights | deck Z = 0, keel −31, end of the shins −29.5, foot −36, ground −38.5 (with the TPU tip) |
 | Props above the ground | 59.0 mm |
 | Material | PA-CF (frame), TPU 95A (soft parts) |
-| Frame mass | unibody 104.5 g + belly 8.7 g = **113.2 g** (printed solid) |
+| Frame mass | unibody 100.7 g + belly 8.7 g = **109.4 g** (printed solid) |
 | TPU parts | ≈ 9.7 g in all (7.99 cm³ × 1.21 g/cm³) |
 | Replaceable feet | ≈ 3.1 g the four (2.60 cm³ × 1.2 g/cm³), not in the frame mass |
-| Checks | frame 39/39, small parts 5/5 (7/7 each), no clashes, 59 tests |
+| Checks | frame 49/49, small parts 5/5 (7/7 each), no clashes, 73 tests |
 
 ## The idea behind the style
 
@@ -95,7 +95,7 @@ one product (`src/coral/gear.py`). Everything below is clearance-checked against
 | What | Envelope the checks use | Notes |
 |---|---|---|
 | Props | 129.5 mm disc, 2.5 mm keep-out margin | the blades sweep from 20.5 to 29.0 mm above the deck |
-| Motors | 29 mm bell, 19 mm tall, 16 × 16 M3, 9 mm shaft bore | a 2207 / 2306 bell with a little room |
+| Motors | 29.5 mm bell, 19 mm tall, four M3 on a 16 mm circle, 8 mm shaft bore | the widest bell of [five drawings](#where-the-motor-screws-go) |
 | FC | 42 × 40 × 8, 30.5 mounting | F405 V4 class (41.6 × 39.4 × 7.8); hangs under the bosses on grommets |
 | 4-in-1 ESC | 46 × 44.5 × 8.5 | BLS 55A class (45.6 × 44 × 8.1), under the FC |
 | Stack bolts | four M3, from under the ESC up into the inserts | about 24 mm from the bottom of the ESC to the insert |
@@ -108,6 +108,28 @@ one product (`src/coral/gear.py`). Everything below is clearance-checked against
 
 The envelopes are generous on purpose, but they are not measurements of your parts. Check yours against
 the numbers above before you print.
+
+### Where the motor screws go
+
+Makers print one number twice, "16 x 16". It is the **diameter** of the circle the four screws stand on, once for each
+pair of opposite holes, so each hole is 8 mm from the motor's axis. Up to December 2026 this frame put them on the
+corners of a 16 mm square instead, 11.3 mm out, and no motor would have bolted on. **Do not print a unibody from an
+older download.**
+
+| | Before | Now |
+|---|---|---|
+| Motor screws from the axis | 11.3 mm | **8.0 mm**, at 45° to the arm as before |
+| Pad | 32 mm across | 26 mm; the feet of the motors read reach 11 mm from the axis |
+| Hole under the shaft | 9 mm | 8 mm: 2.4 mm of wall to the screws; the parts that turn there are up to 7.5 mm across |
+| Shin, from the motor's axis | 12 mm | 13 mm, so the two heads beside it clear it |
+| Frame mass | 113.2 g | 109.4 g |
+
+[`motors.py`](src/coral/motors.py) lists what five motors' drawings give, and [`motorfit.py`](src/coral/motorfit.py)
+puts those motors on all four pads: the screws pass, their heads and the motor's foot are carried, 2 mm of plastic
+stands round every hole, the shaft's end turns free, the thread is filled without reaching the windings, nothing
+touches the bell, the leads have a way out between two screws and the key reaches every head past the web and the shin.
+The circle comes from the drawings, never from the frame's own parameters. `tests/test_motors.py` drills the old square
+again and sees it refused.
 
 ## Design decisions and why
 
@@ -146,20 +168,20 @@ sits on the motor axis.
 
 | Arm, keel wall to motor | Mass, g | k up, N/mm | k side, N/mm | F up, N | F side, N | f1, Hz |
 |---|---:|---:|---:|---:|---:|---:|
-| flat 5 mm plank, same outline (the usual printed X) | 11.9 | 11.8 | 579.8 | 160 | 1141 | 84 |
-| flat 7.9 mm plank: as strong as Coral | 18.8 | 47.3 | 920.8 | 404 | 1813 | 164 |
-| Swan-style plan truss, 15 → 8 mm, the same strength | 13.6 | 63.0 | 1025.0 | 404 | 1812 | 192 |
-| Coral, web without windows | 9.8 | 204.7 | 304.0 | 429 | 601 | 350 |
-| **Coral as built** | **8.4** | **191.8** | **291.2** | **404** | **601** | **340** |
+| flat 5 mm plank, same outline (the usual printed X) | 12.5 | 11.9 | 602.0 | 160 | 1219 | 84 |
+| flat 7.9 mm plank: as strong as Coral | 19.8 | 47.4 | 954.8 | 403 | 1933 | 164 |
+| Swan-style plan truss, 15 → 8 mm, the same strength | 13.7 | 62.4 | 1048.9 | 403 | 1952 | 191 |
+| Coral, web without windows | 10.3 | 204.3 | 315.5 | 430 | 640 | 349 |
+| **Coral as built** | **8.6** | **188.5** | **297.2** | **403** | **604** | **337** |
 
 What it says:
 
 - **Up (a hit on the ground)** is the main load. Here Coral is lighter than both rivals of equal strength:
-  8.4 g against 13.6 g (truss) and 18.8 g (plank). And 3 to 4 times stiffer.
+  8.6 g against 13.7 g (truss) and 19.8 g (plank). And 3 to 4 times stiffer.
 - **Sideways**, Coral is weaker than the plank, on purpose. The flange keeps solid edge strips sized for
-  600 N sideways at the motor. The model gives 601 N.
-- **The web windows** cost 6 % of the stiffness and take 1.4 g off.
-- The first mode at 340 Hz is 20 400 rpm: above a normal hover, but a 2207 on 6S passes it at high throttle.
+  600 N sideways at the motor. The model gives 604 N.
+- **The web windows** cost 8 % of the stiffness and take 1.7 g off.
+- The first mode at 337 Hz is 20 200 rpm: above a normal hover, but a 2207 on 6S passes it at high throttle.
   The arm may ring there once per turn of the prop. Balance the props and check the log's spectrum.
 
 ### The printed layers
@@ -168,13 +190,13 @@ The unibody prints upside down, so **every horizontal plane is a seam between la
 
 | What | Result |
 |---|---|
-| Web, shear between layers | 3.30 MPa per 100 N at the motor → 18 MPa at **545 N** (above the 404 N where the beam itself breaks) |
-| Chord, at its steepest (25°) | its lines, resolved across the layers, reach 25 MPa at **1164 N** |
+| Web, shear between layers | 3.31 MPa per 100 N at the motor → 18 MPa at **545 N** (above the 403 N where the beam itself breaks) |
+| Chord, at its steepest (25°) | its lines, resolved across the layers, reach 25 MPa at **1162 N** |
 | Foot, pushed sideways at the ground: its neck breaks | **71 N** across or along the arm, 50 N at 45° between, on purpose: a new foot, not a new frame |
 | Leg, pushed sideways: the shin bends across its layers | 154 N across the arm, 165 N along it: 2.2 times the foot |
 | Leg, pushed sideways: the foot's spigot splits the socket's mouth | 166 N across, 165 N along: 2.3 times the foot |
 | Straight-up landing on one foot: the neck breaks | **213 N** under the middle of the sole, 63 N at the worst spot on its edge |
-| Straight-up landing on one foot: the arm reaches 60 MPa | 288 N, 1.4 times the foot |
+| Straight-up landing on one foot: the arm reaches 60 MPa | 279 N, 1.3 times the foot |
 | Motor screw pulling through the 5 mm pad | 1555 N per screw |
 
 So the layers are not the weak link of the arm: the beam itself goes first. And on the ground the foot goes
@@ -191,8 +213,8 @@ and the sole under the foot's end, a touchdown on the middle of the sole would h
 
 ### Smaller decisions
 
-- **Motor holes turned 45° to the arm.** The 16 × 16 pattern sits as a diamond, so the web and the leg pass
-  between the screws.
+- **Motor holes at 45° to the arm**, on their 16 mm circle, so the web and the leg pass between the screws below the
+  pad and the leads between them above it.
 - **A V under the motor shaft.** The room for the shaft and its circlip comes to a point, so the printer
   never bridges it.
 - **Every hole in an arm is cut on the arm alone**, before the four arms are placed, never on the whole
@@ -207,9 +229,11 @@ and the sole under the foot's end, a touchdown on the middle of the sole would h
 
 ## What the checks found and fixed
 
+- **The motor holes were on a square**, and the check that every screw has its hole took the square from the same
+  parameter. See [Where the motor screws go](#where-the-motor-screws-go).
 - **OCCT's clean-up step broke the unibody.** The usual unifying of faces after a union wrecked the
   unibody's top face (vertex tolerances up to 32 mm), and every later boolean near the front right arm
-  came back empty. So the unibody is fused without that step, and the checks compute their intersections
+  came back empty. The smaller motor pads set the same step off again, 4 mm off at one pad's rim. So the unibody is fused without that step, and the checks compute their intersections
   without it as well.
 - **The thin-wall test needed a fine mesh.** On thin curved walls a coarse mesh reads its own chords as
   thin walls, so the ray test samples a 0.05 mm mesh.
@@ -251,12 +275,12 @@ Five checks changed with that:
 
 ## Check results (latest run)
 
-`uv run --frozen coral check`: **39/39** pass. Small parts: foot, foot tip, battery mat, camera washer,
+`uv run --frozen coral check`: **49/49** pass, 10 of them with makers' motors on the pads. Small parts: foot, foot tip, battery mat, camera washer,
 antenna tube, each **7/7**. No clashes between them.
 
 | Check | Result |
 |---|---|
-| Unibody and belly: one valid solid each | yes (87 069 and 7 258 mm³) |
+| Unibody and belly: one valid solid each | yes (83 919 and 7 258 mm³) |
 | Unibody and belly do not overlap | 0.000 mm³ |
 | Every screw has its hole and ≥ 1.6 mm of wall round it | motors (2.0 mm), stack inserts (1.8), VTX, belly pilasters, belly, SMA |
 | Struts between web windows | narrowest 3.57 mm (target 3.6; outlines sampled as polygons) |
@@ -264,11 +288,11 @@ antenna tube, each **7/7**. No clashes between them.
 | Each prop ≥ 2.5 mm from every printed part | yes, all 4 |
 | Motor bells spin free | 0.000 mm³, all 4 |
 | ESC, FC, stack bolts, VTX, receiver, camera 20-45°, battery, XT60, SMA | they fit, nothing touches |
-| 256 mm bed | unibody 194 × 194 × 31 (fits 220 too), belly 54 × 88 × 2 |
+| 256 mm bed | unibody 195 × 195 × 31 (fits 220 too), belly 54 × 88 × 2 |
 | Prints without supports | unibody: 1 mm² bridged (5 allowed), 6 mm² overhanging (20 allowed); belly: 0 / 0 |
 | Walls under 1.6 mm | unibody 1.0 % of the surface (3 % allowed), belly 0.1 % (2 %) |
 | A sideways landing breaks the foot, not the leg | the neck at 71 N, the shin at 154 N, the socket's mouth at 165 N: 2.2 times (at least 2) |
-| A straight landing breaks the foot, not the arm | the neck at 213 N, the arm at 288 N: 1.4 times (at least 1.3) |
+| A straight landing breaks the foot, not the arm | the neck at 213 N, the arm at 279 N: 1.3 times (at least 1.3) |
 | A broken foot comes out | yes, straight down along the leg once its screw is out |
 | One M2×10 holds the foot | yes: its hole is clear, and the foot bears on it |
 | Motor screws, head and driver | clear of the legs, all 16 |
@@ -276,16 +300,16 @@ antenna tube, each **7/7**. No clashes between them.
 | Nothing else touches the ground | the lowest is the belly, 5.5 mm up |
 | Camera above the ground | 8.6 mm at any tilt |
 | Props above the ground | 59.0 mm |
-| Frame mass < 115 g | 104.5 + 8.7 = 113.2 g |
+| Frame mass < 115 g | 100.7 + 8.7 = 109.4 g |
 
 Each small part passes the same seven: one valid solid; does not cut into the frame; clear of the
 electronics, the motors and the prop discs; lies on a flat face; fits the bed; prints without support;
 no more than 2 % of its walls under 0.9 mm.
 
-Tests: `xvfb-run -a uv run --frozen pytest -q`: **41 passed** (layout and arm studies, symmetry, the arm's
+Tests: `xvfb-run -a uv run --frozen pytest -q`: **73 passed** (layout and arm studies, symmetry, the arm's
 shape, the stance, the breakaway foot, every frame and small-part check, and the manifest, `frame.json` and
 the FreeCAD document against the code). Lint: `ruff check` and `ruff format --check` are clean. The full
-check takes about two minutes, and the test suite up to five: it runs the whole check once, in one session.
+check takes about four minutes, and the test suite up to seven: it runs the whole check once, in one session.
 
 ## Parts
 
@@ -293,7 +317,7 @@ check takes about two minutes, and the test suite up to five: it runs the whole 
 
 | Part | Material | Qty | Size, mm | Mass | On the bed |
 |---|---|---:|---|---|---|
-| `unibody` (deck, arms, keel, legs) | PA-CF | 1 | 194 × 194 × 31 | 104.5 g | upside down, flat top on the bed |
+| `unibody` (deck, arms, keel, legs) | PA-CF | 1 | 195 × 195 × 31 | 100.7 g | upside down, flat top on the bed |
 | `belly` | PA-CF | 1 | 54 × 88 × 2 | 8.7 g | flat |
 | `leg_foot` | PA-CF | 4 + spares | 20.9 × 16.3 × 6 | 0.65 cm³ | on its side, solid |
 | `leg_tip` | TPU 95A | 4 | 13.1 × 13.1 × 7.3 | 0.51 cm³ | sole down |
@@ -328,8 +352,9 @@ proven on a printer.
 ## Assembly
 
 1. **Inserts:** 4 brass M3 (short, 4 mm) into the stack bosses, with a soldering iron, from below.
-2. **Motors:** M3 through the 5 mm pad. Choose the screw length for your motor, so it does not touch the
-   windings.
+2. **Motors:** four **M3×8** socket heads each, up through the 5 mm pad, no washer. That puts 3.0 mm of thread in the
+   motor; go no deeper than 4. The leads leave towards the body, between two screws, and run along the flange to the
+   wire slot at the arm's root.
 3. **Stack:** ESC at the bottom, FC above it, on grommets. Four M3 go up from below through the ESC and the
    FC into the inserts (in the model, about 24 mm from the bottom of the ESC to the insert; check your own
    length with your grommets).
@@ -392,7 +417,7 @@ picture.
   between layers depends heavily on the printer, the drying and the temperature.
 - **The foot is a fuse on paper.** The model breaks its neck at 71 N, the shin at 154 N and the socket's mouth
   at 165 N, all at the ground. The margin of 2 is there because layer strength varies from print to print; nobody
-  has snapped one yet. In a straight-up landing the margin over the arm is thinner, 1.4.
+  has snapped one yet. In a straight-up landing the margin over the arm is thinner, 1.3.
 - **The socket's mouth is a hand model.** A stiff spigot, an even ring of wall, printed lines that run round
   the socket. Cracks starting in its corners, and a loose or tight fit, are not in it. Print a leg's end and
   break a foot in it before you trust it.
@@ -400,8 +425,10 @@ picture.
 - **Bridges and overhangs** are measured on the model's mesh. A printer may behave a little differently at
   the droplets' tips.
 - **Mass** is for a solid print. The real number depends on perimeters and infill.
-- **Screws and inserts:** lengths are from the model. Check your stack grommets and your motors' thread
-  depth.
+- **No motor was measured by hand.** The circles and bells are printed on the makers' drawings; feet, recesses and
+  heights were scaled off them, to about 0.3 mm. No maker prints how deep a screw may go: 4 mm at most is my own limit,
+  1 mm short of the nearest windings drawn. Hold your motor on the printed pad before you solder.
+- **Screws and inserts:** lengths are from the model. Check your stack grommets.
 
 ## Licence
 

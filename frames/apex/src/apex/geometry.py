@@ -7,6 +7,7 @@ rounded by offsetting in and out, so every inside corner suits a 2 mm cutter.
 
 from dataclasses import dataclass
 from functools import lru_cache
+from math import sqrt
 
 from build123d import Align, Circle, Cylinder, Kind, Part, Polygon, Pos, Sketch, extrude, offset
 
@@ -114,9 +115,9 @@ def clamp_bolts() -> list[tuple[float, float]]:
 
 
 def motor_holes(quad: str) -> list[Sketch]:
-    mx, my = P.MOTORS[quad]
-    h = P.MOTOR_HOLES / 2
-    out = [disc((mx, my), P.MOTOR_BORE)]
+    """The shaft's bore, then the four screws: on the makers' circle, 45 deg off the arm, the leads between two."""
+    h = P.MOTOR_CIRCLE_D / 2 / sqrt(2)
+    out = [disc(P.MOTORS[quad], P.MOTOR_BORE)]
     for a in (1, -1):
         for b in (1, -1):
             out.append(disc(P.on_arm(quad, P.U_MOTOR + a * h, b * h), P.D_M3))

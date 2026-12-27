@@ -25,10 +25,10 @@
     "Wheelbase": "214 mm, true X",
     "Props": "5.1\"",
     "Prop tip gap": "21.8 mm",
-    "Motors": "2207 / 2306, 16 x 16 M3",
+    "Motors": "2207 / 2306, four M3 on a 16 mm circle",
     "Arms": "4 x 6 mm carbon, 20 -> 12 mm taper",
     "Plates": "2 mm bottom, press and top",
-    "Carbon mass": "135 g + 3.5 g standoffs",
+    "Carbon mass": "127.7 g + 3.5 g standoffs",
     "Stack": "30.5 x 30.5 and 20 x 20, 22 mm bay",
     "Camera": "19 mm, 20-50 deg",
     "VTX": "30 x 30 digital, in the tail",
@@ -73,7 +73,7 @@
     },
     {
       "file": "exports/renders/belly.png",
-      "caption": "Underneath: arm covers hide the motor wires, the four skids stand below everything else"
+      "caption": "Underneath: the four skids stand below everything else, the motor screws up inside them"
     },
     {
       "file": "exports/renders/frame.png",
@@ -157,8 +157,8 @@
     }
   ],
   "verified": {
-    "checks": "42/42 frame checks, 10/10 printed parts, no clashes",
-    "tests": 68,
+    "checks": "54/54 frame checks, 10/10 printed parts, no clashes",
+    "tests": 86,
     "date": "2026-12-27"
   },
   "tags": [

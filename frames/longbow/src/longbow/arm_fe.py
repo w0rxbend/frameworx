@@ -16,9 +16,11 @@ allowable, and the first bending frequency with the motor and prop on the end.
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from math import pi
 
 import numpy as np
+from build123d import Axis, Box, Pos
 
 from longbow import params as P
 
@@ -218,6 +220,26 @@ G_CARBON = 4_500.0  # MPa, in-plane shear of a 0/90 plate: what the webs shear w
 WEB_INSET = P.WEB_INSET
 
 
+@lru_cache(maxsize=1)
+def pad_widths() -> tuple[tuple[float, ...], tuple[float, ...]]:
+    """(r, mm of carbon across the arm) of the upper skin from the webs' end to the motor, measured on the plate as it
+    is cut: the bore, the screws' slots and the shoulders between arm and pad are all in it."""
+    from longbow import geometry as GEO
+
+    q = "front_right"
+    (mx, my), (ux, uy) = P.MOTORS[q], P.arm_dir(q)
+    turn, thin = float(np.degrees(np.arctan2(uy, ux))), 0.02
+    z = P.Z_UPPER + P.T_SKIN / 2
+    skin = GEO.parts()["skin_upper"] & Pos(mx, my, z) * Box(60, 60, 10)
+    rs, widths = [], []
+    for r in np.linspace(P.WEB_R[1], P.ARM_R, 25):
+        back = P.ARM_R - r
+        cut = Pos(mx - back * ux, my - back * uy, z) * Box(thin, 60, 10).rotate(Axis.Z, turn)
+        rs.append(float(r))
+        widths.append(float((skin & cut).volume / thin / P.T_SKIN))
+    return tuple(rs), tuple(widths)
+
+
 def box_webbed(
     cavity: float = P.CAVITY, t_web: float = P.T_WEB, chord: float | None = None, t: float = P.T_SKIN
 ) -> Result:
@@ -238,7 +260,7 @@ def box_webbed(
             ga.append(G_CARBON * 2 * t_web * cavity)
             mass_line.append(RHO_CARBON * (2 * a_f + 2 * t_web * cavity))
         else:  # past the webs only the upper skin's motor pad carries the motor
-            wp = 2 * P.PAD_R
+            wp = float(np.interp(r, *pad_widths()))
             i = wp * t**3 / 12
             ga.append(G_CARBON * wp * t * 5 / 6)
             mass_line.append(RHO_CARBON * wp * t)

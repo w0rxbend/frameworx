@@ -4,21 +4,21 @@ solid 6 mm                            24.9     46.9      840     132
 solid 8 mm                            33.2    111.2     1493     201
 box 12 mm, pinned spacers             13.6      2.3       98      30
 box 12 mm, rigid spacers              13.6     75.1      329     173
-box 8 mm + 1 mm webs                  16.2    140.1     1100     232
-box 8 mm + 1.5 mm webs                17.5    153.2     1100     242
-box 8 mm + 2 mm webs                  18.8    162.2     1100     249
-box 10 mm + 1 mm webs                 16.9    190.1     1100     270
-box 10 mm + 1.5 mm webs               18.5    210.2     1100     283
-box 10 mm + 2 mm webs                 20.2    224.3     1100     292
-box 12 mm + 1 mm webs                 17.5    243.1     1100     305
-box 12 mm + 1.5 mm webs               19.5    271.2     1100     321
-box 12 mm + 2 mm webs                 21.5    291.3     1100     331
-box 14 mm + 1 mm webs                 18.2    297.8     1100     337
-box 14 mm + 1.5 mm webs               20.5    334.5     1100     356
-box 14 mm + 2 mm webs                 22.8    361.0     1100     368
+box 8 mm + 1 mm webs                  15.9    142.3     1149     234
+box 8 mm + 1.5 mm webs                17.3    156.1     1149     244
+box 8 mm + 2 mm webs                  18.6    165.6     1149     251
+box 10 mm + 1 mm webs                 16.6    194.4     1149     273
+box 10 mm + 1.5 mm webs               18.3    215.8     1149     287
+box 10 mm + 2 mm webs                 20.0    231.0     1149     296
+box 12 mm + 1 mm webs                 17.3    250.6     1149     310
+box 12 mm + 1.5 mm webs               19.3    281.0     1149     327
+box 12 mm + 2 mm webs                 21.3    302.9     1149     338
+box 14 mm + 1 mm webs                 18.0    309.3     1149     344
+box 14 mm + 1.5 mm webs               20.3    349.7     1149     364
+box 14 mm + 2 mm webs                 22.7    379.2     1149     377
 
 web tabs, load at the motor in N (glue 15 MPa, bearing 300 MPa, tab shear 60 MPa: assumed, not measured)
- tabs per edge   glue  bearing  tab shear  joint  carbon gives up at 1100
-             3    651     1085       1085   1085
-             4    868     1447       1447   1447
-             5   1085     1809       1809   1809
+ tabs per edge   glue  bearing  tab shear  joint  carbon gives up at 1149
+             3    639     1065       1065   1065
+             4    852     1420       1420   1420
+             5   1065     1775       1775   1775

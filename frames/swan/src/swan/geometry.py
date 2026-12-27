@@ -263,9 +263,10 @@ def stack_holes() -> list:
 
 
 def motor_holes(quad: str) -> list:
-    mx, my = P.MOTORS[quad]
-    h = P.MOTOR_HOLES / 2
-    return [(mx + sx * h, my + sy * h) for sx in (1, -1) for sy in (1, -1)]
+    """On the makers' circle, 45 deg off the arm: the leads leave along it, between two screws."""
+    (mx, my), h = P.MOTORS[quad], P.MOTOR_CIRCLE_D / 2 / 2**0.5
+    _s, (dx, dy), _n, _l = arm_axes(quad)
+    return [(mx + a * h * dx - b * h * dy, my + a * h * dy + b * h * dx) for a in (1, -1) for b in (1, -1)]
 
 
 FLOOR_WINDOWS = [((0.0, 0.0), 10.0)]  # under the stack: the ESC's wires and air

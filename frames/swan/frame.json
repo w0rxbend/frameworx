@@ -25,7 +25,7 @@
     "Wheelbase": "161.8 mm, wide X",
     "Props": "3.5\"",
     "Prop tip gap": "15.1 mm",
-    "Motors": "1804-2004, 12 x 12 M2",
+    "Motors": "1804-2004, four M2 on a 12 mm circle",
     "Stack": "20 x 20 M2",
     "Camera": "19 mm, 20-40 deg",
     "Battery": "4S 650-850 mAh, under the floor",
@@ -129,8 +129,8 @@
     }
   ],
   "verified": {
-    "checks": "35/35 frame checks, 5/5 printed parts, no clashes",
-    "tests": 36,
+    "checks": "46/46 frame checks, 5/5 printed parts, no clashes",
+    "tests": 50,
     "date": "2026-12-27"
   },
   "tags": [

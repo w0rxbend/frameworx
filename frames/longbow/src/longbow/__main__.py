@@ -6,8 +6,9 @@ import sys
 def check() -> bool:
     from longbow import accessories as ACC
     from longbow.checks import frame_checks, report
+    from longbow.motors import motor_checks
 
-    ok = report(frame_checks())
+    ok = report(frame_checks() + motor_checks())
     bad = 0
     for acc in ACC.build_all():
         rows = ACC.check(acc)

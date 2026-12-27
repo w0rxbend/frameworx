@@ -72,16 +72,16 @@
    "file": "arm_front_6mm_x2",
    "thickness": 6.0,
    "qty": 2,
-   "area_mm2": 2390.4,
-   "mass_g": 22.2
+   "area_mm2": 2185.7,
+   "mass_g": 20.3
   },
   {
    "part": "arm_rear",
    "file": "arm_rear_6mm_x2",
    "thickness": 6.0,
    "qty": 2,
-   "area_mm2": 2364.6,
-   "mass_g": 22.0
+   "area_mm2": 2159.9,
+   "mass_g": 20.1
   },
   {
    "part": "plate_press",
@@ -100,14 +100,14 @@
    "mass_g": 7.0
   }
  ],
- "carbon_mass_g": 135.2,
+ "carbon_mass_g": 127.6,
  "printed": [
   {
    "part": "body_shell",
    "title": "Body shell",
    "qty": 1,
    "material": "TPU 95A",
-   "volume_cm3": 12.56,
+   "volume_cm3": 12.31,
    "size_mm": [
     47.6,
     91.8,
@@ -182,14 +182,14 @@
    "title": "Arm cover (wire channel)",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 1.91,
+   "volume_cm3": 2.52,
    "size_mm": [
     35.5,
     35.5,
-    11.0
+    14.5
    ],
    "hardware": "",
-   "notes": "Its 0.9 mm lips print as short bridges. Spread it over the arm from below before the motor goes on; the wires run inside.",
+   "notes": "Prints on its roof; its 0.9 mm lips print as short bridges. Lay the leads along the arm and spread it over them from above, before the body goes on.",
    "in_assembly": true
   },
   {
@@ -197,10 +197,10 @@
    "title": "Motor skid plate",
    "qty": 4,
    "material": "PA-CF or PETG-CF",
-   "volume_cm3": 1.07,
+   "volume_cm3": 0.87,
    "size_mm": [
-    31.0,
-    31.0,
+    26.0,
+    26.0,
     2.0
    ],
    "hardware": "M3x12 motor screws, an M3 small washer (ISO 7092, 6 mm) under each head",
@@ -212,14 +212,14 @@
    "title": "Motor skid tread",
    "qty": 4,
    "material": "TPU 95A",
-   "volume_cm3": 2.48,
+   "volume_cm3": 1.81,
    "size_mm": [
-    31.0,
-    31.0,
+    26.0,
+    26.0,
     7.5
    ],
    "hardware": "",
-   "notes": "Push its hub up through the skid plate until the flare opens, then bolt the plate to the arm.",
+   "notes": "Pinch the hub's four fingers together, push them up through the skid plate until the flare opens, then bolt the plate to the arm.",
    "in_assembly": true
   },
   {

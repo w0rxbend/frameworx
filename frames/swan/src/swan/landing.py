@@ -12,7 +12,6 @@ from swan.checks import EPS, Row, overlap
 
 PACK_MIN = 4.0  # mm between the battery's underside and the ground
 SHIFT = 0.6  # mm: how far a leg is pushed to see whether something stops it
-M2_HEAD = (3.8, 2.0)  # socket head: diameter, height
 
 
 def _copies(name: str) -> list:
@@ -50,7 +49,7 @@ def others() -> dict[str, float]:
     out = {n: p.bounding_box().min.Z for n, p in GEO.parts().items()}
     out |= {n: p.bounding_box().min.Z for n, (p, _c, _o) in G.build().items()}
     out |= {a.name: a.part.bounding_box().min.Z for a in ACC.assembly() if a.name != "landing_leg"}
-    out["motor screw heads"] = -P.T_FLANGE - P.T_CLAMP - M2_HEAD[1]
+    out["motor screw heads"] = -P.T_FLANGE - P.T_CLAMP - P.M2_HEAD[1]
     return out
 
 
@@ -105,7 +104,7 @@ def landing_checks(legs=None, clamps=None, screw: float = P.MOTOR_SCREW) -> list
     )
     z0 = -P.T_FLANGE - P.T_CLAMP
     tools = [
-        GEO.cyl(*xy, z0 - M2_HEAD[1], z0, M2_HEAD[0] + 0.4) + GEO.cyl(*xy, z0 - 45.0, z0 - M2_HEAD[1], 2.6)
+        GEO.cyl(*xy, z0 - P.M2_HEAD[1], z0, P.M2_HEAD[0] + 0.4) + GEO.cyl(*xy, z0 - 45.0, z0 - P.M2_HEAD[1], 2.6)
         for xy in holes
     ]
     hit = sum(overlap(t, p) for t in tools for p in (legs[0], clamps[0]))

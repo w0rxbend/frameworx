@@ -16,22 +16,22 @@
   "tagline": "Printed bones: a 5\" unibody, no carbon, no supports",
   "highlights": [
     "All printed: a PA-CF unibody, belly plate and feet plus four TPU part designs, nothing cut from sheet",
-    "T-beam arms, 8.4 g each: 16x stiffer upward than a flat 5 mm printed plank (191.8 vs 11.8 N/mm)",
+    "T-beam arms, 8.6 g each: 16x stiffer upward than a flat 5 mm printed plank (188.5 vs 11.9 N/mm)",
     "Droplet windows and a teardrop chord let the unibody print upside down on its flat top, no supports",
     "Four splayed legs with replaceable feet sized to break first (71 N sideways against the leg's 154 N), in TPU tips",
-    "113.2 g of frame printed solid, true X at 222 mm with 27.5 mm between prop tips"
+    "109.4 g of frame printed solid, true X at 222 mm with 27.5 mm between prop tips"
   ],
   "specs": {
     "Wheelbase": "222 mm, true X",
     "Props": "5.1\", 27.5 mm tip gap",
-    "Motors": "2207 / 2306, 16 x 16 M3",
+    "Motors": "2207 / 2306, four M3 on a 16 mm circle",
     "Stack": "30.5 x 30.5 M3, on heat-set inserts",
     "VTX": "20 x 20, in the tail",
     "Camera": "19 mm, 20-45 deg",
     "Battery": "6S 1100-1300 mAh, on top",
-    "Frame mass": "113.2 g printed solid",
-    "Arm": "T-beam, 8.4 g, 404 N up",
-    "Print bed": "194 x 194 mm unibody, no supports",
+    "Frame mass": "109.4 g printed solid",
+    "Arm": "T-beam, 8.6 g, 403 N up",
+    "Print bed": "195 x 195 mm unibody, no supports",
     "Material": "PA-CF (PETG-CF works) + TPU 95A"
   },
   "accent": "#ED6B1A",
@@ -129,8 +129,8 @@
     }
   ],
   "verified": {
-    "checks": "39/39 frame checks, 5/5 small printed parts (7/7 each), no clashes",
-    "tests": 59,
+    "checks": "49/49 frame checks, 5/5 small printed parts (7/7 each), no clashes",
+    "tests": 73,
     "date": "2026-12-27"
   },
   "tags": [

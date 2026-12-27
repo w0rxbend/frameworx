@@ -89,6 +89,21 @@ def test_a_tread_without_its_flare_is_caught():
     assert any("cannot leave" in n for n in failing(LAND.landing_checks(tread=plain)))
 
 
+def test_a_flare_that_cannot_fold_is_caught(monkeypatch):
+    """A closed ring of 59 mm2 for a hole of 44 mm2, as it was; and slits too narrow for the fingers to close up."""
+    row = "the tread's flare folds small enough for the plate's hole"
+    assert row not in failing(LAND.landing_checks())
+    q = P.QUADS[0]
+    mx, my = P.MOTORS[q]
+    core = G.cyl(mx, my, SK.Z_PLATE - 3, P.Z_ARM, SK.HUB) + SK._flare(mx, my, 0.0)
+    ring = SK.tread(q) + (core - G.cyl(mx, my, -10, 10, 3.0))
+    assert len(LAND.fingers(ring)) == 1 and LAND.gives(ring, SK.plate(q)) is None
+    assert row in failing(LAND.landing_checks(tread=ring))
+    monkeypatch.setattr(SK, "SLIT", (1.0, SK.SLIT[1]))
+    narrow = SK.tread(q)
+    assert len(LAND.fingers(narrow)) == 4 and row in failing(LAND.landing_checks(tread=narrow))
+
+
 def test_a_3_mm_skid_does_not_reach_the_ground():
     bad = failing(LAND.landing_checks(ground=P.Z_ARM - 3.0))
     assert "the quad stands on its four skids" in bad
