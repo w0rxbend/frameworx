@@ -10,10 +10,10 @@ requires-python = ">=3.12,<3.13"
 dependencies = ["stinger"]
 
 [project.optional-dependencies]
-fea = ["gmsh>=4.11", "scikit-fem>=10"]
+fea = ["gmsh>=5.0.0", "scikit-fem>=10"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6", "vtk>=9.3", "pillow>=10", "gmsh>=4.11", "scikit-fem>=10"]
+dev = ["pytest>=8", "ruff>=0.17.8", "vtk>=9.7.3", "pillow>=10", "gmsh>=5.0.0", "scikit-fem>=10"]
 
 [project.scripts]
 orb = "orb.__main__:main"
